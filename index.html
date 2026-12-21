@@ -116,13 +116,13 @@ const MO={
   chq:'HICHB / HCHBM / HSPP / HSPPAU / HUCS / HXFCHBAC / HCHBIR / HIIM / HIMC',
   clg:'HMCLZOH / HOCTM / HRZFSBO / HMARKPEN / HMICZ / HICTMO / HDDMI / HDDP / HDDC',
   odp:'HOAACOD / HOAACVOD / HACTODM / HSWEEPS / HMPRPT',
-  clm:'HCMM / HCLM / HSCLM / HLNM / HLTL / HCOLINI',
+  clm:'HCMM / HCLM / HSCLM / HLNM / HLTL / HCOLINI / HCLL',
   trd:'HBG / HDC / HBILLS / HSWIFT',
   usr:'HUPM / HRPM / HSAC / HPR',
   dash:'HSCOD / HUPM'
 };
 const FB='https://nest-b2aa1-default-rtdb.asia-southeast1.firebasedatabase.app/nest.json';
-const AR=['cust','kyc','tx','exc','apps','loans','cards','dep','si','chq','inv','tod','pools','clg','dd','col','lim','tf','hpr'];
+const AR=['cust','kyc','tx','exc','apps','loans','cards','dep','si','chq','inv','tod','pools','clg','dd','col','clinks','lim','tf','hpr'];
 let D={vault:10000000},CA,CL,st;AR.forEach(k=>D[k]=[]);D.bur={};D.users={};D.roles=[];D.act={};
 const $=i=>document.getElementById(i),v=i=>$(i)?$(i).value.trim():'',M=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2}),
 rnd=(a,b)=>Math.floor(a+Math.random()*(b-a)),gen=(p,n)=>p+rnd(10**(n-1),10**n),now=()=>new Date().toLocaleString('en-IN'),
@@ -245,7 +245,25 @@ exc:`<h3>Supervisor Exception &amp; Override Desk (HEXC / HTEA)</h3><div class="
 
 los:`<h3>Loan Origination System (LOS / HOAACLA)</h3><div class="card" style="background:#f0fdf8;border-color:#059669"><b>1. Credit Bureau Inquiry</b><div style="margin-bottom:10px">${BU.map(b=>BL[b]).join(' &nbsp; ')}</div><div class="g">${I('sc1','Target CIF Number','text','placeholder="Enter CIF"')}${I('sc2','Fetch / Set CIBIL Score','number','placeholder="e.g. 720"')}</div><button class="btn s o" onclick="bfetch()">Fetch</button><button class="btn s" onclick="cscore()">Update Score</button></div>
 <div class="card"><b>2. Applicant Details</b><div class="g">${I('lcif','CIF Number (blank = new customer)')}<div><label>&nbsp;</label><button class="btn s" style="margin:0" onclick="lfetch()">Fetch Details</button></div></div><div class="g">${I('lnm','Applicant Name')}${I('lpan','PAN Card')}${I('lmob','Mobile','tel')}${I('linc','Monthly Income (₹)','number','oninput=lass()')}${I('lobl','Existing EMIs / month','number','oninput=lass()')}</div></div>
-<div class="card"><b>3. Loan Parameters &amp; Pricing</b><div class="g">${S('lpt','Loan Type',Object.entries(LP).map(([k,a])=>[k,a[0]]),'onchange=lass()')}${I('lamt','Amount (₹)','number','oninput=lass()')}${I('lro','ROI (%) - auto, editable','number','step=0.01 oninput="this.dataset.m=1;lass()"')}${I('lten','Tenure (Months)','number','oninput=lass()')}${I('lcol','Collateral Value (₹)','number','oninput=lass()')}${I('lsc','Credit Score (Bureau)','number','oninput=lass()')}<div><label>KYC Risk Status</label><input id="lrk" readonly></div></div><div id="lbox" style="background:#f2f5fa;padding:10px;border-radius:4px"></div></div>
+<div class="card"><b>3. Loan Parameters, Pricing &amp; Collateral Selection</b><div class="g">${S('lpt','Loan Type',Object.entries(LP).map(([k,a])=>[k,a[0]]),'onchange=lass()')}${I('lamt','Amount (₹)','number','oninput=lass()')}${I('lro','ROI (%) - auto, editable','number','step=0.01 oninput="this.dataset.m=1;lass()"')}${I('lten','Tenure (Months)','number','oninput=lass()')}${I('lcol','Collateral Value (₹)','number','oninput=lass()')}${I('lsc','Credit Score (Bureau)','number','oninput=lass()')}<div><label>KYC Risk Status</label><input id="lrk" readonly></div><div><label>Link Verified Collateral (HSCLM)</label><select id="lcolid" onchange="lcolPick()"><option value="">-- Optional: Pick Verified Collateral --</option></select></div></div><div id="lbox" style="background:#f2f5fa;padding:10px;border-radius:4px"></div></div>
+<div class="card"><b>4. Finacle 10.x Loan Account Parameters (HOAACLA Mandatory Tabs)</b>
+<div class="tabs" id="lotabs">
+  <button type="button" class="btn s on" onclick="losPane('gen',this)">General</button>
+  <button type="button" class="btn s" onclick="losPane('int',this)">A/C Interest</button>
+  <button type="button" class="btn s" onclick="losPane('det',this)">Loan &amp; Repay</button>
+  <button type="button" class="btn s" onclick="losPane('pay',this)">Payment Plan</button>
+  <button type="button" class="btn s" onclick="losPane('dis',this)">Disb. &amp; Limit</button>
+  <button type="button" class="btn s" onclick="losPane('rel',this)">Related Party</button>
+  <button type="button" class="btn s" onclick="losPane('pdc',this)">PDC &amp; Multi-Src</button>
+</div>
+<div id="lp-gen"><div class="g">${I('lshn','Account Short Name')}${I('lopd','A/C Open Date','date')}${S('lstmtf','Account Statement',['Monthly','Quarterly','Half-Yearly','None'])}${S('ldsp','Despatch Mode',['Email','Post','Courier','Branch'])}${S('lecs','ECS / NACH Enabled',[['Y','Yes'],['N','No']])}${S('lcat','Account Type',['NORMAL','COMMERCIAL (CLA)'])}</div></div>
+<div id="lp-int" class="hid"><div class="g">${S('lrep','Repricing Plan',[['F','F - Fixed Till Maturity'],['V','V - Floating / Variable'],['M','M - Fixed to Floating']])}${S('lcint','Collect Interest',[['Y','Yes'],['N','No']])}${S('lcmp','Compounding Rest Ind.',[['M','Month End'],['O','A/c Open Date'],['N','None']])}${I('lpen','Penal Interest Rate (% p.a.)','number','step=0.1 value=2.0')}${I('lsprd','Spread / Preferential Int (%)','number','step=0.05 value=0')}</div></div>
+<div id="lp-det" class="hid"><div class="g">${I('lopac','Operative CASA A/C ID')}${S('lrpm','Repayment Method',[['E','E - ECS / Auto-Debit from Operative A/C'],['S','S - Standing Instruction (HSSIM)'],['P','P - Post Dated Cheques (PDC)'],['N','N - No Batch Recovery']])}${S('lhold','Hold in Operative A/C for EMI',[['Y','Yes'],['N','No']])}${S('lrev','Review / Sanction Authority',['Branch Manager','Credit Committee','Regional Office','Head Office'])}</div></div>
+<div id="lp-pay" class="hid"><div class="g">${S('lei','Equated Instalment (EI)',[['Y','Yes (EMI)'],['N','No (Non-EI / Bullet)']])}${S('leif','EI Formula',['Reducing Balance (Standard)','Rule of 78'])}${I('lisd','Installment Start Date','date')}${I('lintd','Interest Start Date','date')}${S('lifr','Installment Frequency',['Monthly','Quarterly','Half-Yearly'])}${S('linf','Interest Frequency',['Monthly','Quarterly'])}</div><button type="button" class="btn s o" onclick="lschedPrev()">Preview Amortization Schedule (HLRPSI)</button><div id="lscprev" style="margin-top:8px"></div></div>
+<div id="lp-dis" class="hid"><div class="g">${S('ldmd','Disbursement Mode',[['T','Transfer to CASA'],['D','Demand Draft'],['C','Cash']])}${I('ldac','Credit Account ID (Disbursement)')}<div><label>Limit Node Reference (HLNM)</label><select id="llim"><option value="">-- Optional: Link Limit Node --</option></select></div>${S('ldpi','Drawing Power Ind.',[['E','E - Equal'],['D','D - Derived from Collateral']])}${I('ldoc','Document Code','text','value="LA01 - Loan Agreement & DPN"')}${I('lddt','Document Date','date')}</div></div>
+<div id="lp-rel" class="hid"><div class="g">${S('lrt','Relation Type',['Guarantor','Co-Applicant','Joint Holder','Power of Attorney'])}${I('lrcif','Related Party CIF (Optional)')}${I('lrnm','Related Party Full Name')}${I('lrph','Phone / Mobile','tel')}${I('lradr','Address')}</div></div>
+<div id="lp-pdc" class="hid"><div class="g">${I('lpdc1','Start PDC Instr. No.')}${I('lpdcn','No. of PDCs','number')}${I('lpdcb','MICR / Bank & Branch Code')}${I('lmsac','Multi-Source Debit A/C ID')}${S('lmsind','Amt Indicator',['PERCENT','AMOUNT'])}${I('lmsam','Multi-Source Value (% or ₹)','number')}</div></div>
+</div>
 <button class="btn" style="width:100%;background:#064e3b;padding:14px" onclick="lsubmit()">NEXT: EVALUATE KYC RISK &amp; CIBIL</button>`,
 
 pro:`<h3>Loan Processing, Disbursal &amp; Servicing Desk</h3><div class="card" style="background:#fff5f5;border-color:#e53e3e"><b>Rejected Files (Declined)</b><div id="prj"></div></div><div class="card"><b>Pending Sanctions</b><div id="lst"></div><div id="sp" class="hid"><hr><h4 id="sh"></h4><div class="g">${I('sa','Sanctioned Amount','number','oninput=scalc()')}${I('sr','Interest Rate (%)','number','step=0.01 oninput=scalc()')}${I('sn','Tenure (Months)','number','oninput=scalc()')}${I('sf','Processing Fee (%)','number','step=0.1 value=1')}${I('se','EMI Amount','number','readonly')}${I('sx','Sanction Expiry','text','readonly')}</div><button class="btn o" onclick="scalc()">Calc EMI</button><button class="btn" onclick="sissue()">Issue Sanction Letter</button></div></div>
@@ -295,8 +313,22 @@ odp:`<h3>Overdraft, Temporary Overdraft (TOD) &amp; Fund Pools (HOAACOD / HACTOD
 <div class="card"><b>3. Pool of Funds / Auto-Sweeps (HSWEEPS / HMPRPT)</b><div class="g">${I('plcif','Customer CIF ID')}${I('pld','Pool Description','text','placeholder="e.g. Primary Liquidity Pool"')}${I('plac','Account IDs (comma-separated, sweep order)')}${S('plm','Auto-Regularisation',[['S','S - System Auto-Sweep'],['M','M - Manual Regularisation']])}</div><button class="btn" onclick="hsweeps()">Create Pool (HSWEEPS)</button><button class="btn o" onclick="hmprpt()">Manual Pools Report (HMPRPT)</button><div id="pll" style="margin-top:10px"></div></div>`,
 
 clm:`<h3>Collateral Maintenance &amp; Limit Nodes (HCMM / HCLM / HSCLM / HLNM / HLTL)</h3>
-<div class="card"><b>1. Lodge Collateral &amp; Link to Account / Limit (HCLM / HSCLM)</b><div class="g">${I('clcif','CIF ID')}${S('clty','Collateral Type',[['I','Immovable Property'],['D','Term Deposits'],['G','Gold / Jewellery'],['R','Bank Guarantee / Shares']])}${I('clds','Security Description / Doc No.')}${I('clmv','Market Value (₹)','number')}${I('clmg','Margin (%)','number','value=25')}${I('cllk','Link to Account / Limit ID (Optional)')}</div><button class="btn" onclick="hclm()">Lodge &amp; Link Collateral (HCLM)</button><div id="coll" style="margin-top:10px"></div></div>
-<div class="card"><b>2. Limit Node Maintenance (HLNM) &amp; Limit Tree Lookup (HLTL)</b><div class="g">${I('lmcif','CIF ID (Prefix)')}${S('lmsuf','Limit Suffix',[['TOT','TOT - Total Exposure (Parent)'],['FB','FB - Fund Based'],['NFB','NFB - Non-Fund Based'],['TL','TL - Term Loan'],['WC','WC - Working Capital / OD']])}${I('lmpar','Parent Limit ID (blank = Top Parent)')}${I('lmamt','Sanction Limit (₹)','number')}${S('lmdp','Drawing Power Ind.',[['E','E - Equal to Limit'],['D','D - Derived from Collateral']])}${I('lmexp','Expiry Date','date')}</div><button class="btn" onclick="hlnm()">Create Limit Node (HLNM)</button><div id="liml" style="margin-top:10px"></div></div>`,
+<div class="card"><b>1. Collateral Register Maintenance — Lodge Security (HCMM / HCLM)</b><div class="g">${I('clcif','CIF ID')}${S('clty','Collateral Type',[['I','I - Immovable Property'],['D','D - Term Deposits'],['G','G - Gold / Jewellery'],['R','R - Bank Guarantee / Shares']])}${I('clds','Security Description / Property Doc No.')}${I('clmv','Market Value (₹)','number')}${I('clmg','Margin (%)','number','value=25')}${I('cllk','Quick Link Account / Limit ID (Optional)')}${S('clchg','Nature of Charge',['Equitable Mortgage','Hypothecation','Pledge','Assignment / Lien'])}${S('clins','Insurance Required',[['Y','Yes'],['N','No']])}</div><button class="btn" onclick="hclm()">Lodge Collateral (HCLM)</button><div id="coll" style="margin-top:10px"></div></div>
+<div class="card" style="background:#f5f3ff;border-color:#6d28d9"><b>2. Collateral Linkage Maintenance (HSCLM — Link / Verify / Unlink)</b>
+<div class="g">
+  <div><label>Verified Collateral ID (HCLM)</label><select id="hs_cid" onchange="hsColInfo()"><option value="">-- Select Verified Collateral --</option></select></div>
+  ${S('hs_ltype','Linkage Type',[['A','A - Account / Loan A/C'],['N','N - Limit Node']],'onchange="hsEntList()"')}
+  <div><label>Target Account / Limit Node (Quick Pick)</label><select id="hs_pick" onchange="$('hs_ent').value=this.value"><option value="">-- Or type ID below --</option></select></div>
+  ${I('hs_ent','Target Account ID / Limit Node ID')}
+  ${I('hs_val','Apportioned Value (₹)','number')}
+  ${S('hs_pri','Security Priority',['PRIMARY','SECONDARY'])}
+  ${I('hs_rem','Linkage Remarks','text','placeholder="e.g. Primary security for Home Loan"')}
+</div>
+<div id="hs_info" style="font-size:12px;color:#4c1d95;margin-bottom:8px"></div>
+<button class="btn" style="background:#5b21b6" onclick="hsclmLink()">Link Collateral (HSCLM - L)</button>
+<div id="hs_list" style="margin-top:10px"></div></div>
+<div class="card"><b>3. Limit Node Maintenance (HLNM) &amp; Limit Tree Lookup (HLTL)</b><div class="g">${I('lmcif','CIF ID (Prefix)')}${S('lmsuf','Limit Suffix',[['TOT','TOT - Total Exposure (Parent)'],['FB','FB - Fund Based'],['NFB','NFB - Non-Fund Based'],['TL','TL - Term Loan'],['WC','WC - Working Capital / OD']])}${I('lmpar','Parent Limit ID (blank = Top Parent)')}${I('lmamt','Sanction Limit (₹)','number')}${S('lmdp','Drawing Power Ind.',[['E','E - Equal to Limit'],['D','D - Derived from Collateral']])}${I('lmexp','Expiry Date','date')}</div><button class="btn" onclick="hlnm()">Create Limit Node (HLNM)</button><div id="liml" style="margin-top:10px"></div></div>
+<div class="card"><b>4. Customer Collateral Inquiry (HCOLINI) &amp; Register Lookup (HCLL)</b><div class="g">${I('ciq','CIF ID or Collateral ID','text','placeholder="Enter CIF... or COL..."')}<div><label>&nbsp;</label><button class="btn s" style="margin:0" onclick="hcolini()">Inquire (HCOLINI / HCLL)</button><button class="btn s o" style="margin:0 0 0 6px" onclick="hcolCert()">Print Exposure Certificate (A4)</button></div></div><div id="ciqo" style="margin-top:8px"></div></div>`,
 
 trd:`<h3>Trade Finance &amp; SWIFT Gateway (HBG / HDC / HBILLS / HSWIFT)</h3>
 <div class="card"><b>1. Bank Guarantee (HBG) &amp; Documentary Credit / LC (HDC)</b><div class="g">${S('tft','Instrument Type',[['BG','Bank Guarantee (HBG)'],['LC','Documentary Credit / LC (HDC)'],['BILL','Inland / Foreign Bill (HBILLS)']])}${I('tfc','Applicant CIF / Account ID')}${I('tfb','Beneficiary Name')}${I('tfm','Amount (₹)','number')}${I('tfmg','Cash Margin (%)','number','value=10')}${I('tfe','Expiry / Due Date','date')}</div><button class="btn" onclick="tfadd()">Issue Trade Instrument</button><div id="tfl" style="margin-top:10px"></div></div>
@@ -397,8 +429,24 @@ if(t.type=='CLOSE'){
 }c.rem=t.remark}
 t.st='APPROVED';save();RN.exc();T('Approved')}
 
-/* ---------- loan origination & processing ---------- */
-function lfetch(){const c=D.cust.find(x=>x.cif==v('lcif'));if(!c)return T('CIF not found');$('lnm').value=c.name;$('lpan').value=c.pan;$('lmob').value=c.mob;$('linc').value=c.inc;$('lsc').value=D.bur[c.cif]||'';lass()}
+/* ---------- loan origination & processing (Finacle 10.x HOAACLA + LOS) ---------- */
+function losPane(p,b){['gen','int','det','pay','dis','rel','pdc'].forEach(x=>$('lp-'+x).classList.toggle('hid',x!=p));
+if(b)$('lotabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))}
+function losRefreshDrops(cif){
+  const cols=(D.col||[]).filter(x=>x.st=='VERIFIED'&&(!cif||x.cif==cif));
+  $('lcolid').innerHTML='<option value="">-- Optional: Pick Verified Collateral --</option>'+cols.map(x=>`<option value="${x.id}">${x.id} · ${x.cif} · ${E(x.desc)} (MV ${M(x.mv)} / Avail DP ${M(colAvailDP(x.id))})</option>`).join('');
+  const lims=(D.lim||[]).filter(x=>x.st=='VERIFIED'&&(!cif||x.cif==cif));
+  $('llim').innerHTML='<option value="">-- Optional: Link Limit Node --</option>'+lims.map(x=>`<option value="${x.id}">${x.id} · Limit ${M(x.amt)} (${x.dp})</option>`).join('');
+}
+RN.los=()=>{const b=bd(),nm=am(b,1);if(!$('lopd').value)$('lopd').value=iso(b);if(!$('lisd').value)$('lisd').value=iso(nm);if(!$('lintd').value)$('lintd').value=iso(b);if(!$('lddt').value)$('lddt').value=iso(b);losRefreshDrops(v('lcif'));lass()};
+function lcolPick(){const id=v('lcolid'),c=(D.col||[]).find(x=>x.id==id);if(c){$('lcol').value=c.mv;lass();T('Collateral '+id+' selected (Market Value '+M(c.mv)+')')}}
+function lschedPrev(){const x=lass(),a=+v('lamt')||0,n=x.n,r=x.roi;if(!(a>0)||!(n>0))return T('Enter Loan Amount and Tenure to preview Amortization Schedule');
+const emi=Math.round(EMI(a,r,n)),dd=v('lopd')||iso(bd());
+$('lscprev').innerHTML=sched({amt:a,roi:r,ten:n,emi,dd})}
+function lfetch(){const c=D.cust.find(x=>x.cif==v('lcif'));if(!c)return T('CIF not found');
+$('lnm').value=c.name;$('lpan').value=c.pan;$('lmob').value=c.mob;$('linc').value=c.inc;$('lsc').value=D.bur[c.cif]||'';
+$('lshn').value=c.name.split(' ')[0].toUpperCase();$('lopac').value=c.acc;$('ldac').value=c.acc;
+losRefreshDrops(c.cif);lass();T('CIF '+c.cif+' populated into HOAACLA tabs')}
 function lass(){const p=LP[v('lpt')],a=+v('lamt')||0,n=+v('lten')||p[3],inc=+v('linc')||0,ob=+v('lobl')||0,col=+v('lcol')||0,sc=+v('lsc')||0,
 sg=+(p[1]+(sc>=775?0:sc>=725?1:sc>=675?2.5:4)).toFixed(2),roi=(!$('lro').dataset.m&&($('lro').value=sg),+v('lro')||sg),emi=a?EMI(a,roi,n):0,foir=inc?(emi+ob)/inc*100:0,ltv=p[4]&&col?a/col*100:0,w=[];
 if(!sc)w.push('No bureau hit');else if(sc<650)w.push('Score below 650');if(foir>50)w.push('FOIR '+foir.toFixed(0)+'% exceeds 50%');if(a&&p[4]&&!col)w.push('Collateral value required');if(p[2]&&ltv>p[2])w.push('LTV '+ltv.toFixed(0)+'% exceeds '+p[2]+'%');if(n>p[3])w.push('Tenure exceeds '+p[3]+' months');
@@ -406,10 +454,12 @@ const band=!sc?'NO HIT':sc<650?'HIGH RISK':sc<725?'MEDIUM RISK':'LOW RISK';$('lr
 $('lbox').innerHTML=`Indicative ROI <b>${roi}%</b> · EMI <b>${M(Math.round(emi))}</b> · FOIR <b>${foir.toFixed(1)}%</b> · LTV <b>${ltv?ltv.toFixed(1)+'%':'NA'}</b>`+(w.length?`<br><span style="color:#b3261e">⚠ ${w.join(' · ')}</span>`:'');return{roi,foir,ltv,band,w,sc,n}}
 function lsubmit(){const x=lass(),cif=v('lcif')||'NEW';
 if(!v('lnm')||!+v('lamt')||!+v('linc'))return T('Name, income and amount are required');if(cif!='NEW'&&!D.cust.find(c=>c.cif==cif))return T('CIF not found');
-const cc=D.cust.find(c=>c.cif==cif);if(cc&&cc.cs&&cc.cs!='ACTIVE')x.w.push('CIF status '+cc.cs);const ap={by:cu(),app:gen('LAPP',5),cif,name:v('lnm'),pan:v('lpan').toUpperCase(),mob:v('lmob'),inc:+v('linc'),pt:v('lpt'),req:+v('lamt'),ten:x.n,col:+v('lcol')||0,sc:x.sc,band:x.band,roi:x.roi,foir:x.foir,ltv:x.ltv,d:now()};
+const cc=D.cust.find(c=>c.cif==cif);if(cc&&cc.cs&&cc.cs!='ACTIVE')x.w.push('CIF status '+cc.cs);
+const fin={shn:v('lshn'),opd:v('lopd')||iso(bd()),stmtf:v('lstmtf'),dsp:v('ldsp'),ecs:v('lecs'),cat:v('lcat'),rep:v('lrep'),cint:v('lcint'),cmp:v('lcmp'),pen:+v('lpen')||2,sprd:+v('lsprd')||0,opac:v('lopac'),rpm:v('lrpm'),hold:v('lhold'),rev:v('lrev'),ei:v('lei'),eif:v('leif'),isd:v('lisd'),intd:v('lintd'),ifr:v('lifr'),inf:v('linf'),dmd:v('ldmd'),dac:v('ldac'),lim:v('llim'),dpi:v('ldpi'),doc:v('ldoc'),ddt:v('lddt'),rt:v('lrt'),rcif:v('lrcif'),rnm:v('lrnm'),rph:v('lrph'),radr:v('lradr'),pdc1:v('lpdc1'),pdcn:v('lpdcn'),pdcb:v('lpdcb'),msac:v('lmsac'),msind:v('lmsind'),msam:v('lmsam')};
+const ap={by:cu(),app:gen('LAPP',5),cif,name:v('lnm'),pan:v('lpan').toUpperCase(),mob:v('lmob'),inc:+v('linc'),pt:v('lpt'),req:+v('lamt'),ten:x.n,col:+v('lcol')||0,colId:v('lcolid'),sc:x.sc,band:x.band,roi:x.roi,foir:x.foir,ltv:x.ltv,fin,d:now()};
 if(x.w.length){ap.st='REJECTED';ap.why=x.w.join('; ');T('Declined by policy – see Loan Processing [F9] to escalate')}
 else{ap.st='PENDING_SANCTION';T('Approved in principle – moved to Loan Processing [F9]')}
-D.apps.push(ap);save();$('m-los').querySelectorAll('input:not([readonly])').forEach(e=>{e.value='';delete e.dataset.m});lass();setTimeout(()=>go('pro'),0)}
+D.apps.push(ap);save();$('m-los').querySelectorAll('input:not([readonly])').forEach(e=>{if(!['lpen','lsprd','ldoc'].includes(e.id))e.value='';delete e.dataset.m});$('lscprev').innerHTML='';lass();setTimeout(()=>go('pro'),0)}
 RN.pro=()=>{$('prj').innerHTML=TB(['App ID','Name','Amount','Reason','Action'],D.apps.filter(a=>a.st=='REJECTED').map(a=>TR([a.app,E(a.name),M(a.req),E(a.why),a.esc?'Escalated':`<button class="btn s" onclick="esc('${a.app}')">Escalate to F7</button>`])));$('lst').innerHTML=TB(['App ID','Name','Product','Requested','Score','Action'],D.apps.filter(a=>a.st=='PENDING_SANCTION').map(a=>TR([a.app,E(a.name),LP[a.pt][0],M(a.req),a.sc,`<button class="btn s" onclick="spanel('${a.app}')">Sanction</button>`])));
 $('ldt').innerHTML=TB(['Loan App','Name','Sanctioned','Expiry','Action'],D.apps.filter(a=>a.st=='SANCTIONED').map(a=>TR([a.app,E(a.name),M(a.sanc.amt),fd(a.sanc.exp),`<button class="btn s" onclick="dpanel('${a.app}')">Disburse</button><button class="btn s o" onclick="sLetter('${a.app}')">Letter</button>`])))}
 function spanel(a){CA=D.apps.find(x=>x.app==a);$('sp').classList.remove('hid');$('sh').textContent=a+' · '+E(CA.name)+' · '+LP[CA.pt][0];$('sa').value=CA.req;$('sr').value=CA.roi;$('sn').value=CA.ten;scalc()}
@@ -417,15 +467,15 @@ function scalc(){const a=+v('sa'),r=+v('sr'),n=+v('sn');$('se').value=a&&n?Math.
 function sissue(){const a=+v('sa'),r=+v('sr'),n=+v('sn');if(!a||!n||!(r>=0))return T('Fill sanction details');if(CA.by==cu())return T('Sanctioning officer must differ from the originating user');if(a>CA.req)return T('Cannot sanction above requested amount');scalc();
 CA.sanc={no:gen('SL',7),amt:a,roi:r,ten:n,emi:+v('se'),fee:+v('sf')||0,exp:v('sx'),d:now()};CA.st='SANCTIONED';save();$('sp').classList.add('hid');RN.pro();sLetter(CA.app)}
 function sLetter(a){const x=D.apps.find(y=>y.app==a),s=x.sanc;L('Loan Sanction Letter',`<p>Ref: <b>${s.no}</b> · Application ${x.app}</p><p>Dear ${E(x.name)},</p><p>We are pleased to sanction your ${LP[x.pt][0]} on the following terms:</p>`+KV([['Sanctioned Amount',M(s.amt)],['Interest Rate',s.roi+'% p.a. (reducing balance)'],['Tenure',s.ten+' months'],['Monthly EMI',M(s.emi)],['Processing Fee',s.fee+'% + 18% GST'],['Sanction Valid Till',fd(s.exp)]])+'<h4>Terms &amp; Conditions</h4><ol><li>Disbursal is subject to execution of the loan agreement and KYC.</li><li>Sanction lapses if not availed by the validity date.</li><li>Prepayment / foreclosure as per Bank policy.</li><li>Collateral, insurance and lien (where applicable) must be created before disbursal.</li><li>Delay in EMI is reported to Credit Information Companies.</li></ol>')}
-function dpanel(a){CA=D.apps.find(x=>x.app==a);$('dp').classList.remove('hid');$('dh').textContent=a+' · '+E(CA.name)+' · '+M(CA.sanc.amt)}
+function dpanel(a){CA=D.apps.find(x=>x.app==a);$('dp').classList.remove('hid');$('dh').textContent=a+' · '+E(CA.name)+' · '+M(CA.sanc.amt);if(CA.fin&&CA.fin.dac)$('dac').value=CA.fin.dac}
 function disb(){const s=CA.sanc,c=D.cust.find(x=>x.acc==v('dac'));if(!c||c.status!='ACTIVE')return T('Valid active CASA account required');
 if(CA.cif!='NEW'&&CA.cif!=c.cif)return T('Account belongs to a different CIF');if(CA.cif=='NEW'&&CA.pan!=c.pan)return T('PAN does not match account holder');
 if(new Date(s.exp+'T23:59:59')<bd())return T('Sanction expired – re-sanction required');
 busy('Posting disbursement (HLADISB) & creating loan account…',1600,()=>{const d=bd(),du=bd();du.setMonth(du.getMonth()+1);
 const l={loan:gen('LN',7),app:CA.app,cif:c.cif,name:CA.name,pan:c.pan,type:LP[CA.pt][0],amt:s.amt,out:s.amt,roi:s.roi,ten:s.ten,emi:s.emi,acc:c.acc,dd:iso(d),due:iso(du),paid:0,od:0,st:'ACTIVE',dpd:0,ac:'STANDARD',pv:Math.round(s.amt*.004),hist:[]},fee=Math.round(s.amt*s.fee/100*1.18);
-post(c,s.amt,'CR','Loan disbursal '+l.loan);if(fee)post(c,fee,'DR','Processing fee + GST '+l.loan);CA.st='DISBURSED';CA.loan=l.loan;D.loans.push(l);save();$('dp').classList.add('hid');RN.pro();lstmt(l.loan)})}
+l.fin=CA.fin||{};l.colId=CA.colId||'';l.lim=CA.fin?CA.fin.lim||'':'';post(c,s.amt,'CR','Loan disbursal '+l.loan);if(fee)post(c,fee,'DR','Processing fee + GST '+l.loan);if(CA.colId){const col=(D.col||[]).find(k=>k.id==CA.colId);if(col){D.clinks.push({id:gen('LNK',5),colId:col.id,cif:c.cif,ltype:'A',ent:l.loan,val:Math.min(colAvailDP(col.id),s.amt),pri:'PRIMARY',rem:'Auto-linked via HOAACLA '+CA.app,st:'VERIFIED',by:cu(),vb:cu(),d:now()});col.link=l.loan}}CA.st='DISBURSED';CA.loan=l.loan;D.loans.push(l);save();$('dp').classList.add('hid');RN.pro();lstmt(l.loan)})}
 function sched(l){let o=l.amt;const d=new Date(l.dd),r=[];for(let i=1;i<=l.ten;i++){d.setMonth(d.getMonth()+1);const it=o*l.roi/1200,pr=i==l.ten?o:Math.min(o,l.emi-it);o-=pr;r.push(TR([i,d.toLocaleDateString('en-IN'),M(pr+it),M(pr),M(it),M(Math.max(0,o))]))}return TB(['#','Due Date','EMI','Principal','Interest','Balance'],r,1)}
-function lstmt(n){const l=D.loans.find(x=>x.loan==n);L('Loan Account Statement &amp; Repayment Schedule (HLRPSI)',KV([['Loan A/C',l.loan],['Borrower',E(l.name)+' ('+l.cif+')'],['Product',l.type],['Sanctioned / Outstanding',M(l.amt)+' / '+M(l.out)],['ROI · Tenure',l.roi+'% reducing · '+l.ten+' months'],['EMI · Next Due',M(l.emi)+' · '+fd(l.due)],['Disbursed To',l.acc+' on '+fd(l.dd)],['Status · Asset Class',l.st+' · '+(l.ac||'STANDARD')+' · DPD '+(l.dpd||0)]])+'<h4>Repayments</h4>'+TB(['Date','Ref','Narration','Amount','Outstanding'],D.tx.filter(t=>t.acc==n).map(t=>TR([t.d,t.id,t.note,M(t.amt),M(t.bal)])))+'<h4>Repayment Schedule</h4>'+sched(l))}
+function lstmt(n){const l=D.loans.find(x=>x.loan==n),f=l.fin||{};L('Loan Account Statement &amp; Repayment Schedule (HLRPSI)',KV([['Loan A/C',l.loan],['Borrower',E(l.name)+' ('+l.cif+')'],['Product / Type',l.type+' ('+(f.cat||'NORMAL')+')'],['Sanctioned / Outstanding',M(l.amt)+' / '+M(l.out)],['ROI · Repricing · Tenure',l.roi+'% · '+(f.rep||'F')+' · '+l.ten+' months'],['EMI · Repayment Mode · Next Due',M(l.emi)+' · '+(f.rpm||'E')+' · '+fd(l.due)],['Disbursed To',l.acc+' on '+fd(l.dd)],['Collateral / Limit Node',(l.colId||'None')+' / '+(l.lim||'None')],['Guarantor / Related Party',f.rnm?(f.rt+': '+E(f.rnm)):'None'],['Status · Asset Class',l.st+' · '+(l.ac||'STANDARD')+' · DPD '+(l.dpd||0)]])+'<h4>Repayments</h4>'+TB(['Date','Ref','Narration','Amount','Outstanding'],D.tx.filter(t=>t.acc==n).map(t=>TR([t.d,t.id,t.note,M(t.amt),M(t.bal)])))+'<h4>Repayment Schedule</h4>'+sched(l))}
 function bfetch(){const b=D.bur[v('sc1')];$('sc2').value=b||'';T(b?'Bureau score: '+b:'No bureau hit for this CIF')}
 function esc(a){const x=D.apps.find(y=>y.app==a);x.esc=1;D.exc.push({by:cu(),id:gen('EXC',4),app:a,cif:x.cif,acc:'-',type:'LOAN_REJECT',remark:a+': '+x.why,st:'OPEN',d:now()});save();RN.pro();T('Escalated to Supervisor [F7]')}
 function reportErr(acc){acc=acc||prompt('Account / CIF to report an error on');if(!acc)return;const c=D.cust.find(x=>x.acc==acc||x.cif==acc);if(!c)return T('Account not found');const r=prompt('Describe the error');if(!r)return;D.exc.push({by:cu(),id:gen('EXC',4),cif:c.cif,acc:c.acc,type:'ERROR',remark:r,st:'OPEN',d:now()});save();T('Ticket raised in Exception Desk')}
@@ -779,11 +829,38 @@ D.pools.push({id:gen('POL',5),cif,desc,accs,mode:v('plm'),st:'PENDING',by:cu(),d
 function plAct(id,st2){const p=D.pools.find(k=>k.id==id);if(p.st=='PENDING'&&p.by==cu())return T('Maker cannot verify own Pool');p.st=st2;save();RN.odp();T('Pool status: '+st2)}
 function hmprpt(){const mp=(D.pools||[]).filter(p=>p.mode=='M');L('Manual Pools Report (HMPRPT)',TB(['Pool ID','CIF','Description','Accounts','Status'],mp.map(p=>TR([p.id,p.cif,E(p.desc),p.accs.join(', '),p.st])),1))}
 
-/* ---------- 4. COLLATERAL (HCLM / HSCLM) & LIMIT NODES (HLNM / HLTL) ---------- */
+/* ---------- 4. COLLATERAL (HCMM / HCLM / HSCLM / HCOLINI / HCLL) & LIMIT NODES (HLNM / HLTL) ---------- */
+function colUsedDP(cid){return (D.clinks||[]).filter(k=>k.colId==cid&&k.st!='UNLINKED').reduce((s,k)=>s+(+k.val||0),0)}
+function colAvailDP(cid){const c=(D.col||[]).find(x=>x.id==cid);return c?Math.max(0,(+c.dp||0)-colUsedDP(cid)):0}
+function hsEntList(){
+  const lt=v('hs_ltype'),p=$('hs_pick');if(!p)return;
+  if(lt=='N'){
+    p.innerHTML='<option value="">-- Select Verified Limit Node --</option>'+(D.lim||[]).filter(x=>x.st=='VERIFIED').map(x=>`<option value="${x.id}">${x.id} · ${x.cif} · Limit ${M(x.amt)}</option>`).join('');
+  }else{
+    const lns=(D.loans||[]).filter(x=>x.st=='ACTIVE').map(x=>`<option value="${x.loan}">${x.loan} · ${E(x.name)} (${x.type}, O/S ${M(x.out)})</option>`);
+    const ods=(D.cust||[]).filter(x=>x.status=='ACTIVE'&&/^(OD|CC)/.test(x.type)).map(x=>`<option value="${x.acc}">${x.acc} · ${E(x.name)} (${x.type}, Lim ${M(x.odLim||0)})</option>`);
+    const cas=(D.cust||[]).filter(x=>x.status=='ACTIVE'&&!/^(OD|CC)/.test(x.type)).map(x=>`<option value="${x.acc}">${x.acc} · ${E(x.name)} (${x.type})</option>`);
+    p.innerHTML='<option value="">-- Select Loan / OD / CASA Account --</option>'+lns.concat(ods,cas).join('');
+  }
+}
+function hsColInfo(){const cid=v('hs_cid'),c=(D.col||[]).find(x=>x.id==cid),el=$('hs_info');if(!el)return;
+  if(!c){el.innerHTML='';return}
+  const av=colAvailDP(cid);el.innerHTML=`Selected <b>${c.id}</b> (${E(c.desc)}, CIF ${c.cif}) · Market Value <b>${M(c.mv)}</b> · Total DP <b>${M(c.dp)}</b> · Apportioned <b>${M(colUsedDP(cid))}</b> · <b>Available DP: ${M(av)}</b>`;
+  if(!$('hs_val').value)$('hs_val').value=av;
+}
 RN.clm=()=>{
-  $('coll').innerHTML=TB(['Col ID','CIF','Type','Description','Market Val','Margin','DP Contrib','Linked To','Status','Action'],(D.col||[]).slice().reverse().map(x=>TR([
-    x.id,x.cif,x.type,E(x.desc),M(x.mv),x.mg+'%',M(x.dp),x.link||'-',`<span class="tag ${x.st=='VERIFIED'?'ok':'wn'}">${x.st}</span>`,
-    x.st=='PENDING'?`<button class="btn s" onclick="colVer('${x.id}')">Verify</button>`:`<button class="btn s o" onclick="colLink('${x.id}')">Link (HSCLM)</button>`
+  $('coll').innerHTML=TB(['Col ID','CIF','Type','Description','Charge','Market Val','Margin','Total DP','Avail DP','Status','Action'],(D.col||[]).slice().reverse().map(x=>TR([
+    `<b>${x.id}</b>`,x.cif,x.type,E(x.desc),E(x.chg||'Mortgage'),M(x.mv),x.mg+'%',M(x.dp),M(colAvailDP(x.id)),`<span class="tag ${x.st=='VERIFIED'?'ok':'wn'}">${x.st}</span>`,
+    x.st=='PENDING'?`<button class="btn s" onclick="colVer('${x.id}')">Verify (HCLM)</button>`:`<button class="btn s o" onclick="colLink('${x.id}')">Select for HSCLM</button>`
+  ])));
+  const vc=(D.col||[]).filter(x=>x.st=='VERIFIED');
+  $('hs_cid').innerHTML='<option value="">-- Select Verified Collateral --</option>'+vc.map(x=>`<option value="${x.id}">${x.id} · ${x.cif} · ${E(x.desc)} (Avail DP ${M(colAvailDP(x.id))})</option>`).join('');
+  hsEntList();hsColInfo();
+  $('hs_list').innerHTML=TB(['Link ID','Col ID','CIF','Linkage Type','Linked Entity','Apportioned Val','Priority','Status','Actions'],(D.clinks||[]).slice().reverse().map(k=>TR([
+    k.id,`<b>${k.colId}</b>`,k.cif,k.ltype=='N'?'Limit Node':'Account / Loan',`<b>${k.ent}</b>`,M(k.val),k.pri,`<span class="tag ${k.st=='VERIFIED'?'ok':k.st=='UNLINKED'?'er':'wn'}">${k.st}</span>`,
+    (k.st=='PENDING'?`<button class="btn s" onclick="hsclmVer('${k.id}')">Verify (HSCLM-V)</button>`:'')+
+    (k.st!='UNLINKED'?`<button class="btn s r" onclick="hsclmUnlink('${k.id}')">Unlink</button>`:'')+
+    `<button class="btn s o" onclick="hsclmDoc('${k.id}')">Advice</button>`
   ])));
   const parents=(D.lim||[]).filter(l=>!l.par);
   $('liml').innerHTML=TB(['Limit Node ID','Parent','CIF','Sanction Limit','DP Ind','Liability','Available','Expiry','Status','Action'],(D.lim||[]).map(l=>{
@@ -792,10 +869,35 @@ RN.clm=()=>{
   }))+(parents.length?'<div style="margin-top:10px"><b>Limit Tree Hierarchy (HLTL):</b>'+parents.map(p=>`<div class="tree"><b>${p.id}</b> (${M(p.amt)})`+(D.lim||[]).filter(c=>c.par==p.id).map(c=>`<div class="tree">${c.id} · ${M(c.amt)} (${c.dp})</div>`).join('')+'</div>').join('')+'</div>':'');
 };
 function hclm(){const cif=v('clcif'),mv=+v('clmv'),mg=+v('clmg')||0;if(!cif||!(mv>0)||!v('clds'))return T('CIF, Description, and Market Value required');
-const dp=Math.round(mv*(100-mg)/100);
-D.col.push({id:gen('COL',6),cif,type:v('clty'),desc:v('clds'),mv,mg,dp,link:v('cllk'),st:'PENDING',by:cu(),d:now()});save();RN.clm();T('Collateral lodged – pending Checker verification (HCLM-V)')}
-function colVer(id){const x=D.col.find(k=>k.id==id);if(x.by==cu())return T('Maker cannot verify own collateral');x.st='VERIFIED';save();RN.clm();T('Collateral verified')}
-function colLink(id){const x=D.col.find(k=>k.id==id),lk=prompt('HSCLM - Link Collateral '+id+' to Account ID or Limit Node ID:',x.link||'');if(lk===null)return;x.link=lk.trim();save();RN.clm();T('Collateral linked to '+x.link)}
+const dp=Math.round(mv*(100-mg)/100),id=gen('COL',6);
+D.col.push({id,cif,type:v('clty'),desc:v('clds'),chg:v('clchg')||'Equitable Mortgage',ins:v('clins')||'Y',mv,mg,dp,link:v('cllk'),st:'PENDING',by:cu(),d:now()});save();RN.clm();T('Collateral '+id+' lodged – verify via HCLM before linking in HSCLM')}
+function colVer(id){const x=D.col.find(k=>k.id==id);if(x.by==cu())return T('Maker cannot verify own collateral');x.st='VERIFIED';
+if(x.link&&!(D.clinks||[]).some(k=>k.colId==x.id&&k.ent==x.link&&k.st!='UNLINKED')){
+  D.clinks.push({id:gen('LNK',5),colId:x.id,cif:x.cif,ltype:x.link.includes('/')?'N':'A',ent:x.link,val:x.dp,pri:'PRIMARY',rem:'Quick-linked at HCLM',st:'VERIFIED',by:x.by,vb:cu(),d:now()});
+}
+save();RN.clm();T('Collateral '+id+' verified – now available in HSCLM & LOS')}
+function colLink(id){$('hs_cid').value=id;hsColInfo();$('hs_cid').scrollIntoView({behavior:'smooth',block:'center'});T('Collateral '+id+' loaded into HSCLM Linkage panel')}
+function hsclmLink(){const cid=v('hs_cid'),ltype=v('hs_ltype'),ent=v('hs_ent'),val=+v('hs_val');
+if(!cid)return T('Select a Verified Collateral ID');const c=(D.col||[]).find(x=>x.id==cid&&x.st=='VERIFIED');if(!c)return T('Collateral must be VERIFIED first');
+if(!ent||!(val>0))return T('Target Account / Limit Node ID and Apportioned Value required');
+const av=colAvailDP(cid);if(val>av)return T('Apportioned Value ('+M(val)+') exceeds Available DP ('+M(av)+')');
+D.clinks.push({id:gen('LNK',5),colId:cid,cif:c.cif,ltype,ent,val,pri:v('hs_pri')||'PRIMARY',rem:v('hs_rem'),st:'PENDING',by:cu(),d:now()});
+c.link=ent;save();$('hs_ent').value=$('hs_val').value=$('hs_rem').value='';RN.clm();T('Collateral linkage created – pending Checker verification (HSCLM-V)')}
+function hsclmVer(id){const k=(D.clinks||[]).find(x=>x.id==id);if(!k)return;if(k.by==cu())return T('Maker cannot verify own HSCLM linkage');
+k.st='VERIFIED';k.vb=cu();save();RN.clm();T('Collateral linkage '+id+' verified (HSCLM-V)')}
+function hsclmUnlink(id){const k=(D.clinks||[]).find(x=>x.id==id);if(!k||!confirm('Unlink collateral '+k.colId+' from '+k.ent+'?'))return;
+k.st='UNLINKED';save();RN.clm();T('Collateral unlinked (HSCLM-U)')}
+function hsclmDoc(id){const k=(D.clinks||[]).find(x=>x.id==id),c=(D.col||[]).find(x=>x.id==k.colId)||{};
+L('Collateral Linkage Confirmation (HSCLM)',KV([['Linkage ID',k.id],['Collateral ID / Type',k.colId+' ('+(c.type||'-')+')'],['Security Description',E(c.desc||'-')],['Nature of Charge / Insurance',E(c.chg||'-')+' / '+(c.ins||'Y')],['Customer CIF',k.cif],['Linkage Type',k.ltype=='N'?'Limit Node':'Account / Loan A/C'],['Linked Entity ID',`<b>${k.ent}</b>`],['Market Value / Total DP',M(c.mv||0)+' / '+M(c.dp||0)],['Apportioned Value',`<b>${M(k.val)}</b>`],['Security Priority',k.pri],['Status / Maker / Verifier',`${k.st} · ${k.by||'-'} / ${k.vb||'-'}`]]))}
+function hcolini(){const q=v('ciq').toUpperCase();if(!q)return T('Enter a CIF ID or Collateral ID');
+const cols=(D.col||[]).filter(x=>x.cif.toUpperCase()==q||x.id.toUpperCase()==q);
+const lnks=(D.clinks||[]).filter(k=>k.cif.toUpperCase()==q||k.colId.toUpperCase()==q||k.ent.toUpperCase()==q);
+if(!cols.length&&!lnks.length){$('ciqo').innerHTML='<small>No collateral or linkage found for '+E(q)+'.</small>';return}
+const tmv=cols.reduce((s,x)=>s+x.mv,0),tdp=cols.reduce((s,x)=>s+x.dp,0),tapp=lnks.filter(k=>k.st!='UNLINKED').reduce((s,k)=>s+k.val,0);
+$('ciqo').innerHTML=KV([['Query (HCOLINI / HCLL)',E(q)],['Total Market Value / Total DP',M(tmv)+' / '+M(tdp)],['Total Apportioned / Unutilised DP',M(tapp)+' / '+M(Math.max(0,tdp-tapp))]])+'<br>'+
+TB(['Link ID','Col ID','Link Type','Linked Entity','Apportioned Val','Priority','Status'],lnks.map(k=>TR([k.id,k.colId,k.ltype=='N'?'Limit Node':'Account',k.ent,M(k.val),k.pri,k.st])))}
+function hcolCert(){const q=v('ciq').toUpperCase();if(!q)return T('Enter CIF ID or Collateral ID first');hcolini();
+L('Customer Collateral Exposure Certificate (HCOLINI / HCLL)',$('ciqo').innerHTML)}
 function hlnm(){const cif=v('lmcif'),suf=v('lmsuf'),amt=+v('lmamt'),exp=v('lmexp');if(!cif||!(amt>0)||!exp)return T('CIF, Sanction Limit, and Expiry Date required');
 const id=cif+'/'+suf;if((D.lim||[]).some(x=>x.id==id))return T('Limit Node '+id+' already exists');
 D.lim.push({id,cif,suf,par:v('lmpar'),amt,dp:v('lmdp'),exp,st:'PENDING',by:cu(),d:now()});save();RN.clm();T('Limit Node '+id+' created – pending verification (HLNM-V)')}
@@ -879,7 +981,7 @@ function inq(q0){
       ${deps.length?'<h4>FD / RD Deposits</h4>'+TB(['Deposit No','Type','Amount','ROI','Matures','Status'],deps.map(d=>TR([d.id,d.type,M(d.amt),d.roi+'%',fd(d.md),d.st]))):''}
       ${crds.length?'<h4>Debit Cards</h4>'+TB(['Card','Type','Expiry','Status'],crds.map(k=>TR([mask(k.no),CT[k.type][0],k.exp,k.st]))):''}
       ${chqs.length?'<h4>Cheque Books</h4>'+TB(['Book ID','Account','Range','Stopped','Status'],chqs.map(b=>TR([b.id,b.acc,b.start+'-'+b.end,(b.stopped||[]).length,b.st]))):''}
-      ${cols.length?'<h4>Collaterals (HCOLINI)</h4>'+TB(['Col ID','Type','Description','Market Val','DP','Linked'],cols.map(x=>TR([x.id,x.type,E(x.desc),M(x.mv),M(x.dp),x.link||'-']))):''}
+      ${cols.length?'<h4>Collaterals (HCOLINI)</h4>'+TB(['Col ID','Type','Description','Market Val','Total DP','Avail DP','Status'],cols.map(x=>TR([x.id,x.type,E(x.desc),M(x.mv),M(x.dp),M(colAvailDP(x.id)),x.st]))):''}${(D.clinks||[]).filter(k=>k.cif==c.cif&&k.st!='UNLINKED').length?'<h4>Collateral Linkages (HSCLM)</h4>'+TB(['Link ID','Col ID','Type','Linked Entity','Apportioned','Priority','Status'],(D.clinks||[]).filter(k=>k.cif==c.cif&&k.st!='UNLINKED').map(k=>TR([k.id,k.colId,k.ltype=='N'?'Limit Node':'Account',k.ent,M(k.val),k.pri,k.st]))):''}
       ${lims.length?'<h4>Limit Nodes (HCULMTI)</h4>'+TB(['Limit ID','Sanction Limit','DP Ind','Expiry','Status'],lims.map(l=>TR([l.id,M(l.amt),l.dp,fd(l.exp),l.st]))):''}
       ${(!lns.length&&!deps.length&&!crds.length&&!chqs.length&&!cols.length&&!lims.length)?'<small style="color:#718096">No linked loans, deposits, cards, cheques, collaterals, or limits yet.</small>':''}
     </div>`;
@@ -931,7 +1033,7 @@ const CMD_MAP={
   HICHB:'chq',HCHBM:'chq',HSPP:'chq',HSPPAU:'chq',HUCS:'chq',HXFCHBAC:'chq',HCHBIR:'chq',HIIM:'chq',HIMC:'chq',HIMI:'chq',
   HMCLZOH:'clg',HOCTM:'clg',HOCTV:'clg',HRZFSBO:'clg',HMARKPEN:'clg',HREVPEND:'clg',HMICZ:'clg',HICTMO:'clg',HDDMI:'clg',HDDP:'clg',HDDC:'clg',HDDLOST:'clg',
   HOAACOD:'odp',HOAACVOD:'odp',HACTODM:'odp',HSWEEPS:'odp',SWOPS:'odp',HMPRPT:'odp',
-  HCMM:'clm',HCLM:'clm',HSCLM:'clm',HLNM:'clm',HLTL:'clm',HCOLINI:'clm',HCULMTI:'clm',
+  HCMM:'clm',HCLM:'clm',HSCLM:'clm',HLNM:'clm',HLTL:'clm',HCOLINI:'clm',HCULMTI:'clm',HCLL:'clm',HLMTREEI:'clm',HCLMRPTS:'clm',
   HBG:'trd',HDC:'trd',HBILLS:'trd',HSWIFT:'trd',
   HIOGLT:'gl',HPDB:'gl',
   HCARD:'crd',HCICR:'cic',
