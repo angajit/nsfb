@@ -514,6 +514,86 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
   #nbapp .tw td{white-space:normal;border:0;display:flex;justify-content:space-between;gap:8px;text-align:right;padding:4px 6px;font-size:12px}
   #nbapp .tw td::before{content:attr(data-l);font-weight:700;font-size:10.5px;color:#556;text-transform:uppercase;text-align:left;flex:none}
 }
+
+/* ---------- Dedicated TransUnion CIBIL® Bureau Portal (Simulated Gateway) ---------- */
+.cib-top-btn{background:#00a6ca;color:#062335!important;border:2px solid #fcd800;border-radius:5px;padding:5px 10px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;transition:all .15s;box-shadow:0 2px 6px #00a6ca33}
+.cib-top-btn:hover{background:#008fb0;color:#fff!important}
+.cib-top-btn .cib-dot{width:7px;height:7px;border-radius:50%;background:#fcd800;display:inline-block}
+#cib_otp_popup{position:fixed;top:12px;left:50%;transform:translateX(-50%) translateY(-140%);z-index:260;width:min(440px,94vw);background:#00263a;color:#fff;border:2px solid #fcd800;border-radius:12px;padding:12px 14px;box-shadow:0 16px 40px #00000070;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s;opacity:0;pointer-events:none}
+#cib_otp_popup.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+.cib-pop-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.cib-pop-sender{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.4px;color:#fcd800}
+.cib-pop-code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#003b5c;border:1px dashed #00a6ca;border-radius:8px;padding:8px 12px;margin:6px 0}
+.cib-pop-code strong{font:900 22px/1 Consolas,"Courier New",monospace;letter-spacing:5px;color:#fcd800}
+.cib-pop-x{background:none;border:0;color:#cbd5e1;font-size:16px;font-weight:700;cursor:pointer;padding:0 4px}
+.cib-pop-meta{font-size:11px;color:#dbeafe;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+#cibil_portal{position:fixed;inset:0;z-index:130;background:#f0f6f9;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#0f2738}
+#cibil_portal.open{display:flex}
+.cib-hdr{background:#fff;border-bottom:4px solid #00a6ca;box-shadow:0 2px 12px #003b5c14;position:sticky;top:0;z-index:10;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cib-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.cib-brand img{height:30px}
+.cib-brand-txt b{display:block;font-size:13px;color:#003b5c;line-height:1.15}
+.cib-brand-txt small{display:block;font-size:10.5px;color:#4f6d7f;font-weight:600}
+.cib-sandbox-pill{background:#fff7d1;color:#7a5800;border:1px solid #fcd800;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap}
+.cib-shell{max-width:960px;width:100%;margin:16px auto 40px;padding:0 14px}
+.cib-hero{background:linear-gradient(125deg,#003b5c 0%,#006d8c 65%,#00a6ca 100%);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:4px solid #fcd800}
+.cib-hero h2{margin:0 0 4px;font-size:20px;font-weight:800}
+.cib-hero p{margin:0;font-size:12.5px;color:#dff6fc;line-height:1.45}
+.cib-navtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.cib-navtabs button{border:1px solid #bfd7e2;background:#fff;color:#003b5c;border-radius:8px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.cib-navtabs button.on{background:#003b5c;color:#fcd800;border-color:#003b5c}
+.cib-stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.cib-stp{background:#fff;border:1px solid #cbd9e2;border-top:3px solid #94a3b8;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:700;color:#64748b;display:flex;align-items:center;gap:8px}
+.cib-stp i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#e2e8f0;color:#334155;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none}
+.cib-stp.on{border-color:#00a6ca;border-top-color:#fcd800;color:#003b5c;background:#e6f7fb}
+.cib-stp.on i{background:#00a6ca;color:#fff}
+.cib-stp.dn{border-top-color:#16a34a;color:#166534;background:#f0fdf4}
+.cib-stp.dn i{background:#16a34a;color:#fff}
+.cib-card{background:#fff;border:1px solid #cbdce6;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #003b5c0a}
+.cib-card>b:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#003b5c;font-size:14px;border-bottom:1px solid #e2eef4;padding-bottom:8px;margin-bottom:12px}
+.cib-btn{background:#00a6ca;color:#042436;border:0;border-radius:7px;padding:10px 16px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .15s}
+.cib-btn:hover{background:#008fae;color:#fff}
+.cib-btn.y{background:#fcd800;color:#00263a}.cib-btn.y:hover{background:#e5c300}
+.cib-btn.nv{background:#003b5c;color:#fff}.cib-btn.nv:hover{background:#00263a}
+.cib-btn.gr{background:#15803d;color:#fff}.cib-btn.gr:hover{background:#166534}
+.cib-btn.soft{background:#e8f2f7;color:#003b5c;border:1px solid #bfd7e2}
+.cib-otp-in{font:800 26px/1.2 Consolas,"Courier New",monospace!important;letter-spacing:10px;text-align:center;max-width:260px;padding:10px 12px!important;border:2px solid #00a6ca!important;border-radius:8px!important;margin:8px 0}
+.cib-rep-top{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,#002b44,#004d73);color:#fff;border-radius:10px;padding:16px;margin-bottom:14px;border-bottom:4px solid #fcd800}
+.cib-gauge{width:168px;height:168px;border-radius:50%;margin:0 auto;background:conic-gradient(var(--gc,#22c55e) var(--gp,75%),#ffffff22 0);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px #0004}
+.cib-gauge-in{width:132px;height:132px;border-radius:50%;background:#002b44;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cib-gauge-in b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.cib-gauge-in small{font-size:10.5px;color:#fcd800;font-weight:800;letter-spacing:.6px;margin-top:3px;text-transform:uppercase}
+.cib-scale{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 4px}
+.cib-scale span{flex:1}
+.cib-bur-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cib-bur-mini{background:#ffffff16;border:1px solid #ffffff2b;border-radius:7px;padding:7px 9px;text-align:center}
+.cib-bur-mini small{display:block;font-size:10px;color:#bae6fd;font-weight:700}
+.cib-bur-mini b{font-size:16px;color:#fff}
+.cib-ver-bar{background:#ecfdf5;border:1.5px solid #16a34a;border-left:5px solid #15803d;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:#14532d}
+.cib-unver-bar{background:#fffbeb;border:1.5px dashed #d97706;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:#78350f}
+.cib-los-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:700px){
+  .cib-top-btn{padding:5px 8px;font-size:10px}
+  .cib-hdr{padding:8px 10px}
+  .cib-sandbox-pill{display:none}
+  .cib-shell{padding:0 8px;margin-top:10px}
+  .cib-hero{padding:14px}
+  .cib-hero h2{font-size:17px}
+  .cib-stepper{gap:5px}
+  .cib-stp{padding:7px 6px;font-size:10.5px;gap:5px}
+  .cib-stp i{width:19px;height:19px;font-size:10px}
+  .cib-rep-top{grid-template-columns:1fr;text-align:center}
+  .cib-bur-strip{grid-template-columns:1fr 1fr}
+  .cib-card{padding:12px}
+  .cib-otp-in{max-width:100%;font-size:22px!important;letter-spacing:7px}
+  .cib-los-actions .btn,.cib-los-actions .cib-btn{flex:1;min-width:130px;text-align:center;margin:0}
+  #cibil_portal .tw table,#cibil_portal .tw thead,#cibil_portal .tw tbody,#cibil_portal .tw tr,#cibil_portal .tw td{display:block}
+  #cibil_portal .tw thead{display:none}
+  #cibil_portal .tw tr{border:1px solid #cbd9e2;border-radius:6px;margin-bottom:8px;padding:6px;background:#fff}
+  #cibil_portal .tw td{white-space:normal;border:0;display:flex;justify-content:space-between;gap:8px;text-align:right;padding:4px 6px;font-size:12px}
+  #cibil_portal .tw td::before{content:attr(data-l);font-weight:700;font-size:10.5px;color:#4f6d7f;text-transform:uppercase;text-align:left;flex:none}
+}
 </style></head><body>
 <div id="pb"></div>
 <div id="ld"><div class="box"><div style="display:flex;align-items:center;gap:12px"><div class="sp" style="flex:none;width:28px;height:28px;border-width:3px"></div><b id="lt">Processing…</b></div><div class="bar" style="width:100%"><i id="lp"></i></div><div id="ls"></div><small id="lm" style="color:#718096"></small></div></div>
@@ -667,11 +747,24 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 <div id="to"></div>
+<div id="cib_otp_popup" role="alert" aria-live="polite">
+  <div class="cib-pop-h">
+    <span class="cib-pop-sender">📩 SMS · TU-CIBIL VERIFICATION OTP</span>
+    <button type="button" class="cib-pop-x" onclick="cibHideOtpPop()" title="Dismiss">✕</button>
+  </div>
+  <div style="font-size:11.5px;color:#e2f4fa" id="cib_pop_to">Sent to your registered mobile</div>
+  <div class="cib-pop-code">
+    <strong id="cib_pop_code">000000</strong>
+    <button type="button" class="cib-btn y" style="padding:6px 10px;font-size:11px" onclick="cibCopyOtp()">Fill / Copy</button>
+  </div>
+  <div class="cib-pop-meta"><span id="cib_pop_ref">Ref: —</span><span id="cib_pop_exp">Valid for 03:00</span></div>
+</div>
+<div id="cibil_portal" role="dialog" aria-modal="true" aria-label="TransUnion CIBIL Credit Bureau Portal"></div>
 <div id="doc"><div id="dbar"><button class="btn o" onclick="print()">Print / Save PDF</button><button class="btn" onclick="$('doc').style.display='none'">Close</button></div><div id="dw"><div id="dz"><div class="a4" id="da"></div></div></div></div>
 <div id="dlg" role="dialog" aria-modal="true" onclick="if(event.target===this)dlgClose()"><div class="dbox"><div class="dhead"><b id="dlgt">Maintenance</b><button class="btn s r" style="margin:0" onclick="dlgClose()">✕ Close [Esc]</button></div><div class="dbody" id="dlgb"></div><div class="dfoot" id="dlgf"></div></div></div>
 <div id="nbapp"></div>
 <div id="staffapp">
-<header><img class="lg" alt="NEST"><span class="bn" style="border-left:2px solid #cbd5e0;padding-left:12px;color:#718096">Core Banking System · Finacle 10.x</span><div class="hs"><input id="cmd" class="bn" placeholder="Menu Shortcut: HTM, HICHB, HPDB…" style="width:205px;padding:5px;font-size:11px;text-transform:uppercase" onkeydown="cmdk(event)"><button class="btn s bn" style="margin:0;padding:5px 8px" onclick="cmdGo()">Go</button><span id="sy" style="font-weight:600;text-transform:none;color:#718096"></span><span>SOL: 001 | BOD <b id="hd"></b> | User <b id="hu"></b></span><select id="usw" class="usw" title="Quick Role Switch" onchange="quickSwitch(this.value)"><option value="ADMIN">ADMIN (Mgr)</option><option value="MAKER1">MAKER1 (Clerk)</option><option value="CHECKER1">CHECKER1 (Officer)</option></select><button type="button" class="logout-btn" onclick="logout()">⏻ Logout</button></div></header>
+<header><img class="lg" alt="NEST"><span class="bn" style="border-left:2px solid #cbd5e0;padding-left:12px;color:#718096">Core Banking System · Finacle 10.x</span><div class="hs"><input id="cmd" class="bn" placeholder="Menu Shortcut: HTM, HICHB, HPDB…" style="width:205px;padding:5px;font-size:11px;text-transform:uppercase" onkeydown="cmdk(event)"><button class="btn s bn" style="margin:0;padding:5px 8px" onclick="cmdGo()">Go</button><span id="sy" style="font-weight:600;text-transform:none;color:#718096"></span><span>SOL: 001 | BOD <b id="hd"></b> | User <b id="hu"></b></span><button type="button" class="cib-top-btn" onclick="openCibilPortal()" title="Open CIBIL Credit Bureau Verification Portal"><span class="cib-dot"></span>CIBIL Portal</button><select id="usw" class="usw" title="Quick Role Switch" onchange="quickSwitch(this.value)"><option value="ADMIN">ADMIN (Mgr)</option><option value="MAKER1">MAKER1 (Clerk)</option><option value="CHECKER1">CHECKER1 (Officer)</option></select><button type="button" class="logout-btn" onclick="logout()">⏻ Logout</button></div></header>
 <div class="nav-wrap"><button type="button" id="mob-menu-btn" onclick="mobMenuTog()">☰ Menus</button><nav id="nav"></nav></div>
 <div id="mob-menu-sheet" onclick="if(event.target===this)mobMenuTog(false)"><div class="mob-sheet-box"><div class="mob-sheet-h"><b style="color:#0b2c5f;font-size:14px">ALL BANKING MENUS (21)</b><button type="button" class="btn s r" style="margin:0" onclick="mobMenuTog(false)">✕ Close</button></div><div class="mob-sheet-grid" id="mob-menu-grid"></div></div></div>
 <div class="wrap"><aside id="staff-aside">
@@ -739,7 +832,7 @@ const MO={
   dash:'HSCOD / HUPM'
 };
 const FB='https://nest-b2aa1-default-rtdb.asia-southeast1.firebasedatabase.app/nest.json';
-const AR=['cust','kyc','tx','exc','apps','loans','cards','dep','si','chq','inv','tod','pools','clg','dd','col','clinks','lim','tf','hpr','drafts','bin'];
+const AR=['cust','kyc','tx','exc','apps','loans','cards','dep','si','chq','inv','tod','pools','clg','dd','col','clinks','lim','tf','hpr','drafts','bin','cibilReports'];
 let D={vault:10000000},CA,CL,st;AR.forEach(k=>D[k]=[]);D.bur={};D.users={};D.roles=[];D.act={};
 const $=i=>document.getElementById(i),v=i=>$(i)?$(i).value.trim():'',M=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2}),
 rnd=(a,b)=>Math.floor(a+Math.random()*(b-a)),gen=(p,n)=>p+rnd(10**(n-1),10**n),now=()=>new Date().toLocaleString('en-IN'),
@@ -1130,12 +1223,21 @@ los:`<h3>Loan Origination System (LOS · Finacle 10.x HOAACLA Underwriting Workb
       <div><label>&nbsp;</label><button type="button" class="btn gr" style="margin:0;width:100%" onclick="lfetch()">Fetch Customer from Core</button></div>
     </div>
   </div>
-  <div class="card" style="background:#f0fdf8;border-color:#059669"><b>1B. Multi-Bureau Credit Inquiry (CIBIL · Experian · Equifax · CRIF)</b>
+  <div class="card" style="background:#f0f9fc;border-color:#00a6ca"><b>1B. Official Credit Bureau Inquiry (CIBIL Portal OTP-Verified)</b>
+    <div id="los_cib_status" class="cib-unver-bar">
+      <div><b>No OTP-verified CIBIL report attached yet.</b><br><small>Manual score entry is disabled for audit compliance. Launch the CIBIL Portal to verify consumer identity via OTP and pull the live Credit Information Report (CIR).</small></div>
+      <span class="tag wn">PENDING VERIFICATION</span>
+    </div>
     <div class="bur-grid" id="los_burgrid"></div>
     <div class="g">
-      ${I('sc1','Target CIF Number','text','placeholder="Enter CIF"')}
-      ${I('sc2','Pull / Update Bureau Score (300–900)','number','placeholder="e.g. 745"')}
-      <div><label>&nbsp;</label><button type="button" class="btn o" style="margin:0 6px 0 0" onclick="bfetch();if(v('sc2'))$('lsc').value=v('sc2');lass()">Pull Bureau</button><button type="button" class="btn" style="margin:0" onclick="cscore();if(v('sc2'))$('lsc').value=v('sc2');lass()">Save &amp; Apply Score</button></div>
+      ${I('sc1','Applicant CIF / PAN (Auto-synced)','text','placeholder="e.g. CIF200001 or ABCDE1234F"')}
+      <div><label>Verified Control No. (ECN)</label><input id="los_cib_ecn" readonly placeholder="Auto-filled after CIBIL pull"></div>
+      <div><label>Verification Mode</label><input id="los_cib_src" readonly value="OTP-Verified CIBIL Gateway"></div>
+    </div>
+    <div class="cib-los-actions">
+      <button type="button" class="cib-btn" onclick="openCibilPortal(true)">🔐 Launch CIBIL Portal (Verify OTP &amp; Pull Report) →</button>
+      <button type="button" class="btn gr" style="margin:0" onclick="losFetchCibil()">↻ Fetch Verified CIBIL Report</button>
+      <button type="button" class="btn o" style="margin:0" onclick="losViewCibilRep()">View CIR Report</button>
     </div>
     <div class="los-nav">
       <button type="button" class="btn o" onclick="losSaveDraft()">Save Draft</button>
@@ -1191,7 +1293,7 @@ los:`<h3>Loan Origination System (LOS · Finacle 10.x HOAACLA Underwriting Workb
       ${I('lamt','Requested Loan Amount (₹)','number','oninput=lass()')}
       ${I('lten','Tenure (Months)','number','oninput=lass()')}
       ${I('lro','Effective ROI (%) — auto, editable','number','step=0.01 oninput="this.dataset.m=1;lass()"')}
-      ${I('lsc','Credit Score (Bureau)','number','oninput=lass()')}
+      <div><label>Verified CIBIL Score (Auto-Pulled) <a style="color:#00a6ca;cursor:pointer;text-decoration:underline;margin-left:4px;font-weight:800" onclick="openCibilPortal(true)">Pull / Re-fetch</a></label><input id="lsc" type="number" readonly placeholder="Pull via CIBIL Portal"></div>
       ${I('lcol','Collateral / Property Value (₹)','number','oninput=lass()')}
       <div><label>Link Verified Collateral (HSCLM)</label><select id="lcolid" onchange="lcolPick()"><option value="">-- Optional: Pick Verified Collateral --</option></select></div>
       <div><label>KYC Risk Band &amp; Grade</label><input id="lrk" readonly></div>
@@ -1365,7 +1467,7 @@ crd:`<h3>Card Management (HCARD)</h3><div class="card"><b>Issue Debit Card</b><d
 
 cic:`<h3>Credit Bureau Reporting Gateway (HCICR)</h3><div class="card"><b>1. Target Bureaus</b><br>${BU.map(b=>`<label style="display:inline-block;margin:8px 14px 0 0"><input type="checkbox" id="b${b}" style="width:auto" checked> ${BL[b]}</label>`).join('')}<hr><b>2. Loan Account Lookup</b><div class="g">${I('cl','Active Loan Account Number','text','placeholder="LN1234567"')}</div><button class="btn" onclick="cfetch()">Fetch Core Data</button></div>
 <div id="cf" class="card hid"><div id="csum"></div><br><b>Payment History Grid</b> <small>✓ on time · ! 1-89 days · ✖ 90+ days · – not reported</small><div id="cg" class="tw"></div><hr><b>3. Update Monthly Financials</b><div class="g">${I('cb','Current Outstanding (₹)','number')}${I('cd','Days Past Due (DPD)','number','value=0 oninput=cass()')}${I('cac','Asset Classification','text','readonly')}${S('cs','Reporting Status',[['ACTIVE','11 - Active / Open'],['CLOSED','13 - Closed'],['SETTLED','17 - Settled'],['WRITTEN_OFF','09 - Written-Off'],['WILLFUL_DEFAULT','89 - Willful Default']])}${I('cr','Reporting Date','date')}</div><button class="btn" onclick="cpush()">Push Data to Selected Bureaus</button></div>
-<div class="card"><b>Customer Credit Report &amp; Auto Creditworthiness Check</b><div class="g">${I('rc','CIF Number / Account No.')}</div><button class="btn gr" onclick="runAutoWorthiness(v('rc'),'cic_aw')">Run Auto Credit Score &amp; Worthiness</button><button class="btn o" onclick="creport(v('rc'))">Credit Report (A4)</button><button class="btn" onclick="cbulk()">Run Monthly Bureau Cycle (All)</button><div id="cic_aw" style="margin-top:12px"></div></div>`,
+<div class="card"><b>Customer Credit Report &amp; Auto Creditworthiness Check</b><div class="g">${I('rc','CIF Number / Account No.')}</div><button type="button" class="cib-btn" style="padding:8px 12px;font-size:12px;margin:4px 4px 0 0" onclick="openCibilPortal(false)">🔐 Launch CIBIL Portal (OTP)</button><button class="btn gr" onclick="runAutoWorthiness(v('rc'),'cic_aw')">Run Auto Credit Score &amp; Worthiness</button><button class="btn o" onclick="creport(v('rc'))">Credit Report (A4)</button><button class="btn" onclick="cbulk()">Run Monthly Bureau Cycle (All)</button><div id="cic_aw" style="margin-top:12px"></div></div>`,
 
 si:`<h3>Standing Instruction Maintenance (HSSIM / HSIE / HSIRP)</h3><div class="card"><b>Add Standing Instruction</b><div class="g">${S('sit','SI Type',['CUSTOMER INDUCED','BANK INDUCED'])}${I('sif','Debit Account (CASA)')}${I('sit2','Credit Account / Loan A/C')}${I('sia','Amount (₹)','number')}${S('sir','Frequency',[['W','Weekly'],['M','Monthly'],['Q','Quarterly']])}${I('sin','Next Execution Date','date')}${I('sie','End Date','date')}${I('scf','Carry Forward if Failed (max times)','number','value=3')}</div><button class="btn" onclick="siadd()">Add Instruction</button></div><div class="card"><b>Standing Instruction Register</b><div id="sil"></div><button class="btn o" onclick="siexec()">Execute SI (HSIE)</button><button class="btn" onclick="hsirp()">Print SI Register (HSIRP)</button></div>`,
 
@@ -2651,7 +2753,9 @@ function losClearForm(skipConfirm){
   if($('lpt'))$('lpt').value='PL';
   if($('lch'))$('lch').value='BRANCH';
   if($('lscprev'))$('lscprev').innerHTML='';
-  LOS_OBL=[];LOS_DRAFT_ID='';LOS_STAGE=1;
+  LOS_OBL=[];LOS_DRAFT_ID='';LOS_STAGE=1;LOS_CIB_ECN='';
+  if($('lsc'))$('lsc').value='';if($('los_cib_ecn'))$('los_cib_ecn').value='';
+  if(typeof losUpdateCibBanner=='function')losUpdateCibBanner(null);
   const b=bd(),nm=am(b,1);
   if($('lopd'))$('lopd').value=iso(b);
   if($('lisd'))$('lisd').value=iso(nm);
@@ -2682,6 +2786,11 @@ function losLoadDraft(id){
     if($('lcol'))$('lcol').value=a.col||'';if($('lsc'))$('lsc').value=a.sc||'';if($('lobl'))$('lobl').value=a.obl||'';
   }
   LOS_OBL=Array.isArray(a.obls)?a.obls.slice():[];
+  LOS_CIB_ECN=v('los_cib_ecn')||a.cibilEcn||'';
+  const cRep=LOS_CIB_ECN?cibFindReport(LOS_CIB_ECN):(cibFindReport(v('lcif'))||cibFindReport(v('lpan')));
+  if(cRep)losUpdateCibBanner(cRep);
+  else if(+v('lsc')>0)losUpdateCibBanner({ecn:LOS_CIB_ECN||'DRAFT-CIBIL',otpRef:'SAVED',name:v('lnm'),idNo:v('lpan')||v('lcif'),score:+v('lsc'),verifiedAt:'Saved with Draft'});
+  else losUpdateCibBanner(null);
   losRefreshDrops(v('lcif'));if(a.colId&&$('lcolid'))$('lcolid').value=a.colId;
   losRenderProds();losOblRender();losStage(a.stage||1);lass();
   T('Resumed pending application '+id);
@@ -2843,10 +2952,23 @@ function lfetch(){
   $('lcif').value=c.cif;$('lnm').value=c.name;$('lpan').value=c.pan;$('lmob').value=c.mob;$('linc').value=c.inc;
   if($('ldob'))$('ldob').value=c.dob||'';if($('lem'))$('lem').value=c.em||'';if($('ladr'))$('ladr').value=c.addr||'';
   if($('letyp'))$('letyp').value=c.occ||'Salaried';
-  if($('sc1'))$('sc1').value=c.cif;if($('sc2'))$('sc2').value=D.bur[c.cif]||'';
-  $('lsc').value=D.bur[c.cif]||'';
+  if($('sc1'))$('sc1').value=c.cif;
+  const vRep=cibFindReport(c.cif)||cibFindReport(c.pan);
+  if(vRep){
+    LOS_CIB_ECN=vRep.ecn;
+    $('lsc').value=vRep.score;
+    if($('los_cib_ecn'))$('los_cib_ecn').value=vRep.ecn;
+    losUpdateCibBanner(vRep);
+  }else{
+    LOS_CIB_ECN='';
+    $('lsc').value=D.bur[c.cif]||'';
+    if($('los_cib_ecn'))$('los_cib_ecn').value='';
+    if(D.bur[c.cif]){
+      losUpdateCibBanner({ecn:'CORE-BUREAU',otpRef:'CORE-SYNC',name:c.name,idNo:c.pan||c.cif,score:D.bur[c.cif],verifiedAt:'Existing Bureau Record'});
+    }else{losUpdateCibBanner(null);}
+  }
   $('lshn').value=c.name.split(' ')[0].toUpperCase();$('lopac').value=c.acc;$('ldac').value=c.acc;
-  losRefreshDrops(c.cif);lass();T('CIF '+c.cif+' ('+c.name+') populated into LOS & HOAACLA tabs');
+  losRefreshDrops(c.cif);lass();T('CIF '+c.cif+' ('+c.name+') populated'+(vRep?' · Verified CIBIL '+vRep.score+' loaded':' — launch CIBIL Portal to verify fresh OTP score'));
 }
 function lass(){
   const pt=v('lpt')||'PL',p=LP[pt]||LP.PL;
@@ -2964,11 +3086,13 @@ function lsubmit(){
   const dc=losDocCount();
   const fin={shn:v('lshn'),opd:v('lopd')||iso(bd()),stmtf:v('lstmtf'),dsp:v('ldsp'),ecs:v('lecs'),cat:v('lcat'),rep:v('lrep'),cint:v('lcint'),cmp:v('lcmp'),pen:+v('lpen')||2,sprd:+v('lsprd')||0,opac:v('lopac'),rpm:v('lrpm'),hold:v('lhold'),rev:v('lrev'),ei:v('lei'),eif:v('leif'),isd:v('lisd'),intd:v('lintd'),ifr:v('lifr'),inf:v('linf'),dmd:v('ldmd'),dac:v('ldac'),lim:v('llim'),dpi:v('ldpi'),doc:v('ldoc'),ddt:v('lddt'),rt:v('lrt'),rcif:v('lrcif'),rnm:v('lrnm'),rph:v('lrph'),radr:v('lradr'),pdc1:v('lpdc1'),pdcn:v('lpdcn'),pdcb:v('lpdcb'),msac:v('lmsac'),msind:v('lmsind'),msam:v('lmsam'),etyp:v('letyp'),emp:v('lemp'),vint:v('lvint'),docs:dc};
   if(LOS_DRAFT_ID)D.apps=D.apps.filter(a=>a.app!=LOS_DRAFT_ID);
-  const ap={by:cu(),ch:v('lch')||'BRANCH',app:gen('LAPP',5),cif,name:v('lnm'),pan:v('lpan').toUpperCase(),mob:v('lmob'),dob:v('ldob'),em:v('lem'),inc:x.inc,obl:x.ob,obls:LOS_OBL.slice(),pt:v('lpt'),req:+v('lamt'),ten:x.n,col:+v('lcol')||0,colId:v('lcolid'),sc:x.sc,band:x.band,grade:x.grade,pts:x.pts,roi:x.roi,foir:x.foir,ltv:x.ltv,maxElig:x.maxElig,docs:dc,fin,d:now()};
+  const ap={by:cu(),ch:v('lch')||'BRANCH',app:gen('LAPP',5),cif,name:v('lnm'),pan:v('lpan').toUpperCase(),mob:v('lmob'),dob:v('ldob'),em:v('lem'),inc:x.inc,obl:x.ob,obls:LOS_OBL.slice(),pt:v('lpt'),req:+v('lamt'),ten:x.n,col:+v('lcol')||0,colId:v('lcolid'),sc:x.sc,cibilEcn:LOS_CIB_ECN||'',band:x.band,grade:x.grade,pts:x.pts,roi:x.roi,foir:x.foir,ltv:x.ltv,maxElig:x.maxElig,docs:dc,fin,d:now()};
   if(x.w.length){ap.st='REJECTED';ap.why=x.w.join('; ');T('Submitted with '+x.w.length+' deviation(s) — escalate in Loan Processing [F9]')}
   else{ap.st='PENDING_SANCTION';T('Proposal '+ap.app+' (Grade '+x.grade+') moved to Loan Processing [F9]')}
-  D.apps.push(ap);LOS_OBL=[];LOS_DRAFT_ID='';LOS_STAGE=1;save();
+  D.apps.push(ap);LOS_OBL=[];LOS_DRAFT_ID='';LOS_STAGE=1;LOS_CIB_ECN='';save();
   $('m-los').querySelectorAll('input:not([readonly]):not([type=checkbox])').forEach(e=>{if(!['lpen','lsprd','ldoc'].includes(e.id))e.value='';delete e.dataset.m});
+  if($('lsc'))$('lsc').value='';if($('los_cib_ecn'))$('los_cib_ecn').value='';
+  if(typeof losUpdateCibBanner=='function')losUpdateCibBanner(null);
   LOS_DOCS.forEach(([id])=>{if($(id))$(id).checked=false});
   if($('lscprev'))$('lscprev').innerHTML='';lass();setTimeout(()=>go('pro'),0);
 }
@@ -2996,7 +3120,7 @@ function spanel(a){
   $('sp').classList.remove('hid');$('dp').classList.add('hid');
   $('sh').textContent='Credit Appraisal & Sanction · '+a+' · '+E(CA.name)+' · '+(LP[CA.pt]?LP[CA.pt][0]:CA.pt)+' ['+(CA.ch||'BRANCH')+']';
   const f=CA.fin||{};
-  $('ssum').innerHTML=KV([['Applicant / CIF / Channel',`${E(CA.name)} (${CA.cif}) · ${CA.ch||'BRANCH'}`],['Bureau Score / Internal Grade',`${CA.sc||'No Hit'} · ${CA.band} · Grade <b>${CA.grade||'-'}</b>${CA.pts?' ('+CA.pts+'/100)':''}`],['FOIR / LTV / Max Eligible',`${(CA.foir||0).toFixed(1)}% / ${CA.ltv?(CA.ltv).toFixed(1)+'%':'NA'} / ${CA.maxElig?M(CA.maxElig):'-'}`],['Employment / Co-Applicant',`${E(f.etyp||'-')} ${E(f.emp||'')} · ${f.rnm?E(f.rt)+': '+E(f.rnm):'Single'}`],['Collateral / Docs / Override',`${CA.colId||'None'} · Docs: ${CA.docs?CA.docs.done+'/'+CA.docs.total:'Standard'} · ${E(CA.note||'Standard Policy')}`]]);
+  $('ssum').innerHTML=KV([['Applicant / CIF / Channel',`${E(CA.name)} (${CA.cif}) · ${CA.ch||'BRANCH'}`],['Bureau Score / Internal Grade',`${CA.sc||'No Hit'}${CA.cibilEcn?` (ECN: <button type="button" class="lnk" onclick="openCibilPortal(false,'${E(CA.cibilEcn)}')">${E(CA.cibilEcn)}</button>)`:''} · ${CA.band} · Grade <b>${CA.grade||'-'}</b>${CA.pts?' ('+CA.pts+'/100)':''}`],['FOIR / LTV / Max Eligible',`${(CA.foir||0).toFixed(1)}% / ${CA.ltv?(CA.ltv).toFixed(1)+'%':'NA'} / ${CA.maxElig?M(CA.maxElig):'-'}`],['Employment / Co-Applicant',`${E(f.etyp||'-')} ${E(f.emp||'')} · ${f.rnm?E(f.rt)+': '+E(f.rnm):'Single'}`],['Collateral / Docs / Override',`${CA.colId||'None'} · Docs: ${CA.docs?CA.docs.done+'/'+CA.docs.total:'Standard'} · ${E(CA.note||'Standard Policy')}`]]);
   $('sa').value=CA.req;$('sr').value=CA.roi;$('sn').value=CA.ten;$('sbtn').disabled=false;scalc();
   $('sp').scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -3100,7 +3224,7 @@ function disb(){
 }
 function sched(l){let o=l.amt;const d=new Date(l.dd),r=[];for(let i=1;i<=l.ten;i++){d.setMonth(d.getMonth()+1);const it=o*l.roi/1200,pr=i==l.ten?o:Math.min(o,l.emi-it);o-=pr;r.push(TR([i,d.toLocaleDateString('en-IN'),M(pr+it),M(pr),M(it),M(Math.max(0,o))]))}return TB(['#','Due Date','EMI','Principal','Interest','Balance'],r,1)}
 function lstmt(n){const l=D.loans.find(x=>x.loan==n),f=l.fin||{};L('Loan Account Statement &amp; Repayment Schedule (HLRPSI)',KV([['Loan A/C',l.loan],['Borrower',E(l.name)+' ('+l.cif+')'],['Product / Type',E(l.type)+' ('+(f.cat||'NORMAL')+')'],['Sanctioned / Outstanding',M(l.amt)+' / '+M(l.out)],['ROI · Repricing · Tenure',l.roi+'% · '+(f.rep||'F')+' · '+l.ten+' months'],['EMI · Repayment Mode · Next Due',M(l.emi)+' · '+(f.rpm||'E')+' · '+fd(l.due)],['Disbursed To',l.acc+' on '+fd(l.dd)],['Collateral / Limit Node',(l.colId||'None')+' / '+(l.lim||'None')],['Guarantor / Related Party',f.rnm?(E(f.rt)+': '+E(f.rnm)):'None'],['Status · Asset Class',l.st+' · '+(l.ac||'STANDARD')+' · DPD '+(l.dpd||0)]])+'<h4>Repayments</h4>'+TB(['Date','Ref','Narration','Amount','Outstanding'],D.tx.filter(t=>t.acc==n).map(t=>TR([t.d,t.id,E(t.note),M(t.amt),M(t.bal)])),1)+'<h4>Repayment Schedule</h4>'+sched(l))}
-function bfetch(){const b=D.bur[v('sc1')];$('sc2').value=b||'';T(b?'Bureau score: '+b:'No bureau hit for this CIF')}
+function bfetch(){if(typeof losFetchCibil=='function')return losFetchCibil();T('Open the CIBIL Portal to fetch verified bureau score')}
 function esc(a){const x=D.apps.find(y=>y.app==a);x.esc=1;D.exc.push({by:cu(),id:gen('EXC',4),app:a,cif:x.cif,acc:'-',type:'LOAN_REJECT',remark:a+': '+x.why,st:'OPEN',d:now()});save();RN.pro();T('Escalated to Supervisor [F7]')}
 function reportErr(acc){
   const pre=acc?D.cust.find(x=>x.acc==acc||x.cif==acc):null;
@@ -3563,7 +3687,7 @@ function kLet(n){const k=D.cards.find(x=>x.no==n);L('Debit Card Issuance Advice'
 /* ---------- credit reporting (completed cleanly!) ---------- */
 const ass=d=>d==0?'STANDARD':d<=30?'SMA-0 ('+d+' days)':d<=60?'SMA-1 ('+d+' days)':d<=90?'SMA-2 ('+d+' days)':'NPA ('+d+' days)';
 function cass(){$('cac').value=ass(+v('cd')||0)}
-function cscore(){const cf=v('sc1'),sc=+v('sc2');if(!cf||!(sc>=300&&sc<=900))return T('Enter valid CIF and score (300–900)');D.bur[cf]=sc;save();T('Bureau score updated to '+sc)}
+function cscore(){openCibilPortal(cur=='los');T('Manual score editing is disabled — verify consumer identity with OTP in the CIBIL Portal to fetch the official report.')}
 function cfetch(){const l=D.loans.find(x=>x.loan==v('cl'));if(!l)return T('Loan account not found');CL=l;$('cf').classList.remove('hid');
 $('csum').innerHTML=KV([['Loan A/C',l.loan],['Borrower / CIF',E(l.name)+' / '+l.cif],['Product',l.type],['Sanctioned / O/S',M(l.amt)+' / '+M(l.out)],['Current DPD / Status',(l.dpd||0)+' days · '+l.st]]);
 $('cb').value=l.out;$('cd').value=l.dpd||0;$('cs').value=l.st;$('cr').value=iso(bd());cass();
@@ -4810,7 +4934,7 @@ function enterApp(u){
 }
 function logout(){
   const u=cu();if(D.act&&D.act[u]){delete D.act[u];save()}
-  sessionStorage.removeItem('nu');dlgClose();if($('doc'))$('doc').style.display='none';
+  sessionStorage.removeItem('nu');dlgClose();closeCibilPortal();if($('doc'))$('doc').style.display='none';
   if($('staffapp'))$('staffapp').style.display='none';
   if($('nbapp'))$('nbapp').style.display='none';
   $('lpw').value='';$('cp').style.display='none';$('le').textContent='';
@@ -4844,6 +4968,7 @@ function cmdk(e){if(e.key=='Enter')cmdGo()}
 
 addEventListener('keydown',e=>{
   if(e.key=='Escape'){
+    if($('cibil_portal')&&$('cibil_portal').classList.contains('open')){closeCibilPortal();return}
     if($('dlg')&&$('dlg').style.display=='flex'){dlgClose();return}
     if($('doc').style.display=='flex'){$('doc').style.display='none';return}
   }
@@ -5318,6 +5443,413 @@ function seedTripura(silent){
 function seedTripuraBtn(){
   const n=seedTripura(false);
   if(n===0)T('All 50 Tripura demo customers are already loaded ('+D.cust.length+' total accounts).');
+}
+
+/* =====================================================================
+   TRANSUNION CIBIL® CREDIT BUREAU PORTAL (SIMULATED OTP-VERIFIED GATEWAY)
+   ===================================================================== */
+let CIB={tab:'new',step:1,fromLos:false,form:null,otp:'',otpRef:'',otpExp:0,timer:null,report:null,err:''};
+let LOS_CIB_ECN='';
+
+function cibMaskMob(m){const s=String(m||'').replace(/\D/g,'');return s.length>=10?'+91 XXXXXX'+s.slice(-4):s||'Registered Mobile'}
+function cibHashScore(str){
+  let h=0;const s=String(str||'NEST').toUpperCase();
+  for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;
+  const base=Math.abs(h)%240; // 0..239
+  return Math.max(580,Math.min(865,625+base));
+}
+function cibScoreBand(sc){
+  if(sc>=775)return['EXCELLENT','#16a34a','ok','Very Low Risk · Prime'];
+  if(sc>=725)return['GOOD','#22c55e','ok','Low Risk · Preferred'];
+  if(sc>=675)return['FAIR','#d97706','wn','Moderate Risk · Standard'];
+  if(sc>=650)return['AVERAGE','#f59e0b','wn','Borderline · Review'];
+  return['HIGH RISK','#dc2626','er','Adverse Track / Low Score'];
+}
+function cibFindReport(q){
+  const list=D.cibilReports||[];
+  const k=String(q||'').trim().toUpperCase();if(!k)return null;
+  return list.find(r=>String(r.ecn||'').toUpperCase()==k||String(r.cif||'').toUpperCase()==k||String(r.idNo||'').toUpperCase()==k||String(r.mob||'')==k)||null;
+}
+function cibShowOtpPop(code,mob,ref){
+  const pop=$('cib_otp_popup');if(!pop)return;
+  $('cib_pop_code').textContent=code;
+  $('cib_pop_to').textContent=`Your one-time password for CIBIL report pull on ${cibMaskMob(mob)}`;
+  $('cib_pop_ref').textContent='Ref: '+ref;
+  pop.classList.add('show');
+  clearInterval(CIB.timer);
+  const tick=()=>{
+    const left=Math.max(0,Math.floor((CIB.otpExp-Date.now())/1000));
+    const mm=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
+    if($('cib_pop_exp'))$('cib_pop_exp').textContent=left>0?`Expires in ${mm}:${ss}`:'OTP Expired — Resend';
+    if($('cib_otp_tleft'))$('cib_otp_tleft').textContent=left>0?`${mm}:${ss}`:'Expired';
+    if(left<=0)clearInterval(CIB.timer);
+  };
+  tick();CIB.timer=setInterval(tick,1000);
+}
+function cibHideOtpPop(){const pop=$('cib_otp_popup');if(pop)pop.classList.remove('show');}
+function cibCopyOtp(){
+  if(!CIB.otp)return;
+  if($('cib_otp_in'))$('cib_otp_in').value=CIB.otp;
+  try{navigator.clipboard&&navigator.clipboard.writeText(CIB.otp)}catch(e){}
+  T('OTP '+CIB.otp+' filled into verification box');
+}
+function openCibilPortal(fromLos,viewEcn){
+  D.cibilReports=D.cibilReports||[];
+  CIB.fromLos=!!fromLos;CIB.err='';
+  if(viewEcn){
+    const r=cibFindReport(viewEcn);
+    if(r){CIB.tab='new';CIB.step=3;CIB.report=r;cibRender();$('cibil_portal').classList.add('open');return;}
+  }
+  CIB.tab='new';CIB.step=1;CIB.report=null;
+  // Pre-fill from LOS if opened while originating a loan or if LOS already has applicant details
+  const cifPref=v('lcif')||v('sc1')||'';
+  const matched=cifPref?D.cust.find(x=>x.cif.toUpperCase()==cifPref.toUpperCase()||x.acc==cifPref||String(x.pan||'').toUpperCase()==cifPref.toUpperCase()||x.mob==cifPref):null;
+  CIB.form={
+    cif:(matched&&matched.cif)||((v('lcif')&&/^CIF/i.test(v('lcif')))?v('lcif').toUpperCase():''),
+    name:v('lnm')||(matched&&matched.name)||'',
+    idType:'PAN',
+    idNo:(v('lpan')||(matched&&matched.pan)||'').toUpperCase(),
+    dob:v('ldob')||(matched&&matched.dob)||'',
+    mob:v('lmob')||(matched&&matched.mob)||'',
+    em:v('lem')||(matched&&matched.em)||'',
+    addr:v('ladr')||(matched&&matched.addr)||'',
+    pin:(matched&&matched.pin)||'',
+    purpose:(v('lpt')&&LP[v('lpt')])?LP[v('lpt')][0]:'Personal Loan',
+    consent:true
+  };
+  cibRender();
+  $('cibil_portal').classList.add('open');
+}
+function closeCibilPortal(){
+  clearInterval(CIB.timer);cibHideOtpPop();
+  if($('cibil_portal'))$('cibil_portal').classList.remove('open');
+}
+function cibGrabForm(){
+  CIB.form={
+    cif:v('cb_cif').toUpperCase(),
+    name:v('cb_nm').toUpperCase(),
+    idType:v('cb_idt')||'PAN',
+    idNo:v('cb_idn').toUpperCase(),
+    dob:v('cb_dob'),
+    mob:v('cb_mob').replace(/\D/g,'').slice(0,10),
+    em:v('cb_em'),
+    addr:v('cb_addr'),
+    pin:v('cb_pin').replace(/\D/g,'').slice(0,6),
+    purpose:v('cb_purp')||'Personal Loan',
+    consent:$('cb_ok')?$('cb_ok').checked:false
+  };
+}
+function cibQuickFill(){
+  const q=v('cb_q').toUpperCase();if(!q)return T('Enter a CIF, Account No., PAN, or Mobile');
+  const c=D.cust.find(x=>x.cif.toUpperCase()==q||x.acc==q||String(x.pan||'').toUpperCase()==q||x.mob==q);
+  if(!c)return T('No matching Core Banking customer found — you can fill details manually');
+  CIB.form={
+    cif:c.cif,name:c.name||'',idType:'PAN',idNo:(c.pan||'').toUpperCase(),
+    dob:c.dob||'',mob:String(c.mob||'').slice(0,10),em:c.em||'',addr:c.addr||'',pin:c.pin||'',
+    purpose:(CIB.form&&CIB.form.purpose)||'Personal Loan',consent:true
+  };
+  CIB.err='';cibRender();T('Loaded '+c.name+' ('+c.cif+') from Core Banking');
+}
+function cibSendOtp(isResend){
+  if(!isResend)cibGrabForm();
+  const f=CIB.form||{};
+  if(!f.name){CIB.err='Full Name (as per PAN / ID) is required.';cibRender();return;}
+  if(f.idType=='PAN'&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(f.idNo)){CIB.err='Enter a valid 10-character PAN (e.g. ABCDE1234F).';cibRender();return;}
+  if(!f.idNo){CIB.err='ID Number is required.';cibRender();return;}
+  if(!f.dob){CIB.err='Date of Birth is required (DD/MM/YY).';cibRender();return;}
+  if(!/^\d{10}$/.test(f.mob)){CIB.err='Enter a valid 10-digit registered mobile number.';cibRender();return;}
+  if(!f.consent){CIB.err='Please tick the consumer authorization consent checkbox.';cibRender();return;}
+  CIB.err='';
+  CIB.otp=String(rnd(100000,999999));
+  CIB.otpRef='CIB'+gen('',6);
+  CIB.otpExp=Date.now()+180*1000;
+  CIB.step=2;
+  cibRender();
+  cibShowOtpPop(CIB.otp,f.mob,CIB.otpRef);
+  T('OTP sent! Check the pop-up notification at the top of the screen.');
+}
+function cibBuildReport(f){
+  const matchedCust=(f.cif?D.cust.find(c=>c.cif.toUpperCase()==f.cif.toUpperCase()):null)
+    ||D.cust.find(c=>f.idType=='PAN'&&String(c.pan||'').toUpperCase()==f.idNo.toUpperCase())
+    ||D.cust.find(c=>String(c.mob||'')==f.mob);
+  const cif=matchedCust?matchedCust.cif:(f.cif||'NTB');
+  const lns=matchedCust?D.loans.filter(l=>l.cif==matchedCust.cif):[];
+  // Compute realistic CIBIL score from Core Banking history if available, else consistent hash
+  let score;
+  if(matchedCust&&D.bur&&D.bur[matchedCust.cif]){
+    score=+D.bur[matchedCust.cif];
+  }else if(matchedCust){
+    const aw=typeof autoCreditScore=='function'?autoCreditScore(matchedCust.cif):null;
+    score=aw?aw.score:cibHashScore(f.idNo);
+  }else{
+    score=cibHashScore(f.idNo+':'+f.dob);
+  }
+  score=Math.max(300,Math.min(900,Math.round(score)));
+  const maxDpd=lns.reduce((m,l)=>Math.max(m,l.dpd||0),0);
+  const hasWo=lns.some(l=>l.st=='WRITTEN_OFF');
+  const actLns=lns.filter(l=>l.st=='ACTIVE');
+  const totSanc=lns.reduce((s,l)=>s+(+l.amt||0),0);
+  const totBal=actLns.reduce((s,l)=>s+(+l.out||0),0);
+  const totOd=actLns.reduce((s,l)=>s+(+l.od||0),0);
+  const utilPct=totSanc>0?Math.min(100,Math.round(totBal/totSanc*100)):(score>=750?18:score>=675?42:68);
+  const tradelines=lns.length?lns.map(l=>({
+    member:'NEST Small Finance Bank',
+    acc:l.loan,type:l.type,amt:l.amt,bal:l.out,od:l.od||0,dpd:l.dpd||0,st:l.st,ac:l.ac||'STANDARD',dd:l.dd||'-'
+  })):[{
+    member:score>=700?'HDFC Bank Ltd (External Bureau)':'State Bank of India (External Bureau)',
+    acc:'EXT'+f.idNo.slice(-4)+String(Math.abs(cibHashScore(f.idNo))).slice(-3),
+    type:score>=725?'Credit Card / Consumer':'Personal Loan (Closed)',
+    amt:score>=725?150000:250000,bal:score>=725?Math.round(150000*utilPct/100):0,od:0,dpd:score<650?32:0,
+    st:score>=725?'ACTIVE':'CLOSED',ac:score<650?'SMA-1':'STANDARD',dd:'2024-06-15'
+  }];
+  const prevEnq=(D.cibilReports||[]).filter(r=>r.idNo==f.idNo).length;
+  const ecn='ECN'+String(Date.now()).slice(-7)+rnd(10,99);
+  const rep={
+    ecn,otpRef:CIB.otpRef,verified:true,verifiedAt:now(),ts:Date.now(),by:cu(),
+    cif,name:f.name,idType:f.idType,idNo:f.idNo,dob:f.dob,mob:f.mob,em:f.em,addr:f.addr||(matchedCust&&matchedCust.addr)||'',
+    pin:f.pin||(matchedCust&&matchedCust.pin)||'',purpose:f.purpose,
+    score,
+    bureaus:{CIBIL:score,Experian:Math.max(300,Math.min(900,score-8)),Equifax:Math.max(300,Math.min(900,score+11)),CRIF:Math.max(300,Math.min(900,score-14))},
+    summary:{total:tradelines.length,active:tradelines.filter(x=>x.st=='ACTIVE').length,closed:tradelines.filter(x=>x.st!='ACTIVE').length,overdue:totOd,sanc:totSanc||tradelines[0].amt,bal:totBal||tradelines[0].bal,utilPct,enquiries:prevEnq+1,maxDpd,hasWo},
+    tradelines,
+    enquiries:[{date:iso(bd()),member:'NEST Small Finance Bank (SOL 001)',purpose:f.purpose,ecn}].concat(
+      (D.cibilReports||[]).filter(r=>r.idNo==f.idNo).slice(0,4).map(r=>({date:(r.verifiedAt||'').split(',')[0],member:'NEST Small Finance Bank',purpose:r.purpose,ecn:r.ecn}))
+    )
+  };
+  return rep;
+}
+function cibVerifyOtp(){
+  const entered=v('cib_otp_in').replace(/\D/g,'');
+  if(!CIB.otp||Date.now()>CIB.otpExp){CIB.err='OTP expired. Please click "Resend OTP" to get a new code at the top of the screen.';cibRender();return;}
+  if(entered.length!==6||entered!==CIB.otp){CIB.err='Invalid OTP entered. Please check the 6-digit code in the top TU-CIBIL SMS pop-up.';cibRender();return;}
+  CIB.err='';clearInterval(CIB.timer);cibHideOtpPop();
+  busy('Authenticating OTP & Pulling Official CIBIL Report (CIR)…',1200,()=>{
+    const rep=cibBuildReport(CIB.form);
+    D.cibilReports=D.cibilReports||[];
+    D.cibilReports.unshift(rep);
+    if(D.cibilReports.length>60)D.cibilReports.pop();
+    if(rep.cif&&rep.cif!='NTB'){D.bur=D.bur||{};D.bur[rep.cif]=rep.score;}
+    const cust=rep.cif&&rep.cif!='NTB'?D.cust.find(c=>c.cif==rep.cif):null;
+    if(cust)logAudit(cust,'CIBIL','CIR PULLED (OTP)',`${rep.ecn} · Score ${rep.score}/900 · Purpose: ${rep.purpose}`);
+    CIB.report=rep;CIB.step=3;CIB.otp='';
+    save();
+    // Auto-apply to LOS in the background if originating a loan or if LOS already matches this applicant
+    losApplyCibilReport(rep,false);
+    cibRender();
+    T(`CIBIL Report ${rep.ecn} verified! Score: ${rep.score}/900${CIB.fromLos?' — auto-synced to LOS':''}`);
+  },['Validating SMS OTP & Consent Token','Querying TransUnion CIBIL® Bureau Engine','Compiling Tradelines & Payment History','Computing Multi-Bureau Snapshot & ECN','Auto-Syncing Verified Score to Core LOS']);
+}
+function losApplyCibilReport(rep,jumpToLos){
+  if(!rep)return;
+  LOS_CIB_ECN=rep.ecn;
+  if($('lsc'))$('lsc').value=rep.score;
+  if($('los_cib_ecn'))$('los_cib_ecn').value=rep.ecn;
+  if($('los_cib_src'))$('los_cib_src').value=`OTP Verified (${rep.otpRef||'SMS'})`;
+  if($('sc1'))$('sc1').value=(rep.cif&&rep.cif!='NTB')?rep.cif:rep.idNo;
+  if($('lcif')&&!v('lcif')&&rep.cif&&rep.cif!='NTB')$('lcif').value=rep.cif;
+  if($('lnm')&&!v('lnm')&&rep.name)$('lnm').value=rep.name;
+  if($('lpan')&&!v('lpan')&&rep.idType=='PAN')$('lpan').value=rep.idNo;
+  if($('lmob')&&!v('lmob')&&rep.mob)$('lmob').value=rep.mob;
+  if($('ldob')&&!v('ldob')&&rep.dob)$('ldob').value=rep.dob;
+  if($('lem')&&!v('lem')&&rep.em)$('lem').value=rep.em;
+  if($('ladr')&&!v('ladr')&&rep.addr)$('ladr').value=rep.addr;
+  if(rep.cif&&rep.cif!='NTB'&&typeof losRefreshDrops=='function')losRefreshDrops(rep.cif);
+  losUpdateCibBanner(rep);
+  if(typeof lass=='function')lass();
+  if(jumpToLos){
+    closeCibilPortal();
+    if(cur!='los')go('los',()=>{losUpdateCibBanner(rep);lass();T('Verified CIBIL Score '+rep.score+' ('+rep.ecn+') applied to Loan Origination!')});
+    else{losStage(LOS_STAGE||1);T('Verified CIBIL Score '+rep.score+' ('+rep.ecn+') applied to Loan Origination!')}
+  }
+}
+function losUpdateCibBanner(rep){
+  const el=$('los_cib_status');if(!el)return;
+  if(!rep){
+    el.className='cib-unver-bar';
+    el.innerHTML=`<div><b>No OTP-verified CIBIL report attached yet.</b><br><small>Manual score entry is disabled for audit compliance. Launch the CIBIL Portal to verify consumer identity via OTP and pull the live Credit Information Report (CIR).</small></div><span class="tag wn">PENDING VERIFICATION</span>`;
+    if($('los_cib_ecn'))$('los_cib_ecn').value='';
+    return;
+  }
+  const [bLbl,,bCls]=cibScoreBand(rep.score);
+  el.className='cib-ver-bar';
+  el.innerHTML=`<div><b>✔ CIBIL Report Verified &amp; Auto-Applied</b> · Score: <b style="font-size:15px">${rep.score}/900</b> <span class="tag ${bCls}">${bLbl}</span><br><small>ECN: <b>${E(rep.ecn)}</b> · ${E(rep.name)} (${E(rep.idNo)}) · Pulled: ${E(rep.verifiedAt||'-')}</small></div><button type="button" class="btn s o" style="margin:0" onclick="openCibilPortal(true,'${E(rep.ecn)}')">View CIR</button>`;
+}
+function losFetchCibil(){
+  const q=(v('lcif')||v('lpan')||v('sc1')||v('lmob')).toUpperCase();
+  if(!q)return T('Enter Applicant CIF or PAN first, or launch the CIBIL Portal to verify via OTP');
+  const rep=cibFindReport(q);
+  if(rep){losApplyCibilReport(rep,false);T('Fetched verified CIBIL Report '+rep.ecn+' (Score: '+rep.score+'/900)');return;}
+  const c=D.cust.find(x=>x.cif.toUpperCase()==q||x.acc==q||String(x.pan||'').toUpperCase()==q||x.mob==q);
+  if(c){
+    const r2=cibFindReport(c.cif)||cibFindReport(c.pan);
+    if(r2){losApplyCibilReport(r2,false);T('Fetched verified CIBIL Report '+r2.ecn+' (Score: '+r2.score+'/900)');return;}
+  }
+  T('No OTP-verified CIBIL report found for "'+q+'". Launching CIBIL Portal…');
+  openCibilPortal(true);
+}
+function losViewCibilRep(){
+  if(LOS_CIB_ECN){openCibilPortal(true,LOS_CIB_ECN);return;}
+  const rep=cibFindReport(v('lcif')||v('lpan')||v('sc1'));
+  if(rep){openCibilPortal(true,rep.ecn);return;}
+  T('No verified CIBIL report attached yet — pull one via CIBIL Portal first');
+}
+function cibPrintReport(ecn){
+  const r=(ecn?cibFindReport(ecn):null)||CIB.report;if(!r)return T('No report to print');
+  const [bLbl,bCol]=cibScoreBand(r.score);
+  L('TransUnion CIBIL® Credit Information Report (Simulated Sandbox)',
+    `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbdce6;background:#f0f9fc;padding:12px;border-radius:6px;margin-bottom:12px">
+      <div>${BL.CIBIL}<br><small style="color:#475569">Control No: <b>${E(r.ecn)}</b> · OTP Ref: ${E(r.otpRef||'-')}</small></div>
+      <div style="text-align:right"><div style="font-size:28px;font-weight:900;color:${bCol};line-height:1">${r.score} <small style="font-size:13px;color:#475569">/ 900</small></div><b>${bLbl}</b></div>
+    </div>`+
+    KV([['Consumer Name',`<b>${E(r.name)}</b>`],['CIF / ID Verified',`${E(r.cif)} · ${E(r.idType)}: ${E(r.idNo)}`],['Date of Birth / Mobile',`${E(r.dob)} · ${cibMaskMob(r.mob)}`],['Inquiry Purpose / Verified At',`${E(r.purpose)} · ${E(r.verifiedAt)}`],['4-Bureau Snapshot',`CIBIL ${r.bureaus.CIBIL} · Experian ${r.bureaus.Experian} · Equifax ${r.bureaus.Equifax} · CRIF ${r.bureaus.CRIF}`]])+
+    '<h4>Account Summary</h4>'+
+    KV([['Total / Active / Closed',`${r.summary.total} / ${r.summary.active} / ${r.summary.closed}`],['Total Sanctioned / Current Balance',`${M(r.summary.sanc)} / ${M(r.summary.bal)}`],['Overdue / Max DPD / Utilization',`${M(r.summary.overdue)} / ${r.summary.maxDpd} days / ${r.summary.utilPct}%`]])+
+    '<h4>Credit Facilities (Tradelines)</h4>'+
+    TB(['Member Institution','Account No','Facility Type','Sanctioned','Current Bal','Overdue / DPD','Status'],r.tradelines.map(t=>TR([E(t.member),E(t.acc),E(t.type),M(t.amt),M(t.bal),`${M(t.od)} / ${t.dpd}d`,E(t.st)])),1)+
+    '<h4>Recent Bureau Enquiries</h4>'+
+    TB(['Date','Member','Purpose','Control No (ECN)'],r.enquiries.map(e=>TR([E(e.date),E(e.member),E(e.purpose),E(e.ecn)])),1)
+  );
+}
+function cibRender(){
+  const host=$('cibil_portal');if(!host)return;
+  const f=CIB.form||{idType:'PAN',consent:true,purpose:'Personal Loan'};
+  const reps=(D.cibilReports||[]);
+  let body='';
+  if(CIB.tab=='hist'){
+    body=`<div class="cib-card"><b><span>Verified CIBIL Reports Log (${reps.length})</span><button type="button" class="cib-btn" style="padding:6px 12px;font-size:12px" onclick="CIB.tab='new';CIB.step=1;cibRender()">+ New Bureau Pull</button></b>
+      ${reps.length?TB(['Control No (ECN)','Consumer','ID / CIF','CIBIL Score','Purpose','Verified At','Actions'],reps.map(r=>{
+        const [bLbl,,bCls]=cibScoreBand(r.score);
+        return TR([`<b>${E(r.ecn)}</b>`,E(r.name),`${E(r.idNo)}<br><small>${E(r.cif)}</small>`,`<b style="font-size:15px">${r.score}</b> <span class="tag ${bCls}">${bLbl}</span>`,E(r.purpose),E(r.verifiedAt||'-'),`<button type="button" class="btn s gr" onclick="losApplyCibilReport(cibFindReport('${E(r.ecn)}'),true)">Apply to LOS</button> <button type="button" class="btn s o" onclick="CIB.tab='new';CIB.step=3;CIB.report=cibFindReport('${E(r.ecn)}');cibRender()">View CIR</button> <button type="button" class="btn s" onclick="cibPrintReport('${E(r.ecn)}')">PDF</button>`]);
+      }),1):'<p style="color:#64748b;font-size:13px">No OTP-verified CIBIL reports pulled yet. Start a new inquiry to verify a consumer via OTP.</p>'}
+    </div>`;
+  }else if(CIB.step==1){
+    body=`<div class="cib-stepper">
+      <div class="cib-stp on"><i>1</i><span>Identity &amp; Consent</span></div>
+      <div class="cib-stp"><i>2</i><span>OTP Verify</span></div>
+      <div class="cib-stp"><i>3</i><span>CIBIL Report</span></div>
+    </div>
+    <div class="cib-card"><b><span>Quick-Fill from Core Banking (Optional)</span><span class="tag in">CORE LINK</span></b>
+      <div class="fbar" style="margin:0;background:#f0f9fc;border-color:#bfd7e2">
+        <div class="wide"><label>Search Existing CIF / Account No. / PAN / Mobile</label><input id="cb_q" placeholder="e.g. CIF200001 or ABCDE1234F" onkeydown="event.key=='Enter'&&cibQuickFill()"></div>
+        <div class="fit"><button type="button" class="cib-btn nv" style="padding:8px 14px" onclick="cibQuickFill()">Fetch Core Profile</button></div>
+      </div>
+    </div>
+    <div class="cib-card"><b><span>Consumer Identity &amp; Authorization Form</span><span class="tag wn">OTP REQUIRED</span></b>
+      <div class="g">
+        <div><label>Full Name (as per PAN / ID) *</label><input id="cb_nm" value="${E(f.name||'')}" placeholder="e.g. SUBHASHISH DEBBARMA" style="text-transform:uppercase"></div>
+        <div><label>Core CIF (Auto / Optional)</label><input id="cb_cif" value="${E(f.cif||'')}" placeholder="Blank for New-to-Bank" style="text-transform:uppercase"></div>
+        <div><label>ID Type *</label><select id="cb_idt"><option value="PAN" ${f.idType=='PAN'?'selected':''}>Income Tax ID (PAN Card)</option><option value="AADHAAR" ${f.idType=='AADHAAR'?'selected':''}>Aadhaar (UIDAI)</option><option value="PASSPORT" ${f.idType=='PASSPORT'?'selected':''}>Passport</option><option value="VOTER_ID" ${f.idType=='VOTER_ID'?'selected':''}>Voter ID (EPIC)</option><option value="DL" ${f.idType=='DL'?'selected':''}>Driving Licence</option></select></div>
+        <div><label>ID Number *</label><input id="cb_idn" maxlength="16" value="${E(f.idNo||'')}" placeholder="e.g. ABCDE1234F" style="text-transform:uppercase"></div>
+        <div><label>Date of Birth (DD/MM/YY) *</label><input id="cb_dob" value="${E(f.dob||'')}" placeholder="e.g. 14/05/88"></div>
+        <div><label>Registered Mobile Number *</label><input id="cb_mob" type="tel" maxlength="10" inputmode="numeric" value="${E(f.mob||'')}" placeholder="10-digit mobile for OTP"></div>
+        <div><label>Email Address</label><input id="cb_em" type="email" value="${E(f.em||'')}" placeholder="Optional"></div>
+        <div><label>Inquiry Purpose *</label><select id="cb_purp">${Object.values(LP).map(a=>`<option ${f.purpose==a[0]?'selected':''}>${a[0]}</option>`).join('')}<option ${f.purpose=='Credit Assessment'?'selected':''}>Credit Assessment</option></select></div>
+        <div><label>PIN Code</label><input id="cb_pin" type="tel" maxlength="6" value="${E(f.pin||'')}" placeholder="e.g. 799001"></div>
+        <div><label>Address (Optional)</label><input id="cb_addr" value="${E(f.addr||'')}" placeholder="Current residential address"></div>
+      </div>
+      <div class="chk" style="background:#e6f7fb;border-color:#7fd0e3;margin-top:10px">
+        <label><input type="checkbox" id="cb_ok" ${f.consent?'checked':''}> I authorize TransUnion CIBIL® (Simulated Sandbox Gateway) to authenticate my identity using a one-time password (OTP) and fetch my Credit Information Report (CIR) for loan underwriting.</label>
+      </div>
+      ${CIB.err?`<div class="d-err">⚠ ${E(CIB.err)}</div>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:flex-end">
+        <button type="button" class="cib-btn soft" onclick="closeCibilPortal()">Cancel</button>
+        <button type="button" class="cib-btn" onclick="cibSendOtp(false)">Verify Identity &amp; Send OTP →</button>
+      </div>
+    </div>`;
+  }else if(CIB.step==2){
+    body=`<div class="cib-stepper">
+      <div class="cib-stp dn"><i>✓</i><span>Identity &amp; Consent</span></div>
+      <div class="cib-stp on"><i>2</i><span>OTP Verify</span></div>
+      <div class="cib-stp"><i>3</i><span>CIBIL Report</span></div>
+    </div>
+    <div class="cib-card" style="text-align:center;padding:24px 16px">
+      <div style="font-size:12px;font-weight:800;color:#00a6ca;letter-spacing:.8px;text-transform:uppercase">Two-Factor SMS Authentication</div>
+      <h3 style="margin:6px 0;color:#003b5c">Enter the 6-Digit Verification OTP</h3>
+      <p style="font-size:13px;color:#4f6d7f;margin:0 0 10px">A 6-digit OTP was sent to <b>${cibMaskMob(f.mob)}</b> for <b>${E(f.name)}</b> (${E(f.idNo)}).<br><small>Check the <b>TU-CIBIL SMS pop-up</b> at the <b>top of your screen</b>.</small></p>
+      <div style="margin:6px 0;font-size:12px;color:#003b5c">Reference: <b>${E(CIB.otpRef)}</b> · Time remaining: <b id="cib_otp_tleft">03:00</b></div>
+      <input id="cib_otp_in" class="cib-otp-in" maxlength="6" inputmode="numeric" placeholder="••••••" onkeydown="event.key=='Enter'&&cibVerifyOtp()">
+      ${CIB.err?`<div class="d-err" style="max-width:440px;margin:8px auto">⚠ ${E(CIB.err)}</div>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
+        <button type="button" class="cib-btn soft" onclick="CIB.step=1;CIB.err='';cibHideOtpPop();cibRender()">← Edit Details</button>
+        <button type="button" class="cib-btn y" onclick="cibSendOtp(true)">↻ Resend OTP</button>
+        <button type="button" class="cib-btn gr" onclick="cibVerifyOtp()">✔ Verify OTP &amp; Get CIBIL Report</button>
+      </div>
+      <p style="margin-top:12px;font-size:11.5px;color:#64748b">Dismissed the top pop-up? <a style="color:#00a6ca;font-weight:700;cursor:pointer;text-decoration:underline" onclick="cibShowOtpPop(CIB.otp,CIB.form.mob,CIB.otpRef)">Show OTP Pop-up Again</a></p>
+    </div>`;
+  }else if(CIB.step==3&&CIB.report){
+    const r=CIB.report,[bLbl,bCol,bCls,bDesc]=cibScoreBand(r.score);
+    const pct=Math.max(4,Math.min(100,Math.round((r.score-300)/600*100)));
+    body=`<div class="cib-stepper">
+      <div class="cib-stp dn"><i>✓</i><span>Identity &amp; Consent</span></div>
+      <div class="cib-stp dn"><i>✓</i><span>OTP Verified</span></div>
+      <div class="cib-stp dn"><i>✓</i><span>CIBIL Report Ready</span></div>
+    </div>
+    <div class="cib-rep-top">
+      <div>
+        <div class="cib-gauge" style="--gc:${bCol};--gp:${pct}%"><div class="cib-gauge-in"><b>${r.score}</b><small>${bLbl}</small></div></div>
+        <div class="cib-scale"><span style="background:#dc2626"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span><span style="background:#16a34a"></span></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#bae6fd"><span>300</span><span>650</span><span>750</span><span>900</span></div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <span class="tag ok" style="font-weight:800">✔ OTP VERIFIED REPORT</span>
+          <span style="font-size:11.5px;color:#fcd800;font-weight:700">ECN: ${E(r.ecn)}</span>
+        </div>
+        <h2 style="margin:2px 0;font-size:21px;color:#fff">${E(r.name)}</h2>
+        <div style="font-size:12px;color:#dff6fc;margin-bottom:6px">${E(r.idType)}: <b>${E(r.idNo)}</b> · CIF: <b>${E(r.cif)}</b> · ${bDesc}</div>
+        <div style="font-size:11.5px;color:#bae6fd">Purpose: <b>${E(r.purpose)}</b> · Pulled: ${E(r.verifiedAt)}</div>
+        <div class="cib-bur-strip">
+          ${Object.entries(r.bureaus).map(([bn,bv])=>`<div class="cib-bur-mini"><small>${bn}</small><b>${bv}</b></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="cib-ver-bar" style="background:#e6f7fb;border-color:#00a6ca;border-left-color:#003b5c;color:#003b5c">
+      <div><b>✔ Automatically Saved &amp; Synced with Core Banking LOS</b><br><small>Click below to apply this verified score straight into Loan Origination (LOS) Stage 1 &amp; Stage 3.</small></div>
+      <div class="cib-los-actions" style="margin:0">
+        <button type="button" class="cib-btn gr" onclick="losApplyCibilReport(CIB.report,true)">✔ Apply Score &amp; Open LOS →</button>
+        <button type="button" class="cib-btn y" onclick="cibPrintReport('${E(r.ecn)}')">⎙ Print CIR (A4)</button>
+        <button type="button" class="cib-btn soft" onclick="CIB.step=1;CIB.report=null;cibRender()">+ New Pull</button>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><small>Total / Active Accounts</small><strong>${r.summary.total} / ${r.summary.active}</strong><em>Closed: ${r.summary.closed}</em></div>
+      <div class="kpi maroon"><small>Total Sanctioned</small><strong>${M(r.summary.sanc)}</strong><em>Current Bal: ${M(r.summary.bal)}</em></div>
+      <div class="kpi ${r.summary.overdue>0?'red':'green'}"><small>Overdue / Max DPD</small><strong>${M(r.summary.overdue)}</strong><em>Max DPD: ${r.summary.maxDpd} day(s)</em></div>
+      <div class="kpi amber"><small>Utilization / Enquiries</small><strong>${r.summary.utilPct}%</strong><em>Recent Enquiries: ${r.summary.enquiries}</em></div>
+    </div>
+    <div class="cib-card"><b><span>Credit Account Information (Tradelines)</span><span class="tag gy">${r.tradelines.length} Account(s)</span></b>
+      ${TB(['Reporting Member','Account No','Type','Sanctioned','Current Bal','Overdue / DPD','Status'],r.tradelines.map(t=>TR([E(t.member),`<b>${E(t.acc)}</b>`,E(t.type),M(t.amt),M(t.bal),`${M(t.od)} / ${t.dpd}d`,`<span class="tag ${t.st=='ACTIVE'?'ok':'gy'}">${E(t.st)}</span>`])),1)}
+    </div>
+    <div class="cib-card"><b><span>Recent Hard Enquiries</span><span class="tag in">${r.enquiries.length}</span></b>
+      ${TB(['Date','Member Institution','Purpose','Control No (ECN)'],r.enquiries.map(e=>TR([E(e.date),E(e.member),E(e.purpose),`<b>${E(e.ecn)}</b>`])),1)}
+    </div>`;
+  }
+  host.innerHTML=`
+    <div class="cib-hdr">
+      <div class="cib-brand">
+        <img src="${LG.tu}" alt="TransUnion CIBIL">
+        <div class="cib-brand-txt"><b>CIBIL® Credit Bureau Gateway</b><small>OTP-Verified Consumer CIR &amp; LOS Integration</small></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="cib-sandbox-pill">Simulated Sandbox Bureau</span>
+        <button type="button" class="cib-btn nv" style="padding:7px 12px;font-size:12px" onclick="closeCibilPortal()">← Back to Core Banking</button>
+      </div>
+    </div>
+    <div class="cib-shell">
+      <div class="cib-hero">
+        <div>
+          <h2>Official Bureau Score &amp; CIR Verification</h2>
+          <p>Verify consumer identity with SMS OTP, generate a full Credit Information Report (CIR), and automatically sync the verified score into Loan Origination (LOS).</p>
+        </div>
+        <span class="tag" style="background:#fcd800;color:#00263a;font-weight:800;padding:5px 10px">NO MANUAL SCORE OVERRIDE</span>
+      </div>
+      <div class="cib-navtabs">
+        <button type="button" class="${CIB.tab=='new'?'on':''}" onclick="CIB.tab='new';cibRender()">Pull CIBIL Report (OTP)</button>
+        <button type="button" class="${CIB.tab=='hist'?'on':''}" onclick="CIB.tab='hist';cibRender()">Verified Reports History (${reps.length})</button>
+      </div>
+      ${body}
+      <p style="text-align:center;font-size:11px;color:#64748b;margin-top:16px">Simulated TransUnion CIBIL® Bureau Gateway inside NEST Small Finance Bank Finacle 10.x Demo Sandbox. Scores use live Core Banking history (or deterministic PAN-based scoring for New-to-Bank) — no external bureau credentials or personal data leave this browser/Firebase sandbox.</p>
+    </div>`;
 }
 
 /* ---------- boot sequence ---------- */
