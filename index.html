@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>NEST Small Finance Bank - Finacle 10.x Core</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2397144D'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='18'>N</text></svg>"><title>NEST Small Finance Bank - Finacle 10.x Core</title>
 <style>
 :root{--n:#0b2c5f;--g:#f5b02e;--b:#d5dbe6}*{box-sizing:border-box}
 body{margin:0;font:14px/1.4 "Segoe UI",Arial,sans-serif;background:#eef1f6;color:#1c2733}
@@ -65,12 +65,88 @@ aside .card:first-child{display:flex;gap:8px;padding:8px}aside .card:first-child
 .chk input{width:auto;margin:0}
 .okban{background:#dcfce7;border:1px solid #16a34a;border-left:5px solid #15803d;color:#14532d;padding:12px 14px;border-radius:5px;margin-bottom:12px}
 .usw{width:auto!important;padding:4px 6px!important;font-size:11px!important;font-weight:700;color:#0b2c5f;border:1px solid #97144D!important;background:#fff5f7!important}
+
+/* ---------- Finacle 10.x Deep Workbench, Master Ledger 360 & Customer 360 ---------- */
+.num{font-variant-numeric:tabular-nums;text-align:right;font-family:"Consolas","Segoe UI",monospace}
+.lnk{color:#0b2c5f;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.lnk:hover{color:#97144D}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid #cbd5e1;border-top:3px solid #0b2c5f;border-radius:5px;padding:9px 10px;min-width:0}
+.kpi.maroon{border-top-color:#97144D}.kpi.green{border-top-color:#065f46}.kpi.amber{border-top-color:#d97706}.kpi.red{border-top-color:#b3261e}
+.kpi small{display:block;font-size:10px;font-weight:700;color:#556;text-transform:uppercase;letter-spacing:.3px;line-height:1.2}
+.kpi strong{display:block;font-size:15.5px;color:#0f172a;margin-top:3px;font-variant-numeric:tabular-nums;word-break:break-word}
+.kpi em{display:block;font-style:normal;font-size:10.5px;color:#64748b;margin-top:2px;line-height:1.25}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;padding:10px;margin-bottom:12px}
+.fbar>div{flex:1;min-width:140px}.fbar>div.wide{flex:2;min-width:210px}.fbar>div.fit{flex:none;min-width:auto}
+.fbar label{font-size:10px;margin-bottom:2px}.fbar input,.fbar select{padding:7px 8px;font-size:13px}
+.tabs .btn.on,.ftabs button.on{background:#0b2c5f!important;color:#fff!important;border-color:#0b2c5f!important}
+.ftabs{display:flex;flex-wrap:wrap;gap:3px;border-bottom:2px solid #0b2c5f;padding-bottom:0;margin-bottom:12px}
+.ftabs button{background:#e9edf5;color:#1e293b;border:1px solid #cbd5e1;border-bottom:0;border-radius:4px 4px 0 0;padding:7px 9px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;margin:0}
+.ftabs button:hover{background:#dce4f2}
+.ftabs .cnt{display:inline-block;background:#fff;color:#0b2c5f;border-radius:9px;padding:0 5px;font-size:10px;margin-left:3px;font-weight:700}
+.ftabs button.on .cnt{background:#f5b02e;color:#1c2733}
+.dv-head{background:#0b2c5f;color:#fff;border-radius:6px 6px 0 0;padding:14px 16px;border-bottom:3px solid #f5b02e}
+.dv-head.loan{background:#064e3b}.dv-head.cust{background:linear-gradient(90deg,#0b2c5f 0%,#1d3d7a 70%,#97144D 100%)}
+.dv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.dv-crumb{font-size:11px;color:#e2e8f0;margin-bottom:5px;letter-spacing:.3px}.dv-crumb a{color:#fde68a!important;font-weight:700;cursor:pointer;text-decoration:underline}
+.dv-title{font-size:19px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dv-sub{font-size:12px;color:#e2e8f0;margin-top:4px;display:flex;flex-wrap:wrap;gap:12px}
+.dv-acts{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;align-items:center}
+.dv-acts .btn{margin:0!important}.dv-acts .btn:not(.o):not(.gr):not(.r){background:#ffffff24;border:1px solid #ffffff77;color:#fff}.dv-acts .btn:not(.o):not(.gr):not(.r):hover{background:#ffffff3b}
+.dv-body{background:#fff;border:1px solid #cbd5e1;border-top:0;border-radius:0 0 6px 6px;padding:14px;margin-bottom:14px}
+#lc table th,#lc table td,.dv-body .tw table th,.dv-body .tw table td{padding:6px 5px;font-size:12px}
+#lc table td{white-space:normal;vertical-align:top}#lc table td .btn.s{padding:3px 6px;font-size:11px;margin:2px 2px 0 0}
+.alert-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ab{font-size:11px;font-weight:700;padding:3px 8px;border-radius:3px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b}
+.ab.er{background:#fee2e2;color:#7f1d1d;border-color:#dc2626}.ab.ok{background:#dcfce7;color:#14532d;border-color:#16a34a}.ab.in{background:#dbeafe;color:#1e3a8a;border-color:#3b82f6}
+.split2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.subcard{background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;padding:12px;margin-bottom:12px}
+.subcard>b:first-child{display:block;color:#0b2c5f;font-size:12px;text-transform:uppercase;border-bottom:1px solid #cbd5e1;padding-bottom:5px;margin-bottom:8px;letter-spacing:.3px}
+.kv2{width:100%;border-collapse:collapse;font-size:13px}.kv2 th{background:#f1f5f9;color:#334155;font-weight:600;width:40%;padding:6px 8px;border-bottom:1px solid #e2e8f0;white-space:normal;text-align:left}.kv2 td{padding:6px 8px;border-bottom:1px solid #e2e8f0;white-space:normal;word-break:break-word}
+.tag.in{background:#dbeafe;color:#1e40af}.tag.gy{background:#e2e8f0;color:#334155}.tag.dk{background:#1e293b;color:#fff}
+.pbar{height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;display:flex;margin:6px 0}
+.pbar i{display:block;height:100%}.pbar .paid{background:#15803d}.pbar .od{background:#dc2626}.pbar .rem{background:#3b82f6}
+.irac{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.irac span{flex:1;min-width:85px;font-size:10px;font-weight:700;text-align:center;padding:6px 4px;border:1px solid #cbd5e1;border-radius:4px;background:#f1f5f9;color:#475569}
+.irac span.cur{background:#0b2c5f;color:#fff;border-color:#f5b02e;box-shadow:0 0 0 2px #f5b02e66}
+.irac span.npa.cur{background:#991b1b;color:#fff;border-color:#f5b02e}
+.leaf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px;margin-top:8px}
+.leaf{font-size:10px;font-weight:700;text-align:center;padding:4px 2px;border-radius:3px;border:1px solid #cbd5e1;font-variant-numeric:tabular-nums;cursor:pointer}
+.leaf.av{background:#f0fdf4;color:#166534;border-color:#86efac}.leaf.us{background:#e2e8f0;color:#475569}.leaf.stp{background:#fee2e2;color:#991b1b;border-color:#fca5a5}.leaf.ds{background:#1e293b;color:#cbd5e1}
+.cklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin:8px 0}
+.ckitem{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;font-size:12px;gap:8px}
+.ckitem.pass{border-left:4px solid #16a34a}.ckitem.fail{border-left:4px solid #dc2626;background:#fef2f2}.ckitem.warn{border-left:4px solid #d97706;background:#fffbeb}
+.tl{border-left:2px solid #0b2c5f;margin:8px 0 0 6px;padding-left:14px}
+.tl-item{position:relative;padding:6px 0 10px;border-bottom:1px dashed #e2e8f0;font-size:12px}
+.tl-item::before{content:"";position:absolute;left:-20px;top:11px;width:10px;height:10px;border-radius:50%;background:#0b2c5f;border:2px solid #fff}
+.tl-item.er::before{background:#dc2626}.tl-item.ok::before{background:#16a34a}.tl-item.wn::before{background:#d97706}
+.tl-meta{color:#64748b;font-size:11px;margin-top:2px}
+.score-box{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:5px;border:1px solid #cbd5e1;background:#fff;color:#0f172a}
+.score-box b{font-size:18px;font-variant-numeric:tabular-nums}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.mcard{border:1px solid #cbd5e1;border-radius:5px;padding:10px;background:#f8fafc;cursor:pointer;transition:border-color .15s,background .15s}
+.mcard:hover{border-color:#97144D;background:#fff5f7}
+#dlg{position:fixed;inset:0;background:#0f172a99;z-index:110;display:none;align-items:center;justify-content:center;padding:14px}
+#dlg .dbox{background:#fff;border-radius:6px;width:min(640px,100%);max-height:92vh;overflow:auto;border:1px solid #94a3b8;box-shadow:0 20px 50px #0005}
+#dlg .dhead{background:#0b2c5f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #97144D}
+#dlg .dhead b{font-size:14px;text-transform:uppercase;letter-spacing:.3px}
+#dlg .dbody{padding:14px 16px}
+#dlg .dfoot{padding:10px 16px;background:#f1f5f9;border-top:1px solid #cbd5e1;text-align:right}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.doc-btn{border:1px solid #cbd5e1;border-radius:4px;padding:10px;background:#fff;text-align:left;cursor:pointer;font:inherit;font-size:12px}
+.doc-btn:hover{border-color:#0b2c5f;background:#f0f4ff}
+.doc-btn b{display:block;color:#0b2c5f;margin-bottom:2px}
+.sig-wrap{border:1px solid #cbd5e1;border-radius:4px;background:#fff;padding:8px;text-align:center}
+.sig-wrap img{max-width:100%;max-height:140px;object-fit:contain;border:1px dashed #cbd5e1;background:#fff}
+.row-hi td{background:#f8fafc;font-weight:700}
+@media(max-width:700px){.kpi-row{grid-template-columns:1fr 1fr}.ftabs button{padding:7px 9px;font-size:11px}.dv-title{font-size:16px}.dv-acts{justify-content:flex-start}.fbar>div,.fbar>div.wide{min-width:100%}.num{text-align:right}}
 </style></head><body>
 <div id="pb"></div>
 <div id="ld"><div class="box"><div style="display:flex;align-items:center;gap:12px"><div class="sp" style="flex:none;width:28px;height:28px;border-width:3px"></div><b id="lt">Processing…</b></div><div class="bar" style="width:100%"><i id="lp"></i></div><div id="ls"></div><small id="lm" style="color:#718096"></small></div></div>
 <div id="boot"><img class="lg" style="height:84px" alt="NEST"><div class="bar"><i id="bp"></i></div><div id="bm" style="font-size:13px;color:#4a5568">Initialising…</div><small style="color:#999;margin-top:28px">NEST Core Banking System · Finacle 10.x Architecture v26.2</small></div>
 <div id="login"><div class="lbox"><div style="text-align:center"><img class="lg" style="height:56px" alt="NEST"></div><h3 style="text-align:center;color:#0b2c5f">SSO Core Banking Sign-On</h3><label>User ID (Case Sensitive)</label><input id="lu" value="ADMIN" autocomplete="username"><br><br><label>Password</label><input id="lpw" type="password" autocomplete="current-password" onkeydown="event.key=='Enter'&&signon()"><br><br><label>Solution Module</label><select id="lsol"><option value="FINCORE">FINCORE - Core Banking</option><option value="CRM">CRM - Customer 360</option><option value="SSOADMIN">SSOAdmin - User &amp; Role Admin</option></select><br><br><button class="btn" style="width:100%;margin:0" onclick="signon()">Sign On</button><p id="le" style="color:#b3261e;margin:8px 0 0"></p><div id="cp" style="display:none"><hr><b>Change Password (Mandatory First Login / Expiry)</b><br><small>7-17 characters, at least 3 of: lowercase, uppercase, numeric, special character; not one of your last 18 passwords; valid 60 days.</small><br><br><input id="np1" type="password" placeholder="New password"><br><br><input id="np2" type="password" placeholder="Confirm new password"><br><br><button class="btn" style="width:100%;margin:0" onclick="pwchg()">Change Password &amp; Sign On</button></div><small style="color:#718096;display:block;margin-top:10px">Users: ADMIN (Manager/WC 500), MAKER1 (Clerk/WC 100), CHECKER1 (Officer/WC 300). First-login password: Nest@1234. Maker can never verify their own entry. Authorised use only; activity is logged.</small></div></div><div id="to"></div>
 <div id="doc"><div id="dbar"><button class="btn o" onclick="print()">Print / Save PDF</button><button class="btn" onclick="$('doc').style.display='none'">Close</button></div><div id="dw"><div id="dz"><div class="a4" id="da"></div></div></div></div>
+<div id="dlg" role="dialog" aria-modal="true" onclick="if(event.target===this)dlgClose()"><div class="dbox"><div class="dhead"><b id="dlgt">Maintenance</b><button class="btn s r" style="margin:0" onclick="dlgClose()">✕ Close [Esc]</button></div><div class="dbody" id="dlgb"></div><div class="dfoot" id="dlgf"></div></div></div>
 <header><img class="lg" alt="NEST"><span class="bn" style="border-left:2px solid #cbd5e0;padding-left:12px;color:#718096">Core Banking System · Finacle 10.x</span><div class="hs"><input id="cmd" class="bn" placeholder="Menu Shortcut: HTM, HICHB, HPDB…" style="width:205px;padding:5px;font-size:11px;text-transform:uppercase" onkeydown="cmdk(event)"><button class="btn s bn" style="margin:0;padding:5px 8px" onclick="cmdGo()">Go</button><span id="sy" style="font-weight:600;text-transform:none;color:#718096"></span><span>SOL: 001 | BOD <b id="hd"></b> | User <b id="hu"></b></span><select id="usw" class="usw" title="Quick Role Switch" onchange="quickSwitch(this.value)"><option value="ADMIN">ADMIN (Mgr)</option><option value="MAKER1">MAKER1 (Clerk)</option><option value="CHECKER1">CHECKER1 (Officer)</option></select><a onclick="logout()">Logout</a></div></header>
 <nav id="nav"></nav>
 <div class="wrap"><aside>
@@ -83,7 +159,7 @@ aside .card:first-child{display:flex;gap:8px;padding:8px}aside .card:first-child
 <script>
 const LOGO='data:image/png;base64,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';
 const LG={eq:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAAAuCAMAAAB9NSfbAAAAwFBMVEX////+//////3//v/+/v/+/v7+/vz//f7//P7//Pr/+vv/+Pn9//78/v37//79/f38/vr8/P37+/j8+fn4//74/vn4+/j4+Pj0/fr0+ffx+/js+/f+9PX+7/H58/Px8/H55unw1djkvcPPsLTCkZithYqqbneWYWiTS1aVOUaTMT5/P0h9MzydKzyXKzqUKzmQLDmQKjeQKTeaJjebIjaSJjaRITOKLTuKLDSKKTZ/Kzd0KzaHJjSHIDB4JTJ2Hi35M4rgAAATs0lEQVR42t1aibKiypZFPaKAKJMMygyiMojDAQRB/v+veiV6aji3btwX/To6+vWuKkpJIHPtce1EivpFpr/Kb+eo/2iZrL6EpunVZDyBjGny/Q1s9Pf3jv7pgv9F+asZRosvwSfyHQv9wMfRf6zFVEPZjk3PtQYxfxXJdV2Pg+2mvL7d6LqiKKqmGcZmY2iqOKIEQxJoQdrqc3aibDeb9WjOrniYnBY3a91ZjHV9OZ9PloqyHI0WOPIrXjEW6ko0loIg0DQzHUGohbKczT4+FGUqy5OJaBjLpbKEiqfTkW5Qjjln1jzmXmIlULWypGZzk6VETaKFtTKIONE00VCVhSPJ8hvYSlG2kr/b/yYHIvhvv498TREldbMlq5vM5/PZbDweU9RM1hxHVaW1IGx11mT17dYxZM2WsGKBAdi1Q9vbrWZyZAgjzmYtMcwaYvCaIazXqiRJ2iDG1iD/bZ2lqtLSUtR1wzFUckrdGrRtsg6RzUYm1wI2L07kuaJgamkYcbaabK9EGQvStLm5eiNbKJIZPt7SdU9I15Vl2bV93z73nr7VJY5hTAvm+xLXMjlmwuDJxlrZ6LCuulmrDGvKywEY4xiCxlnOBiPadrvhqRmr2aZp25rkaAS/oaoE2SCqAT3LouoYG13ZGKIIAPJryNHGNu7DJ1MeRBTlmWaMeB4upKoAzbCiuHI1W3bmFCPTjmyzb4tpjsSFjyoeJDuR4+n2+fl5u2XZ6Rm5m61gur6/20VE9vgLO+7CwPdchhHWm41iD35s4p9LjaBHmqFp6y2uay+3POdarsVyEGYsOTZnctSYTM68RCIjHGWu4fFbYWx+xQROWjY9tk2LY3GOJUKbrOZAmVt9AWXj+S5mp1jW5HyIx8o2/c4jos25UXMtBinbBnI/53l+Pt+ycxpaimL54T5pGmLL54OMN/3jkRz2IaDRwsYOXpghu2CIHobxdi9F4BB6G8kP33qJ9juPw+g++qvso8DRdZXzfj4vCqOdZ5PLfznlcpq+0R3V9sP3rLtdCM2FIdTt/IgxqM30D+0pP0HyS9UQj3w2LXDAGZNgPnWD6Nj12YkY81xV1fl6Pd+JApIoADLd3T16IAZqXK7xyCc0FyTkKc9n83xEnmqGSf8kCsHJCG6M0UE/L129nL9rH4dAk2TbCvbpsx+U+Hj0feJLzo48q3mdwVXWTNF5yfR2ad+/zu0DjQsCP/SDgHkbjKIlzgrSc1YU12uRn6vj4RdJ9v7cDQ59f8vK2+1WtDVw5afsdCvu93v/iHxTMrx938Y4H8fN3qPWgoRHBmlfVcc4PlZpKKlWmPZxXOGiNA1YGyFdQZEZBMokB/Ixa/a+aZucFyXPKjvBZaDErE18hvH3SQwPwiOqKkbYz3mDt7xd0mOK4xG+41CuGfjB3vcDypFfzGKxUa1d0xXF5ZLfsuZBjPpO/fBd1+LCw7OKy1uX5X2aJARt1ZUIwqK4N+nOZTQvSetTmZfZZ7Oz10sV6dDaPY/FqS6zW5f4Y96NulNelll5ShPPGnvRs/wcJPssy/xaQ1n5Oe4j17Zla/eo2hMZxJKK7PiAxcZBigUcz4O0VegiQ+Ah3flclvdHEnILZ24GCHvYjHakAdhkoUsIsTa/XC7X4tQefItkvCHOHce2TG//bGIAy+99E4W+5/lBlJbF7bMoLyn8bD4L0qo84U9WVqHNK7ohcO6+icvsXADYwaNpb98V5wvAnJoDAbZ/XkhA327d+RinXxk5CU1DmgfJoa+zT2juhkuy+BEwtu2FbXe8XweJq0NgWl7UV+cuj+/9IXBNXjZZF8jCwBu/ueBE2TCYKM/hWlVe9HvPdBzjJcLWkdxdA51e81PcP/eBy9Fj2vL39wtWVeIc3GK+6+viVua3z/IYcOP1RpEYD05UZvklK5rIGzP+AcDy8jM7IcTsMQlpTFfX9TMKA4gPXeM/z1hS/r6pnscOWiLQPgEs5DibLPHYvfJbhrt8XHbs86xr0n1ggWRQrDlH6vbsGQz2ArbWueDYZZcB2PWxcylBefG+qb3Y0t6hy7KyyC93gmu0cQyHdsPmToBlcX/wWQtqOeX1+XQr9954td4qJhc8Y/gdnBshZo3tMGmL+ly+lmkjsxQZprs3xPE51AZqPIiDUNmlcX9sq0NMLApo58fOYgTH8mHH2yBF2x4j+OEp6+IjopyTHF1bTWR2hmLguLY4/QJmhk2ZFUB2yfMk8n9KYG6lIIEX5vmleyahO97qiu5IyAUwGWYFMI/zDvUlPzfN+VpHriKutoqEoI1zxOClrpKAEWD1a1Hj+UWFiCNRdLvdBwFsW9IcFQVaWquO7IaHCu7Zh2F1v1+hvOLy2Lui6DhmmDZ5jqKU1/e6q/My784xYhyevd7qE1ujKMMBlRG+ksdE0a1djygvrkgen11XPdLHOwdHrupEfZzDk9tzcwhYYwvCuBGtXUpM9nmrMCtJqV2NdFe11c7cGiKIirVP6y6+388dkFCqG/VZ0TYx+epRY3ffk6RB8uoBowtKXI5mULdhm8GhOtUIIi9IUU3h78gNB1c0RM1GUKHMnGviWkX5ebvnQ+4yXUdRdBlsS9ls9a0j0PIMDH7B0+s1QhsTwZ2goRuhUu09z5EkWziBd+hJoq3ruI08W1MNXdlO3eh5J9ykaJHIzLDKawBrkMsDdmvwoHd+cq/LU3G/3YBcE7zkec+7+yWuEWJrhFiDFcMapzYKCFsYxJQl04+u8Ff4N7w1rWCey/n+PHgfDr922CCp4q6Aa12up+zzE8UGFU1mbQ3ARGqkrRfL9YKiVzNqAMav1/4RoQqyAa/OST2Jj8TkSOYhZfrHFvUYmrq2IeMwtCaiFyBJLsOzkYtDx93XQF5VKGWJJ2705cahguQOTy3uWORu7kyCR/rMkQyy/BGaG4zGbVyfELnF8VU1cdx7DhhG1d2y4hi6rHdozrfPK0rfE4VMXuublRU+4ODIUlcSfbcWaYMTtdnHAt3DuxmcvDtjAmwl2AGAwefhHPm1JKyqBmck+HzGCrDgKyrB+VoFksOo/AqNBGZ9Mcs0CRBiKBUAVp+rvSvDogY4dfoCdivTYK7Nw0faXkqU4RoZXcFodY1r6L7MCOfu+65rHok3ccPkWeddsoP1BmC3a3U+N0nA4rG6MPP2j+OZ5DFIUTz3vmtr4mpFOprR7y3/YDHa3VUlCWYkiRq05UWpCFNJXST75xtYffDWG1GbzFSB8KUGZIeUHp/zk/pVOK9VaGmaruuUGz3ewDoEEWdFD6SCAiQDVZIZu1F1QXFBkTsVYGlVXZ+OxzRy5WAPKl43+8B24Aco0rdLVZyRV7mxoW9QU/20aa8xAUZSeOQxtgEA/JLnqT8AI44Ff7+3RQZtgUe+/0JYlO6+fgOLrM1W1T5m2hSaiMK3eKBH7QArbo+BKcPf1bG/f1xewFDnKNi0qe7X0zXPn5FHYxSrA5np4nM/0EX8ezxCy92nzbnuEDig98y+A7CqKvPqEdoUelvHRDKOr8jAxQDsjgtNQ0FLyvOrPwGjUSGQO+4t6OBzz5oMWMf4dZ2oIXfUZ2L6yzVk0QGRZgguUYUgHAhS2eTMsG/BEy8AhpoGt9B1OkCyeFts565YKPp+zzMYttlZa4y2BUHVnfvjz9bW98KkARW+H14aOwxZF5QmfuwAzFhzbpA0x1NJrECAdXcQVVknffl8/gdgS8ZPXsCQqarItGXSG2pDT6g6CKDqxbYuyHjI5drcnnuHCjUN44YyMcHUCeE/XwlbYhRUA50J0ufbYm1oi2zwHICB2TUgTRgtirg9lZe6D9GyvsSz/KQ5FzcwkiNx8aY9EWBNeYuRSfmNMnZDVJQXIxmQZXAvd0J2DFZ/AaYYq9mKC5sMlO6MfHN8hh/iD5mjd0MCi2vkRJB+j0OLr8iuyEG1PR5qonLoPGoqDILM0DWhSysbxUCIpdVg5Uud+LLD7drLHSka8XPw5xyKN6rTBZmhJ8RdUtWV5LAsakBdEzpT1oOUSF9FG4OmoZA5Klo4cP4GqQxdIopu3HZXsES0poLGavK3fRxeHckjK2qyzwwp4oYm018OeyPLQXhz9gswV96gx3fsD6z7OFC0DyR3XZu40fHZFkVHyBMc0UHQNu0dYXnOkXFWorsviMlzANt7Exb8GMBQ4k6oV4yE6FHA0ryoqWKY/Xg8vppc6BqUrc6KCglzbPm7pKnbmMTmFTYr8/p6asFDJVWyqdX3nTReo2zKOzbIu/f4kmXd0WOHrYWhU+dMF8Dgisgc9f3o2tutvtTkGXR7itt+71siGllDRAP1aPOiTUKLNhxD4gjlbUHPzpcmcinKSwCsALCqwte5l1S32/kOpaOxEvTNBiwNpAv9W3ztekg1WOx8ym7ZqUMmbdBw+FH6rLPsDIVGeDp4aI7GuAfVlExnPBUnvwND9jYpP62K8nRvr2hEjgPX/iG+FSRdRSwG5uFZ9BqkB31rAj8pe7SFnOZslNWcBdWuT6hRLi1oKwRDVWbgv+dr8dxZPBWkpP+4nqs6Dq0P1n9cP0GBbzmygovCC5K25ILDMy66NoGkgzRpFZ+QzvK8q45BgN4TuDLS2cK26GqgtY5w8ICR7fFK/gZMk1luFjYx/P2OY5lVafWLJIEVIHkAGDRY7XxrPDdd+ERP2sBTS3ox2VlMZgbn7+EiaCZck7O8ACotQJuvdZEEpsGGzScSGYC1h2CiceHj9Jl19wJEBSFC9gVFE/fHx7I/klbRwx8cg/2zBTlBF1dX0QHEMUaGQ1FmwCeb/HRt7112RAPjmcx0Nf/miuxMZrVdU9/Q1zRHcKSYJFxIP8gzoJDZq+p6qcmWAFonPwgPKM6Y4ga3SHbu3J6w7FY3A3RRNdwEFRCrOB+7y7285uXe5bdm9CQ9I4DBpyhHjNKMAEOmQnWX55M5x8IR26zIETJzyKuFYXZg1Vl+75DgzyjHZ2iz2/u2DdLwaE9V06B7vFbE/9ca+33DXnQQyzWAlVWN9FrGX3Ikh4PHoo14Pkn5rcGNiYc8uzbOs8+uuIETABmLAqBvZLIvkqPcgghDN2jg8rjuU2QtTUV5Jk0UWgSol7PdwwAszo7PvWuac03mrCBuEU41Ki6NBmW9ViHm7pFeEVVAXJTlKTuV5ScSluHYNEmgcX6H7xbZEwGoauL33e2VPffTYmi4cyLF6/MVRL/rzpFpzhBRD7Ibd7qdhi6PkGQcLjAZeCjCCqlRpemZBZ4H7pKR3pBchuxCdnpsG61++nooKIRpcgjp/FZU1bFBB2nbgiHDt7oSzAnK50x+oy94tDAcXLZHOUYKgkrKMi9qKJqTnTHZxkr68hNt2blCI4tZ5vy3NyIGeFzw3nB4bYc1ry+wTJMeIpMdm3B2cPPns30LSVtxV6KUZpeG2IRyjIXAcF6YPnqQq+Giuk7TPegWZ8r2j622BxjzMF/TYpo0SUJbEOjpmHBbcKok8ljL5nVCkUSWhaZ63Ji+hYzjdmOzFCTTQ46sUqxyOL/zNGPxLXmIGpLB30kYCKqjsVZA4uadrLCcZB/t+/IEi8YVSfrmWl3DaJQX7YcFPIatrF3gWSZLNqR/TgAeBpw/v/qMQKuC7IGZDl8t0xyvBmD8b/e9BakJSVhRJMbEWPjjfODKyjeLSYsZZ1q/yes1y/sL2UifshxruR7SxiAB2dkODuhyQdfOp35oiqT1Zj2VPXIJWSG5yDXHnK0aKk+Z7o/NblZUR87r6YRG2bRqGMLYfs9McTY701YL0DwwTkWyyVXm1+a55TJjmBNkZzFmrGFf+2vJmq58f0s2mpqWvB7k9YZAfQk+CZh0s14u14ahiVNqzLwguy7DMF547J/Vvc1vt5bscrJTMJsRZRK9YEaToShBEqYKSMVaFDXx9U6FZUVnqyzxCSxToMZjWtVUZSFomHAtrJTtUqI0YzIjwEBgHAF8S3otThIWtOo4G31jaAuU3xW5GcvURJkTZWOjf3/ruJZETtb/KmtcuwEncIw1jrpuGIb+evuhSZJjm06YPFL0A8gUPToplkUfrmw0UZQMgYFKHBCQNVkH7lw5b20Bjw5WpoHZSLjEECSbURTVUcFBt+gkwddQWecOxQOXvlEZEyZ/L0gFVtyr6Npc1lhxIuF+Q1fhsZxtwIwf3yy2Qof2sfhVRi/hefJxLoor/sUeFf7FjFfTlYjuB5WH7JOQwnu/I0tAAyqJDVyFlhbX8VMcP9AprSb8+6Hg1x8r8Z2ZeYmnVysafsdPp4vh1sXXO7wpOTsib4/56Xs9ODWiRiIpc3N2Plvxa/3FZxej1WI05b+74t/KZNg9mM9nHx8DsCV5vfj15h0r4fyoQrkqbmQLiHApaHB42TsiV3wMt793IH7IB+kc5vOvp/wyOhsWPH8tdflawJ9WNf8SqPst/OvqfxnY14M+XsBe701/Edb0o7443smmz43sOArq+mXyv3/a++X9H0b+AOyPMiiGmA22/JI//rLhXwWGyWaz30aMEVjUsycdZn4iPQwjOKN/F9jiX1TNb/JvAIMjL2bfgG11GgT5Xdqf5J0VEtd/G9j0xw8xiPz9E95GWiJyfzjlvwcMBpv/NqJsN7QbRD/exYNm0P8ETHjJnxb8ShvCPwF75f71sBnwltl/Cxj5jcLHsNjJN4st9Y3AuD/FMm1t9A9P+1uDTN7A/tFiL80QTc/IrxeITP6Hfz1E0ubHLz96gXf8h/806Vdbr1Y/d35W/5+AfZP/O6v7L93Q/uXPoGO3AAAAAElFTkSuQmCC',ex:'data:image/png;base64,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',tu:'data:image/png;base64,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'},I_=(u,n)=>`<img class="bl" src="${u}" alt="${n}" title="${n}">`,
-BL={CIBIL:I_(LG.tu,'TransUnion CIBIL'),Experian:I_(LG.ex,'Experian'),Equifax:I_(LG.eq,'Equifax'),CRIF:'<b style="color:#e4002b;font-size:15px">CRIF</b> <small>High Mark</small>'};
+BL={CIBIL:I_(LG.tu,'TransUnion CIBIL'),Experian:'<b style="color:#1d4f91;font-size:15px;letter-spacing:-.3px">experian.</b>',Equifax:I_(LG.eq,'Equifax'),CRIF:'<b style="color:#e4002b;font-size:15px">CRIF</b> <small>High Mark</small>'};
 
 const vts=()=>{$('vt').textContent=$('vt3').textContent=M(D.vault);$('hd').textContent=fd(bd())};
 const DEF_USR={
@@ -111,10 +187,10 @@ const GLS=[
   ['90001','CONTINGENT LIABILITY (BG/LC)','L']
 ];
 const MO={
-  inq:'HCUDET / HACCBAL / HCCA / HACXFRSC / HACXFSOL',
+  inq:'HCUDET / HACCBAL / HCU360 / HCCA / HACXFRSC / HACXFSOL',
   onb:'HOAACSB / HOAACCA / CIF QDE',
   kyc:'HOAACVSB / HOAACVCA / HCCFM',
-  led:'HALM / HAFSM / HACLHM',
+  led:'HACM / HACLI / HALM / HAFSM / HACLHM / HCAAC / HLRPSI',
   tel:'HTM / HXFER / HDTE / HFTR / HADVC',
   exc:'HEXC / HTEA',
   los:'HOAACLA / LOS',
@@ -250,7 +326,29 @@ onb:`<h3>Account Creation &amp; CIF Generation (HOAACSB / HOAACCA / QDE)</h3><di
 
 kyc:`<h3>Compliance, CKYC &amp; Verification Desk (HOAACVSB / HCCFM)</h3><div class="card" id="kt"></div>`,
 
-led:`<h3>Retail Master Ledger (HALM / HAFSM / HACLHM)</h3><div class="card"><div class="tabs"><button class="btn" onclick="$('lf').value='ACTIVE';RN.led()">[F5] Active CASA / OD</button><button class="btn" onclick="$('lf').value='LOANS';RN.led()">[F5] Active Loans</button><button class="btn" onclick="$('lf').value='FREEZED';RN.led()">Freezed</button><button class="btn" onclick="$('lf').value='CLOSED';RN.led()">Closed</button></div><select id="lf" onchange="RN.led()"><option value="ACTIVE">Active Customers</option><option value="CLOSED">Closed Accounts</option><option value="FREEZED">Freezed Accounts</option><option value="LOANS">Loan Accounts</option></select><br><br><div id="lc"></div></div>`,
+led:`<h3>Retail Master Ledger &amp; Account 360° Workbench (HACM / HACLI / HALM / HAFSM / HACLHM)</h3>
+<div id="ldlist">
+  <div class="kpi-row" id="lkpi"></div>
+  <div class="card">
+    <div class="ftabs">
+      <button type="button" id="ltb-ACTIVE" class="on" onclick="ledBook('ACTIVE')">Active CASA / OD <span class="cnt" id="lcnt-ACTIVE">0</span></button>
+      <button type="button" id="ltb-LOANS" onclick="ledBook('LOANS')">Loans (LAA / CLA) <span class="cnt" id="lcnt-LOANS">0</span></button>
+      <button type="button" id="ltb-FREEZED" onclick="ledBook('FREEZED')">Freezed <span class="cnt" id="lcnt-FREEZED">0</span></button>
+      <button type="button" id="ltb-CLOSED" onclick="ledBook('CLOSED')">Closed <span class="cnt" id="lcnt-CLOSED">0</span></button>
+      <button type="button" id="ltb-ALL" onclick="ledBook('ALL')">All Accounts <span class="cnt" id="lcnt-ALL">0</span></button>
+    </div>
+    <select id="lf" class="hid" onchange="ledBook(this.value)"><option value="ACTIVE">Active Customers</option><option value="CLOSED">Closed Accounts</option><option value="FREEZED">Freezed Accounts</option><option value="LOANS">Loan Accounts</option><option value="ALL">All Accounts</option></select>
+    <div class="fbar">
+      <div class="wide"><label>Search Ledger (Acc / Loan / CIF / Name / PAN / Mobile / SOL)</label><input id="lq" placeholder="Instant filter…" oninput="RN.led()"></div>
+      <div id="lschw"><label>Scheme Filter</label><select id="lsch" onchange="RN.led()"><option value="ALL">All Schemes</option>${Object.entries(PR).map(([k,a])=>`<option value="${k}">${k} · ${a[0]}</option>`).join('')}</select></div>
+      <div id="llstw" class="hid"><label>Loan Status</label><select id="llst" onchange="RN.led()"><option value="ALL">All Loans</option><option value="ACTIVE">Active Only</option><option value="NPA">NPA Only (DPD &gt; 90)</option><option value="CLOSED">Closed</option><option value="WRITTEN_OFF">Written-Off</option></select></div>
+      <div><label>Sort By</label><select id="lsort" onchange="RN.led()"><option value="bal_d">Balance: High → Low</option></select></div>
+      <div class="fit"><button class="btn s o" style="margin:0" onclick="ledCsv()">Export CSV</button><button class="btn s" style="margin:0 0 0 4px" onclick="RN.led()">Refresh</button></div>
+    </div>
+    <div id="lc"></div>
+  </div>
+</div>
+<div id="ldv" class="hid"></div>`,
 
 exc:`<h3>Supervisor Exception &amp; Override Desk (HEXC / HTEA)</h3>
 <div class="card"><b>Open CASA Exception Tickets</b><div id="xt"></div></div>
@@ -425,7 +523,7 @@ usr:`<h3>SSO Administration, User Profiles &amp; Print Queue (HUPM / HRPM / HSAC
 <div class="card"><b>3. Active User Login Sessions (HSAC - Force Delete Stuck Login)</b><div id="sacl"></div></div>
 <div class="card"><b>4. Background Print Queue (HPR - Generated Reports &amp; Advices)</b><div id="hprl"></div></div>`,
 
-inq:`<h3><span>Customer 360 Degree Inquiry - CIF Master (HCUDET / HACCBAL)</span><button class="btn s r" style="margin:0" onclick="reportErr()">Report Error</button></h3><div id="ir"><div class="card">Enter an Account / CIF / PAN / Mobile / Name in the CIF Inquiry box and press Execute [F4].</div></div>`
+inq:`<h3><span>Customer 360 Degree Inquiry - CIF Master (HCUDET / HACCBAL / HCU360)</span><button class="btn s r" style="margin:0" onclick="reportErr()">Report Error</button></h3><div class="card"><div class="fbar" style="margin:0"><div class="wide"><label>Omni-Search (Account / Loan LN… / FD-RD / CIF / PAN / Mobile / Card / Name)</label><input id="iq2" placeholder="e.g. 9250…, CIF…, LN…, ABCDE1234F, 9876…" onkeydown="event.key=='Enter'&&inq(v('iq2'))"></div><div class="fit"><button class="btn" style="margin:0" onclick="inq(v('iq2'))">Execute Inquiry</button><button class="btn o" style="margin:0 0 0 6px" onclick="inqBrowse()">Browse All CIFs</button></div></div></div><div id="ir"><div class="card">Enter any Account / Loan / Deposit / CIF / PAN / Mobile / Name above (or in the sidebar CIF Inquiry box) and press Execute [F4], or click <b>Browse All CIFs</b>.</div></div>`
 };
 
 function build(){
@@ -437,12 +535,12 @@ function build(){
 }
 const SK='<div id="sk"><div class="sh" style="height:40px"></div><div class="card"><div class="sh"></div><div class="sh" style="width:70%"></div><div class="sh"></div><div class="sh" style="width:50%"></div></div></div>';
 let cur='inq',gt;
-function go(m){
+function go(m,cb){
   if(!H[m])return;
   cur=m;clearTimeout(gt);
   NV.forEach(a=>{$('n-'+a[0]).classList.toggle('on',a[0]==m);$('m-'+a[0]).classList.add('hid')});
   $('sk').style.display='block';prog(30);vts();
-  gt=setTimeout(()=>{$('sk').style.display='none';$('m-'+m).classList.remove('hid');RN[m]&&RN[m]();prog(100);scrollTo(0,0)},180+Math.random()*220);
+  gt=setTimeout(()=>{$('sk').style.display='none';$('m-'+m).classList.remove('hid');RN[m]&&RN[m]();if(typeof cb=='function')cb();prog(100);scrollTo(0,0)},140+Math.random()*160);
 }
 
 /* ---------- dashboard ---------- */
@@ -490,11 +588,740 @@ const c={...k,cif:k.cif||gen('CIF',6),acc:gen('9250',8),ckyc:gen('100',11),ifsc:
 if(k.dep>0)post(c,k.dep,'CR','Opening deposit (cash)',1);const cd=k.cd?issue(c,k.cd.t,k.cd.d):null;save();RN.kyc();
 L('Account Opening Confirmation (HOAACVSB)',`<p>Dear ${E(c.name)},</p><p>Welcome to NEST Small Finance Bank. Your account has been verified and activated in Finacle Core.</p>`+KV([['Customer ID (CIF)',c.cif+' ('+(c.ctyp||'RETAIL')+')'],['Account Number',c.acc],['SOL / IFSC',c.sol+' / '+c.ifsc],['Product',PR[c.type]?PR[c.type][0]:c.type],['Mode of Operation',c.mop||'SELF'],['Cheque Facility',c.chqa=='N'?'Not Allowed':'Allowed'],['CKYC ID',c.ckyc],['Opening Balance',M(c.bal)],['Nominee',E(c.nom)+(c.nomr?' ('+E(c.nomr)+')':'')+(c.grd?' · Guardian: '+E(c.grd):'')],['Joint Holder / Related Party',E(c.jnt)||'-'],['Debit Card',cd?CT[cd.type][0]+' '+mask(cd.no):'Not requested']]))})}
 
-/* ---------- master ledger / statements ---------- */
-RN.led=()=>{const f=v('lf');if(f=='LOANS')return $('lc').innerHTML=TB(['Loan A/C','Name','Type','Outstanding','Overdue','EMI','DPD','Asset Class','Provision','Status','Actions'],D.loans.map(l=>TR([l.loan,E(l.name),l.type,M(l.out),M(l.od||0),M(l.emi),l.dpd||0,l.ac||'STANDARD',M(l.pv||0),l.st+(l.recalled?' <span class="tag er">RECALLED</span>':''),`<button class="btn s" onclick="lstmt('${l.loan}')">Statement</button>`+(l.st=='ACTIVE'?`<button class="btn s r" onclick="payoff('${l.loan}')">Pay-off</button>`:'')])));
-$('lc').innerHTML=TB(['CIF','Acc Number','SOL','Scheme','Name','Balance / Avail','Actions'],D.cust.filter(c=>c.status==f).map(c=>TR([c.cif,c.acc,c.sol||'001',c.type,E(c.name),M(c.bal)+(c.odLim?' <span class="tag ok">OD '+M(c.odLim)+'</span>':'')+(c.lien?' <span class="tag wn">LIEN '+M(c.lien)+'</span>':'')+(c.shBal?' <span class="tag">CLG '+M(c.shBal)+'</span>':'')+(c.frz?' <span class="tag er">'+c.frz+'-FRZ</span>':''),`<button class="btn s" onclick="stmt('${c.acc}')">Statement</button>`+(c.status=='ACTIVE'?`<button class="btn s" onclick="lien('${c.acc}')">Lien</button><button class="btn s o" onclick="tkt('${c.acc}','FREEZE')">Freeze</button>`:'')+(c.status=='FREEZED'?`<button class="btn s o" onclick="tkt('${c.acc}','UNFREEZE')">Unfreeze</button>`:'')+(c.status!='CLOSED'?`<button class="btn s r" onclick="tkt('${c.acc}','CLOSE')">Close</button>`:'')])))};
-function tkt(acc,ty){const r=prompt('Reason for '+ty+' (goes to Exception Desk for approval)');if(!r)return;D.exc.push({by:cu(),id:gen('EXC',4),cif:D.cust.find(c=>c.acc==acc).cif,acc,type:ty,remark:r,st:'OPEN',d:now()});save();T('Sent to Exception Desk')}
-function stmt(acc){const c=D.cust.find(x=>x.acc==acc);L('Statement of Account (HACLI)',KV([['Name',E(c.name)],['CIF / Account',c.cif+' / '+c.acc],['SOL / IFSC',(c.sol||'001')+' / '+c.ifsc],['Scheme / Mode',c.type+' / '+(c.mop||'SELF')],['Status',c.status+(c.frz?' ('+c.frz+' Freeze)':'')],['Ledger / Available Balance',M(c.bal)+' / '+M(availBal(c))],['Shadow (Funds in Clearing) / Lien',M(c.shBal||0)+' / '+M(c.lien||0)]])+'<br>'+TB(['Date','Txn ID','Narration','Debit','Credit','Balance'],D.tx.filter(t=>t.acc==acc&&t.st!='D'&&t.st!='E').slice(0,60).map(t=>TR([t.d,t.id,E(t.note),t.type=='DR'?M(t.amt):'',t.type=='CR'?M(t.amt):'',M(t.bal)]))))}
+/* ---------- master ledger / account 360 / loan 360 / statements (HALM / HAFSM / HACLHM / HACM / HACLI) ---------- */
+let LDV={mode:'list',id:'',tab:'ov',book:'ACTIVE',chqSel:''};
+function openAcc360(acc,tab){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return T('Account '+acc+' not found');
+  syncLien(c);
+  LDV.mode='acc';LDV.id=acc;LDV.tab=tab||'ov';LDV.chqSel='';
+  const show=()=>{renderAcc360(acc,LDV.tab);scrollTo(0,0)};
+  if(cur=='led')show();else go('led',show);
+}
+function openLoan360(loanNo,tab){
+  const l=D.loans.find(x=>x.loan==loanNo);if(!l)return T('Loan '+loanNo+' not found');
+  LDV.mode='loan';LDV.id=loanNo;LDV.tab=tab||'ov';
+  const show=()=>{renderLoan360(loanNo,LDV.tab);scrollTo(0,0)};
+  if(cur=='led')show();else go('led',show);
+}
+function ledBack(){LDV.mode='list';LDV.id='';RN.led()}
+function ledBook(b){LDV.mode='list';LDV.book=b;if($('lf'))$('lf').value=b;RN.led()}
+
+RN.led=()=>{
+  const listWrap=$('ldlist'),dvWrap=$('ldv');if(!listWrap||!dvWrap)return;
+  if(LDV.mode=='acc'&&D.cust.some(x=>x.acc==LDV.id)){listWrap.classList.add('hid');dvWrap.classList.remove('hid');renderAcc360(LDV.id,LDV.tab);return}
+  if(LDV.mode=='loan'&&D.loans.some(x=>x.loan==LDV.id)){listWrap.classList.add('hid');dvWrap.classList.remove('hid');renderLoan360(LDV.id,LDV.tab);return}
+  LDV.mode='list';listWrap.classList.remove('hid');dvWrap.classList.add('hid');
+  const f=v('lf')||LDV.book||'ACTIVE';LDV.book=f;
+  ['ACTIVE','LOANS','FREEZED','CLOSED','ALL'].forEach(k=>{const b=$('ltb-'+k);if(b)b.classList.toggle('on',k==f)});
+
+  const actC=D.cust.filter(c=>c.status=='ACTIVE'),frzC=D.cust.filter(c=>c.status=='FREEZED'),clsC=D.cust.filter(c=>c.status=='CLOSED');
+  const actL=D.loans.filter(l=>l.st=='ACTIVE'),npaL=actL.filter(l=>(l.dpd||0)>90);
+  const totBal=actC.reduce((s,c)=>s+(+c.bal||0),0),totAvail=actC.reduce((s,c)=>s+availBal(c),0);
+  const totLien=D.cust.reduce((s,c)=>s+(+c.lien||0),0),totSh=D.cust.reduce((s,c)=>s+(+c.shBal||0),0);
+  const totLoanOut=actL.reduce((s,l)=>s+(+l.out||0),0),totLoanOd=actL.reduce((s,l)=>s+(+l.od||0),0);
+  const totProv=actL.reduce((s,l)=>s+(+l.pv||0),0);
+  if($('lkpi'))$('lkpi').innerHTML=`
+    <div class="kpi"><small>Active CASA / OD</small><strong>${actC.length}</strong><em>Freezed: ${frzC.length} · Closed: ${clsC.length}</em></div>
+    <div class="kpi green"><small>Total Ledger Balance</small><strong>${M(totBal)}</strong><em>Available (incl. OD/TOD): ${M(totAvail)}</em></div>
+    <div class="kpi amber"><small>Liens &amp; Shadow Clearing</small><strong>${M(totLien)}</strong><em>Clearing Transit: ${M(totSh)}</em></div>
+    <div class="kpi maroon"><small>Active Loan Book</small><strong>${M(totLoanOut)}</strong><em>${actL.length} Loan(s) · Overdue ${M(totLoanOd)}</em></div>
+    <div class="kpi ${npaL.length?'red':'green'}"><small>NPA &amp; Provision Held</small><strong>${npaL.length} NPA</strong><em>Provision: ${M(totProv)}</em></div>`;
+
+  // Update tab counts
+  const cntMap={ACTIVE:actC.length,LOANS:D.loans.length,FREEZED:frzC.length,CLOSED:clsC.length,ALL:D.cust.length};
+  Object.entries(cntMap).forEach(([k,n])=>{const s=$('lcnt-'+k);if(s)s.textContent=n});
+
+  // Scheme / loan status dropdown visibility
+  if($('lschw'))$('lschw').classList.toggle('hid',f=='LOANS');
+  if($('llstw'))$('llstw').classList.toggle('hid',f!='LOANS');
+  if($('lsort')){
+    const curS=$('lsort').value;
+    $('lsort').innerHTML=f=='LOANS'
+      ?'<option value="bal_d">Outstanding: High → Low</option><option value="bal_a">Outstanding: Low → High</option><option value="dpd_d">DPD: High → Low</option><option value="nm_a">Name: A → Z</option>'
+      :'<option value="bal_d">Balance: High → Low</option><option value="bal_a">Balance: Low → High</option><option value="nm_a">Name: A → Z</option><option value="acc_a">Account No: Asc</option>';
+    if([...$('lsort').options].some(o=>o.value==curS))$('lsort').value=curS;
+  }
+
+  const q=v('lq').toLowerCase(),sch=v('lsch'),lst=v('llst'),srt=v('lsort')||'bal_d';
+
+  if(f=='LOANS'){
+    let rows=D.loans.filter(l=>{
+      if(lst=='NPA'&&!((l.dpd||0)>90))return false;
+      if(lst&&lst!='ALL'&&lst!='NPA'&&l.st!=lst)return false;
+      if(!q)return true;
+      return [l.loan,l.cif,l.name,l.type,l.pan,l.acc,l.ac].some(x=>String(x||'').toLowerCase().includes(q));
+    });
+    if(srt=='bal_d')rows.sort((a,b)=>(b.out||0)-(a.out||0));
+    else if(srt=='bal_a')rows.sort((a,b)=>(a.out||0)-(b.out||0));
+    else if(srt=='dpd_d')rows.sort((a,b)=>(b.dpd||0)-(a.dpd||0));
+    else if(srt=='nm_a')rows.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
+    $('lc').innerHTML=`<p style="font-size:12px;color:#475569;margin:0 0 8px">Showing <b>${rows.length}</b> loan account(s). Click any Loan A/C for full <b>Loan 360°</b> detail view or CIF for <b>Customer 360°</b>.</p>`+
+      TB(['Loan A/C','CIF','Borrower','Product','Sanctioned','Outstanding','Overdue','EMI','DPD','Asset Class / Prov.','Status','Actions'],rows.map(l=>TR([
+        `<button class="lnk" onclick="openLoan360('${E(l.loan)}')">${E(l.loan)}</button>`,
+        `<button class="lnk" onclick="inq('${E(l.cif)}')">${E(l.cif)}</button>`,
+        E(l.name),E(l.type),`<span class="num">${M(l.amt)}</span>`,`<span class="num"><b>${M(l.out)}</b></span>`,`<span class="num" style="color:${(l.od||0)>0?'#b3261e':'inherit'}">${M(l.od||0)}</span>`,`<span class="num">${M(l.emi)}</span>`,
+        `<b style="color:${(l.dpd||0)>90?'#991b1b':(l.dpd||0)>0?'#92400e':'#166534'}">${l.dpd||0}</b>`,
+        `<span class="tag ${(l.dpd||0)>90?'er':(l.dpd||0)>0?'wn':'ok'}">${E(l.ac||'STANDARD')}</span><br><small>Prov ${M(l.pv||0)}</small>`,
+        `<span class="tag ${l.st=='ACTIVE'?'ok':l.st=='WRITTEN_OFF'?'er':'gy'}">${l.st}</span>`+(l.recalled?' <span class="tag er">RECALLED</span>':''),
+        `<button class="btn s gr" onclick="openLoan360('${E(l.loan)}')">View 360°</button><button class="btn s" onclick="lstmt('${E(l.loan)}')">Stmt</button>`+(l.st=='ACTIVE'?`<button class="btn s r" onclick="openLoan360('${E(l.loan)}','srv')">Pay-off</button>`:'')
+      ])),1);
+    return;
+  }
+
+  let rows=D.cust.filter(c=>{
+    if(f!='ALL'&&c.status!=f)return false;
+    if(sch&&sch!='ALL'&&c.type!=sch)return false;
+    if(!q)return true;
+    return [c.cif,c.acc,c.name,c.pan,c.mob,c.type,c.sol,c.ckyc,c.em].some(x=>String(x||'').toLowerCase().includes(q));
+  });
+  if(srt=='bal_d')rows.sort((a,b)=>(b.bal||0)-(a.bal||0));
+  else if(srt=='bal_a')rows.sort((a,b)=>(a.bal||0)-(b.bal||0));
+  else if(srt=='nm_a')rows.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
+  else if(srt=='acc_a')rows.sort((a,b)=>String(a.acc||'').localeCompare(String(b.acc||'')));
+
+  $('lc').innerHTML=`<p style="font-size:12px;color:#475569;margin:0 0 8px">Showing <b>${rows.length}</b> account(s). Click any Account No to open the full <b>Account 360°</b> workbench (HACM / HACLI / HALM / HAFSM / Cheques / Audit) or click CIF for <b>Customer 360°</b>.</p>`+
+    TB(['CIF','Acc Number','SOL','Scheme','Holder Name','Ledger Bal','Hold / Lien / Clg','Available Bal','Status & Flags','Actions'],rows.map(c=>{
+      const pool=(D.pools||[]).some(p=>p.st=='ACTIVE'&&p.accs.includes(c.acc));
+      const flags=(c.odLim?` <span class="tag in">OD ${M(c.odLim)}</span>`:'')+(c.lien?` <span class="tag wn">LIEN ${M(c.lien)}</span>`:'')+(c.shBal?` <span class="tag in">CLG ${M(c.shBal)}</span>`:'')+(c.frz?` <span class="tag er">${E(c.frz)}-FRZ</span>`:'')+((c.cs||'ACTIVE')!='ACTIVE'?` <span class="tag er">${E(c.cs)}</span>`:'')+(pool?' <span class="tag ok">POOL</span>':'')+(c.status=='ACTIVE'&&c.bal<c.mab?' <span class="tag wn">MAB↓</span>':'');
+      return TR([
+        `<button class="lnk" onclick="inq('${E(c.cif)}')">${E(c.cif)}</button>`,
+        `<button class="lnk" onclick="openAcc360('${E(c.acc)}')">${E(c.acc)}</button>`,
+        E(c.sol||'001'),E(c.type),E(c.name),
+        `<span class="num"><b>${M(c.bal)}</b></span>`,
+        `<span class="num">${M((c.lien||0)+(c.shBal||0))}</span>`,
+        `<span class="num"><b>${M(availBal(c))}</b></span>`,
+        `<span class="tag ${c.status=='ACTIVE'?'ok':c.status=='FREEZED'?'er':'gy'}">${c.status}</span>${flags}`,
+        `<button class="btn s" onclick="openAcc360('${E(c.acc)}')">View 360°</button><button class="btn s o" onclick="stmt('${E(c.acc)}')">Stmt</button>`+(c.status=='ACTIVE'?`<button class="btn s" onclick="openAcc360('${E(c.acc)}','lien')">Lien</button><button class="btn s o" onclick="openAcc360('${E(c.acc)}','frz')">Freeze</button>`:'')+(c.status=='FREEZED'?`<button class="btn s o" onclick="openAcc360('${E(c.acc)}','frz')">Unfreeze</button>`:'')+(c.status!='CLOSED'?`<button class="btn s r" onclick="openAcc360('${E(c.acc)}','frz')">Close</button>`:'')
+      ]);
+    }),1);
+};
+
+function ledCsv(){
+  const f=v('lf')||LDV.book||'ACTIVE';
+  if(f=='LOANS'){
+    csvDown('master_ledger_loans.csv',['Loan A/C','CIF','Borrower','Product','Sanctioned','Outstanding','Overdue','EMI','DPD','Asset Class','Provision','Status'],D.loans.map(l=>[l.loan,l.cif,l.name,l.type,l.amt,l.out,l.od||0,l.emi,l.dpd||0,l.ac||'STANDARD',l.pv||0,l.st]));
+  }else{
+    const list=f=='ALL'?D.cust:D.cust.filter(c=>c.status==f);
+    csvDown('master_ledger_'+f.toLowerCase()+'.csv',['CIF','Account','SOL','Scheme','Name','PAN','Mobile','Ledger Bal','Lien','Shadow Clg','Available Bal','Status','Freeze'],list.map(c=>[c.cif,c.acc,c.sol||'001',c.type,c.name,c.pan,c.mob,c.bal,c.lien||0,c.shBal||0,availBal(c),c.status,c.frz||'']));
+  }
+}
+
+/* ---------- legacy-compatible ticket & enhanced statement helpers ---------- */
+function tkt(acc,ty,meta){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return T('Account not found');
+  if(!meta){openAcc360(acc,'frz');return}
+  const tid=gen('EXC',4);
+  D.exc.push({by:cu(),id:tid,cif:c.cif,acc,type:ty,fcode:meta.fcode||'',rcode:meta.rcode||'',ref:meta.ref||'',remark:meta.remark,st:'OPEN',d:now()});
+  logAudit(c,'HEXC',ty+' TICKET',`${tid}${meta.fcode?' ('+meta.fcode+')':''}${meta.rcode?' · '+meta.rcode:''} · ${meta.remark}`);
+  save();T('Ticket '+tid+' sent to Exception Desk [F7]');
+  return tid;
+}
+function stmt(acc,rowsOpt,labelOpt){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return T('Account not found');
+  const txs=rowsOpt||D.tx.filter(t=>t.acc==acc&&t.st!='D'&&t.st!='E');
+  const dr=txs.filter(t=>t.type=='DR'&&t.st!='D'&&t.st!='E').reduce((s,t)=>s+t.amt,0);
+  const cr=txs.filter(t=>t.type=='CR'&&t.st!='D'&&t.st!='E').reduce((s,t)=>s+t.amt,0);
+  L('Statement of Account (HACLI)'+(labelOpt?' — '+labelOpt:''),
+    KV([['Name',E(c.name)],['CIF / Account',c.cif+' / '+c.acc],['SOL / IFSC',(c.sol||'001')+' / '+c.ifsc],['Scheme / Mode',c.type+' ('+(PR[c.type]?PR[c.type][0]:c.type)+') / '+(c.mop||'SELF')],['Status',c.status+(c.frz?' ('+c.frz+' Freeze)':'')],['Ledger / Available Balance',M(c.bal)+' / '+M(availBal(c))],['Shadow (Clearing) / Lien',M(c.shBal||0)+' / '+M(c.lien||0)],['Period Summary',`${txs.length} Txn(s) · Total DR ${M(dr)} · Total CR ${M(cr)}`]])+
+    '<br>'+TB(['Date','Value Date','Txn ID','Narration','Instr / Chq','Debit','Credit','Balance','St'],txs.map(t=>TR([t.d,t.vdate||t.bdate||'-',t.id,E(t.note),t.inst?E(t.inst+' '+t.chq):'-',t.type=='DR'?M(t.amt):'',t.type=='CR'?M(t.amt):'',M(t.bal),t.st||'V'])),1));
+}
+
+/* ---------- ACCOUNT 360° DETAIL WORKBENCH (HACM / HACLI / HALM / HAFSM / HCAAC) ---------- */
+function acc360Tab(tab){LDV.tab=tab;renderAcc360(LDV.id,tab)}
+function accPrevNext(dir){
+  const list=LDV.book=='ALL'?D.cust:D.cust.filter(c=>c.status==LDV.book);
+  if(list.length<2)return;
+  const i=list.findIndex(x=>x.acc==LDV.id);
+  const nxt=list[(i+dir+list.length)%list.length];
+  if(nxt)openAcc360(nxt.acc,LDV.tab);
+}
+function renderAcc360(acc,tab){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return ledBack();
+  if($('ldlist'))$('ldlist').classList.add('hid');if($('ldv'))$('ldv').classList.remove('hid');
+  syncLien(c);
+  const gl=glOf(c.acc),glRow=GLS.find(g=>g[0]==gl)||[gl,'GENERAL','L'];
+  const allTx=D.tx.filter(t=>t.acc==acc);
+  const validTx=allTx.filter(t=>t.st!='D'&&t.st!='E');
+  const activeLiens=c.liens.filter(x=>x.st=='ACTIVE');
+  const tods=(D.tod||[]).filter(x=>x.acc==acc);
+  const actTod=tods.filter(x=>x.st=='ACTIVE'&&new Date(x.exp+'T23:59:59')>=bd());
+  const todAmt=actTod.reduce((s,x)=>s+x.amt,0);
+  const odTotal=(c.odLim||0)+todAmt;
+  const pools=(D.pools||[]).filter(p=>p.accs.includes(acc));
+  const chqs=(D.chq||[]).filter(b=>b.acc==acc);
+  const clgs=(D.clg||[]).filter(x=>x.acc==acc);
+  const dds=(D.dd||[]).filter(x=>x.acc==acc);
+  const deps=D.dep.filter(d=>d.acc==acc);
+  const crds=D.cards.filter(k=>k.acc==acc);
+  const sis=(D.si||[]).filter(s=>s.from==acc||s.to==acc);
+  const lns=D.loans.filter(l=>l.acc==acc||l.cif==c.cif);
+  const cols=(D.col||[]).filter(x=>x.cif==c.cif);
+  const clinks=(D.clinks||[]).filter(k=>k.ent==acc||k.cif==c.cif);
+  const lims=(D.lim||[]).filter(l=>l.cif==c.cif);
+  const tfs=(D.tf||[]).filter(x=>x.acc==acc||x.cif==c.cif);
+  const excs=(D.exc||[]).filter(x=>x.acc==acc);
+  const sibAccs=D.cust.filter(x=>x.cif==c.cif&&x.acc!=acc);
+
+  const alerts=[];
+  if(c.status=='FREEZED')alerts.push(['er','FROZEN ('+(c.frz||'T')+' - '+(c.frz=='D'?'Debit Freeze':c.frz=='C'?'Credit Freeze':'Total Freeze')+')']);
+  if(c.status=='CLOSED')alerts.push(['er','ACCOUNT CLOSED']);
+  if((c.cs||'ACTIVE')!='ACTIVE')alerts.push(['er','CIF '+c.cs]);
+  if(c.lien>0)alerts.push(['','Lien Held: '+M(c.lien)+' ('+activeLiens.length+' item)']);
+  if(c.shBal>0)alerts.push(['in','Funds in Clearing (Shadow): '+M(c.shBal)]);
+  if(c.status=='ACTIVE'&&c.bal<c.mab)alerts.push(['','MAB Shortfall: Needs '+M(c.mab)]);
+  if(excs.some(e=>e.st=='OPEN'))alerts.push(['',''+excs.filter(e=>e.st=='OPEN').length+' Open Exception(s)']);
+  if(pools.some(p=>p.st=='ACTIVE'))alerts.push(['ok','In Active Sweep Pool']);
+  if(actTod.length)alerts.push(['in','Active TOD: '+M(todAmt)]);
+  if(allTx.some(t=>t.st=='P'||t.st=='E'))alerts.push(['',''+allTx.filter(t=>t.st=='P'||t.st=='E').length+' Pending/Entered Txn']);
+
+  const head=`<div class="dv-head">
+    <div class="dv-top">
+      <div>
+        <div class="dv-crumb"><a onclick="ledBack()">← Master Ledger</a> › ${E(c.status)} › <b>${E(c.acc)}</b> · <a onclick="accPrevNext(-1)">‹ Prev</a> | <a onclick="accPrevNext(1)">Next ›</a></div>
+        <h2 class="dv-title">${E(c.acc)} <span style="font-weight:400;font-size:15px">— ${E(c.name)}</span> <span class="tag ${c.status=='ACTIVE'?'ok':c.status=='FREEZED'?'er':'gy'}">${c.status}${c.frz?' ('+E(c.frz)+')':''}</span></h2>
+        <div class="dv-sub">
+          <span>CIF: <button class="lnk" style="color:#f5b02e" onclick="inq('${E(c.cif)}')">${E(c.cif)}</button></span>
+          <span>Scheme: <b>${E(c.type)}</b> (${E(PR[c.type]?PR[c.type][0]:c.type)})</span>
+          <span>SOL: <b>${E(c.sol||'001')}</b> · IFSC: <b>${E(c.ifsc||'NEST0000925')}</b></span>
+          <span>GL: <b>${gl}</b> (${glRow[2]=='A'?'Asset':'Liability'})</span>
+          <span>Opened: <b>${E(c.opened||c.d||'-')}</b></span>
+        </div>
+        ${alerts.length?`<div class="alert-strip">${alerts.map(a=>`<span class="ab ${a[0]}">${E(a[1])}</span>`).join('')}</div>`:'<div class="alert-strip"><span class="ab ok">Account Healthy · No Active Restrictions</span></div>'}
+      </div>
+      <div class="dv-acts">
+        <button class="btn s o" onclick="inq('${E(c.cif)}')">Customer 360°</button>
+        <button class="btn s gr" onclick="$('ta').value='${E(c.acc)}';go('tel',tfetch)">Teller (HTM)</button>
+        <button class="btn s" onclick="accDocSheet('${E(c.acc)}')">Print Sheet</button>
+        <button class="btn s" onclick="stmt('${E(c.acc)}')">Print Stmt</button>
+        <button class="btn s r" onclick="reportErr('${E(c.acc)}')">Raise Ticket</button>
+      </div>
+    </div>
+  </div>`;
+
+  const kpis=`<div class="kpi-row" style="margin-top:12px">
+    <div class="kpi green"><small>Ledger Balance</small><strong>${M(c.bal)}</strong><em>${c.bal>=0?'Credit (Cr.)':'Overdrawn (Dr.)'}</em></div>
+    <div class="kpi"><small>Effective Available</small><strong>${M(availBal(c))}</strong><em>Bal − Lien + OD/TOD</em></div>
+    <div class="kpi"><small>Pool Available</small><strong>${M(poolAvail(c))}</strong><em>${pools.some(p=>p.st=='ACTIVE')?'Linked to '+pools.find(p=>p.st=='ACTIVE').id:'Single Account Basis'}</em></div>
+    <div class="kpi amber"><small>Total Lien Held</small><strong>${M(c.lien||0)}</strong><em>${activeLiens.length} active hold(s)</em></div>
+    <div class="kpi"><small>Shadow Clearing</small><strong>${M(c.shBal||0)}</strong><em>Unclear outward effects</em></div>
+    <div class="kpi maroon"><small>OD / TOD &amp; MAB</small><strong>${M(odTotal)}</strong><em>MAB Req: ${M(c.mab||0)} (${c.bal>=c.mab?'OK':'Short'})</em></div>
+  </div>`;
+
+  const tb=(k,lbl,cnt)=>`<button type="button" class="${tab==k?'on':''}" onclick="acc360Tab('${k}')">${lbl}${cnt!==undefined?`<span class="cnt">${cnt}</span>`:''}</button>`;
+  const tabs=`<div class="ftabs">
+    ${tb('ov','Overview (HACM)')}
+    ${tb('tx','Transactions (HACLI)',allTx.length)}
+    ${tb('lien','Liens & Holds (HALM)',activeLiens.length)}
+    ${tb('frz','Freeze & Closure (HAFSM)',excs.filter(e=>e.st=='OPEN').length)}
+    ${tb('chq','Cheques & Clearing',chqs.length+clgs.length+dds.length)}
+    ${tb('prod','Deposits, Cards, SI & OD',deps.length+crds.length+sis.length+tods.length+pools.length)}
+    ${tb('rel','Loans, Collat & Trade',lns.length+cols.length+tfs.length)}
+    ${tb('doc','SVS & Documents')}
+    ${tb('aud','Audit Trail')}
+  </div>`;
+
+  let body='';
+  if(tab=='ov'){
+    const lastTx=validTx[0];
+    body=`<div class="split2">
+      <div class="subcard"><b>General Account Master (HACM)</b><table class="kv2">
+        <tr><th>Account Number</th><td><b>${E(c.acc)}</b></td></tr>
+        <tr><th>CIF ID / Entity</th><td><button class="lnk" onclick="inq('${E(c.cif)}')">${E(c.cif)}</button> (${E(c.ctyp||'RETAIL')})</td></tr>
+        <tr><th>Scheme Code / Name</th><td><b>${E(c.type)}</b> — ${E(PR[c.type]?PR[c.type][0]:c.type)}</td></tr>
+        <tr><th>GL Subhead Code</th><td><b>${gl}</b> — ${E(glRow[1])} (${glRow[2]=='A'?'Asset':'Liability'})</td></tr>
+        <tr><th>SOL ID / IFSC</th><td>${E(c.sol||'001')} / ${E(c.ifsc||'NEST0000925')}</td></tr>
+        <tr><th>Account Status</th><td><span class="tag ${c.status=='ACTIVE'?'ok':c.status=='FREEZED'?'er':'gy'}">${c.status}</span>${c.frz?' · Freeze Code: <b>'+E(c.frz)+'</b>':''}</td></tr>
+        <tr><th>Mode of Operation</th><td><b>${E(c.mop||'SELF')}</b></td></tr>
+        <tr><th>Cheque Book Facility</th><td>${c.chqa=='N'?'Not Allowed':'Allowed'}</td></tr>
+        <tr><th>Savings Interest Rate</th><td>${SBR[c.type]?SBR[c.type]+'% p.a.':'N/A (Non-SB Scheme)'} · Accrued: <b>${M(c.acr||0)}</b></td></tr>
+        <tr><th>MAB Requirement</th><td>${M(c.mab||0)} ${c.status=='ACTIVE'?(c.bal>=c.mab?'<span class="tag ok">Compliant</span>':'<span class="tag wn">Shortfall '+M(c.mab-c.bal)+'</span>'):''}</td></tr>
+        <tr><th>Opened On / Maker</th><td>${E(c.opened||c.d||'-')} · Maker: <b>${E(c.by||'-')}</b></td></tr>
+        <tr><th>Last Posted Txn</th><td>${lastTx?`${E(lastTx.d)} (${E(lastTx.type)} ${M(lastTx.amt)})`:'No transactions yet'}</td></tr>
+      </table></div>
+      <div class="subcard"><b>Customer Identity &amp; Nomination (HCUDET)</b><table class="kv2">
+        <tr><th>Account Holder</th><td><b>${E(c.name)}</b></td></tr>
+        <tr><th>CIF Status / Bureau</th><td><span class="tag ${(c.cs||'ACTIVE')=='ACTIVE'?'ok':'er'}">${E(c.cs||'ACTIVE')}</span> · Bureau: <b>${D.bur[c.cif]||'No Hit'}</b></td></tr>
+        <tr><th>PAN / CKYC ID</th><td>${E(c.pan||'-')} / ${E(c.ckyc||'-')}</td></tr>
+        <tr><th>Aadhaar (Masked)</th><td>${c.aad?'XXXX-XXXX-'+E(String(c.aad).slice(-4)):'-'}</td></tr>
+        <tr><th>DOB / Age / Gender</th><td>${E(c.dob||'-')} (${isNaN(age(c.dob))?'-':Math.floor(age(c.dob))+' yrs'}${age(c.dob)>=60?' · Senior':''}) · ${E(c.gen||'-')}</td></tr>
+        <tr><th>Father / Signatory</th><td>${E(c.fa||'-')}</td></tr>
+        <tr><th>Mother / Marital</th><td>${E(c.mo||'-')} · ${E(c.mar||'-')}</td></tr>
+        <tr><th>Occupation / Income</th><td>${E(c.occ||'-')} · ${M(c.inc||0)}/m</td></tr>
+        <tr><th>Mobile / Email</th><td>${E(c.mob||'-')} · ${E(c.em||'-')}</td></tr>
+        <tr><th>KYC Address</th><td>${E(c.addr||'-')}</td></tr>
+        <tr><th>Nominee / Relation</th><td>${E(c.nom||'-')}${c.nomr?' ('+E(c.nomr)+')':''}${c.grd?' · Guardian: '+E(c.grd):''}</td></tr>
+        <tr><th>Joint / Related Party</th><td>${E(c.jnt||'-')}</td></tr>
+      </table></div>
+    </div>
+    ${(/^(OD|CC)/.test(c.type)||c.odLim>0)?`<div class="subcard"><b>Overdraft / Cash Credit Limit Terms (HACLHM)</b><table class="kv2">
+      <tr><th>Sanction Limit / Drawing Power</th><td>${M(c.sancLim||c.odLim||0)} / <b>${M(c.dpLim||c.odLim||0)}</b></td></tr>
+      <tr><th>Effective OD Limit / ROI</th><td>${M(c.odLim||0)} @ <b>${c.odRoi||10.5}% p.a.</b></td></tr>
+      <tr><th>Utilised / Unutilised</th><td>${M(Math.max(0,-c.bal))} / <b>${M(Math.max(0,(c.odLim||0)+Math.min(0,c.bal)))}</b></td></tr>
+      <tr><th>Limit Expiry Date</th><td>${fd(c.odExp)}</td></tr>
+    </table></div>`:''}
+    <div class="subcard"><b>Structured Account Maintenance Actions</b>
+      <button class="btn s" onclick="hacmEdit('${E(c.acc)}')">Modify Params (HACM)</button>
+      <button class="btn s" onclick="hacxfrsc('${E(c.acc)}')">Transfer Scheme (HACXFRSC)</button>
+      <button class="btn s" onclick="hacxfsol('${E(c.acc)}')">Transfer SOL (HACXFSOL)</button>
+      <button class="btn s" onclick="hcca('${E(c.acc)}')">Change CIF (HCCA)</button>
+      <button class="btn s o" onclick="cifst('${E(c.cif)}')">CIF Status (HCCFM)</button>
+      <button class="btn s gr" onclick="$('xf1').value='${E(c.acc)}';go('tel')">Transfer Funds (HXFER)</button>
+      <button class="btn s o" onclick="$('cba').value='${E(c.acc)}';go('chq')">Issue Cheque (HICHB)</button>
+      <button class="btn s" onclick="$('fac').value='${E(c.acc)}';go('dep')">Book FD/RD (HOAACTD)</button>
+      <button class="btn s" onclick="$('ka').value='${E(c.acc)}';go('crd')">Issue Card (HCARD)</button>
+    </div>
+    ${sibAccs.length?`<div class="subcard"><b>Other Accounts Under Same CIF (${E(c.cif)})</b>${TB(['Account','SOL','Scheme','Ledger Bal','Available','Status','Open'],sibAccs.map(a=>TR([`<button class="lnk" onclick="openAcc360('${E(a.acc)}')">${E(a.acc)}</button>`,E(a.sol||'001'),E(a.type),M(a.bal),M(availBal(a)),`<span class="tag ${a.status=='ACTIVE'?'ok':'er'}">${a.status}</span>`,`<button class="btn s" onclick="openAcc360('${E(a.acc)}')">View 360°</button>`])),1)}</div>`:''}`;
+  }else if(tab=='tx'){
+    body=`<div class="subcard"><b>Account Transaction Ledger (HACLI / HFTR)</b>
+      <div class="fbar">
+        <div class="wide"><label>Search Narration / Tran ID / Chq No</label><input id="atxq" oninput="accTxRender('${E(acc)}')" placeholder="Search…"></div>
+        <div><label>From Date</label><input id="atxd1" type="date" onchange="accTxRender('${E(acc)}')"></div>
+        <div><label>To Date</label><input id="atxd2" type="date" onchange="accTxRender('${E(acc)}')"></div>
+        <div><label>Type</label><select id="atxt" onchange="accTxRender('${E(acc)}')"><option value="">All (Dr/Cr)</option><option value="DR">Debit Only (DR)</option><option value="CR">Credit Only (CR)</option></select></div>
+        <div><label>Status</label><select id="atxs" onchange="accTxRender('${E(acc)}')"><option value="ACTIVE">Valid (V/P)</option><option value="ALL">All (incl. E/D)</option><option value="V">Verified (V)</option><option value="P">Posted Unverified (P)</option><option value="E">Entered (E)</option><option value="D">Deleted (D)</option></select></div>
+        <div class="fit"><button class="btn s o" onclick="accTxPrint('${E(acc)}')">Print Filtered A4</button><button class="btn s" onclick="accTxCsv('${E(acc)}')">CSV</button></div>
+      </div>
+      <div id="atxo"></div></div>`;
+  }else if(tab=='lien'){
+    const hist=c.liens.filter(x=>x.st!='ACTIVE');
+    const freeAfter=+(c.bal-(c.lien||0)).toFixed(2);
+    body=`<div class="kpi-row">
+      <div class="kpi amber"><small>Total Active Lien</small><strong>${M(c.lien||0)}</strong><em>${activeLiens.length} active record(s)</em></div>
+      <div class="kpi green"><small>Clear Bal After Lien</small><strong>${M(freeAfter)}</strong><em>Excl. OD/TOD limits</em></div>
+      <div class="kpi"><small>Released / Historical</small><strong>${hist.length}</strong><em>Full audit retained</em></div>
+    </div>
+    <div class="subcard"><b>Active Itemized Lien Register (HALM)</b>${TB(['Lien ID','Type','Amount','Reference / Order','Expiry','Marked By / Date','Remarks','Actions'],activeLiens.map(x=>TR([
+      `<b>${E(x.id)}</b>`,`<span class="tag wn">${E(x.type)}</span>`,`<span class="num"><b>${M(x.amt)}</b></span>`,E(x.ref||'-'),x.exp?fd(x.exp):'Open-ended',`${E(x.by||'-')}<br><small>${E(x.d||'-')}</small>`,E(x.rem||'-'),
+      `<button class="btn s" onclick="lienMod('${E(acc)}','${E(x.id)}')">Modify</button><button class="btn s r" onclick="lienRel('${E(acc)}','${E(x.id)}')">Release</button><button class="btn s o" onclick="lienDoc('${E(acc)}','${E(x.id)}')">Memo</button>`
+    ])),1)}</div>
+    <div class="subcard" style="background:#fffbeb;border-color:#d97706"><b>Mark New Lien (HALM — Add)</b>
+      <div class="g">
+        ${S('al_ty','Lien Type',[['ULN','ULN - User / General Lien'],['COURT','COURT - Court / Attachment'],['TAX','TAX - IT / GST Recovery'],['MARGIN','MARGIN - BG/LC Cash Margin'],['BANK','BANK - Bank Claim / Charge'],['HOLD','HOLD - Temporary Funds Hold']])}
+        ${I('al_am','Lien Amount (₹)','number','placeholder="Enter amount"')}
+        ${I('al_ex','Expiry Date (Optional)','date')}
+        ${I('al_rf','Order / Reference No.','text','placeholder="e.g. COURT/2026/11"')}
+      </div>
+      <div class="g">${I('al_rm','Mandatory Lien Remarks','text','placeholder="Reason & authority details for audit trail"')}${I('al_pin','Supervisor PIN (req. for ≥ ₹50,000)','password','placeholder="1234 if ≥ ₹50,000"')}</div>
+      <button class="btn o" onclick="lienAddInline('${E(acc)}')">Mark Lien &amp; Log Audit (HALM)</button>
+    </div>
+    ${hist.length?`<div class="subcard"><b>Released / Historical Liens</b>${TB(['Lien ID','Type','Amount','Ref','Marked','Released By / Date','Release Remarks'],hist.map(x=>TR([E(x.id),E(x.type),M(x.amt),E(x.ref||'-'),E(x.d||'-'),`${E(x.rb||'-')}<br><small>${E(x.rd||'-')}</small>`,E(x.rrem||x.rem||'-')])),1)}</div>`:''}`;
+  }else if(tab=='frz'){
+    const actLn=D.loans.filter(l=>l.cif==c.cif&&l.st=='ACTIVE');
+    const actDep=D.dep.filter(d=>d.acc==acc&&d.st=='ACTIVE');
+    const actChq=chqs.filter(b=>b.st!='DESTROYED');
+    const actPool=pools.filter(p=>p.st=='ACTIVE');
+    const actSI=sis.filter(s=>s.st=='ACTIVE');
+    const actCrd=crds.filter(k=>k.st=='ACTIVE');
+    const actTF=tfs.filter(x=>x.st=='ACTIVE');
+    const checks=[
+      ['Active Loans (Same CIF)',actLn.length==0,'fail',actLn.length?actLn.length+' Active Loan(s)':'Clear'],
+      ['Linked Active FD / RD',actDep.length==0,'fail',actDep.length?actDep.length+' Active Deposit(s)':'Clear'],
+      ['Unused Cheque Books (HCHBM)',actChq.length==0,'fail',actChq.length?actChq.length+' Not Destroyed':'Clear'],
+      ['Active Liens (HALM)',(c.lien||0)==0,'fail',(c.lien||0)>0?M(c.lien)+' Held':'Clear'],
+      ['Shadow Clearing (HOCTM)',(c.shBal||0)==0,'fail',(c.shBal||0)>0?M(c.shBal)+' Transit':'Clear'],
+      ['Negative / OD Balance',c.bal>=0,'fail',c.bal<0?M(c.bal)+' Overdrawn':'Clear'],
+      ['Active Fund Pool (HSWEEPS)',actPool.length==0,'warn',actPool.length?actPool.length+' Pool(s)':'Clear'],
+      ['Active Standing Instr. (HSSIM)',actSI.length==0,'warn',actSI.length?actSI.length+' Active SI':'Clear'],
+      ['Active Debit Cards',actCrd.length==0,'warn',actCrd.length?actCrd.length+' Card(s) (auto-blocked)':'Clear'],
+      ['Active Trade BG/LC',actTF.length==0,'warn',actTF.length?actTF.length+' Active BG/LC':'Clear'],
+      ['Cash Payout vs Vault',c.bal<=D.vault,'fail',c.bal>D.vault?'Vault Insufficient':'Vault OK']
+    ];
+    const hasBlocker=checks.some(x=>!x[1]&&x[2]=='fail');
+    body=`<div class="subcard"><b>Current Lifecycle Status</b>
+      <p style="margin:4px 0">Status: <span class="tag ${c.status=='ACTIVE'?'ok':c.status=='FREEZED'?'er':'gy'}">${c.status}</span>${c.frz?` · Freeze Code: <b>${E(c.frz)}</b> (${c.frz=='D'?'Debit Freeze':c.frz=='C'?'Credit Freeze':'Total Freeze'})`:''}${c.closed?' · Closed on <b>'+E(c.closed)+'</b>':''}${c.rem?' · Last Remarks: <i>'+E(c.rem)+'</i>':''}</p>
+    </div>
+    ${c.status!='CLOSED'?`<div class="split2">
+      <div class="subcard" style="background:#fffbeb;border-color:#d97706"><b>${c.status=='FREEZED'?'Unfreeze Account Request (HAFSM)':'Freeze Account Request (HAFSM)'}</b>
+        ${c.status=='ACTIVE'?`<div class="g">
+          ${S('af_cd','Freeze Code',[['T','T - Total Freeze (All Dr/Cr)'],['D','D - Debit Freeze Only'],['C','C - Credit Freeze Only']])}
+          ${S('af_rs','Reason Code',[['KYC_NONCOMP','KYC Non-Compliance'],['COURT_ORDER','Court / Tax Attachment'],['FRAUD_SUSP','Suspected Fraud / AML'],['CUST_REQ','Customer Written Request'],['DORMANT_INOP','Inoperative / Dormant'],['OTHER','Other Regulatory Reason']])}
+          ${I('af_rf','Order / Letter Ref No.','text','placeholder="e.g. AML/2026/09"')}
+        </div>`:`<div class="g">${S('af_rs','Unfreeze Reason Code',[['KYC_VER','Re-KYC Completed'],['COURT_VAC','Attachment Order Vacated'],['CUST_REQ','Customer Reactivation Req.'],['OTHER','Supervisor Review Cleared']])}${I('af_rf','Clearance Ref No.','text','placeholder="e.g. DOC/2026/42"')}</div>`}
+        ${I('af_rm','Mandatory Justification Remarks','text','placeholder="Submitted to Supervisor Exception Desk [F7]"')}
+        <button class="btn o" onclick="accFrzReq('${E(acc)}','${c.status=='FREEZED'?'UNFREEZE':'FREEZE'}')">Submit ${c.status=='FREEZED'?'Unfreeze':'Freeze'} Ticket [F7]</button>
+      </div>
+      <div class="subcard" style="background:#fef2f2;border-color:#dc2626"><b>Account Closure Request (HCAAC / BCLSOP)</b>
+        <div class="g">
+          ${S('ac_rs','Closure Reason',[['CUST_REQ','Customer Request'],['RELOC','Relocation'],['NOT_USED','No Longer Required'],['OTHER','Other Valid Reason']])}
+          ${S('ac_pm','Payout Mode',[['CASH','Cash Payout from Vault'],['NEFT','External Transfer (note ref)']])}
+        </div>
+        ${I('ac_rm','Mandatory Closure Remarks','text','placeholder="Confirm customer surrendered kit/cards"')}
+        <p style="font-size:12px;margin:6px 0">${hasBlocker?'<b style="color:#991b1b">⚠ One or more policy blockers detected below — clear them before Supervisor approves closure.</b>':'<b style="color:#166534">✔ All hard closure blockers clear. Ready to raise closure ticket.</b>'}</p>
+        <button class="btn r" onclick="accClsReq('${E(acc)}')">Submit Closure Ticket [F7]</button>
+      </div>
+    </div>`:''}
+    <div class="subcard"><b>Automated Finacle Pre-Closure Checklist (BCLSOP)</b>
+      <div class="cklist">${checks.map(x=>`<div class="ckitem ${x[1]?'pass':x[2]}"><span>${E(x[0])}</span><b>${E(x[3])}</b></div>`).join('')}</div>
+    </div>
+    <div class="subcard"><b>Exception &amp; Status Tickets for This Account (${excs.length})</b>${TB(['Ticket ID','Type','Maker','Details','Status','Supervisor','Date'],excs.slice().reverse().map(e=>TR([e.id,e.type,e.by||'-',E(e.srem||e.remark),`<span class="tag ${e.st=='APPROVED'?'ok':e.st=='DECLINED'?'er':'wn'}">${e.st}</span>`,e.by2||'-',e.dd||e.d])),1)}</div>`;
+  }else if(tab=='chq'){
+    const selBk=chqs.find(b=>b.id==LDV.chqSel)||chqs[0];
+    let leafHtml='';
+    if(selBk){
+      const cells=[];
+      for(let n=selBk.start;n<=selBk.end;n++){
+        const sn=String(n);
+        const cls=selBk.st=='DESTROYED'?'ds':(selBk.stopped||[]).includes(sn)?'stp':(selBk.used||[]).includes(sn)?'us':'av';
+        const lbl=cls=='ds'?'DEST':cls=='stp'?'STOP':cls=='us'?'USED':'AVAIL';
+        cells.push(`<div class="leaf ${cls}" title="Leaf ${n}: ${lbl} — click to prefill HSPP" onclick="if($('aspn'))$('aspn').value='${n}'">${n}<br>${lbl}</div>`);
+      }
+      leafHtml=`<div class="subcard"><b>Leaf-Level Status Map — Book ${E(selBk.id)} (${selBk.start}–${selBk.end} · ${E(selBk.st)})</b>
+        <small>Click any leaf to load into Stop Payment / HUCS box below. Legend: <span class="tag ok">AVAIL</span> <span class="tag gy">USED</span> <span class="tag er">STOPPED</span> <span class="tag dk">DESTROYED</span></small>
+        <div class="leaf-grid">${cells.join('')}</div></div>`;
+    }
+    body=`<div class="subcard"><b>Issued Cheque Books (${chqs.length})</b>${TB(['Book ID','Type','Range','Leaves','Used','Stopped','Status','Inspect'],chqs.slice().reverse().map(b=>TR([
+      `<b>${E(b.id)}</b>`,E(b.type),`${b.start}–${b.end}`,b.leaves,(b.used||[]).length,(b.stopped||[]).length,`<span class="tag ${b.st=='VERIFIED'||b.st=='ACKNOWLEDGED'?'ok':b.st=='DESTROYED'?'er':'wn'}">${b.st}</span>`,
+      `<button class="btn s" onclick="LDV.chqSel='${E(b.id)}';renderAcc360('${E(acc)}','chq')">Leaf Map</button>`
+    ])),1)}</div>
+    ${leafHtml}
+    ${chqs.length?`<div class="subcard"><b>Quick Stop Payment / Leaf Status (HSPP / HUCS)</b><div class="g">${I('aspn','Cheque Leaf No.','number','placeholder="Click leaf above or type"')}${S('aspf','Action',[['S','Stop Payment (Fee ₹150)'],['R','Revoke Stop'],['P','Mark Used/Passed'],['U','Reset Unused']])}${I('aspr','Reason / Payee','text','value="SPPAY - Lost/Stopped"')}</div><button class="btn s r" onclick="accChqAct('${E(acc)}')">Execute Cheque Action</button></div>`:''}
+    <div class="subcard"><b>Clearing Instruments (${clgs.length})</b>${TB(['Ref','Dir','Zone','Cheque','Amount','Status'],clgs.slice().reverse().map(x=>TR([x.id,x.dir,x.zone,x.chq,M(x.amt),`<span class="tag ${x.st=='CLOSED'?'ok':'wn'}">${x.st}</span>`])),1)}</div>
+    <div class="subcard"><b>Demand Drafts Purchased (${dds.length})</b>${TB(['DD No','Payee','Branch','Amount','Status'],dds.slice().reverse().map(x=>TR([x.id,E(x.payee),E(x.br),M(x.amt),`<span class="tag ok">${E(x.st)}</span>`])),1)}</div>`;
+  }else if(tab=='prod'){
+    body=`<div class="subcard"><b>Linked Term Deposits — FD / RD (${deps.length})</b>${TB(['Deposit No','Type','Amount','ROI','Matures','Maturity Val','Lien','Status','Action'],deps.map(d=>TR([
+      `<b>${E(d.id)}</b>`,d.type,M(d.amt)+(d.type=='RD'?'/m ('+d.paid+'/'+d.ten+')':''),d.roi+'%',fd(d.md),M(d.mv),d.lien?`<button class="lnk" onclick="openLoan360('${E(d.lien)}')">${E(d.lien)}</button>`:'-',`<span class="tag ${d.st=='ACTIVE'?'ok':'gy'}">${d.st}</span>`,`<button class="btn s" onclick="fdoc('${E(d.id)}')">Advice</button>`
+    ])),1)}</div>
+    <div class="split2">
+      <div class="subcard"><b>Debit Cards (${crds.length})</b>${TB(['Card No','Type','Expiry','ATM / POS','Status'],crds.map(k=>TR([mask(k.no),CT[k.type]?CT[k.type][0]:k.type,k.exp,M(k.atm)+' / '+M(k.pos),`<span class="tag ${k.st=='ACTIVE'?'ok':'er'}">${k.st}</span>`])),1)}</div>
+      <div class="subcard"><b>Standing Instructions (${sis.length})</b>${TB(['SI No','Dir','Other A/C','Amount','Freq','Next','Status'],sis.map(s=>TR([s.id,s.from==acc?'OUT':'IN',s.from==acc?s.to:s.from,M(s.amt),s.fr,fd(s.next),s.st])),1)}</div>
+    </div>
+    <div class="split2">
+      <div class="subcard"><b>Temporary Overdrafts / TOD (${tods.length})</b>${TB(['TOD ID','Amount','Type/Cat','ROI','Expiry','Status'],tods.slice().reverse().map(x=>TR([x.id,M(x.amt),x.type+'/'+x.cat,E(x.roi),fd(x.exp),`<span class="tag ${x.st=='ACTIVE'?'ok':x.st=='PENDING'?'wn':'gy'}">${x.st}</span>`])),1)}</div>
+      <div class="subcard"><b>Fund Pools / Auto-Sweeps (${pools.length})</b>${TB(['Pool ID','Description','Sweep Order','Mode','Status'],pools.map(p=>TR([p.id,E(p.desc),p.accs.join(' → '),p.mode,p.st])),1)}</div>
+    </div>`;
+  }else if(tab=='rel'){
+    body=`<div class="subcard"><b>Linked &amp; CIF Loans (${lns.length})</b>${TB(['Loan A/C','Product','Operative A/C','Outstanding','Overdue','DPD','Class','Status','Open'],lns.map(l=>TR([
+      `<button class="lnk" onclick="openLoan360('${E(l.loan)}')">${E(l.loan)}</button>`,E(l.type),l.acc,M(l.out),M(l.od||0),l.dpd||0,E(l.ac||'STANDARD'),l.st,`<button class="btn s gr" onclick="openLoan360('${E(l.loan)}')">Loan 360°</button>`
+    ])),1)}</div>
+    <div class="subcard"><b>Collaterals &amp; HSCLM Linkages</b>${TB(['Col ID','Type','Description','Market Val','Total DP','Avail DP','Status'],cols.map(x=>TR([x.id,x.type,E(x.desc),M(x.mv),M(x.dp),M(colAvailDP(x.id)),x.st])),1)}<br>${TB(['Link ID','Col ID','Linked Entity','Apportioned','Priority','Status'],clinks.map(k=>TR([k.id,k.colId,k.ent,M(k.val),k.pri,k.st])),1)}</div>
+    <div class="split2">
+      <div class="subcard"><b>Limit Nodes (HLNM)</b>${TB(['Limit ID','Parent','Sanction','DP Ind','Expiry','Status'],lims.map(l=>TR([l.id,l.par||'ROOT',M(l.amt),l.dp,fd(l.exp),l.st])),1)}</div>
+      <div class="subcard"><b>Trade Finance (BG / LC / Bills)</b>${TB(['Ref ID','Type','Beneficiary','Amount','Margin','Expiry','Status'],tfs.map(x=>TR([x.id,x.type,E(x.ben),M(x.amt),M(x.mamt),fd(x.exp),x.st])),1)}</div>
+    </div>`;
+  }else if(tab=='doc'){
+    const hprs=(D.hpr||[]).filter(r=>(r.html||'').includes(acc)||(r.html||'').includes(c.cif)).slice(0,12);
+    body=`<div class="split2">
+      <div class="subcard"><b>SVS Specimen Signature Verification</b><div class="sig-wrap">${c.sig?`<img src="${c.sig}" alt="SVS"><br><small>Verify against cheque/instrument</small><br><button class="btn s o" onclick="svsZoom('${E(c.acc)}')">Enlarge [F9]</button>`:'<div style="padding:30px;color:#64748b">No signature on file</div>'}</div></div>
+      <div class="subcard"><b>Generate Official Finacle Certificates (A4)</b>
+        <div class="doc-grid">
+          <button class="doc-btn" onclick="accDocSheet('${E(acc)}')"><b>Account Master Sheet</b>Complete HACM profile &amp; limits</button>
+          <button class="doc-btn" onclick="stmt('${E(acc)}')"><b>Statement of Account</b>Full HACLI ledger with totals</button>
+          <button class="doc-btn" onclick="accCert('${E(acc)}','BAL')"><b>Balance Certificate</b>Signed ledger &amp; clear balance</button>
+          <button class="doc-btn" onclick="accCert('${E(acc)}','INT')"><b>Interest Certificate</b>Accrued &amp; credited SB/FD int</button>
+          <button class="doc-btn" onclick="accCert('${E(acc)}','NOLIEN')"><b>No-Lien / Encumbrance</b>Status of liens &amp; loans</button>
+          <button class="doc-btn" onclick="creport('${E(c.cif)}')"><b>Credit Bureau Report</b>Multi-bureau HCICR PDF</button>
+        </div>
+      </div>
+    </div>
+    <div class="subcard"><b>Recent Print Queue Items Mentioning This Account (HPR · ${hprs.length})</b>${TB(['Report ID','Title','User','Generated','Action'],hprs.map(r=>TR([r.id,E(r.title),r.u,r.d,`<button class="btn s o" onclick="hprView('${E(r.id)}')">View / Print</button>`])),1)}</div>`;
+  }else if(tab=='aud'){
+    const events=[];
+    events.push({d:c.opened||c.d||'',cls:'ok',tag:'HOAACVSB',title:'Account Opened in Core',det:`Scheme ${c.type} · SOL ${c.sol||'001'} · CKYC ${c.ckyc||'-'}`,u:c.by||'-'});
+    (c.audit||[]).forEach(a=>events.push({d:a.d,cls:'in',tag:a.menu,title:a.action,det:a.detail,u:a.u}));
+    allTx.slice(0,40).forEach(t=>events.push({d:t.d,cls:t.st=='D'?'er':t.st=='E'||t.st=='P'?'wn':'ok',tag:'HTM',title:`${t.type} ${M(t.amt)} (${t.id})`,det:`${t.note} · Status: ${t.st||'V'}`,u:t.u||'-'}));
+    excs.forEach(e=>events.push({d:e.dd||e.d,cls:e.st=='DECLINED'?'er':e.st=='APPROVED'?'ok':'wn',tag:'HEXC',title:`Exception ${e.id} — ${e.type} (${e.st})`,det:e.srem||e.remark,u:e.by2||e.by||'-'}));
+    c.liens.forEach(x=>events.push({d:x.rd||x.d,cls:x.st=='ACTIVE'?'wn':'ok',tag:'HALM',title:`Lien ${x.id} (${x.type}) — ${x.st}`,det:`${M(x.amt)} · Ref ${x.ref||'-'} · ${x.rrem||x.rem||'-'}`,u:x.rb||x.by||'-'}));
+    events.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+    body=`<div class="subcard"><b>Unified Account Audit Trail (${events.length} Events)</b>
+      <div class="tl">${events.slice(0,80).map(ev=>`<div class="tl-item ${ev.cls}"><b><span class="tag">${E(ev.tag)}</span> ${E(ev.title)}</b><div>${E(ev.det)}</div><div class="tl-meta">User: <b>${E(ev.u)}</b> · ${E(ev.d||'-')}</div></div>`).join('')}</div></div>`;
+  }
+
+  $('ldv').innerHTML=head+kpis+`<div class="dv-body" style="border-top:1px solid #cbd5e1;border-radius:6px">${tabs}${body}</div>`;
+  if(tab=='tx')accTxRender(acc);
+}
+
+function accTxRows(acc){
+  const q=v('atxq').toLowerCase(),d1=v('atxd1'),d2=v('atxd2'),tf=v('atxt'),sf=v('atxs')||'ACTIVE';
+  return D.tx.filter(t=>{
+    if(t.acc!=acc)return false;
+    const s=t.st||'V';
+    if(sf=='ACTIVE'&&(s=='D'||s=='E'))return false;
+    else if(sf!='ALL'&&sf!='ACTIVE'&&s!=sf)return false;
+    if(tf&&t.type!=tf)return false;
+    if(d1&&(t.bdate||'')<d1)return false;
+    if(d2&&(t.bdate||'')>d2)return false;
+    if(q&&!((t.note||'').toLowerCase().includes(q)||(t.id||'').toLowerCase().includes(q)||(t.chq||'').toLowerCase().includes(q)||(t.inst||'').toLowerCase().includes(q)))return false;
+    return true;
+  });
+}
+function accTxRender(acc){
+  const rows=accTxRows(acc);
+  const dr=rows.filter(t=>t.type=='DR'&&t.st!='D'&&t.st!='E').reduce((s,t)=>s+t.amt,0);
+  const cr=rows.filter(t=>t.type=='CR'&&t.st!='D'&&t.st!='E').reduce((s,t)=>s+t.amt,0);
+  $('atxo').innerHTML=`<p style="font-size:12px;margin:0 0 8px">Showing <b>${rows.length}</b> txn(s) · Total DR: <b style="color:#991b1b">${M(dr)}</b> · Total CR: <b style="color:#166534">${M(cr)}</b> · Net Flow: <b>${M(cr-dr)}</b></p>`+
+  TB(['Tran ID','Txn Date','Value Date','Narration','Instr / Chq','Debit','Credit','Running Bal','Status','Maker','Actions'],rows.map(t=>{
+    const s=t.st||'V';
+    return TR([
+      t.id,t.d,t.vdate||t.bdate||'-',E(t.note),t.inst?E(t.inst+' '+t.chq):'-',
+      t.type=='DR'?`<span class="num" style="color:#991b1b">${M(t.amt)}</span>`:'',
+      t.type=='CR'?`<span class="num" style="color:#166534">${M(t.amt)}</span>`:'',
+      `<span class="num"><b>${M(t.bal)}</b></span>`,
+      `<span class="tag ${s=='V'?'ok':s=='P'?'in':s=='E'?'wn':'er'}">${s=='V'?'VERIFIED':s=='P'?'POSTED':s=='E'?'ENTERED':'DELETED'}</span>`,
+      E(t.u||'-'),
+      `<button class="btn s o" onclick="hadvc('${E(t.id)}')">HADVC</button>`+
+      (s=='P'?`<button class="btn s gr" onclick="tv('${E(t.id)}');renderAcc360('${E(acc)}','tx')">Verify</button>`:'')+
+      (s=='E'?`<button class="btn s" onclick="tpost('${E(t.id)}');renderAcc360('${E(acc)}','tx')">Post</button><button class="btn s r" onclick="hdte('${E(t.id)}');renderAcc360('${E(acc)}','tx')">Del</button>`:'')
+    ]);
+  }),1);
+}
+function accTxPrint(acc){stmt(acc,accTxRows(acc),'Filtered View')}
+function accTxCsv(acc){
+  const rows=accTxRows(acc);
+  csvDown('ACC_'+acc+'_statement.csv',['Tran ID','Date','Value Date','Type','Amount','Running Bal','Instrument','Cheque','Status','Maker','Narration'],rows.map(t=>[t.id,t.d,t.vdate||t.bdate||'',t.type,t.amt,t.bal,t.inst||'',t.chq||'',t.st||'V',t.u||'',t.note||'']));
+}
+
+/* ---------- HALM itemized lien actions inside Account 360 ---------- */
+function lienAddInline(acc){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;syncLien(c);
+  const amt=+v('al_am'),rem=v('al_rm');
+  if(!(amt>0))return T('Enter a valid positive lien amount');
+  if(!rem)return T('Lien remarks are mandatory');
+  if(amt>=50000&&v('al_pin')!='1234')return T('Supervisor PIN (1234) required for liens ≥ ₹50,000');
+  const rec={id:gen('LIEN',5),type:v('al_ty'),amt,exp:v('al_ex'),ref:v('al_rf')||'-',reason:v('al_ty'),rem,st:'ACTIVE',by:cu(),d:now()};
+  c.liens.unshift(rec);syncLien(c);
+  logAudit(c,'HALM','LIEN MARKED',`${rec.id} · ${rec.type} · ${M(amt)} · Ref ${rec.ref} · ${rem}`);
+  save();renderAcc360(acc,'lien');T('Lien '+rec.id+' marked ('+M(amt)+')');
+}
+function lienMod(acc,lid){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;syncLien(c);
+  const x=c.liens.find(k=>k.id==lid);if(!x)return;
+  dlgOpen('Modify Lien (HALM) — '+x.id,
+    `<div class="g">${I('lm_am','New Amount (₹)','number','value="'+x.amt+'"')}${I('lm_ex','Expiry Date','date','value="'+E(x.exp||'')+'"')}</div>${I('lm_rm','Modification Remarks','text','placeholder="Reason for lien modification"')}`,
+    'Save Modification',()=>{
+      const na=+v('lm_am'),rm=v('lm_rm');if(!(na>0)||!rm)return T('Valid amount and remarks required'),false;
+      const old=x.amt;x.amt=na;x.exp=v('lm_ex');x.rem=rm;syncLien(c);
+      logAudit(c,'HALM','LIEN MODIFIED',`${x.id}: ${M(old)} → ${M(na)} · ${rm}`);
+      save();renderAcc360(acc,'lien');T('Lien '+x.id+' updated');
+    },'o');
+}
+function lienRel(acc,lid){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;syncLien(c);
+  const x=c.liens.find(k=>k.id==lid);if(!x)return;
+  dlgOpen('Release Lien (HALM) — '+x.id,
+    KV([['Lien ID / Type',x.id+' / '+x.type],['Amount / Ref',M(x.amt)+' / '+E(x.ref||'-')],['Original Remarks',E(x.rem||'-')]])+
+    `<div class="g" style="margin-top:10px">${I('lr_rm','Release Reason / Clearance Ref','text','placeholder="Mandatory audit remark"')}${I('lr_pin','Supervisor PIN','password','placeholder="Enter PIN (1234)"')}</div>`,
+    'Release Lien',()=>{
+      const rm=v('lr_rm');if(!rm)return T('Release remarks are mandatory'),false;
+      if(v('lr_pin')!='1234')return T('Invalid Supervisor PIN (use 1234)'),false;
+      x.st='RELEASED';x.rb=cu();x.rd=now();x.rrem=rm;syncLien(c);
+      logAudit(c,'HALM','LIEN RELEASED',`${x.id} · ${M(x.amt)} · ${rm}`);
+      save();renderAcc360(acc,'lien');T('Lien '+x.id+' released');
+    },'r');
+}
+function lienDoc(acc,lid){
+  const c=D.cust.find(x=>x.acc==acc),x=c&&c.liens.find(k=>k.id==lid);if(!c||!x)return;
+  L('Lien Marking Advice (HALM)',KV([['Lien ID',x.id],['Account / Holder',c.acc+' · '+E(c.name)],['Lien Type',x.type],['Lien Amount',`<b>${M(x.amt)}</b>`],['Reference / Order',E(x.ref||'-')],['Expiry Date',x.exp?fd(x.exp):'Open-ended'],['Status',x.st],['Marked By / Date',`${x.by||'-'} / ${x.d||'-'}`],['Remarks',E(x.rem||'-')]]));
+}
+function accFrzReq(acc,ty){
+  const rm=v('af_rm');if(!rm)return T('Mandatory justification remarks required');
+  const fcode=ty=='FREEZE'?v('af_cd'):'',rcode=v('af_rs'),ref=v('af_rf');
+  tkt(acc,ty,{fcode,rcode,ref,remark:`[${rcode}]${fcode?' ['+fcode+'-FRZ]':''}${ref?' Ref:'+ref+' ·':''} ${rm}`});
+  renderAcc360(acc,'frz');
+}
+function accClsReq(acc){
+  const rm=v('ac_rm');if(!rm)return T('Mandatory closure remarks required');
+  tkt(acc,'CLOSE',{rcode:v('ac_rs'),remark:`[CLOSURE · ${v('ac_rs')} · ${v('ac_pm')}] ${rm}`});
+  renderAcc360(acc,'frz');
+}
+function accChqAct(acc){
+  const no=v('aspn'),act=v('aspf'),c=D.cust.find(x=>x.acc==acc);
+  if(!c||!no)return T('Select or enter a cheque leaf number');
+  const b=(D.chq||[]).find(x=>x.acc==acc&&+no>=x.start&&+no<=x.end);
+  if(!b)return T('Cheque number not found in any issued book for this account');
+  b.stopped=b.stopped||[];b.used=b.used||[];
+  if(act=='S'){if(b.stopped.includes(no))return T('Already stopped');b.stopped.push(no);if(availBal(c)>=150)post(c,150,'DR','Stop payment charges Chq '+no+' (HSPP)');logAudit(c,'HSPP','STOP PAYMENT',`Chq ${no} · ${v('aspr')}`);T('Stop payment placed on cheque '+no)}
+  else if(act=='R'){b.stopped=b.stopped.filter(x=>x!=no);logAudit(c,'HSPP','STOP REVOKED',`Chq ${no}`);T('Stop payment revoked')}
+  else if(act=='P'){if(!b.used.includes(no))b.used.push(no);logAudit(c,'HUCS','LEAF PASSED',`Chq ${no}`);T('Cheque '+no+' marked USED')}
+  else if(act=='U'){b.used=b.used.filter(x=>x!=no);logAudit(c,'HUCS','LEAF RESET',`Chq ${no}`);T('Cheque '+no+' reset UNUSED')}
+  save();renderAcc360(acc,'chq');
+}
+function svsZoom(acc){
+  const c=D.cust.find(x=>x.acc==acc||x.cif==acc);
+  if(!c||!c.sig)return T('No SVS signature on file');
+  showDoc(`<h3>SVS Signature Verification — ${E(c.name)} (${E(c.acc)} / ${E(c.cif)})</h3><p style="font-size:12px;color:#475569">Mode of Operation: <b>${E(c.mop||'SELF')}</b> · Status: <b>${E(c.status)}</b></p><img src="${c.sig}" style="border:1px solid #888;max-width:100%;width:440px;background:#fff">`);
+}
+function accDocSheet(acc){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;syncLien(c);
+  L('Master Ledger Account Profile Sheet (HACM)',
+    KV([['Account Number',c.acc],['CIF ID / Entity',c.cif+' ('+(c.ctyp||'RETAIL')+')'],['Account Holder',E(c.name)],['Scheme / SOL / IFSC',`${c.type} (${PR[c.type]?PR[c.type][0]:c.type}) / ${c.sol||'001'} / ${c.ifsc||'NEST0000925'}`],['PAN / CKYC / Mobile',`${E(c.pan||'-')} / ${E(c.ckyc||'-')} / ${E(c.mob||'-')}`],['Mode of Op / Cheque Facility',`${c.mop||'SELF'} / ${c.chqa=='N'?'No':'Yes'}`],['Nominee / Guardian',`${E(c.nom||'-')}${c.nomr?' ('+E(c.nomr)+')':''}${c.grd?' · '+E(c.grd):''}`],['Status / Freeze',c.status+(c.frz?' ('+c.frz+' Freeze)':'')],['Ledger / Available Balance',`${M(c.bal)} / ${M(availBal(c))}`],['Lien / Shadow Clearing',`${M(c.lien||0)} / ${M(c.shBal||0)}`],['MAB / Accrued Interest',`${M(c.mab||0)} / ${M(c.acr||0)}`],['Address',E(c.addr||'-')]])+
+    (c.liens.filter(x=>x.st=='ACTIVE').length?'<h4>Active Liens (HALM)</h4>'+TB(['Lien ID','Type','Amount','Ref','Expiry','Remarks'],c.liens.filter(x=>x.st=='ACTIVE').map(x=>TR([x.id,x.type,M(x.amt),E(x.ref||'-'),x.exp?fd(x.exp):'-',E(x.rem||'-')])),1):'')
+  );
+}
+function accCert(acc,kind){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;
+  if(kind=='BAL'){
+    L('Balance Confirmation Certificate',`<p>To Whomsoever It May Concern,</p><p>This is to certify that <b>${E(c.name)}</b> (CIF <b>${E(c.cif)}</b>) maintains account <b>${E(c.acc)}</b> with NEST Small Finance Bank (SOL ${E(c.sol||'001')}, IFSC ${E(c.ifsc||'NEST0000925')}). As of <b>${fd(bd())}</b>, the balance position is:</p>`+KV([['Ledger Balance',`<b>${M(c.bal)}</b>`],['Lien / Hold Amount',M(c.lien||0)],['Shadow (Clearing) Balance',M(c.shBal||0)],['Clear Available Balance',`<b>${M(availBal(c))}</b>`],['Account Status',c.status+(c.frz?' ('+c.frz+' Freeze)':'')]]));
+  }else if(kind=='INT'){
+    const intTx=D.tx.filter(t=>t.acc==acc&&/interest/i.test(t.note||''));
+    const tot=intTx.reduce((s,t)=>s+t.amt,0);
+    L('Interest Certificate',`<p>This is to certify the savings interest recorded on account <b>${E(c.acc)}</b> held by <b>${E(c.name)}</b> (PAN ${E(c.pan||'-')}):</p>`+KV([['Interest Credited (Ledger)',M(tot)],['Current Uncredited Accrued Int.',M(c.acr||0)],['Applicable Savings Rate',(SBR[c.type]||0)+'% p.a.']])+(intTx.length?'<h4>Interest Credits</h4>'+TB(['Date','Txn ID','Narration','Amount'],intTx.map(t=>TR([t.d,t.id,E(t.note),M(t.amt)])),1):''));
+  }else if(kind=='NOLIEN'){
+    const actL=D.loans.filter(l=>l.cif==c.cif&&l.st=='ACTIVE');
+    L('Encumbrance / Lien Status Certificate',KV([['Account / Holder',c.acc+' · '+E(c.name)],['Active Lien Held (HALM)',M(c.lien||0)],['Active Loans (Same CIF)',actL.length?actL.map(l=>l.loan+' ('+M(l.out)+')').join(', '):'Nil'],['No-Lien Eligible',((c.lien||0)==0&&!actL.length)?'YES — Account is free from encumbrance':'NO — Active lien/loan exists']]));
+  }
+}
+
+/* ---------- LOAN 360° DETAIL WORKBENCH (HOAACLA / HLAOPI / HLRPSI / HPAYOFF / HCICR) ---------- */
+function loan360Tab(tab){LDV.tab=tab;renderLoan360(LDV.id,tab)}
+function renderLoan360(loanNo,tab){
+  const l=D.loans.find(x=>x.loan==loanNo);if(!l)return ledBack();
+  if($('ldlist'))$('ldlist').classList.add('hid');if($('ldv'))$('ldv').classList.remove('hid');
+  const f=l.fin||{},c=D.cust.find(x=>x.acc==l.acc),ap=D.apps.find(x=>x.app==l.app);
+  const lnTx=D.tx.filter(t=>t.acc==l.loan);
+  const opTx=D.tx.filter(t=>t.acc==l.acc&&(t.note||'').includes(l.loan));
+  const clinks=(D.clinks||[]).filter(k=>k.ent==l.loan&&k.st!='UNLINKED');
+  const col=l.colId?(D.col||[]).find(x=>x.id==l.colId):null;
+  const pledgedDep=l.lien?D.dep.find(d=>d.id==l.lien):null;
+  const sc=D.bur[l.cif];
+  const intOd=Math.round((l.od||0)*(l.roi/(l.roi+12))),prOd=Math.max(0,(l.od||0)-intOd);
+  const pctPaid=l.amt?Math.min(100,Math.max(0,((l.amt-l.out)/l.amt)*100)):0;
+  const pctOd=l.amt?Math.min(100-pctPaid,Math.max(0,((l.od||0)/l.amt)*100)):0;
+  const pctRem=Math.max(0,100-pctPaid-pctOd);
+
+  const head=`<div class="dv-head loan">
+    <div class="dv-top">
+      <div>
+        <div class="dv-crumb"><a onclick="ledBack()">← Master Ledger (Loans)</a> › <b>${E(l.loan)}</b></div>
+        <h2 class="dv-title">${E(l.loan)} <span style="font-weight:400;font-size:15px">— ${E(l.type)} · ${E(l.name)}</span> <span class="tag ${l.st=='ACTIVE'?'ok':l.st=='WRITTEN_OFF'?'er':'gy'}">${l.st}</span> ${l.recalled?'<span class="tag er">RECALLED</span>':''}</h2>
+        <div class="dv-sub">
+          <span>CIF: <button class="lnk" style="color:#f5b02e" onclick="inq('${E(l.cif)}')">${E(l.cif)}</button></span>
+          <span>Operative CASA: <button class="lnk" style="color:#f5b02e" onclick="openAcc360('${E(l.acc)}')">${E(l.acc)}</button></span>
+          <span>ROI: <b>${l.roi}%</b> (${E(f.rep||'F')})</span>
+          <span>Asset Class: <b>${E(l.ac||'STANDARD')}</b> · DPD: <b>${l.dpd||0}</b></span>
+        </div>
+      </div>
+      <div class="dv-acts">
+        <button class="btn s o" onclick="inq('${E(l.cif)}')">Customer 360°</button>
+        <button class="btn s" onclick="openAcc360('${E(l.acc)}')">Operative CASA</button>
+        <button class="btn s" onclick="lstmt('${E(l.loan)}')">Print HLRPSI</button>
+        <button class="btn s o" onclick="creport('${E(l.cif)}')">Credit Report</button>
+      </div>
+    </div>
+  </div>`;
+
+  const kpis=`<div class="kpi-row" style="margin-top:12px">
+    <div class="kpi"><small>Sanctioned Amount</small><strong>${M(l.amt)}</strong><em>Disbursed ${fd(l.dd)}</em></div>
+    <div class="kpi maroon"><small>Principal Outstanding</small><strong>${M(l.out)}</strong><em>${pctPaid.toFixed(1)}% principal repaid</em></div>
+    <div class="kpi green"><small>Total Repaid (P+I)</small><strong>${M(l.paid||0)}</strong><em>${lnTx.length} repayment txn(s)</em></div>
+    <div class="kpi ${(l.od||0)>0?'red':'green'}"><small>Total Overdue (HLAOPI)</small><strong>${M(l.od||0)}</strong><em>Pr ${M(prOd)} · Int ${M(intOd)}</em></div>
+    <div class="kpi"><small>Monthly EMI &amp; Next Due</small><strong>${l.emi?M(l.emi):'Bullet'}</strong><em>Next Due: ${fd(l.due)}</em></div>
+    <div class="kpi amber"><small>DPD &amp; Provision Held</small><strong>${l.dpd||0} Days</strong><em>Prov: ${M(l.pv||0)} (${E(l.ac||'STANDARD')})</em></div>
+  </div>
+  <div class="subcard" style="padding:8px 12px"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700"><span>Principal Repayment Progress</span><span>Paid ${pctPaid.toFixed(1)}% · Overdue ${pctOd.toFixed(1)}% · Remaining ${pctRem.toFixed(1)}%</span></div><div class="pbar"><i class="paid" style="width:${pctPaid}%"></i><i class="od" style="width:${pctOd}%"></i><i class="rem" style="width:${pctRem}%"></i></div></div>`;
+
+  const tb=(k,lbl,cnt)=>`<button type="button" class="${tab==k?'on':''}" onclick="loan360Tab('${k}')">${lbl}${cnt!==undefined?`<span class="cnt">${cnt}</span>`:''}</button>`;
+  const tabs=`<div class="ftabs">
+    ${tb('ov','Master (HOAACLA)')}
+    ${tb('srv','Overdue &amp; Servicing')}
+    ${tb('sch','Schedule (HLRPSI)',l.ten)}
+    ${tb('tx','Repayments',lnTx.length+opTx.length)}
+    ${tb('col','Collateral',clinks.length+(col?1:0)+(pledgedDep?1:0))}
+    ${tb('bur','Bureau (HCICR)',(l.hist||[]).length)}
+  </div>`;
+
+  let body='';
+  if(tab=='ov'){
+    body=`<div class="split2">
+      <div class="subcard"><b>Core Loan Account Parameters</b><table class="kv2">
+        <tr><th>Loan Account No.</th><td><b>${E(l.loan)}</b></td></tr>
+        <tr><th>Application / Sanction Ref</th><td>${E(l.app||'-')} · ${ap&&ap.sanc?E(ap.sanc.no):'-'}</td></tr>
+        <tr><th>Borrower / CIF / PAN</th><td><b>${E(l.name)}</b> (<button class="lnk" onclick="inq('${E(l.cif)}')">${E(l.cif)}</button>) · ${E(l.pan||'-')}</td></tr>
+        <tr><th>Product / Category</th><td>${E(l.type)} · ${E(f.cat||'NORMAL')}</td></tr>
+        <tr><th>Sanctioned / Tenure</th><td>${M(l.amt)} · ${l.ten} months</td></tr>
+        <tr><th>ROI / Spread / Penal ROI</th><td><b>${l.roi}%</b> · Spread ${f.sprd||0}% · Penal ${f.pen||2}%</td></tr>
+        <tr><th>Repricing / Compounding</th><td>${f.rep=='V'?'Floating (V)':f.rep=='M'?'Mixed (M)':'Fixed (F)'} · Rest: ${E(f.cmp||'M')}</td></tr>
+        <tr><th>Disbursement Date / Mode</th><td>${fd(l.dd)} · ${E(f.dmd||'CASA')}</td></tr>
+        <tr><th>Operative CASA Account</th><td><button class="lnk" onclick="openAcc360('${E(l.acc)}')">${E(l.acc)}</button>${c?' (Avail '+M(availBal(c))+')':''}</td></tr>
+        <tr><th>Repayment Mode / Hold</th><td>${E(f.rpm||'E')} · Hold in CASA: ${E(f.hold||'Y')}</td></tr>
+        <tr><th>EI Mode / Formula</th><td>${E(f.ei||'Y')} · ${E(f.eif||'Reducing Balance')}</td></tr>
+        <tr><th>Closed / Written-Off Info</th><td>${l.closed?'Closed '+E(l.closed):l.woDate?'Written-Off '+fd(l.woDate)+' ('+M(l.woAmt||0)+', Rec '+M(l.woRec||0)+')':'Active / Open'}</td></tr>
+      </table></div>
+      <div class="subcard"><b>Sanction, Documentation &amp; Related Party</b><table class="kv2">
+        <tr><th>Sanction Authority</th><td>${E(f.rev||'Branch Manager')}</td></tr>
+        <tr><th>Sanctioned By / Date</th><td>${ap&&ap.sanc?E(ap.sanc.by)+' · '+E(ap.sanc.d):'-'}</td></tr>
+        <tr><th>Sanction Remarks</th><td>${ap&&ap.sanc?E(ap.sanc.rem||'-'):'-'}</td></tr>
+        <tr><th>Document Code / Date</th><td>${E(f.doc||'LA01 - Loan Agreement & DPN')} · ${f.ddt?fd(f.ddt):'-'}</td></tr>
+        <tr><th>Limit Node (HLNM)</th><td>${E(l.lim||f.lim||'None')}</td></tr>
+        <tr><th>Collateral / LAD Lien</th><td>${E(l.colId||'None')}${l.lien?' · Pledged Dep: <b>'+E(l.lien)+'</b>':''}</td></tr>
+        <tr><th>Related Party / Guarantor</th><td>${f.rnm?`${E(f.rt||'Guarantor')}: <b>${E(f.rnm)}</b> (${E(f.rph||'-')})<br>${E(f.radr||'')}`:'None recorded'}</td></tr>
+        <tr><th>PDC Details</th><td>${f.pdc1?`Start ${E(f.pdc1)} · ${E(f.pdcn||0)} leaves · ${E(f.pdcb||'')}`:'None'}</td></tr>
+        <tr><th>Multi-Source Debit</th><td>${f.msac?`${E(f.msac)} (${E(f.msind||'')} ${E(f.msam||'')})`:'None'}</td></tr>
+        <tr><th>Statement / Despatch</th><td>${E(f.stmtf||'Monthly')} · ${E(f.dsp||'Email')} · ECS: ${E(f.ecs||'Y')}</td></tr>
+      </table></div>
+    </div>`;
+  }else if(tab=='srv'){
+    const buckets=[['STANDARD',0],['SMA-0 (1-30)',30],['SMA-1 (31-60)',60],['SMA-2 (61-90)',90],['SUB-STD (NPA)',365],['DOUBTFUL-1',730],['DOUBTFUL-2',1460],['DOUBTFUL-3',99999]];
+    const dpd=l.dpd||0,curIdx=l.st=='WRITTEN_OFF'?-1:dpd<1?0:dpd<=30?1:dpd<=60?2:dpd<=90?3:dpd<=365?4:dpd<=730?5:dpd<=1460?6:7;
+    const feeRate=l.lien?0:0.02,fcFee=Math.round(l.out*feeRate),fcTot=Math.round(l.out+(l.od||0)+fcFee);
+    body=`<div class="subcard"><b>RBI IRAC Asset Classification Ladder (HLAOPI)</b>
+      <div class="irac">${buckets.map((b,i)=>`<span class="${i>=4?'npa':''} ${i==curIdx?'cur':''}">${b[0]}</span>`).join('')}</div>
+      <table class="kv2"><tr><th>Principal Overdue / Interest Overdue</th><td>${M(prOd)} / ${M(intOd)} (Total: <b>${M(l.od||0)}</b>)</td></tr><tr><th>First Unpaid Due Date / DPD</th><td>${l.fdue?fd(l.fdue):'Nil (Regular)'} · <b>${dpd} day(s)</b></td></tr><tr><th>Asset Class / Provision Held</th><td><b>${E(l.ac||'STANDARD')}</b> · Provision: <b>${M(l.pv||0)}</b></td></tr></table>
+    </div>
+    ${l.st=='ACTIVE'?`<div class="split2">
+      <div class="subcard" style="background:#f0fdf8;border-color:#059669"><b>Unscheduled Prepayment (HLAUPAY)</b>
+        <p style="font-size:12px;margin:0 0 8px">Debited from operative CASA <b>${E(l.acc)}</b> (${c?'Avail '+M(availBal(c)):'N/A'}). Prepayment fee: 1%.</p>
+        <div class="g">${I('lp_am','Prepayment Amount (₹)','number','placeholder="Enter amount" oninput="l360PrepPrev(\''+E(l.loan)+'\')"')}</div>
+        <div id="lp_pv" style="font-size:12px;margin-bottom:8px"></div>
+        <button class="btn gr" onclick="l360Prepay('${E(l.loan)}')">Execute Prepayment (HLAUPAY)</button>
+      </div>
+      <div class="subcard" style="background:#fef2f2;border-color:#dc2626"><b>Foreclosure / Pay-Off Quote (HPAYOFF)</b>
+        <table class="kv2">
+          <tr><th>Principal Outstanding</th><td class="num">${M(Math.round(l.out))}</td></tr>
+          <tr><th>Overdue Dues</th><td class="num">${M(Math.round(l.od||0))}</td></tr>
+          <tr><th>Foreclosure Fee (${l.lien?'0% LAD':'2%'})</th><td class="num">${M(fcFee)}</td></tr>
+          <tr><th><b>Total Pay-Off Quote</b></th><td class="num"><b>${M(fcTot)}</b></td></tr>
+          <tr><th>CASA Available Bal</th><td class="num" style="color:${c&&availBal(c)>=fcTot?'#166534':'#991b1b'}">${c?M(availBal(c)):'N/A'}</td></tr>
+        </table>
+        <div style="margin-top:8px"><button class="btn r" onclick="payoff('${E(l.loan)}');if(D.loans.find(x=>x.loan=='${E(l.loan)}'))renderLoan360('${E(l.loan)}','srv')">Execute Pay-Off &amp; Issue NOC (HPAYOFF)</button></div>
+      </div>
+    </div>
+    <div class="subcard"><b>Advanced Loan Servicing Actions</b>
+      <button class="btn s o" onclick="hladgen();renderLoan360('${E(l.loan)}','srv')">Run Demand Gen (HLADGEN)</button>
+      <button class="btn s o" onclick="$('lsva').value='${E(l.loan)}';hlarecal();renderLoan360('${E(l.loan)}','srv')">${l.recalled?'Reverse Recall':'Recall Loan'} (HLARECAL)</button>
+      <button class="btn s r" onclick="$('lsva').value='${E(l.loan)}';hcola();renderLoan360('${E(l.loan)}','srv')">Write-Off / Charge-Off (HCOLA)</button>
+    </div>`:l.st=='WRITTEN_OFF'?`<div class="subcard" style="background:#fffbeb;border-color:#d97706"><b>Recovery After Charge-Off (HRACO)</b>
+      <p style="font-size:12px">Written-off: <b>${M(l.woAmt||0)}</b> · Recovered to date: <b>${M(l.woRec||0)}</b> · Balance Unrecovered: <b>${M(Math.max(0,(l.woAmt||0)-(l.woRec||0)))}</b></p>
+      <div class="g">${I('lr_am','Recovery Amount (₹)','number')}</div>
+      <button class="btn o" onclick="$('lsva').value='${E(l.loan)}';$('lsvm').value=v('lr_am');hraco();renderLoan360('${E(l.loan)}','srv')">Post Recovery (HRACO)</button>
+    </div>`:`<div class="subcard"><p>Loan is <b>${E(l.st)}</b>. No active servicing actions available.</p></div>`}`;
+  }else if(tab=='sch'){
+    let o=l.amt;const d=new Date(l.dd),bStr=iso(bd()),r=[];
+    for(let i=1;i<=l.ten;i++){
+      d.setMonth(d.getMonth()+1);const dtStr=iso(d);
+      const it=o*l.roi/1200,pr=i==l.ten?o:Math.min(o,l.emi-it);o-=pr;
+      const st=l.st=='CLOSED'?'PAID':dtStr<l.due?'PAID':(l.od>0&&dtStr==l.due)?'OVERDUE':'UPCOMING';
+      r.push(TR([i,d.toLocaleDateString('en-IN'),`<span class="num">${M(pr+it)}</span>`,`<span class="num">${M(pr)}</span>`,`<span class="num">${M(it)}</span>`,`<span class="num">${M(Math.max(0,o))}</span>`,`<span class="tag ${st=='PAID'?'ok':st=='OVERDUE'?'er':'in'}">${st}</span>`]));
+    }
+    body=`<div class="subcard"><b>Amortization / Repayment Schedule (HLRPSI)</b><button class="btn s o" style="margin-bottom:8px" onclick="lstmt('${E(l.loan)}')">Print A4 Schedule</button>${TB(['#','Due Date','EMI','Principal','Interest','Closing Bal','Status'],r,1)}</div>`;
+  }else if(tab=='tx'){
+    body=`<div class="subcard"><b>Loan Account Repayments (${lnTx.length})</b>${TB(['Tran ID','Date','Narration','Type','Amount','Balance O/S','User'],lnTx.map(t=>TR([t.id,t.d,E(t.note),t.type,M(t.amt),M(t.bal),E(t.u||'-')])),1)}</div>
+    <div class="subcard"><b>Related Disbursal / Fee / EMI Debits on Operative CASA (${opTx.length})</b>${TB(['Tran ID','Date','Account','Narration','Type','Amount','Status'],opTx.map(t=>TR([t.id,t.d,t.acc,E(t.note),t.type,M(t.amt),t.st||'V'])),1)}</div>`;
+  }else if(tab=='col'){
+    body=`${pledgedDep?`<div class="subcard"><b>Pledged Term Deposit (LAD — HALM Lien)</b>${KV([['Deposit No',`<b>${E(pledgedDep.id)}</b> (${pledgedDep.type})`],['Principal / Maturity Val',`${M(pledgedDep.amt)} / ${M(pledgedDep.mv)}`],['ROI / Matures',`${pledgedDep.roi}% / ${fd(pledgedDep.md)}`],['Status',pledgedDep.st]])}</div>`:''}
+    ${col?`<div class="subcard"><b>Primary Collateral Record (HCLM)</b>${KV([['Col ID / Type',col.id+' ('+col.type+')'],['Description',E(col.desc)],['Charge / Insurance',E(col.chg||'-')+' / '+(col.ins||'Y')],['Market Val / Margin / DP',`${M(col.mv)} / ${col.mg}% / <b>${M(col.dp)}</b>`],['Status',col.st]])}</div>`:''}
+    <div class="subcard"><b>HSCLM Collateral Linkages (${clinks.length})</b>${TB(['Link ID','Col ID','CIF','Apportioned Val','Priority','Status','Remarks'],clinks.map(k=>TR([k.id,k.colId,k.cif,M(k.val),k.pri,k.st,E(k.rem||'-')])),1)}</div>
+    <div class="subcard"><b>Guarantor / Co-Applicant / Related Party</b>${f.rnm?KV([['Relation',E(f.rt||'Guarantor')],['CIF',E(f.rcif||'New / External')],['Name',E(f.rnm)],['Phone',E(f.rph||'-')],['Address',E(f.radr||'-')]]):'<small style="color:#64748b">No guarantor or related party recorded.</small>'}</div>`;
+  }else if(tab=='bur'){
+    const h=l.hist||[];
+    body=`<div class="subcard"><b>Credit Bureau Reporting History (HCICR)</b>
+      <p style="font-size:12px">Borrower Composite Bureau Score: <b>${sc||'No Hit'}</b> · <button class="btn s o" onclick="creport('${E(l.cif)}')">Open Full Credit Report</button> <button class="btn s" onclick="$('cl').value='${E(l.loan)}';go('cic',cfetch)">Push Monthly Update (HCICR)</button></p>
+      <div class="hgrid">${h.length?h.slice(-24).map(x=>`<span class="hc ${x.dpd==0?'ok':x.dpd<90?'wn':'er'}">${x.dt.slice(0,7)} ${x.dpd==0?'✓':x.dpd<90?'! '+x.dpd:'✖ '+x.dpd}</span>`).join(''):'<span class="hc na">– Not reported yet</span>'}</div>
+    </div>
+    <div class="subcard"><b>Bureau Packet Log (${h.length})</b>${TB(['Reporting Date','Reported O/S','DPD','Status','Bureaus'],h.slice().reverse().map(x=>TR([fd(x.dt),M(x.out),x.dpd,x.st,(x.bs||[]).join(', ')])),1)}</div>`;
+  }
+
+  $('ldv').innerHTML=head+kpis+`<div class="dv-body" style="border-top:1px solid #cbd5e1;border-radius:6px">${tabs}${body}</div>`;
+}
+function l360PrepPrev(loanNo){
+  const l=D.loans.find(x=>x.loan==loanNo),amt=+v('lp_am')||0,el=$('lp_pv');if(!l||!el)return;
+  if(!(amt>0)){el.innerHTML='';return}
+  const fee=Math.round(amt*.01),i=l.out*l.roi/1200,p=Math.min(l.out,Math.max(0,amt-i)),rem=Math.max(0,l.out-p);
+  el.innerHTML=`Fee (1%): <b>${M(fee)}</b> · Total Debit: <b>${M(amt+fee)}</b> · Est. New Principal O/S: <b>${M(rem)}</b>`;
+}
+function l360Prepay(loanNo){
+  const amt=+v('lp_am');if(!(amt>0))return T('Enter a valid prepayment amount');
+  $('lsva').value=loanNo;$('lsvm').value=amt;hlaupay();renderLoan360(loanNo,'srv');
+}
 
 /* ---------- exception desk (Deep Supervisor Appraisal & Override) ---------- */
 let CX=null;
@@ -518,8 +1345,8 @@ function xopen(id){
   }else{
     const c=D.cust.find(x=>x.acc==t.acc)||{};
     $('xploan').classList.add('hid');$('xpcasa').classList.toggle('hid',t.type!='FREEZE');
-    const actLn=D.loans.some(l=>l.cif==c.cif&&l.st=='ACTIVE'),actDep=D.dep.some(d=>d.acc==c.acc&&d.st=='ACTIVE'),actChq=(D.chq||[]).some(b=>b.acc==c.acc&&b.st!='DESTROYED');
-    $('xpsnap').innerHTML=KV([['Account / Holder',t.acc+' · '+E(c.name||'-')+' ('+(c.status||'-')+')'],['Balance / Lien',M(c.bal||0)+' / '+M(c.lien||0)],['Pre-Checks (Loans / FD-RD / Cheques)',`${actLn?'Active Loan':'Clear'} · ${actDep?'Active Deposit':'Clear'} · ${actChq?'Active Cheque Book':'Clear'}`],['Maker / Issue',`${t.by||'-'} · ${E(t.remark)}`]]);
+    const actLn=D.loans.some(l=>l.cif==c.cif&&l.st=='ACTIVE'),actDep=D.dep.some(d=>d.acc==c.acc&&d.st=='ACTIVE'),actChq=(D.chq||[]).some(b=>b.acc==c.acc&&b.st!='DESTROYED'),actPool=(D.pools||[]).some(p=>p.st=='ACTIVE'&&p.accs.includes(c.acc)),actSI=(D.si||[]).some(s=>(s.from==c.acc||s.to==c.acc)&&s.st=='ACTIVE');
+    $('xpsnap').innerHTML=KV([['Account / Holder',t.acc+' · '+E(c.name||'-')+' ('+(c.status||'-')+')'],['Balance / Lien / Shadow',M(c.bal||0)+' / '+M(c.lien||0)+' / '+M(c.shBal||0)],['Pre-Checks (Loans / FD / Chq / Pool / SI)',`${actLn?'Active Loan':'Clear'} · ${actDep?'Active Deposit':'Clear'} · ${actChq?'Active Cheque Book':'Clear'} · ${actPool?'In Pool':'Clear'} · ${actSI?'Active SI':'Clear'}`],['Maker / Issue',`${t.by||'-'} · ${E(t.remark)}`]]);
   }
   $('xpanel').scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -539,6 +1366,10 @@ function xcommit(dec){
       if(D.loans.some(l=>l.cif==c.cif&&l.st=='ACTIVE'))return T('Cannot close: active loan exists');
       if(D.dep.some(d=>d.acc==c.acc&&d.st=='ACTIVE'))return T('Cannot close: active FD/RD linked to this account');
       if((D.chq||[]).some(b=>b.acc==c.acc&&b.st!='DESTROYED'))return T('Finacle Rule (HCHBM): Destroy all unused cheque books before closing account');
+      if((c.lien||0)>0)return T('Finacle Rule (HALM): Release all active liens ('+M(c.lien)+') before closing account');
+      if((c.shBal||0)>0)return T('Finacle Rule (HOCTM): Regularise shadow clearing balance ('+M(c.shBal)+') before closing account');
+      if(c.bal<0)return T('Cannot close overdrawn account (negative balance '+M(c.bal)+')');
+      if(c.bal>0&&D.vault<c.bal)return T('Vault balance ('+M(D.vault)+') insufficient for cash closure payout '+M(c.bal));
     }
   }
   busy('Recording Supervisor '+dec+' decision (HEXC)…',1200,()=>{
@@ -548,11 +1379,13 @@ function xcommit(dec){
         a.req=+v('xoa')||a.req;a.roi=+v('xor')||a.roi;a.ten=+v('xot')||a.ten;
         a.st='PENDING_SANCTION';a.note='Credit Override '+t.id+' ('+v('xoc')+')';
       }else if(c){
-        if(t.type=='FREEZE'){c.status='FREEZED';c.frz=v('xfrz')||'T'}
-        if(t.type=='UNFREEZE'){c.status='ACTIVE';c.frz=''}
-        if(t.type=='CLOSE'){if(c.bal>0)post(c,c.bal,'DR','Closure payout (cash)',1);c.status='CLOSED';D.cards.filter(k=>k.acc==c.acc).forEach(k=>k.st='BLOCKED')}
+        if(t.type=='FREEZE'){c.status='FREEZED';c.frz=t.fcode||v('xfrz')||'T';logAudit(c,'HAFSM','ACCOUNT FROZEN',`Code ${c.frz} · Ticket ${t.id} · ${srem}`)}
+        if(t.type=='UNFREEZE'){const pf=c.frz;c.status='ACTIVE';c.frz='';logAudit(c,'HAFSM','ACCOUNT UNFROZEN',`Was ${pf||'T'} · Ticket ${t.id} · ${srem}`)}
+        if(t.type=='CLOSE'){if(c.bal>0)post(c,c.bal,'DR','Closure payout (cash)',1);c.status='CLOSED';c.closed=now();D.cards.filter(k=>k.acc==c.acc).forEach(k=>k.st='BLOCKED');logAudit(c,'HCAAC','ACCOUNT CLOSED',`Ticket ${t.id} · ${srem}`)}
         c.rem=srem;
       }
+    }else if(c){
+      logAudit(c,'HEXC','TICKET DECLINED',`${t.id} (${t.type}) · ${srem}`);
     }
     t.st=dec;t.by2=cu();t.srem=srem;t.dd=now();CX=null;
     save();$('xpanel').classList.add('hid');RN.exc();
@@ -655,10 +1488,27 @@ function disb(){
   },['Validating Sanction Validity & Agreement','Verifying Operative CASA & Collateral (HSCLM)','Opening Loan Account in Finacle Core','Posting Gross Disbursal & Fee + GST','Generating HLRPSI Repayment Schedule']);
 }
 function sched(l){let o=l.amt;const d=new Date(l.dd),r=[];for(let i=1;i<=l.ten;i++){d.setMonth(d.getMonth()+1);const it=o*l.roi/1200,pr=i==l.ten?o:Math.min(o,l.emi-it);o-=pr;r.push(TR([i,d.toLocaleDateString('en-IN'),M(pr+it),M(pr),M(it),M(Math.max(0,o))]))}return TB(['#','Due Date','EMI','Principal','Interest','Balance'],r,1)}
-function lstmt(n){const l=D.loans.find(x=>x.loan==n),f=l.fin||{};L('Loan Account Statement &amp; Repayment Schedule (HLRPSI)',KV([['Loan A/C',l.loan],['Borrower',E(l.name)+' ('+l.cif+')'],['Product / Type',l.type+' ('+(f.cat||'NORMAL')+')'],['Sanctioned / Outstanding',M(l.amt)+' / '+M(l.out)],['ROI · Repricing · Tenure',l.roi+'% · '+(f.rep||'F')+' · '+l.ten+' months'],['EMI · Repayment Mode · Next Due',M(l.emi)+' · '+(f.rpm||'E')+' · '+fd(l.due)],['Disbursed To',l.acc+' on '+fd(l.dd)],['Collateral / Limit Node',(l.colId||'None')+' / '+(l.lim||'None')],['Guarantor / Related Party',f.rnm?(f.rt+': '+E(f.rnm)):'None'],['Status · Asset Class',l.st+' · '+(l.ac||'STANDARD')+' · DPD '+(l.dpd||0)]])+'<h4>Repayments</h4>'+TB(['Date','Ref','Narration','Amount','Outstanding'],D.tx.filter(t=>t.acc==n).map(t=>TR([t.d,t.id,t.note,M(t.amt),M(t.bal)])))+'<h4>Repayment Schedule</h4>'+sched(l))}
+function lstmt(n){const l=D.loans.find(x=>x.loan==n),f=l.fin||{};L('Loan Account Statement &amp; Repayment Schedule (HLRPSI)',KV([['Loan A/C',l.loan],['Borrower',E(l.name)+' ('+l.cif+')'],['Product / Type',E(l.type)+' ('+(f.cat||'NORMAL')+')'],['Sanctioned / Outstanding',M(l.amt)+' / '+M(l.out)],['ROI · Repricing · Tenure',l.roi+'% · '+(f.rep||'F')+' · '+l.ten+' months'],['EMI · Repayment Mode · Next Due',M(l.emi)+' · '+(f.rpm||'E')+' · '+fd(l.due)],['Disbursed To',l.acc+' on '+fd(l.dd)],['Collateral / Limit Node',(l.colId||'None')+' / '+(l.lim||'None')],['Guarantor / Related Party',f.rnm?(E(f.rt)+': '+E(f.rnm)):'None'],['Status · Asset Class',l.st+' · '+(l.ac||'STANDARD')+' · DPD '+(l.dpd||0)]])+'<h4>Repayments</h4>'+TB(['Date','Ref','Narration','Amount','Outstanding'],D.tx.filter(t=>t.acc==n).map(t=>TR([t.d,t.id,E(t.note),M(t.amt),M(t.bal)])),1)+'<h4>Repayment Schedule</h4>'+sched(l))}
 function bfetch(){const b=D.bur[v('sc1')];$('sc2').value=b||'';T(b?'Bureau score: '+b:'No bureau hit for this CIF')}
 function esc(a){const x=D.apps.find(y=>y.app==a);x.esc=1;D.exc.push({by:cu(),id:gen('EXC',4),app:a,cif:x.cif,acc:'-',type:'LOAN_REJECT',remark:a+': '+x.why,st:'OPEN',d:now()});save();RN.pro();T('Escalated to Supervisor [F7]')}
-function reportErr(acc){acc=acc||prompt('Account / CIF to report an error on');if(!acc)return;const c=D.cust.find(x=>x.acc==acc||x.cif==acc);if(!c)return T('Account not found');const r=prompt('Describe the error');if(!r)return;D.exc.push({by:cu(),id:gen('EXC',4),cif:c.cif,acc:c.acc,type:'ERROR',remark:r,st:'OPEN',d:now()});save();T('Ticket raised in Exception Desk')}
+function reportErr(acc){
+  const pre=acc?D.cust.find(x=>x.acc==acc||x.cif==acc):null;
+  dlgOpen('Raise Exception / Error Ticket (HEXC)',
+    `<div class="g">
+      ${I('er_acc','Account No. or CIF ID','text','value="'+E(pre?pre.acc:'')+'" placeholder="Enter Account or CIF"')}
+      ${S('er_cat','Exception Category',[['DATA_ERR','Data / KYC Discrepancy'],['TXN_ERR','Transaction / Posting Error'],['CHARGE_REV','Fee / Charge Reversal'],['LIEN_ISSUE','Lien / Freeze Dispute'],['FRAUD_ALERT','Suspicious Activity / Fraud'],['OTHER','Other Core Exception']])}
+    </div>
+    <label>Detailed Description of Issue</label><textarea id="er_rm" rows="3" placeholder="Describe the error, transaction ref (if any), and expected resolution"></textarea>`,
+    'Submit Ticket (HEXC)',()=>{
+      const q=v('er_acc'),c=D.cust.find(x=>x.acc==q||x.cif==q),rm=v('er_rm');
+      if(!c)return T('Enter a valid Account No. or CIF ID'),false;
+      if(!rm)return T('Issue description is mandatory'),false;
+      const tid=gen('EXC',4);
+      D.exc.push({by:cu(),id:tid,cif:c.cif,acc:c.acc,type:'ERROR',cat:v('er_cat'),remark:'['+v('er_cat')+'] '+rm,st:'OPEN',d:now()});
+      logAudit(c,'HEXC','TICKET RAISED',`${tid} · ERROR (${v('er_cat')}) · ${rm}`);
+      save();refreshAfterEdit(c.acc);T('Ticket '+tid+' raised in Exception Desk [F7]');
+    },'r');
+}
 
 /* ---------- Finacle Loan Servicing: HLAOPI, HLADGEN, HLAUPAY, HLARECAL, HCOLA, HRACO ---------- */
 function hlaopi(){const l=D.loans.find(x=>x.loan==v('lsva'));if(!l)return T('Enter valid Loan A/C');
@@ -765,11 +1615,177 @@ function fdoc(id){const d=D.dep.find(x=>x.id==id);L(d.type=='FD'?'Fixed Deposit 
 function sgInit(){const c=$('sg'),x=c.getContext('2d');let d=0;x.lineWidth=2;x.lineCap='round';const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
 c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke();c.dataset.s=1}};c.onpointerup=()=>d=0}
 function sgClr(){const c=$('sg');c.getContext('2d').clearRect(0,0,c.width,c.height);delete c.dataset.s}
-function lien(a){const c=D.cust.find(x=>x.acc==a),r=prompt('HALM Lien amount to mark on '+a+' (now '+M(c.lien||0)+'). Enter 0 to release.');if(r===null)return;const n=+r;if(!(n>=0))return T('Invalid lien amount');c.lien=n;save();RN.led();T(n?'Lien marked '+M(n):'Lien released')}
-function cifst(cif){const c=D.cust.find(x=>x.cif==cif),s=(prompt('CIF status for '+c.name+': ACTIVE / SUSPENDED / NEGATIVE / BLACKLISTED',c.cs||'ACTIVE')||'').toUpperCase();if(!['ACTIVE','SUSPENDED','NEGATIVE','BLACKLISTED'].includes(s))return;c.cs=s;save();inq(c.acc);T('CIF '+cif+' marked '+s)}
-function hcca(acc){const c=D.cust.find(x=>x.acc==acc),nc=prompt('HCCA - Enter new CIF ID for account '+acc,c.cif);if(!nc||nc==c.cif)return;c.cif=nc.toUpperCase();save();inq(acc);T('Account CIF updated (HCCA)')}
-function hacxfrsc(acc){const c=D.cust.find(x=>x.acc==acc),ns=prompt('HACXFRSC - Target Scheme Code ('+Object.keys(PR).join(', ')+'):',c.type);if(!ns||!PR[ns])return T('Invalid scheme code');c.type=ns;c.mab=PR[ns][1];save();inq(acc);T('Scheme transferred to '+ns)}
-function hacxfsol(acc){const c=D.cust.find(x=>x.acc==acc),ns=prompt('HACXFSOL - Target SOL ID (e.g. 002):',c.sol||'001');if(!ns)return;c.sol=ns;save();inq(acc);T('Account transferred to SOL '+ns)}
+/* ---------- reusable modal dialog, CSV export, audit trail & itemized liens ---------- */
+let DLG_OK=null;
+function dlgOpen(title,bodyHtml,okLabel,onOk,okCls){
+  $('dlgt').textContent=title;$('dlgb').innerHTML=bodyHtml;DLG_OK=onOk||null;
+  $('dlgf').innerHTML=(onOk?`<button class="btn ${okCls||'gr'}" onclick="dlgConfirm()">${okLabel||'Submit'}</button>`:'')+`<button class="btn" onclick="dlgClose()">${onOk?'Cancel':'Close'}</button>`;
+  $('dlg').style.display='flex';
+}
+function dlgClose(){$('dlg').style.display='none';DLG_OK=null}
+function dlgConfirm(){if(typeof DLG_OK=='function'){const r=DLG_OK();if(r!==false)dlgClose()}}
+function logAudit(obj,menu,action,detail){
+  if(!obj)return;obj.audit=obj.audit||[];
+  obj.audit.unshift({id:gen('AUD',5),d:now(),menu,action,detail,u:cu()});
+  if(obj.audit.length>150)obj.audit.pop();
+}
+function csvDown(name,headers,rows){
+  const esc=x=>`"${String(x??'').replace(/"/g,'""')}"`;
+  const csv=[headers.map(esc).join(',')].concat(rows.map(r=>r.map(esc).join(','))).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();
+  T('Exported '+name);
+}
+function syncLien(c){
+  if(!c)return;
+  c.liens=c.liens||[];
+  if(!c.liens.length && (c.lien||0)>0){
+    c.liens.push({id:gen('LNX',5),type:'LEGACY',amt:+c.lien,exp:'',ref:'MIGRATED',reason:'EXISTING_LIEN',rem:'Legacy consolidated lien balance',st:'ACTIVE',by:'SYSTEM',d:c.opened||now()});
+  }
+  c.lien=+c.liens.filter(x=>x.st=='ACTIVE').reduce((s,x)=>s+(+x.amt||0),0).toFixed(2);
+}
+function refreshAfterEdit(acc){
+  if(cur=='led'){
+    if(LDV.mode=='acc'&&LDV.id==acc)renderAcc360(acc,LDV.tab);
+    else if(LDV.mode=='loan')renderLoan360(LDV.id,LDV.tab);
+    else RN.led();
+  }else if(cur=='inq'&&C360_CIF){
+    renderC360(C360_CIF,C360_TAB);
+  }
+}
+
+function lien(a){
+  const c=D.cust.find(x=>x.acc==a);if(!c)return;
+  syncLien(c);
+  if(cur=='led'){openAcc360(a,'lien');return}
+  dlgOpen('Mark Account Lien (HALM) — '+a,
+    KV([['Account Holder',E(c.name)+' ('+E(c.cif)+')'],['Ledger / Current Lien',M(c.bal)+' / '+M(c.lien||0)],['Effective Available Bal',M(availBal(c))]])+
+    `<div class="g" style="margin-top:10px">
+      ${S('dl_ty','Lien Type',[['ULN','ULN - User / General Lien'],['COURT','COURT - Court / Attachment'],['TAX','TAX - IT / GST Recovery'],['MARGIN','MARGIN - BG/LC Cash Margin'],['BANK','BANK - Bank Claim / Charge'],['HOLD','HOLD - Temporary Funds Hold']])}
+      ${I('dl_am','Lien Amount (₹)','number','placeholder="Enter amount"')}
+      ${I('dl_ex','Expiry Date (Optional)','date')}
+      ${I('dl_rf','Order / Reference No.','text','placeholder="e.g. ORD/2026/001"')}
+    </div>
+    ${I('dl_rm','Mandatory Lien Remarks','text','placeholder="Detailed justification for audit trail"')}`,
+    'Mark Lien (HALM)',()=>{
+      const amt=+v('dl_am'),rem=v('dl_rm');
+      if(!(amt>0))return T('Enter a valid positive lien amount'),false;
+      if(!rem)return T('Lien remarks are mandatory'),false;
+      const rec={id:gen('LIEN',5),type:v('dl_ty'),amt,exp:v('dl_ex'),ref:v('dl_rf')||'-',reason:v('dl_ty'),rem,st:'ACTIVE',by:cu(),d:now()};
+      c.liens.unshift(rec);syncLien(c);
+      logAudit(c,'HALM','LIEN MARKED',`${rec.id} · ${rec.type} · ${M(amt)} · Ref ${rec.ref} · ${rem}`);
+      save();refreshAfterEdit(c.acc);T('Lien '+rec.id+' marked ('+M(amt)+')');
+    },'o');
+}
+function cifst(cif){
+  const c=D.cust.find(x=>x.cif==cif);if(!c)return;
+  const curSt=c.cs||'ACTIVE';
+  dlgOpen('Update CIF Status (HCCFM / HCUDET) — '+cif,
+    KV([['Customer Name',E(c.name)],['Current CIF Status',`<span class="tag ${curSt=='ACTIVE'?'ok':'er'}">${curSt}</span>`],['Linked Accounts',D.cust.filter(x=>x.cif==cif).length]])+
+    `<div class="g" style="margin-top:10px">
+      ${S('dc_st','New CIF Status',['ACTIVE','SUSPENDED','NEGATIVE','BLACKLISTED'])}
+      ${S('dc_rs','Reason Code',[['KYC_OK','KYC_OK - Compliance Clear'],['KYC_EXP','KYC_EXP - Re-KYC Overdue'],['FRAUD','FRAUD - Suspected Fraud'],['AML','AML - Watchlist / STR Alert'],['DEFAULTER','DEFAULTER - Wilful Default'],['LEGAL','LEGAL - Legal Notice'],['OTHER','OTHER - Supervisory Review']])}
+    </div>
+    ${I('dc_rm','Mandatory Status Remarks','text','placeholder="Document compliance rationale"')}`,
+    'Update CIF Status',()=>{
+      const ns=v('dc_st'),rem=v('dc_rm');
+      if(!rem)return T('Mandatory remarks required for CIF status change'),false;
+      D.cust.filter(x=>x.cif==cif).forEach(x=>{
+        const prev=x.cs||'ACTIVE';x.cs=ns;
+        logAudit(x,'HCCFM','CIF STATUS',`${prev} → ${ns} (${v('dc_rs')}) · ${rem}`);
+      });
+      save();refreshAfterEdit(c.acc);T('CIF '+cif+' updated to '+ns);
+    },'o');
+  setTimeout(()=>{if($('dc_st'))$('dc_st').value=curSt},0);
+}
+function hcca(acc){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;
+  const others=[...new Map(D.cust.filter(x=>x.cif!=c.cif).map(x=>[x.cif,x])).values()];
+  dlgOpen('Change Account CIF (HCCA) — '+acc,
+    KV([['Account',acc+' · '+E(c.name)],['Current CIF',`<b>${E(c.cif)}</b>`],['Product / Balance',`${E(c.type)} · ${M(c.bal)}`]])+
+    `<div class="g" style="margin-top:10px">
+      ${S('dh_pick','Pick Existing Target CIF',[['','-- Or type CIF ID below --']].concat(others.map(x=>[x.cif,x.cif+' · '+x.name+' ('+x.pan+')'])),'onchange="$(\'dh_cif\').value=this.value"')}
+      ${I('dh_cif','Target CIF ID','text','placeholder="e.g. CIF123456"')}
+    </div>
+    ${I('dh_rm','Transfer Reason / Mandate Ref','text','placeholder="e.g. Entity merger / correction request"')}`,
+    'Transfer to CIF (HCCA)',()=>{
+      const nc=v('dh_cif').toUpperCase(),rem=v('dh_rm');
+      if(!nc||nc==c.cif)return T('Enter a different valid CIF ID'),false;
+      const target=D.cust.find(x=>x.cif==nc);
+      if(!target)return T('Target CIF '+nc+' does not exist in Core Database'),false;
+      if(!rem)return T('Reason / mandate reference is required'),false;
+      const prev=c.cif;c.cif=nc;
+      logAudit(c,'HCCA','CIF CHANGED',`${prev} → ${nc} (${target.name}) · ${rem}`);
+      save();if(cur=='inq')inq(c.acc);else refreshAfterEdit(c.acc);T('Account '+acc+' linked to CIF '+nc);
+    });
+}
+function hacxfrsc(acc){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;
+  const opts=Object.entries(PR).map(([k,a])=>[k,`${k} · ${a[0]} (MAB ${M(a[1])}${a[2]?', Min Sal '+M(a[2]):''})`]);
+  dlgOpen('Transfer Account Scheme (HACXFRSC) — '+acc,
+    KV([['Account / Holder',acc+' · '+E(c.name)],['Current Scheme',`${E(c.type)} (${PR[c.type]?PR[c.type][0]:c.type}) · MAB ${M(c.mab)}`],['Current Balance',M(c.bal)]])+
+    `<div class="g" style="margin-top:10px">${S('ds_sc','Target Scheme Code',opts,'onchange="hacxDiff(\''+E(acc)+'\')"')}</div>
+    <div id="ds_diff" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:8px;font-size:12px;margin-bottom:8px"></div>
+    ${I('ds_rm','Conversion Reason / Customer Request Ref','text','placeholder="e.g. Upgrade to Prime Savings"')}`,
+    'Transfer Scheme',()=>{
+      const ns=v('ds_sc'),rem=v('ds_rm');
+      if(!PR[ns])return T('Select a valid scheme code'),false;
+      if(ns==c.type)return T('Select a different target scheme'),false;
+      if(!rem)return T('Conversion remarks are required'),false;
+      if(PR[ns][2]&&(+c.inc||0)<PR[ns][2])return T('Income '+M(c.inc||0)+' is below minimum salary '+M(PR[ns][2])+' for '+ns),false;
+      const prev=c.type,pmab=c.mab;c.type=ns;c.mab=PR[ns][1];
+      logAudit(c,'HACXFRSC','SCHEME TRANSFER',`${prev} (MAB ${M(pmab)}) → ${ns} (MAB ${M(c.mab)}) · ${rem}`);
+      save();refreshAfterEdit(c.acc);T('Scheme transferred to '+ns);
+    });
+  setTimeout(()=>{if($('ds_sc')){$('ds_sc').value=c.type;hacxDiff(acc)}},0);
+}
+function hacxDiff(acc){
+  const c=D.cust.find(x=>x.acc==acc),ns=v('ds_sc'),el=$('ds_diff');if(!c||!el||!PR[ns])return;
+  const p=PR[ns],r=SBR[ns]||0,pr=SBR[c.type]||0;
+  el.innerHTML=`<b>Impact Preview:</b> MAB ${M(c.mab)} → <b>${M(p[1])}</b> · Savings ROI ${pr}% → <b>${r}%</b> · Current Bal ${M(c.bal)} (${c.bal>=p[1]?'<span style="color:#166534">Meets MAB</span>':'<span style="color:#991b1b">Below Target MAB</span>'})`;
+}
+function hacxfsol(acc){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;
+  dlgOpen('Transfer Account SOL / Branch (HACXFSOL) — '+acc,
+    KV([['Account / Holder',acc+' · '+E(c.name)],['Current SOL',`<b>${E(c.sol||'001')}</b>`]])+
+    `<div class="g" style="margin-top:10px">
+      ${I('do_sol','Target SOL ID','text','placeholder="e.g. 002, 003, 101"')}
+      ${I('do_br','Branch Name (Optional)','text','placeholder="e.g. Kolkata Park Street"')}
+    </div>
+    ${I('do_rm','Transfer Request / Reason','text','placeholder="e.g. Customer relocated"')}`,
+    'Transfer SOL',()=>{
+      const ns=v('do_sol').toUpperCase(),rem=v('do_rm');
+      if(!ns||ns==(c.sol||'001'))return T('Enter a different target SOL ID'),false;
+      if(!rem)return T('Transfer remarks are required'),false;
+      const prev=c.sol||'001';c.sol=ns;
+      logAudit(c,'HACXFSOL','SOL TRANSFER',`SOL ${prev} → ${ns}${v('do_br')?' ('+v('do_br')+')':''} · ${rem}`);
+      save();refreshAfterEdit(c.acc);T('Account transferred to SOL '+ns);
+    });
+}
+function hacmEdit(acc){
+  const c=D.cust.find(x=>x.acc==acc);if(!c)return;
+  dlgOpen('Modify Account Parameters (HACM) — '+acc,
+    `<div class="g">
+      ${S('hm_mop','Mode of Operation',['SELF','EITHER OR SURVIVOR','JOINTLY','FORMER OR SURVIVOR'])}
+      ${S('hm_chq','Cheque Book Facility',[['Y','Allowed (Y)'],['N','Not Allowed (N)']])}
+      ${I('hm_mob','Mobile Number','tel','maxlength=10 value="'+E(c.mob||'')+'"')}
+      ${I('hm_em','Email Address','email','value="'+E(c.em||'')+'"')}
+      ${I('hm_nom','Nominee Name','text','value="'+E(c.nom||'')+'"')}
+      ${I('hm_nmr','Nominee Relation','text','value="'+E(c.nomr||'')+'"')}
+      ${I('hm_grd','Guardian (if minor)','text','value="'+E(c.grd||'')+'"')}
+      ${I('hm_jnt','Joint Holder / Related Party','text','value="'+E(c.jnt||'')+'"')}
+    </div>
+    <label>Mailing / KYC Address</label><textarea id="hm_adr" rows="2">${E(c.addr||'')}</textarea>
+    <div style="margin-top:8px">${I('hm_rm','Modification Reason (Audit)','text','placeholder="e.g. Customer mandate submitted"')}</div>`,
+    'Save Parameters (HACM)',()=>{
+      const rem=v('hm_rm');if(!rem)return T('Modification reason is mandatory'),false;
+      if(v('hm_mob')&&!/^\d{10}$/.test(v('hm_mob')))return T('Mobile must be 10 digits'),false;
+      c.mop=v('hm_mop');c.chqa=v('hm_chq');c.mob=v('hm_mob');c.em=v('hm_em');
+      c.nom=v('hm_nom');c.nomr=v('hm_nmr');c.grd=v('hm_grd');c.jnt=v('hm_jnt');c.addr=v('hm_adr');
+      logAudit(c,'HACM','PARAMS UPDATED',`MOP ${c.mop} · Chq ${c.chqa} · Nominee ${c.nom||'-'} · ${rem}`);
+      save();refreshAfterEdit(c.acc);T('Account parameters updated (HACM)');
+    });
+  setTimeout(()=>{if($('hm_mop'))$('hm_mop').value=c.mop||'SELF';if($('hm_chq'))$('hm_chq').value=c.chqa||'Y'},0);
+}
 
 function tv(id){const t=D.tx.find(x=>x.id==id);if(!canVerify(t.u))return T('Maker and checker must be different users (switch User in header)');t.st='V';t.vb=cu();save();RN.tel();T('Transaction verified (HTM-V)')}
 function tpost(id){const t=D.tx.find(x=>x.id==id),c=D.cust.find(x=>x.acc==t.acc);if(!c)return;
@@ -853,12 +1869,13 @@ function texec(){const q=v('ta'),amt=+v('tm'),ty=v('tt'),c=D.cust.find(x=>x.acc=
 const inst=v('tins'),chq=v('tchn'),vdate=v('tvd')||iso(bd()),grantTod=$('ttod').checked,entered=$('tent').checked;
 if(c){nm=c.name;if(c.status=='CLOSED'||(c.status=='FREEZED'&&((c.frz||'T')=='T'||((c.frz=='D')==(ty=='WID')))))return T('Blocked: account is '+c.status+' ('+(c.frz||'T')+' freeze)');
 if(ty=='WID'){
+  if(!entered&&D.vault<amt)return T('Vault limit exceeded');
+  let chqBk=null;
   if(inst=='CHQ'&&chq){
-    const bk=(D.chq||[]).find(b=>b.acc==c.acc&&+chq>=b.start&&+chq<=b.end);
-    if(bk&&bk.st=='DESTROYED')return T('Cheque book is DESTROYED (HCHBM)');
-    if(bk&&bk.stopped&&bk.stopped.includes(String(chq)))return T('STOP PAYMENT active on cheque '+chq+' (HSPP)');
-    if(bk&&bk.used&&bk.used.includes(String(chq)))return T('Cheque '+chq+' already PASSED/USED (HUCS)');
-    if(bk){bk.used=bk.used||[];bk.used.push(String(chq))}
+    chqBk=(D.chq||[]).find(b=>b.acc==c.acc&&+chq>=b.start&&+chq<=b.end);
+    if(chqBk&&chqBk.st=='DESTROYED')return T('Cheque book is DESTROYED (HCHBM)');
+    if(chqBk&&chqBk.stopped&&chqBk.stopped.includes(String(chq)))return T('STOP PAYMENT active on cheque '+chq+' (HSPP)');
+    if(chqBk&&chqBk.used&&chqBk.used.includes(String(chq)))return T('Cheque '+chq+' already PASSED/USED (HUCS)');
   }
   const avail=poolAvail(c);
   if(avail-amt<c.mab){
@@ -869,7 +1886,7 @@ if(ty=='WID'){
       T('Instant TOD ('+M(short)+') granted via TODIN');
     }else return T('Insufficient available balance (Avail '+M(avail)+', MAB '+M(c.mab)+'). Check Grant Instant TOD if authorised.');
   }
-  if(!entered&&D.vault<amt)return T('Vault limit exceeded');
+  if(chqBk){chqBk.used=chqBk.used||[];chqBk.used.push(String(chq))}
 }
 t=post(c,amt,ty=='DEP'?'CR':'DR',v('tpn')||(ty=='DEP'?'Cash deposit':'Cash withdrawal'),1,amt>=5e4,{vdate,inst,chq,entered})}
 else if(l){nm=l.name;if(l.st!='ACTIVE')return T('Loan is '+l.st);const i=l.out*l.roi/1200,p=Math.min(l.out,Math.max(0,amt-i));l.out=+(l.out-p).toFixed(2);l.paid+=amt;D.vault+=amt;l.od=Math.max(0,(l.od||0)-amt);if(!l.od)l.fdue='';l.dpd=dpdOf(l);
@@ -1129,12 +2146,12 @@ RN.trd=()=>{
 };
 function tfadd(){const ty=v('tft'),q=v('tfc'),ben=v('tfb'),amt=+v('tfm'),mg=+v('tfmg')||0,exp=v('tfe');
 if(!q||!ben||!(amt>0)||!exp)return T('Applicant, Beneficiary, Amount and Expiry required');
-const c=D.cust.find(x=>x.acc==q||x.cif==q),mamt=Math.round(amt*mg/100);
-if(c&&mamt>0){if(availBal(c)<mamt)return T('Insufficient balance for cash margin '+M(mamt));c.lien=(c.lien||0)+mamt}
-D.tf.push({id:gen(ty,6),type:ty,cif:c?c.cif:q,acc:c?c.acc:'',name:c?c.name:q,ben,amt,mg,mamt,exp,st:'PENDING',by:cu(),d:now()});
+const c=D.cust.find(x=>x.acc==q||x.cif==q),mamt=Math.round(amt*mg/100),id=gen(ty,6);
+if(c&&mamt>0){if(availBal(c)<mamt)return T('Insufficient balance for cash margin '+M(mamt));syncLien(c);c.liens.unshift({id:'LIEN-'+id,type:'MARGIN',amt:mamt,exp,ref:id,reason:'TRADE_MARGIN',rem:`${ty} cash margin (${mg}%) favour ${ben}`,st:'ACTIVE',by:cu(),d:now()});syncLien(c);logAudit(c,'H'+ty,'MARGIN LIEN',`${id} · ${M(mamt)} (${mg}%) favour ${ben}`)}
+D.tf.push({id,type:ty,cif:c?c.cif:q,acc:c?c.acc:'',name:c?c.name:q,ben,amt,mg,mamt,exp,st:'PENDING',by:cu(),d:now()});
 save();RN.trd();T(ty+' lodged – pending verification')}
 function tfAct(id,st2){const x=D.tf.find(k=>k.id==id);if(st2=='ACTIVE'&&!canVerify(x.by))return T('Maker cannot verify own trade instrument (switch User in header)');
-if(st2=='CLOSED'&&x.acc&&x.mamt){const c=D.cust.find(k=>k.acc==x.acc);if(c)c.lien=Math.max(0,(c.lien||0)-x.mamt)}
+if(st2=='CLOSED'&&x.acc&&x.mamt){const c=D.cust.find(k=>k.acc==x.acc);if(c){syncLien(c);const lr=c.liens.find(l=>l.ref==id&&l.st=='ACTIVE');if(lr){lr.st='RELEASED';lr.rb=cu();lr.rd=now();lr.rrem='Released on '+id+' closure';syncLien(c)}else c.lien=Math.max(0,(c.lien||0)-x.mamt);logAudit(c,'H'+x.type,'MARGIN RELEASED',`${id} closed · ${M(x.mamt)} released`)}}
 x.st=st2;save();RN.trd();T('Trade instrument status: '+st2)}
 function tfDoc(id){const x=D.tf.find(k=>k.id==id);L(x.type=='BG'?'Bank Guarantee Certificate (HBG)':x.type=='LC'?'Documentary Credit / LC Advice (HDC)':'Inland / Foreign Bill Advice (HBILLS)',KV([['Reference No.',x.id],['Applicant / CIF',E(x.name)+' ('+x.cif+')'],['Beneficiary',E(x.ben)],['Instrument Amount',M(x.amt)],['Cash Margin Lien',x.mg+'% ('+M(x.mamt)+')'],['Expiry / Claim Date',fd(x.exp)],['Status',x.st]]))}
 function hswift(){const m=v('swm'),bic=v('swbic')||'SBININBBXXX',acc=v('swa')||'925000000001',amt=+v('swamt')||0,ref=gen('SWF',8);
@@ -1157,50 +2174,256 @@ function uVer(id){const u=D.users[id];if(!canVerify(u.by))return T('Maker cannot
 function hsac(id){delete D.act[id];save();RN.usr();T('Active session cleared for '+id+' (HSAC)')}
 function hprView(id){const r=(D.hpr||[]).find(x=>x.id==id);if(r)showDoc(r.html)}
 
-/* ---------- CUSTOMER 360 INQUIRY (HCUDET / HACCBAL) ---------- */
-function inq(q0){
-  const q=(q0||v('iq')).trim().toLowerCase();if(!q)return T('Enter Account, CIF, PAN, Mobile, or Name');
-  go('inq');
-  const c=D.cust.find(x=>x.acc.toLowerCase()==q||x.cif.toLowerCase()==q||x.pan.toLowerCase()==q||x.mob==q||x.name.toLowerCase().includes(q));
-  setTimeout(()=>{
-    if(!c){$('ir').innerHTML='<div class="card">No customer record matched "'+E(q)+'".</div>';return}
-    const accs=D.cust.filter(x=>x.cif==c.cif),lns=D.loans.filter(x=>x.cif==c.cif),deps=D.dep.filter(x=>x.cif==c.cif),
-    crds=D.cards.filter(x=>x.cif==c.cif),chqs=(D.chq||[]).filter(x=>x.cif==c.cif),cols=(D.col||[]).filter(x=>x.cif==c.cif),lims=(D.lim||[]).filter(x=>x.cif==c.cif),
-    sc=D.bur[c.cif]||'No Hit';
-    $('ir').innerHTML=`
-    <div class="card"><b>CIF Master Profile (HCUDET)</b>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
-        <div style="flex:1;min-width:240px">${KV([
-          ['CIF ID / Entity',`<b>${c.cif}</b> (${c.ctyp||'RETAIL'}) · Status: <span class="tag ${(c.cs||'ACTIVE')=='ACTIVE'?'ok':'er'}">${c.cs||'ACTIVE'}</span>`],
-          ['Full Name',E(c.name)],
-          ['PAN / Mobile / Email',`${c.pan} · ${c.mob} · ${E(c.em||'-')}`],
-          ['DOB / Occupation / Income',`${c.dob} · ${c.occ} · ${M(c.inc)}/m`],
-          ['KYC Address',E(c.addr)],
-          ['Bureau Score (CIBIL)',`<b>${sc}</b>`]
-        ])}</div>
-        <div style="width:220px;text-align:center">${c.sig?`<img src="${c.sig}" style="border:1px solid #cbd5e0;width:100%;background:#fff;border-radius:4px"><small>SVS Specimen Signature</small>`:'<div style="border:1px dashed #cbd5e0;padding:20px;color:#718096">No SVS Signature</div>'}</div>
+/* ---------- CUSTOMER 360 INQUIRY (HCUDET / HACCBAL / HCU360) ---------- */
+let C360_CIF='',C360_TAB='ov';
+function inqMatches(q){
+  const ql=q.toLowerCase();
+  const cifs=new Set(),hits=[];
+  const add=cif=>{const c=D.cust.find(x=>x.cif==cif);if(c&&!cifs.has(cif)){cifs.add(cif);hits.push(c)}};
+  D.cust.forEach(x=>{
+    if((x.acc||'').toLowerCase()==ql||(x.cif||'').toLowerCase()==ql||(x.pan||'').toLowerCase()==ql||(x.mob||'')==ql||(x.ckyc||'')==ql||(x.em||'').toLowerCase()==ql||(x.name||'').toLowerCase().includes(ql)||(x.acc||'').toLowerCase().includes(ql))add(x.cif);
+  });
+  D.loans.forEach(l=>{if((l.loan||'').toLowerCase().includes(ql)||(l.pan||'').toLowerCase()==ql||(l.name||'').toLowerCase().includes(ql))add(l.cif)});
+  D.dep.forEach(d=>{if((d.id||'').toLowerCase().includes(ql))add(d.cif)});
+  D.cards.forEach(k=>{if((k.no||'').endsWith(q)||k.no==q)add(k.cif)});
+  return hits;
+}
+function inqBrowse(){
+  const q=v('iq2')||v('iq');if(q)return inq(q);
+  const uniq=[];const seen=new Set();
+  D.cust.forEach(c=>{if(!seen.has(c.cif)){seen.add(c.cif);uniq.push(c)}});
+  go('inq',()=>{
+    if(!uniq.length){$('ir').innerHTML='<div class="card">No customers in core database yet. Use <b>[F3] Opening</b> to onboard a customer.</div>';return}
+    $('ir').innerHTML=`<div class="card"><b>CIF Directory (${uniq.length} Unique Customers)</b><div class="mgrid">${uniq.map(c=>{
+      const ac=D.cust.filter(x=>x.cif==c.cif),ln=D.loans.filter(x=>x.cif==c.cif&&x.st=='ACTIVE');
+      const tot=ac.reduce((s,x)=>s+x.bal,0);
+      return `<div class="mcard" onclick="inq('${E(c.cif)}')"><b>${E(c.name)}</b><br><small>CIF: <b>${E(c.cif)}</b> · PAN: ${E(c.pan||'-')}</small><br><small>${ac.length} A/C · ${ln.length} Active Loan · Bal ${M(tot)}</small></div>`;
+    }).join('')}</div></div>`;
+  });
+}
+function inq(q0,tab){
+  const q=String(q0||v('iq2')||v('iq')||'').trim();
+  if(!q)return T('Enter Account, Loan, FD/RD, CIF, PAN, Mobile, or Name');
+  if($('iq'))$('iq').value=q;
+  if($('iq2'))$('iq2').value=q;
+  const run=()=>{
+    const matches=inqMatches(q);
+    if(!matches.length){$('ir').innerHTML=`<div class="card">No customer record matched "<b>${E(q)}</b>". Try Account No, Loan A/C (LN…), FD/RD No, CIF, PAN, Mobile, Email, Card last 4, or Name.<br><br><button class="btn s" onclick="inqBrowse()">Browse All CIFs</button></div>`;return}
+    if(matches.length>1 && !matches.some(m=>m.cif.toLowerCase()==q.toLowerCase())){
+      $('ir').innerHTML=`<div class="card"><b>${matches.length} Customers Matched "${E(q)}" — Select CIF</b><div class="mgrid">${matches.map(c=>{
+        const ac=D.cust.filter(x=>x.cif==c.cif);
+        return `<div class="mcard" onclick="inq('${E(c.cif)}')"><b>${E(c.name)}</b><br><small>CIF: <b>${E(c.cif)}</b> · ${E(c.ctyp||'RETAIL')}</small><br><small>PAN: ${E(c.pan||'-')} · Mob: ${E(c.mob||'-')}</small><br><small>${ac.length} A/C · Bal ${M(ac.reduce((s,x)=>s+x.bal,0))}</small></div>`;
+      }).join('')}</div></div>`;
+      return;
+    }
+    const c=matches.find(m=>m.cif.toLowerCase()==q.toLowerCase())||matches[0];
+    C360_CIF=c.cif;if(tab)C360_TAB=tab;else if(!['ov','acc','ln','dep','ops','clm','tx'].includes(C360_TAB))C360_TAB='ov';
+    renderC360(c.cif,C360_TAB);
+  };
+  if(cur=='inq')run();else go('inq',run);
+}
+function c360Tab(tab){C360_TAB=tab;if(C360_CIF)renderC360(C360_CIF,tab)}
+function renderC360(cif,tab){
+  const accs=D.cust.filter(x=>x.cif==cif);if(!accs.length)return;
+  const c=accs[0];
+  const lns=D.loans.filter(x=>x.cif==cif),actLns=lns.filter(x=>x.st=='ACTIVE');
+  const apps=D.apps.filter(x=>x.cif==cif);
+  const deps=D.dep.filter(x=>x.cif==cif),actDeps=deps.filter(x=>x.st=='ACTIVE');
+  const crds=D.cards.filter(x=>x.cif==cif),chqs=(D.chq||[]).filter(x=>x.cif==cif);
+  const accIds=new Set(accs.map(a=>a.acc)),lnIds=new Set(lns.map(l=>l.loan));
+  const sis=(D.si||[]).filter(s=>accIds.has(s.from)||accIds.has(s.to)||lnIds.has(s.to));
+  const tods=(D.tod||[]).filter(x=>accIds.has(x.acc));
+  const pools=(D.pools||[]).filter(p=>p.cif==cif||p.accs.some(a=>accIds.has(a)));
+  const clgs=(D.clg||[]).filter(x=>accIds.has(x.acc));
+  const dds=(D.dd||[]).filter(x=>accIds.has(x.acc));
+  const cols=(D.col||[]).filter(x=>x.cif==cif);
+  const clinks=(D.clinks||[]).filter(k=>k.cif==cif||accIds.has(k.ent)||lnIds.has(k.ent));
+  const lims=(D.lim||[]).filter(x=>x.cif==cif);
+  const tfs=(D.tf||[]).filter(x=>x.cif==cif||accIds.has(x.acc));
+  const excs=(D.exc||[]).filter(x=>x.cif==cif||accIds.has(x.acc));
+  const allTx=D.tx.filter(t=>accIds.has(t.acc)||lnIds.has(t.acc));
+  const sc=D.bur[cif];
+  const casaBal=accs.reduce((s,a)=>s+(+a.bal||0),0);
+  const fdVal=actDeps.reduce((s,d)=>s+(d.type=='FD'?d.amt:d.amt*d.paid),0);
+  const totDep=casaBal+fdVal;
+  const lnOut=actLns.reduce((s,l)=>s+(+l.out||0),0);
+  const odUtil=accs.reduce((s,a)=>s+Math.max(0,-(+a.bal||0)),0);
+  const tfExp=tfs.filter(x=>x.st=='ACTIVE').reduce((s,x)=>s+(+x.amt||0),0);
+  const totLiab=lnOut+odUtil+tfExp;
+  const nrv=totDep-lnOut;
+  const totLien=accs.reduce((s,a)=>s+(+a.lien||0),0);
+  const alerts=[];
+  if((c.cs||'ACTIVE')!='ACTIVE')alerts.push(['er','CIF '+c.cs]);
+  if(accs.some(a=>a.status=='FREEZED'))alerts.push(['er','Freezed Account Present']);
+  if(actLns.some(l=>(l.dpd||0)>90))alerts.push(['er','NPA Loan (DPD > 90)']);
+  else if(actLns.some(l=>(l.od||0)>0))alerts.push(['','Overdue Loan Dues']);
+  if(excs.some(e=>e.st=='OPEN'))alerts.push(['',''+excs.filter(e=>e.st=='OPEN').length+' Open Exception(s)']);
+  if(totLien>0)alerts.push(['in','Total Liens: '+M(totLien)]);
+  if(actDeps.some(d=>d.missed>0))alerts.push(['','RD Missed Instalment']);
+  if(accs.some(a=>a.status=='ACTIVE'&&a.bal<a.mab))alerts.push(['','MAB Shortfall']);
+  if(age(c.dob)>=60)alerts.push(['ok','Senior Citizen (60+)']);
+
+  const scColor=!sc?'#64748b':sc>=750?'#166534':sc>=650?'#92400e':'#991b1b';
+  const scBand=!sc?'No Hit':sc>=750?'LOW RISK':sc>=650?'MEDIUM RISK':'HIGH RISK';
+  const head=`<div class="dv-head cust">
+    <div class="dv-top">
+      <div>
+        <div class="dv-crumb">Finacle 10.x › CRM Customer 360 (HCUDET / HACCBAL) › <b>${E(c.cif)}</b></div>
+        <h2 class="dv-title">${E(c.name)} <span class="tag ${(c.cs||'ACTIVE')=='ACTIVE'?'ok':'er'}">${E(c.cs||'ACTIVE')}</span> <span class="tag in">${E(c.ctyp||'RETAIL')}</span></h2>
+        <div class="dv-sub"><span>CIF: <b>${E(c.cif)}</b></span><span>PAN: <b>${E(c.pan||'-')}</b></span><span>CKYC: <b>${E(c.ckyc||'-')}</b></span><span>Mobile: <b>${E(c.mob||'-')}</b></span><span>Accounts: <b>${accs.length}</b></span><span>Primary SOL: <b>${E(c.sol||'001')}</b></span></div>
+        ${alerts.length?`<div class="alert-strip">${alerts.map(a=>`<span class="ab ${a[0]}">${E(a[1])}</span>`).join('')}</div>`:'<div class="alert-strip"><span class="ab ok">All Compliance &amp; Credit Checks Clear</span></div>'}
       </div>
-      <div style="margin-top:10px">
-        <button class="btn s" onclick="stmt('${c.acc}')">Statement (HACLI)</button>
-        <button class="btn s o" onclick="creport('${c.cif}')">Credit Report</button>
-        <button class="btn s" onclick="cifst('${c.cif}')">CIF Status</button>
-        <button class="btn s" onclick="hcca('${c.acc}')">Change CIF (HCCA)</button>
-        <button class="btn s" onclick="hacxfrsc('${c.acc}')">Transfer Scheme (HACXFRSC)</button>
-        <button class="btn s" onclick="hacxfsol('${c.acc}')">Transfer SOL (HACXFSOL)</button>
-        <button class="btn s r" onclick="reportErr('${c.acc}')">Report Error</button>
+      <div class="dv-acts">
+        <div class="score-box"><small style="font-size:10px;text-transform:uppercase;color:#64748b">Bureau<br>${scBand}</small><b style="color:${scColor}">${sc||'N/A'}</b></div>
+        <button class="btn s o" onclick="creport('${E(cif)}')">Credit Report</button>
+        <button class="btn s" onclick="openAcc360('${E(c.acc)}')">Account 360°</button>
+        <button class="btn s" onclick="cifst('${E(cif)}')">CIF Status</button>
+        <button class="btn s" onclick="printC360('${E(cif)}')">Print 360° A4</button>
+        <button class="btn s r" onclick="reportErr('${E(c.acc)}')">Report Error</button>
       </div>
     </div>
-    <div class="card"><b>Accounts &amp; Balance Position (HACCBAL)</b>${TB(['Account','SOL','Scheme','Ledger Bal','Shadow (Clg)','Lien','Available Bal','Pool Avail','Status'],accs.map(a=>TR([a.acc,a.sol||'001',a.type,M(a.bal),M(a.shBal||0),M(a.lien||0),`<b>${M(availBal(a))}</b>`,M(poolAvail(a)),`<span class="tag ${a.status=='ACTIVE'?'ok':'er'}">${a.status}</span>`])))}</div>
-    <div class="card"><b>Loans, Deposits, Cards, Cheques, Collaterals &amp; Limits</b>
-      ${lns.length?'<h4>Loans</h4>'+TB(['Loan A/C','Type','O/S','EMI','DPD','Class','Status'],lns.map(l=>TR([l.loan,l.type,M(l.out),M(l.emi),l.dpd||0,l.ac||'STANDARD',l.st]))):''}
-      ${deps.length?'<h4>FD / RD Deposits</h4>'+TB(['Deposit No','Type','Amount','ROI','Matures','Status'],deps.map(d=>TR([d.id,d.type,M(d.amt),d.roi+'%',fd(d.md),d.st]))):''}
-      ${crds.length?'<h4>Debit Cards</h4>'+TB(['Card','Type','Expiry','Status'],crds.map(k=>TR([mask(k.no),CT[k.type][0],k.exp,k.st]))):''}
-      ${chqs.length?'<h4>Cheque Books</h4>'+TB(['Book ID','Account','Range','Stopped','Status'],chqs.map(b=>TR([b.id,b.acc,b.start+'-'+b.end,(b.stopped||[]).length,b.st]))):''}
-      ${cols.length?'<h4>Collaterals (HCOLINI)</h4>'+TB(['Col ID','Type','Description','Market Val','Total DP','Avail DP','Status'],cols.map(x=>TR([x.id,x.type,E(x.desc),M(x.mv),M(x.dp),M(colAvailDP(x.id)),x.st]))):''}${(D.clinks||[]).filter(k=>k.cif==c.cif&&k.st!='UNLINKED').length?'<h4>Collateral Linkages (HSCLM)</h4>'+TB(['Link ID','Col ID','Type','Linked Entity','Apportioned','Priority','Status'],(D.clinks||[]).filter(k=>k.cif==c.cif&&k.st!='UNLINKED').map(k=>TR([k.id,k.colId,k.ltype=='N'?'Limit Node':'Account',k.ent,M(k.val),k.pri,k.st]))):''}
-      ${lims.length?'<h4>Limit Nodes (HCULMTI)</h4>'+TB(['Limit ID','Sanction Limit','DP Ind','Expiry','Status'],lims.map(l=>TR([l.id,M(l.amt),l.dp,fd(l.exp),l.st]))):''}
-      ${(!lns.length&&!deps.length&&!crds.length&&!chqs.length&&!cols.length&&!lims.length)?'<small style="color:#718096">No linked loans, deposits, cards, cheques, collaterals, or limits yet.</small>':''}
+  </div>`;
+
+  const kpis=`<div class="kpi-row" style="margin-top:12px">
+    <div class="kpi green"><small>Total Deposits (TRV Assets)</small><strong>${M(totDep)}</strong><em>CASA ${M(casaBal)} · FD/RD ${M(fdVal)}</em></div>
+    <div class="kpi red"><small>Total Credit Exposure</small><strong>${M(totLiab)}</strong><em>Loans ${M(lnOut)} · OD ${M(odUtil)} · BG/LC ${M(tfExp)}</em></div>
+    <div class="kpi"><small>Net Relationship Value</small><strong>${M(nrv)}</strong><em>Deposits minus Loan O/S</em></div>
+    <div class="kpi maroon"><small>Product Holdings</small><strong>${accs.length+actLns.length+actDeps.length+crds.filter(k=>k.st=='ACTIVE').length}</strong><em>${accs.length} A/C · ${actLns.length} Loan · ${actDeps.length} TD · ${crds.filter(k=>k.st=='ACTIVE').length} Card</em></div>
+    <div class="kpi amber"><small>Liens &amp; Collateral DP</small><strong>${M(totLien)}</strong><em>Collateral Avail DP ${M(cols.reduce((s,x)=>s+colAvailDP(x.id),0))}</em></div>
+    <div class="kpi"><small>Exceptions &amp; Txns</small><strong>${excs.filter(e=>e.st=='OPEN').length} Open</strong><em>${allTx.length} total txn(s) · ${excs.length} ticket(s)</em></div>
+  </div>`;
+
+  const tb=(k,lbl,cnt)=>`<button type="button" class="${tab==k?'on':''}" onclick="c360Tab('${k}')">${lbl}${cnt!==undefined?`<span class="cnt">${cnt}</span>`:''}</button>`;
+  const tabs=`<div class="ftabs">
+    ${tb('ov','Overview & KYC')}
+    ${tb('acc','Accounts',accs.length)}
+    ${tb('ln','Loans & LOS',lns.length+apps.length)}
+    ${tb('dep','Deposits (FD/RD)',deps.length)}
+    ${tb('ops','Cards, Chq, SI & Clg',crds.length+chqs.length+sis.length+tods.length+pools.length+clgs.length+dds.length)}
+    ${tb('clm','Collateral, Limits & Trade',cols.length+lims.length+tfs.length)}
+    ${tb('tx','Ledger & Exceptions',allTx.length+excs.length)}
+  </div>`;
+
+  let body='';
+  if(tab=='ov'){
+    body=`<div class="split2">
+      <div class="subcard"><b>CIF Master Identity &amp; KYC (HCUDET)</b><table class="kv2">
+        <tr><th>CIF ID / Entity Type</th><td><b>${E(c.cif)}</b> · ${E(c.ctyp||'RETAIL')}</td></tr>
+        <tr><th>Full Name</th><td><b>${E(c.name)}</b></td></tr>
+        <tr><th>DOB / Age</th><td>${E(c.dob||'-')} (${isNaN(age(c.dob))?'-':Math.floor(age(c.dob))+' yrs'}${age(c.dob)>=60?' · <span class="tag ok">Senior</span>':''})</td></tr>
+        <tr><th>Father / Signatory</th><td>${E(c.fa||'-')}</td></tr>
+        <tr><th>Mother's Name</th><td>${E(c.mo||'-')}</td></tr>
+        <tr><th>Gender / Marital Status</th><td>${E(c.gen||'-')} · ${E(c.mar||'-')}</td></tr>
+        <tr><th>Occupation / Education</th><td>${E(c.occ||'-')} · ${E(c.edu||'-')}</td></tr>
+        <tr><th>Monthly Income</th><td class="num"><b>${M(c.inc||0)}</b></td></tr>
+        <tr><th>PAN / Aadhaar (Masked)</th><td>${E(c.pan||'-')} · ${c.aad?'XXXX-XXXX-'+E(String(c.aad).slice(-4)):'-'}</td></tr>
+        <tr><th>CKYC Number</th><td>${E(c.ckyc||'-')}</td></tr>
+        <tr><th>Mobile / Email</th><td>${E(c.mob||'-')} · ${E(c.em||'-')}</td></tr>
+        <tr><th>KYC Address</th><td>${E(c.addr||'-')}</td></tr>
+      </table></div>
+      <div>
+        <div class="subcard"><b>SVS Specimen Signature &amp; Verification</b>
+          <div class="sig-wrap">${c.sig?`<img src="${c.sig}" alt="SVS Signature"><div style="margin-top:6px"><small>Verified specimen on file · Click below to enlarge</small><br><button class="btn s o" onclick="svsZoom('${E(c.acc)}')">Zoom Signature [F9]</button></div>`:'<div style="padding:26px;color:#64748b">No SVS signature captured</div>'}</div>
+        </div>
+        <div class="subcard"><b>Nomination, Risk &amp; Quick Controls</b><table class="kv2">
+          <tr><th>CIF Status / Risk</th><td><span class="tag ${(c.cs||'ACTIVE')=='ACTIVE'?'ok':'er'}">${E(c.cs||'ACTIVE')}</span> · Bureau: <b style="color:${scColor}">${sc||'No Hit'}</b> (${scBand})</td></tr>
+          <tr><th>Primary Nominee</th><td>${E(c.nom||'-')}${c.nomr?' ('+E(c.nomr)+')':''}${c.grd?' · Guardian: '+E(c.grd):''}</td></tr>
+          <tr><th>Joint / Related Party</th><td>${E(c.jnt||'-')}</td></tr>
+          <tr><th>Primary Maker / Opened</th><td>${E(c.by||'-')} · ${E(c.opened||c.d||'-')}</td></tr>
+        </table>
+        <div style="margin-top:8px">
+          <button class="btn s" onclick="openAcc360('${E(c.acc)}')">Open Account 360°</button>
+          <button class="btn s" onclick="hcca('${E(c.acc)}')">Change CIF (HCCA)</button>
+          <button class="btn s" onclick="hacxfrsc('${E(c.acc)}')">Scheme (HACXFRSC)</button>
+          <button class="btn s" onclick="hacxfsol('${E(c.acc)}')">SOL (HACXFSOL)</button>
+          <button class="btn s o" onclick="stmt('${E(c.acc)}')">Statement (HACLI)</button>
+          <button class="btn s gr" onclick="$('ta').value='${E(c.acc)}';go('tel',tfetch)">Teller (HTM)</button>
+        </div></div>
+      </div>
+    </div>
+    <div class="subcard"><b>Relationship Snapshot Across All Products</b>${TB(['Account / Ref','Product','Category','Balance / Exposure','Status','Drill-Down'],
+      accs.map(a=>TR([`<button class="lnk" onclick="openAcc360('${E(a.acc)}')">${E(a.acc)}</button>`,PR[a.type]?PR[a.type][0]:a.type,'CASA / OD',M(a.bal)+(a.lien?' <span class="tag wn">Lien '+M(a.lien)+'</span>':''),`<span class="tag ${a.status=='ACTIVE'?'ok':a.status=='FREEZED'?'er':'gy'}">${a.status}</span>`,`<button class="btn s" onclick="openAcc360('${E(a.acc)}')">Account 360°</button>`]))
+      .concat(lns.map(l=>TR([`<button class="lnk" onclick="openLoan360('${E(l.loan)}')">${E(l.loan)}</button>`,E(l.type),'Loan (LAA)',M(l.out)+(l.od?' <span class="tag er">OD '+M(l.od)+'</span>':''),`<span class="tag ${l.st=='ACTIVE'?'ok':'gy'}">${l.st}</span>`,`<button class="btn s gr" onclick="openLoan360('${E(l.loan)}')">Loan 360°</button>`])))
+      .concat(deps.map(d=>TR([E(d.id),d.type+' ('+d.ten+'m @ '+d.roi+'%)','Term Deposit',M(d.type=='FD'?d.amt:d.amt*d.paid)+(d.lien?' <span class="tag wn">Lien '+E(d.lien)+'</span>':''),`<span class="tag ${d.st=='ACTIVE'?'ok':'gy'}">${d.st}</span>`,`<button class="btn s o" onclick="fdoc('${E(d.id)}')">Advice</button>`])))
+    ,1)}</div>`;
+  }else if(tab=='acc'){
+    body=`<div class="subcard"><b>All CASA &amp; Overdraft Accounts Under CIF ${E(cif)} (HACCBAL)</b>${TB(['Account No','SOL','Scheme','Ledger Bal','Shadow Clg','Lien','OD / TOD','Available Bal','Pool Avail','Status','Actions'],accs.map(a=>{
+      const od=(a.odLim||0)+(D.tod||[]).filter(x=>x.acc==a.acc&&x.st=='ACTIVE'&&new Date(x.exp+'T23:59:59')>=bd()).reduce((s,x)=>s+x.amt,0);
+      return TR([`<button class="lnk" onclick="openAcc360('${E(a.acc)}')">${E(a.acc)}</button>`,E(a.sol||'001'),E(a.type),`<span class="num">${M(a.bal)}</span>`,`<span class="num">${M(a.shBal||0)}</span>`,`<span class="num">${M(a.lien||0)}</span>`,`<span class="num">${M(od)}</span>`,`<span class="num"><b>${M(availBal(a))}</b></span>`,`<span class="num">${M(poolAvail(a))}</span>`,`<span class="tag ${a.status=='ACTIVE'?'ok':a.status=='FREEZED'?'er':'gy'}">${a.status}${a.frz?' ('+a.frz+')':''}</span>`,`<button class="btn s" onclick="openAcc360('${E(a.acc)}')">View 360°</button><button class="btn s o" onclick="stmt('${E(a.acc)}')">Statement</button><button class="btn s" onclick="hacxfrsc('${E(a.acc)}')">Scheme</button><button class="btn s" onclick="hacxfsol('${E(a.acc)}')">SOL</button>`]);
+    }),1)}</div>`;
+  }else if(tab=='ln'){
+    body=`<div class="subcard"><b>Loan Facilities (${lns.length})</b>${TB(['Loan A/C','Product','Sanctioned','Outstanding','Overdue','EMI','DPD','Asset Class','Status','Actions'],lns.map(l=>TR([
+      `<button class="lnk" onclick="openLoan360('${E(l.loan)}')">${E(l.loan)}</button>`,E(l.type),M(l.amt),M(l.out),M(l.od||0),M(l.emi),l.dpd||0,`<span class="tag ${(l.dpd||0)>90?'er':(l.dpd||0)>0?'wn':'ok'}">${E(l.ac||'STANDARD')}</span>`,l.st+(l.recalled?' <span class="tag er">RECALLED</span>':''),
+      `<button class="btn s gr" onclick="openLoan360('${E(l.loan)}')">Loan 360°</button><button class="btn s" onclick="lstmt('${E(l.loan)}')">Statement</button>`
+    ])),1)}</div>
+    <div class="subcard"><b>LOS Applications Pipeline (${apps.length})</b>${TB(['App ID','Product','Requested','Score','FOIR / LTV','Status','Notes','Date'],apps.map(a=>TR([a.app,LP[a.pt]?LP[a.pt][0]:a.pt,M(a.req),a.sc||'No Hit',(a.foir||0).toFixed(1)+'% / '+(a.ltv||0).toFixed(1)+'%',`<span class="tag ${a.st=='DISBURSED'||a.st=='SANCTIONED'?'ok':a.st=='REJECTED'?'er':'wn'}">${a.st}</span>`,E(a.why||a.note||'-'),a.d])),1)}</div>`;
+  }else if(tab=='dep'){
+    body=`<div class="subcard"><b>FD / RD Term Deposits (${deps.length})</b>${TB(['Deposit No','Type','Linked CASA','Principal / Inst.','ROI','Opened','Matures','Maturity Val','Lien','Status','Actions'],deps.map(d=>TR([
+      `<b>${E(d.id)}</b>`,d.type,`<button class="lnk" onclick="openAcc360('${E(d.acc)}')">${E(d.acc)}</button>`,M(d.amt)+(d.type=='RD'?'/m ('+d.paid+'/'+d.ten+')':''),d.roi+'%',fd(d.od),fd(d.md),M(d.mv),d.lien?`<button class="lnk" onclick="openLoan360('${E(d.lien)}')">${E(d.lien)}</button>`:'-',`<span class="tag ${d.st=='ACTIVE'?'ok':'gy'}">${d.st}</span>`,
+      `<button class="btn s" onclick="fdoc('${E(d.id)}')">Advice</button>`+(d.st=='ACTIVE'?'<button class="btn s o" onclick="go(\'dep\')">Manage</button>':'')
+    ])),1)}</div>`;
+  }else if(tab=='ops'){
+    body=`<div class="split2">
+      <div class="subcard"><b>Debit Cards (${crds.length})</b>${TB(['Card No','Account','Type','Expiry','Limits (ATM/POS)','Status'],crds.map(k=>TR([mask(k.no),k.acc,CT[k.type]?CT[k.type][0]:k.type,k.exp,M(k.atm)+' / '+M(k.pos),`<span class="tag ${k.st=='ACTIVE'?'ok':'er'}">${k.st}</span>`])),1)}</div>
+      <div class="subcard"><b>Cheque Books (${chqs.length})</b>${TB(['Book ID','Account','Range','Used','Stopped','Status'],chqs.map(b=>TR([b.id,`<button class="lnk" onclick="openAcc360('${E(b.acc)}','chq')">${E(b.acc)}</button>`,b.start+'–'+b.end,(b.used||[]).length,(b.stopped||[]).length,b.st])),1)}</div>
+    </div>
+    <div class="subcard"><b>Standing Instructions (${sis.length})</b>${TB(['SI No','Type','Debit A/C','Credit A/C','Amount','Freq','Next Exec','Failed','Status'],sis.map(s=>TR([s.id,s.ty,s.from,s.to,M(s.amt),s.fr,fd(s.next),s.fails||0,s.st])),1)}</div>
+    <div class="split2">
+      <div class="subcard"><b>Temporary Overdrafts / TOD (${tods.length})</b>${TB(['TOD ID','Account','Amount','Type/Cat','Expiry','Status'],tods.map(x=>TR([x.id,x.acc,M(x.amt),x.type+'/'+x.cat,fd(x.exp),x.st])),1)}</div>
+      <div class="subcard"><b>Fund Pools / Auto-Sweeps (${pools.length})</b>${TB(['Pool ID','Description','Accounts','Mode','Status'],pools.map(p=>TR([p.id,E(p.desc),p.accs.join(' → '),p.mode,p.st])),1)}</div>
+    </div>
+    <div class="split2">
+      <div class="subcard"><b>Clearing Items (${clgs.length})</b>${TB(['Ref','Dir','Account','Cheque','Amount','Status'],clgs.map(x=>TR([x.id,x.dir,x.acc,x.chq,M(x.amt),x.st])),1)}</div>
+      <div class="subcard"><b>Demand Drafts (${dds.length})</b>${TB(['DD No','Payee','Branch','Amount','Status'],dds.map(x=>TR([x.id,E(x.payee),E(x.br),M(x.amt),x.st])),1)}</div>
     </div>`;
-  },250);
+  }else if(tab=='clm'){
+    const parents=lims.filter(l=>!l.par);
+    body=`<div class="subcard"><b>Collaterals (HCOLINI · ${cols.length})</b>${TB(['Col ID','Type','Description','Charge','Market Val','Margin','Total DP','Avail DP','Status'],cols.map(x=>TR([`<b>${E(x.id)}</b>`,x.type,E(x.desc),E(x.chg||'-'),M(x.mv),x.mg+'%',M(x.dp),M(colAvailDP(x.id)),`<span class="tag ${x.st=='VERIFIED'?'ok':'wn'}">${x.st}</span>`])),1)}</div>
+    <div class="subcard"><b>Collateral Linkages (HSCLM · ${clinks.length})</b>${TB(['Link ID','Col ID','Type','Linked Entity','Apportioned','Priority','Status'],clinks.map(k=>TR([k.id,k.colId,k.ltype=='N'?'Limit Node':'Account/Loan',k.ent,M(k.val),k.pri,`<span class="tag ${k.st=='VERIFIED'?'ok':k.st=='UNLINKED'?'er':'wn'}">${k.st}</span>`])),1)}</div>
+    <div class="subcard"><b>Limit Nodes (HLNM / HLTL · ${lims.length})</b>${TB(['Limit Node ID','Parent','Sanction Limit','DP Ind','Expiry','Status'],lims.map(l=>TR([`<b>${E(l.id)}</b>`,l.par||'ROOT',M(l.amt),l.dp,fd(l.exp),l.st])),1)}${parents.length?'<div style="margin-top:8px"><b>Limit Tree:</b>'+parents.map(p=>`<div class="tree"><b>${E(p.id)}</b> (${M(p.amt)})`+lims.filter(ch=>ch.par==p.id).map(ch=>`<div class="tree">${E(ch.id)} · ${M(ch.amt)} (${ch.dp})</div>`).join('')+'</div>').join('')+'</div>':''}</div>
+    <div class="subcard"><b>Trade Finance — BG / LC / Bills (${tfs.length})</b>${TB(['Ref ID','Type','Beneficiary','Amount','Margin Held','Expiry','Status'],tfs.map(x=>TR([x.id,x.type,E(x.ben),M(x.amt),M(x.mamt),fd(x.exp),x.st])),1)}</div>`;
+  }else if(tab=='tx'){
+    body=`<div class="subcard"><b>Consolidated Transaction History Across All Accounts &amp; Loans (${allTx.length})</b>
+      <div class="fbar"><div class="wide"><label>Search Narration / Ref / Account</label><input id="c3txq" oninput="c360TxRender('${E(cif)}')" placeholder="Type to filter…"></div>
+      <div><label>Account</label><select id="c3txa" onchange="c360TxRender('${E(cif)}')"><option value="">All Accounts &amp; Loans</option>${accs.map(a=>`<option value="${E(a.acc)}">${E(a.acc)} (${E(a.type)})</option>`).join('')}${lns.map(l=>`<option value="${E(l.loan)}">${E(l.loan)} (LOAN)</option>`).join('')}</select></div>
+      <div><label>Dr / Cr</label><select id="c3txt" onchange="c360TxRender('${E(cif)}')"><option value="">All</option><option value="DR">Debit (DR)</option><option value="CR">Credit (CR)</option></select></div>
+      <div class="fit"><button class="btn s o" onclick="c360TxCsv('${E(cif)}')">Export CSV</button></div></div>
+      <div id="c3txo"></div></div>
+    <div class="subcard"><b>Exception &amp; Override Tickets (${excs.length})</b>${TB(['Ticket ID','Type','Account / App','Maker','Issue / Remarks','Status','Supervisor','Date'],excs.slice().reverse().map(e=>TR([e.id,e.type,e.app||e.acc,e.by||'-',E(e.srem||e.remark),`<span class="tag ${e.st=='APPROVED'?'ok':e.st=='DECLINED'?'er':'wn'}">${e.st}</span>`,e.by2||'-',e.dd||e.d])),1)}</div>`;
+  }
+
+  $('ir').innerHTML=head+kpis+`<div class="dv-body" style="border-top:1px solid #cbd5e1;border-radius:6px">${tabs}${body}</div>`;
+  if(tab=='tx')c360TxRender(cif);
+}
+function c360TxRows(cif){
+  const accs=D.cust.filter(x=>x.cif==cif).map(a=>a.acc),lns=D.loans.filter(x=>x.cif==cif).map(l=>l.loan);
+  const ids=new Set([...accs,...lns]);
+  const q=v('c3txq').toLowerCase(),af=v('c3txa'),tf=v('c3txt');
+  return D.tx.filter(t=>ids.has(t.acc)&&(!af||t.acc==af)&&(!tf||t.type==tf)&&(!q||(t.note||'').toLowerCase().includes(q)||(t.id||'').toLowerCase().includes(q)||(t.acc||'').toLowerCase().includes(q)));
+}
+function c360TxRender(cif){
+  const rows=c360TxRows(cif),dr=rows.filter(t=>t.type=='DR'&&t.st!='D'&&t.st!='E').reduce((s,t)=>s+t.amt,0),cr=rows.filter(t=>t.type=='CR'&&t.st!='D'&&t.st!='E').reduce((s,t)=>s+t.amt,0);
+  $('c3txo').innerHTML=`<p style="font-size:12px;margin:0 0 8px">Showing <b>${rows.length}</b> txn(s) · Total DR: <b style="color:#991b1b">${M(dr)}</b> · Total CR: <b style="color:#166534">${M(cr)}</b> · Net: <b>${M(cr-dr)}</b></p>`+
+  TB(['Tran ID','Date','Value Date','Account','Narration','Dr','Cr','Balance','Status','Advice'],rows.map(t=>TR([
+    t.id,t.d,t.vdate||t.bdate||'-',t.acc,E(t.note),t.type=='DR'?M(t.amt):'',t.type=='CR'?M(t.amt):'',M(t.bal),
+    `<span class="tag ${(t.st||'V')=='V'?'ok':t.st=='P'?'in':t.st=='E'?'wn':'er'}">${(t.st||'V')=='V'?'VERIFIED':t.st=='P'?'POSTED':t.st=='E'?'ENTERED':'DELETED'}</span>`,
+    `<button class="btn s o" onclick="hadvc('${E(t.id)}')">HADVC</button>`
+  ])),1);
+}
+function c360TxCsv(cif){
+  const rows=c360TxRows(cif);
+  csvDown('CIF_'+cif+'_ledger.csv',['Tran ID','Date','Value Date','Account','Type','Amount','Balance','Status','Maker','Narration'],rows.map(t=>[t.id,t.d,t.vdate||t.bdate||'',t.acc,t.type,t.amt,t.bal,t.st||'V',t.u||'',t.note||'']));
+}
+function printC360(cif){
+  const accs=D.cust.filter(x=>x.cif==cif);if(!accs.length)return;const c=accs[0];
+  const lns=D.loans.filter(x=>x.cif==cif),deps=D.dep.filter(x=>x.cif==cif),cols=(D.col||[]).filter(x=>x.cif==cif);
+  L('Customer 360° Relationship Summary (HCUDET / HCU360)',
+    KV([['CIF ID / Entity',c.cif+' ('+(c.ctyp||'RETAIL')+')'],['Full Name',E(c.name)],['PAN / CKYC / Mobile',`${E(c.pan||'-')} / ${E(c.ckyc||'-')} / ${E(c.mob||'-')}`],['DOB / Occupation / Income',`${E(c.dob||'-')} / ${E(c.occ||'-')} / ${M(c.inc||0)}/m`],['Address',E(c.addr||'-')],['Bureau Score / Status',`${D.bur[cif]||'No Hit'} / ${c.cs||'ACTIVE'}`]])+
+    '<h4>CASA / Overdraft Accounts</h4>'+TB(['Account','SOL','Scheme','Ledger Bal','Lien','Available','Status'],accs.map(a=>TR([a.acc,a.sol||'001',a.type,M(a.bal),M(a.lien||0),M(availBal(a)),a.status])),1)+
+    '<h4>Loans &amp; Advances</h4>'+TB(['Loan A/C','Product','Sanctioned','Outstanding','Overdue','DPD','Asset Class','Status'],lns.map(l=>TR([l.loan,E(l.type),M(l.amt),M(l.out),M(l.od||0),l.dpd||0,l.ac||'STANDARD',l.st])),1)+
+    '<h4>Term Deposits (FD / RD)</h4>'+TB(['Deposit No','Type','Amount','ROI','Maturity Date','Maturity Val','Lien','Status'],deps.map(d=>TR([d.id,d.type,M(d.amt),d.roi+'%',fd(d.md),M(d.mv),d.lien||'-',d.st])),1)+
+    (cols.length?'<h4>Collaterals</h4>'+TB(['Col ID','Type','Description','Market Val','Total DP','Status'],cols.map(x=>TR([x.id,x.type,E(x.desc),M(x.mv),M(x.dp),x.st])),1):'')
+  );
 }
 
 /* ---------- SSO AUTH, PASSWORD POLICY, MENU ROUTER & HOTKEYS ---------- */
@@ -1235,10 +2458,10 @@ function enterApp(u){
 function logout(){const u=cu();if(D.act&&D.act[u]){delete D.act[u];save()}sessionStorage.removeItem('nu');$('lpw').value='';$('cp').style.display='none';$('le').textContent='';$('login').style.display='flex'}
 
 const CMD_MAP={
-  HCUDET:'inq',HACCBAL:'inq',HACLI:'inq',HCCA:'inq',HACXFRSC:'inq',HACXFSOL:'inq',
+  HCUDET:'inq',HACCBAL:'inq',HACLI:'inq',HCCA:'inq',HACXFRSC:'inq',HACXFSOL:'inq',HCU360:'inq',HCUI:'inq',
   HOAACSB:'onb',HOAACCA:'onb',HOAACMSB:'onb',HOAACMCA:'onb',
   HOAACVSB:'kyc',HOAACVCA:'kyc',HCCFM:'kyc',HVER:'kyc',
-  HALM:'led',HAFSM:'led',HACLHM:'led',HCAAC:'led',BCLSOP:'led',
+  HALM:'led',HAFSM:'led',HACLHM:'led',HCAAC:'led',BCLSOP:'led',HACM:'led',HACI:'led',
   HTM:'tel',HCASHDEP:'tel',HCASHWD:'tel',HXFER:'tel',HDTE:'tel',HFTR:'tel',HADVC:'tel',HTV:'tel',
   HEXC:'exc',HTEA:'exc',
   HOAACLA:'los',LOS:'los',HOAACCL:'los',
@@ -1259,7 +2482,10 @@ function cmdGo(){const c=v('cmd').toUpperCase();if(!c)return;const t=CMD_MAP[c];
 function cmdk(e){if(e.key=='Enter')cmdGo()}
 
 addEventListener('keydown',e=>{
-  if(e.key=='Escape'&&$('doc').style.display=='flex'){$('doc').style.display='none';return}
+  if(e.key=='Escape'){
+    if($('dlg')&&$('dlg').style.display=='flex'){dlgClose();return}
+    if($('doc').style.display=='flex'){$('doc').style.display='none';return}
+  }
   if(e.key=='F9'){e.preventDefault();const q=v('ta')||v('iq');const c=D.cust.find(x=>x.acc==q||x.cif==q);if(c&&c.sig)showDoc(`<h3>SVS Signature Verification — ${E(c.name)} (${c.acc})</h3><img src="${c.sig}" style="border:1px solid #888;width:360px">`);else T('Enter an account in Inquiry or Teller first to view SVS Signature [F9]')}
 });
 
