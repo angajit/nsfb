@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2397144D'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='18'>N</text></svg>"><title>NEST Small Finance Bank - Finacle 10.x Core</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2397144D'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='18'>N</text></svg>"><title>NEST Small Finance Bank - Core Banking Portal</title>
 <style>
 :root{--n:#0b2c5f;--g:#f5b02e;--b:#d5dbe6}*{box-sizing:border-box}
 body{margin:0;font:14px/1.4 "Segoe UI",Arial,sans-serif;background:#eef1f6;color:#1c2733}
@@ -66,7 +66,7 @@ aside .card:first-child{display:flex;gap:8px;padding:8px}aside .card:first-child
 .okban{background:#dcfce7;border:1px solid #16a34a;border-left:5px solid #15803d;color:#14532d;padding:12px 14px;border-radius:5px;margin-bottom:12px}
 .usw{width:auto!important;padding:4px 6px!important;font-size:11px!important;font-weight:700;color:#0b2c5f;border:1px solid #97144D!important;background:#fff5f7!important}
 
-/* ---------- Finacle 10.x Deep Workbench, Master Ledger 360 & Customer 360 ---------- */
+/* ---------- NEST Core Workbench, Master Ledger 360 & Customer 360 ---------- */
 .num{font-variant-numeric:tabular-nums;text-align:right;font-family:"Consolas","Segoe UI",monospace}
 .lnk{color:#0b2c5f;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
 .lnk:hover{color:#97144D}
@@ -516,9 +516,11 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ---------- TransUnion CIBIL® Credit Bureau Portal ---------- */
-.cib-top-btn{background:#00a6ca;color:#062335!important;border:2px solid #fcd800;border-radius:5px;padding:5px 10px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;transition:all .15s;box-shadow:0 2px 6px #00a6ca33}
-.cib-top-btn:hover{background:#008fb0;color:#fff!important}
-.cib-top-btn .cib-dot{width:7px;height:7px;border-radius:50%;background:#fcd800;display:inline-block}
+.ico{display:inline-block;width:14px;height:14px;vertical-align:-2px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-lg{width:18px;height:18px;vertical-align:middle}
+.cib-top-btn{background:#fff;color:#003b5c!important;border:1.5px solid #00a6ca;border-radius:6px;padding:3px 9px;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;flex:none;transition:all .15s;box-shadow:0 1px 4px #003b5c1a;height:30px}
+.cib-top-btn img{height:18px;width:auto;max-width:104px;object-fit:contain;display:block}
+.cib-top-btn:hover{border-color:#003b5c;background:#e6f7fb;box-shadow:0 2px 8px #00a6ca33}
 
 #cibil_portal{position:fixed;inset:0;z-index:130;background:#f0f6f9;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#0f2738}
 #cibil_portal.open{display:flex}
@@ -568,7 +570,8 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
 .cib-los-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:middle}
 @media(max-width:700px){
-  .cib-top-btn{padding:5px 8px;font-size:10px}
+  .cib-top-btn{padding:2px 6px;height:26px}
+  .cib-top-btn img{height:14px;max-width:78px}
   .cib-hdr{padding:8px 10px}
   .cib-shell{padding:0 8px;margin-top:10px}
   .cib-hero{padding:15px 14px}
@@ -590,26 +593,26 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
 </style></head><body>
 <div id="pb"></div>
 <div id="ld"><div class="box"><div style="display:flex;align-items:center;gap:12px"><div class="sp" style="flex:none;width:28px;height:28px;border-width:3px"></div><b id="lt">Processing…</b></div><div class="bar" style="width:100%"><i id="lp"></i></div><div id="ls"></div><small id="lm" style="color:#718096"></small></div></div>
-<div id="boot"><img class="lg" style="height:84px" alt="NEST"><div class="bar"><i id="bp"></i></div><div id="bm" style="font-size:13px;color:#4a5568">Initialising…</div><small style="color:#999;margin-top:28px">NEST Core Banking System · Finacle 10.x Architecture v26.2</small></div>
+<div id="boot"><img class="lg" style="height:84px" alt="NEST"><div class="bar"><i id="bp"></i></div><div id="bm" style="font-size:13px;color:#4a5568">Initialising…</div><small style="color:#999;margin-top:28px">NEST Core Banking System · v26.2</small></div>
 <div id="login">
   <div class="gw-wrap">
     <div class="gw-brand">
       <div>
         <div class="gw-logo-bg"><img class="lg" alt="NEST Small Finance Bank"></div>
         <h1>Nurturing Your Tomorrow.<br><span style="color:#fde68a">Banking Reimagined.</span></h1>
-        <p>Unified digital banking gateway for NEST Small Finance Bank — instant retail Internet Banking for customers and Finacle 10.x Core Banking for authorised staff.</p>
+        <p>Unified digital banking gateway for NEST Small Finance Bank — retail Internet Banking for customers and Core Banking for authorised staff.</p>
         <div class="gw-feats">
-          <div class="gw-feat"><span>🔐</span><div><b>Dual-Factor Protected</b>Session controls, password strength policy, OTP verification &amp; 4–6 digit Transaction PIN (TPIN).</div></div>
-          <div class="gw-feat"><span>⚡</span><div><b>Real-Time Core Sync</b>Every transfer, FD/RD booking, EMI payment, card limit &amp; loan request syncs directly with Core Ledger.</div></div>
-          <div class="gw-feat"><span>🏦</span><div><b>Self-Service &amp; LOS</b>Register online using your Account + CIF + PAN + Mobile in under 60 seconds.</div></div>
+          <div class="gw-feat"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><b>Dual-Factor Protected</b>Session controls, password strength policy, OTP verification &amp; 4–6 digit Transaction PIN (TPIN).</div></div>
+          <div class="gw-feat"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><b>Real-Time Core Sync</b>Every transfer, FD/RD booking, EMI payment, card limit &amp; loan request syncs directly with Core Ledger.</div></div>
+          <div class="gw-feat"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg></span><div><b>Self-Service &amp; LOS</b>Register online using your Account + CIF + PAN + Mobile in under 60 seconds.</div></div>
         </div>
       </div>
-      <div class="gw-trust"><span>● TLS 1.3 Secured</span><span>● SOL 001 · IFSC NEST0000925</span><span>● Finacle 10.x Core</span></div>
+      <div class="gw-trust"><span>● TLS 1.3 Secured</span><span>● SOL 001 · IFSC NEST0000925</span><span>● NEST Core Banking</span></div>
     </div>
     <div class="gw-auth">
       <div class="gw-switch">
         <button type="button" id="gws-nb" class="on" onclick="gwPortal('nb')">Customer Net Banking</button>
-        <button type="button" id="gws-staff" onclick="gwPortal('staff')">Staff SSO (Finacle)</button>
+        <button type="button" id="gws-staff" onclick="gwPortal('staff')">Staff Portal</button>
       </div>
 
       <!-- CUSTOMER NET BANKING AUTH -->
@@ -634,7 +637,7 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
             <button type="button" class="gw-link" onclick="nbAuthTab('forgot')">Forgot Password?</button>
           </div>
           <button type="button" class="gw-btn m" onclick="nbSignon()">Secure Login to Net Banking</button>
-          <button type="button" class="gw-reg-cta" onclick="nbAuthTab('reg')">✦ New User? Register for Internet Banking →</button>
+          <button type="button" class="gw-reg-cta" onclick="nbAuthTab('reg')">New User? Register for Internet Banking →</button>
           <p id="nble" class="gw-err"></p>
           <small style="color:#64748b;display:block;margin-top:8px">Have a NEST account? Register online using your Account No, CIF, PAN, Mobile &amp; DOB to set your password and TPIN.</small>
         </div>
@@ -691,7 +694,7 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
             <button type="button" class="gw-btn g" onclick="nbRegFinish()">Complete Registration</button>
           </div>
           <div id="reg-done" class="hid" style="text-align:center;padding:12px 0">
-            <div style="width:52px;height:52px;border-radius:50%;background:#dcfce7;color:#166534;font-size:26px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px">✓</div>
+            <div style="width:52px;height:52px;border-radius:50%;background:#dcfce7;color:#166534;font-size:26px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px"><svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg></div>
             <h3 style="color:#166534">Registration Successful!</h3>
             <p id="rg_done_msg" style="font-size:13px;color:#334155"></p>
             <button type="button" class="gw-btn m" onclick="nbAuthTab('login')">Proceed to Net Banking Login</button>
@@ -725,7 +728,7 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
       <!-- STAFF SSO CORE BANKING AUTH -->
       <div id="gw-staff" class="hid">
         <h3>SSO Core Banking Sign-On</h3>
-        <p class="gw-hint">Authorised NEST staff portal · Finacle 10.x Architecture</p>
+        <p class="gw-hint">Authorised NEST staff portal · Core Banking</p>
         <label>User ID (Case Sensitive)</label><input id="lu" value="ADMIN" autocomplete="username"><br><br>
         <label>Password</label>
         <div class="pw-wrap"><input id="lpw" type="password" autocomplete="current-password" onkeydown="event.key=='Enter'&&signon()"><button type="button" class="pw-eye" onclick="togglePw('lpw',this)">SHOW</button></div><br>
@@ -742,15 +745,15 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
 <div id="to"></div>
 <div id="cibil_portal" role="dialog" aria-modal="true" aria-label="TransUnion CIBIL Credit Bureau Portal"></div>
 <div id="doc"><div id="dbar"><button class="btn o" onclick="print()">Print / Save PDF</button><button class="btn" onclick="$('doc').style.display='none'">Close</button></div><div id="dw"><div id="dz"><div class="a4" id="da"></div></div></div></div>
-<div id="dlg" role="dialog" aria-modal="true" onclick="if(event.target===this)dlgClose()"><div class="dbox"><div class="dhead"><b id="dlgt">Maintenance</b><button class="btn s r" style="margin:0" onclick="dlgClose()">✕ Close [Esc]</button></div><div class="dbody" id="dlgb"></div><div class="dfoot" id="dlgf"></div></div></div>
+<div id="dlg" role="dialog" aria-modal="true" onclick="if(event.target===this)dlgClose()"><div class="dbox"><div class="dhead"><b id="dlgt">Maintenance</b><button class="btn s r" style="margin:0" onclick="dlgClose()"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg> Close [Esc]</button></div><div class="dbody" id="dlgb"></div><div class="dfoot" id="dlgf"></div></div></div>
 <div id="nbapp"></div>
 <div id="staffapp">
-<header><img class="lg" alt="NEST"><span class="bn" style="border-left:2px solid #cbd5e0;padding-left:12px;color:#718096">Core Banking System · Finacle 10.x</span><div class="hs"><input id="cmd" class="bn" placeholder="Menu Shortcut: HTM, HICHB, HPDB…" style="width:205px;padding:5px;font-size:11px;text-transform:uppercase" onkeydown="cmdk(event)"><button class="btn s bn" style="margin:0;padding:5px 8px" onclick="cmdGo()">Go</button><span id="sy" style="font-weight:600;text-transform:none;color:#718096"></span><span>SOL: 001 | BOD <b id="hd"></b> | User <b id="hu"></b></span><button type="button" class="cib-top-btn" onclick="openCibilPortal()" title="Open TransUnion CIBIL Credit Bureau Portal"><span class="cib-dot"></span>CIBIL Portal</button><select id="usw" class="usw" title="Quick Role Switch" onchange="quickSwitch(this.value)"><option value="ADMIN">ADMIN (Mgr)</option><option value="MAKER1">MAKER1 (Clerk)</option><option value="CHECKER1">CHECKER1 (Officer)</option></select><button type="button" class="logout-btn" onclick="logout()">⏻ Logout</button></div></header>
-<div class="nav-wrap"><button type="button" id="mob-menu-btn" onclick="mobMenuTog()">☰ Menus</button><nav id="nav"></nav></div>
-<div id="mob-menu-sheet" onclick="if(event.target===this)mobMenuTog(false)"><div class="mob-sheet-box"><div class="mob-sheet-h"><b style="color:#0b2c5f;font-size:14px">ALL BANKING MENUS (21)</b><button type="button" class="btn s r" style="margin:0" onclick="mobMenuTog(false)">✕ Close</button></div><div class="mob-sheet-grid" id="mob-menu-grid"></div></div></div>
+<header><img class="lg" alt="NEST"><span class="bn" style="border-left:2px solid #cbd5e0;padding-left:12px;color:#718096">Core Banking System</span><div class="hs"><input id="cmd" class="bn" placeholder="Menu Shortcut: HTM, HICHB, HPDB…" style="width:205px;padding:5px;font-size:11px;text-transform:uppercase" onkeydown="cmdk(event)"><button class="btn s bn" style="margin:0;padding:5px 8px" onclick="cmdGo()">Go</button><span id="sy" style="font-weight:600;text-transform:none;color:#718096"></span><span>SOL: 001 | BOD <b id="hd"></b> | User <b id="hu"></b></span><button type="button" class="cib-top-btn" onclick="openCibilPortal()" title="Open TransUnion CIBIL Credit Bureau Portal" aria-label="Open TransUnion CIBIL Portal"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/TU.png" alt="TransUnion CIBIL" referrerpolicy="no-referrer" onerror="this.onerror=null;if(typeof BFALL!='undefined'&&BFALL.CIBIL)this.src=BFALL.CIBIL;else this.outerHTML='<b style=&quot;font-size:11px;color:#00a6ca&quot;>CIBIL</b>'"></button><select id="usw" class="usw" title="Quick Role Switch" onchange="quickSwitch(this.value)"><option value="ADMIN">ADMIN (Mgr)</option><option value="MAKER1">MAKER1 (Clerk)</option><option value="CHECKER1">CHECKER1 (Officer)</option></select><button type="button" class="logout-btn" onclick="logout()"><svg class="ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Logout</button></div></header>
+<div class="nav-wrap"><button type="button" id="mob-menu-btn" onclick="mobMenuTog()"><svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg> Menus</button><nav id="nav"></nav></div>
+<div id="mob-menu-sheet" onclick="if(event.target===this)mobMenuTog(false)"><div class="mob-sheet-box"><div class="mob-sheet-h"><b style="color:#0b2c5f;font-size:14px">ALL BANKING MENUS (21)</b><button type="button" class="btn s r" style="margin:0" onclick="mobMenuTog(false)"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg> Close</button></div><div class="mob-sheet-grid" id="mob-menu-grid"></div></div></div>
 <div class="wrap"><aside id="staff-aside">
 <div class="card" style="background:#f4f4e8"><b>CIF / Account Inquiry</b><input id="iq" placeholder="Enter Acc/CIF/PAN/Mobile" onkeydown="event.key=='Enter'&&inq()"><button class="btn" style="width:100%" onclick="inq()">Execute [F4]</button></div>
-<button type="button" id="aside_tog" onclick="asideTog()"><span>⚡ Quick Menu, Bureau Sync &amp; Vault</span><span id="aside_tog_ic">▾</span></button>
+<button type="button" id="aside_tog" onclick="asideTog()"><span><svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Quick Menu, Bureau Sync &amp; Vault</span><span id="aside_tog_ic">▾</span></button>
 <div class="aside-extra">
 <div class="card"><b>Favourites (Quick Menu)</b><div class="fav" id="favs"></div><small style="color:#718096;display:block;margin-top:6px">F9: SVS Signature · Esc: Close Doc</small></div>
 <div class="card"><b>Credit Bureau Sync</b><button class="btn o" style="width:100%;margin:0" onclick="cbulk()">Run Monthly Report</button></div>
@@ -810,7 +813,7 @@ const MO={
   tel:'HTM / HXFER / HDTE / HFTR / HADVC',
   exc:'HEXC / HTEA',
   los:'HOAACLA / LOS',
-  mln:'HOAACLA-M / MANUAL FILE',
+  mln:'HOAACLA-M / LOAN FILE',
   pro:'HLASPAY / HLAUPAY / HPAYOFF / HLADGEN / HLAOPI / HLARECAL / HCOLA / HRACO',
   dep:'HOAACTD / HCAACTD / HTDREN / HDEPMOD / HGDET',
   si:'HSSIM / HSIE / HSIRP',
@@ -892,13 +895,13 @@ function onbDigitsLive(id,metaId,len,lbl,maskAad){
   if(inp.value!==d)inp.value=d;
   if(!el)return;
   const ok=d.length===len,cls=!d.length?'':ok?'ok':'wn';
-  let note=ok?`${lbl} valid ✓`:`${len-d.length} more digit(s) needed`;
+  let note=ok?`${lbl} valid`:`${len-d.length} more digit(s) needed`;
   if(maskAad&&d.length===12){
-    note=(/^[2-9]/.test(d)?'Valid 12-digit Aadhaar ✓':'Note: UIDAI starts 2–9')+' · XXXX-XXXX-'+d.slice(-4);
+    note=(/^[2-9]/.test(d)?'Valid 12-digit Aadhaar':'Note: UIDAI starts 2–9')+' · XXXX-XXXX-'+d.slice(-4);
     if(!/^[2-9]/.test(d))el.className='fld-meta wn';
     else el.className='fld-meta ok';
   }else{el.className='fld-meta '+cls}
-  el.innerHTML=`<span>${note}</span><span class="cnt-pill ${cls}">${d.length}/${len}${ok?' ✓':''}</span>`;
+  el.innerHTML=`<span>${note}</span><span class="cnt-pill ${cls}">${d.length}/${len}${''}</span>`;
 }
 function onbPanLive(id,metaId){
   const inp=$(id),el=$(metaId);if(!inp)return;
@@ -908,9 +911,9 @@ function onbPanLive(id,metaId){
   const valid=/^[A-Z]{5}\d{4}[A-Z]$/.test(s);
   const ent=s.length>=4?(PAN_TYPES[s[3]]||'Unknown'):'';
   const cls=!s.length?'':valid?'ok':s.length===10?'er':'wn';
-  const msg=!s.length?'Format: ABCDE1234F':valid?`Valid PAN ✓${ent?' · '+ent:''}`:s.length===10?'Invalid format (needs AAAAA9999A)':`${10-s.length} more char(s)${ent?' · '+ent:''}`;
+  const msg=!s.length?'Format: ABCDE1234F':valid?`Valid PAN${ent?' · '+ent:''}`:s.length===10?'Invalid format (needs AAAAA9999A)':`${10-s.length} more char(s)${ent?' · '+ent:''}`;
   el.className='fld-meta '+cls;
-  el.innerHTML=`<span>${msg}</span><span class="cnt-pill ${cls}">${s.length}/10${valid?' ✓':''}</span>`;
+  el.innerHTML=`<span>${msg}</span><span class="cnt-pill ${cls}">${s.length}/10${''}</span>`;
 }
 
 const FAVS=[['HTM','tel'],['HOAACSB','onb'],['HICHB','chq'],['HOCTM','clg'],['HACTODM','odp'],['HLNM','clm'],['HPDB','gl'],['HSCOD','dash']];
@@ -941,9 +944,9 @@ function reset(){if(prompt('Enter PIN to ERASE all data and reload 50 Tripura De
 const STP=['Encrypting request (TLS 1.3)','Authenticating session token','Validating business rules','Posting to general ledger','Committing to server'];
 async function busy(m,ms,f,stp){stp=stp||STP;$('lt').textContent=m;$('ls').innerHTML=stp.map((x,i)=>`<div class="st" id="s${i}"><span>○</span>${x}</div>`).join('');$('lm').textContent='Ref '+gen('TRN',8);$('lp').style.width='0';$('ld').style.display='flex';prog(20);
 const per=Math.max(320,(ms+300)/stp.length);
-for(let i=0;i<stp.length;i++){const e=$('s'+i);e.className='st on';e.firstChild.textContent='◔';$('lp').style.width=((i+.5)/stp.length*88)+'%';await new Promise(r=>setTimeout(r,per*(.7+Math.random()*.5)));e.className='st ok';e.firstChild.textContent='✔'}
+for(let i=0;i<stp.length;i++){const e=$('s'+i);e.className='st on';e.firstChild.textContent='•';$('lp').style.width=((i+.5)/stp.length*88)+'%';await new Promise(r=>setTimeout(r,per*(.7+Math.random()*.5)));e.className='st ok';e.firstChild.innerHTML='<svg class="ico" viewBox="0 0 24 24" style="width:11px;height:11px;vertical-align:-1px"><polyline points="20 6 9 17 4 12"/></svg>'}
 try{await f()}catch(e){T('Server error: '+e.message)}
-$('lp').style.width='94%';$('lm').textContent='Waiting for server acknowledgement…';const ok=await flush();$('lp').style.width='100%';$('lm').textContent=ok?'Committed ✔':'Saved locally – will sync when online';prog(100);
+$('lp').style.width='94%';$('lm').textContent='Waiting for server acknowledgement…';const ok=await flush();$('lp').style.width='100%';$('lm').textContent=ok?'Committed successfully':'Saved locally – will sync when online';prog(100);
 await new Promise(r=>setTimeout(r,350));$('ld').style.display='none'}
 function T(m){const e=$('to');e.textContent=m;e.style.display='block';clearTimeout(T.t);T.t=setTimeout(()=>e.style.display='none',3800)}
 
@@ -951,7 +954,7 @@ function T(m){const e=$('to');e.textContent=m;e.style.display='block';clearTimeo
 function showDoc(h){$('da').innerHTML=h;$('doc').style.display='flex';fit()}
 function fit(){const s=Math.min(1,($('dw').clientWidth-20)/794),a=$('da');a.style.transform=`scale(${s})`;$('dz').style.width=794*s+'px';$('dz').style.height=a.offsetHeight*s+'px'}
 addEventListener('resize',fit);
-const L=(t,b,noq)=>{const html=`<div style="display:flex;align-items:center;border-bottom:3px solid #0b2c5f;padding-bottom:10px"><img src="${LOGO}" style="height:56px"><div style="margin-left:auto;text-align:right;font:12px Arial"><b>NEST Small Finance Bank</b><br>Nurturing Your Tomorrow<br>SOL 001 · IFSC NEST0000925</div></div><h2 style="text-align:center;text-decoration:underline">${t}</h2><p style="text-align:right">BOD Date: ${fd(bd())} · Generated: ${now()}</p>${b}<p style="margin-top:46px">Authorised Signatory<br><b>NEST Small Finance Bank</b></p><p style="font:10px Arial;color:#555;text-align:center;margin-top:26px">Computer generated Finacle document – no physical signature required.</p>`;
+const L=(t,b,noq)=>{const html=`<div style="display:flex;align-items:center;border-bottom:3px solid #0b2c5f;padding-bottom:10px"><img src="${LOGO}" style="height:56px"><div style="margin-left:auto;text-align:right;font:12px Arial"><b>NEST Small Finance Bank</b><br>Nurturing Your Tomorrow<br>SOL 001 · IFSC NEST0000925</div></div><h2 style="text-align:center;text-decoration:underline">${t}</h2><p style="text-align:right">BOD Date: ${fd(bd())} · Generated: ${now()}</p>${b}<p style="margin-top:46px">Authorised Signatory<br><b>NEST Small Finance Bank</b></p><p style="font:10px Arial;color:#555;text-align:center;margin-top:26px">Computer generated document – no physical signature required.</p>`;
 if(!noq){D.hpr=D.hpr||[];D.hpr.unshift({id:gen('RPT',6),title:t,u:cu(),d:now(),html});if(D.hpr.length>40)D.hpr.pop();save()}
 showDoc(html)};
 
@@ -977,7 +980,7 @@ function post(c,amt,ty,note,cash,ver,extra){
 function issue(c,t,dl,free){const n=gen('6521',11),d=new Date(),k={no:n+luhn(n),cif:c.cif,acc:c.acc,name:c.name,type:t,st:'ACTIVE',exp:('0'+(d.getMonth()+1)).slice(-2)+'/'+(d.getFullYear()+5),atm:20000,pos:50000,dl,d:now()};
 const f=CT[t][1];if(f&&!free&&c.bal-f>=c.mab)post(c,f,'DR','Card joining fee – '+CT[t][0]);D.cards.push(k);return k}
 
-/* ---------- UI shells (All 14 original + 6 Finacle 10.x modules) ---------- */
+/* ---------- UI shells (All Core Banking modules) ---------- */
 const NV=[
   ['inq','[F2] Inquiry'],
   ['onb','[F3] Opening'],
@@ -1006,7 +1009,7 @@ const H={
 dash:`<h3>Dashboard &amp; Branch Operations Summary</h3><div class="g" id="kp"></div><div class="card"><b>Tripura Branch Network Position (All SOLs 001–008)</b><div id="dash_br"></div></div><div class="card"><b>Branch Vault (GL 11001)</b><div class="g">${S('va','Action',['ADD','REMOVE'])}${I('vm','Amount','number')}${I('vp','Authorization PIN','password')}</div><button class="btn" onclick="vault()">Update Vault</button></div><div class="card"><b>Database (Firebase Realtime DB) &amp; Tripura Demo Seed</b><p style="font-size:12px;color:#475569;margin:4px 0 10px">Safely merges 50 realistic Tripura customer profiles (matching family surnames, verified NIC PIN codes, linked loans, NPA collaterals, FDs, cards &amp; cheque books) without overwriting existing accounts.</p><button class="btn gr" onclick="seedTripuraBtn()">Load 50 Tripura Demo Customers</button><button class="btn" onclick="sync()">Sync Now</button><button class="btn o" onclick="pull()">Reload From Cloud</button><button class="btn r" onclick="reset()">Reset All Data</button></div><div class="card"><b>SOL Date Change (HSCOD) - EOD / BOD</b><p>SOL <b>001</b> · Operating date <b id="eod1"></b> · <b id="eod2"></b></p><div class="g">${I('eodn','Days to run','number','value=1')}</div><button class="btn o" onclick="eod()">Run EOD &amp; Change Date</button><div id="eodr"></div></div>`,
 
 onb:`<h3>Account Creation &amp; CIF Generation (HOAACSB / HOAACCA / QDE)</h3>
-<div class="form-top-bar"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" onclick="onbSaveDraft()">💾 Save Draft</button><button type="button" class="btn s clr" onclick="onbClearForm()">✕ Clear Form</button></div><span id="onb_draft_chip" class="hid draft-chip" onclick="$('onb_drafts').scrollIntoView({behavior:'smooth',block:'center'})"></span></div>
+<div class="form-top-bar"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" onclick="onbSaveDraft()"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Draft</button><button type="button" class="btn s clr" onclick="onbClearForm()"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear Form</button></div><span id="onb_draft_chip" class="hid draft-chip" onclick="$('onb_drafts').scrollIntoView({behavior:'smooth',block:'center'})"></span></div>
 <div class="onb-sec">
   <div class="onb-sh"><b>1. Branch, Entity &amp; Product Setup</b><small>SOL Assignment · Scheme Eligibility · Initial Funding</small></div>
   <div class="g">
@@ -1125,8 +1128,8 @@ onb:`<h3>Account Creation &amp; CIF Generation (HOAACSB / HOAACCA / QDE)</h3>
   <div style="margin:12px 0"><label>Specimen Signature (SVS) — Sign inside box</label><canvas id="sg" width="320" height="110" style="border:1px solid #b9c3d3;border-radius:4px;touch-action:none;width:100%;max-width:320px;background:#fff"></canvas><br><button type="button" class="btn s o" onclick="sgClr()">Clear Signature</button></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <button type="button" class="btn gr" style="padding:11px 18px;font-size:13px;margin:0" onclick="onb()">Submit Application to Pending KYC (HOAACVSB)</button>
-    <button type="button" class="btn o" style="margin:0" onclick="onbSaveDraft()">💾 Save Draft</button>
-    <button type="button" class="btn clr" style="margin:0" onclick="onbClearForm()">✕ Clear Form</button>
+    <button type="button" class="btn o" style="margin:0" onclick="onbSaveDraft()"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Draft</button>
+    <button type="button" class="btn clr" style="margin:0" onclick="onbClearForm()"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear Form</button>
   </div>
 </div>
 <div id="onb_drafts"></div>`,
@@ -1147,7 +1150,7 @@ led:`<h3>Master Ledger &amp; Account 360°</h3>
     <select id="lf" class="hid" onchange="ledBook(this.value)"><option value="ACTIVE">Active Customers</option><option value="CLOSED">Closed Accounts</option><option value="FREEZED">Freezed Accounts</option><option value="LOANS">Loan Accounts</option><option value="ALL">All Accounts</option></select>
     <div class="led-toolbar">
       <div class="led-search"><input id="lq" placeholder="Search name, account, loan, CIF, PAN, mobile…" oninput="RN.led()"></div>
-      <button type="button" class="btn s soft" style="margin:0;padding:10px 12px" onclick="ledToggleAdv()" id="ladv_btn">⚙ Filters &amp; Tools</button>
+      <button type="button" class="btn s soft" style="margin:0;padding:10px 12px" onclick="ledToggleAdv()" id="ladv_btn"><svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Filters &amp; Tools</button>
     </div>
     <div id="led_adv" class="led-adv hid">
       <div class="fbar">
@@ -1196,8 +1199,8 @@ exc:`<h3>Supervisor Exception &amp; Override Desk (HEXC / HTEA)</h3>
 </div>
 <div class="card"><b>Disposed Exceptions &amp; Override Audit Log</b><div id="xhist"></div></div>`,
 
-los:`<h3>Loan Origination System (LOS · Finacle 10.x HOAACLA Underwriting Workbench)</h3>
-<div class="form-top-bar"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" onclick="losSaveDraft()">💾 Save Draft</button><button type="button" class="btn s clr" onclick="losClearForm()">✕ Clear Form</button></div><span id="los_draft_chip" class="hid draft-chip" onclick="$('los_drafts').scrollIntoView({behavior:'smooth',block:'center'})"></span></div>
+los:`<h3>Loan Origination System (LOS · Underwriting Workbench)</h3>
+<div class="form-top-bar"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" onclick="losSaveDraft()"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Draft</button><button type="button" class="btn s clr" onclick="losClearForm()"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear Form</button></div><span id="los_draft_chip" class="hid draft-chip" onclick="$('los_drafts').scrollIntoView({behavior:'smooth',block:'center'})"></span></div>
 <div class="los-steps">
   <button type="button" id="lstp-1" class="los-step act" onclick="losStage(1)"><b><span class="sn">1</span>Product &amp; Bureau</b><small>Scheme, Lead &amp; 4-Bureau Pull</small></button>
   <button type="button" id="lstp-2" class="los-step" onclick="losStage(2)"><b><span class="sn">2</span>Applicant &amp; Income</b><small>KYC, Job, Obligations, Co-App</small></button>
@@ -1302,9 +1305,9 @@ los:`<h3>Loan Origination System (LOS · Finacle 10.x HOAACLA Underwriting Workb
   </div>
 </div>
 
-<!-- STAGE 4: FINACLE HOAACLA CORE PARAMETERS & DOC CHECKLIST -->
+<!-- STAGE 4: LOAN ACCOUNT PARAMETERS & DOC CHECKLIST -->
 <div id="los-s4" class="hid">
-  <div class="card"><b>4. Finacle 10.x Loan Account Parameters (HOAACLA Mandatory Tabs) &amp; Document Checklist</b>
+  <div class="card"><b>4. Loan Account Parameters &amp; Document Checklist</b>
     <div class="tabs" id="lotabs">
       <button type="button" class="btn s on" onclick="losPane('gen',this)">General</button>
       <button type="button" class="btn s" onclick="losPane('int',this)">A/C Interest</button>
@@ -1338,47 +1341,47 @@ los:`<h3>Loan Origination System (LOS · Finacle 10.x HOAACLA Underwriting Workb
       <button type="button" class="btn" onclick="losStage(4)">← Previous</button>
       <div>
         <button type="button" class="btn o" onclick="losCamPrint()">Print CAM Memo (A4)</button>
-        <button type="button" class="btn" onclick="losSaveDraft()">💾 Save Draft</button>
-        <button type="button" class="btn clr" onclick="losClearForm()">✕ Clear</button>
-        <button type="button" class="btn gr" style="padding:11px 18px;font-weight:700" onclick="lsubmit()">✔ Submit Proposal to Loan Desk [F9]</button>
+        <button type="button" class="btn" onclick="losSaveDraft()"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Draft</button>
+        <button type="button" class="btn clr" onclick="losClearForm()"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear</button>
+        <button type="button" class="btn gr" style="padding:11px 18px;font-weight:700" onclick="lsubmit()"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Submit Proposal to Loan Desk [F9]</button>
       </div>
     </div>
   </div>
 </div>
 <div id="los_drafts"></div>`,
 
-mln:`<h3>Open Loan Account — Manual Discretionary Loan File (HOAACLA-M)</h3>
-<div class="form-top-bar"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" onclick="mlnSaveDraft()">💾 Save Draft</button><button type="button" class="btn s clr" onclick="mlnClearForm()">✕ Clear Form</button></div><span id="mln_draft_chip" class="hid draft-chip" onclick="$('mln_drafts').scrollIntoView({behavior:'smooth',block:'center'})"></span></div>
+mln:`<h3>Open Loan Account</h3>
+<div class="form-top-bar"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" onclick="mlnSaveDraft()">Save Draft</button><button type="button" class="btn s clr" onclick="mlnClearForm()">Clear Form</button></div><span id="mln_draft_chip" class="hid draft-chip" onclick="$('mln_drafts').scrollIntoView({behavior:'smooth',block:'center'})"></span></div>
 <div class="mln-banner">
-  <div><b>📁 Discretionary / Physical File Mode — No CIBIL / Bureau Score Required</b><small>For committee-sanctioned, priority-sector, renewal, staff or special-approval files maintained physically in branch loan cabinets.</small></div>
-  <button type="button" class="btn s o" style="margin:0" onclick="go('los')">Switch to Auto-Scored LOS [F8]</button>
+  <div><b>Direct Loan Account Opening</b><small>Record sanctioned loan files, terms, security, and repayment schedules.</small></div>
+  <button type="button" class="btn s o" style="margin:0" onclick="go('los')">Open Loan Origination [F8]</button>
 </div>
 <div class="onb-sec o">
-  <div class="onb-sh"><b>1. Physical File &amp; Sanctioning Authority</b><small>Audit-tracked discretionary approval</small></div>
+  <div class="onb-sh"><b>1. File &amp; Approval Details</b><small>Branch sanction reference</small></div>
   <div class="g">
-    ${I('mf_ref','Physical File Reference No. *','text','placeholder="e.g. FILE/AGT/2026/0042"')}
-    ${I('mf_rack','Cabinet / Rack / Folder Location','text','placeholder="e.g. Cabinet-B / Shelf-2 / F-14"')}
+    ${I('mf_ref','File Reference No. *','text','placeholder="e.g. FILE/AGT/2026/0042"')}
+    ${I('mf_rack','Storage Location','text','placeholder="e.g. Cabinet-B / Shelf-2 / F-14"')}
     ${S('mf_sol','Sanctioning Branch (SOL)',BRANCHES.map(b=>[b.sol,`${b.sol} · ${b.name}`]))}
     ${S('mf_auth','Sanctioning Authority',['Branch Manager (WC 500)','Regional Head (Agartala)','Zonal Credit Committee','MD & CEO / Board Committee'])}
     ${I('mf_ord','Sanction Order / Memo No. *','text','placeholder="e.g. NEST/CR/2026/118"')}
     ${I('mf_sdt','Sanction Date *','date')}
-    ${S('mf_dev','Discretionary Basis / Deviation',['Standing Discretionary Power','Existing Good Relationship (No Bureau)','Priority / Agri / Rubber Sector','MSME / Handloom Revival','Staff / Insider Facility','Secured by Liquid FD / Gold','Renewal / Enhancement'])}
-    ${I('mf_note','Justification / Committee Remarks','text','placeholder="Reason for manual / bureau-waived sanction"')}
+    ${S('mf_dev','Approval Category',['Standing Discretionary Power','Existing Customer Relationship','Priority / Agri / Rubber Sector','MSME / Handloom Unit','Staff Facility','Secured by Liquid FD / Gold','Renewal / Enhancement'])}
+    ${I('mf_note','Approval Remarks','text','placeholder="Committee or branch manager remarks"')}
   </div>
 </div>
 <div class="onb-sec">
-  <div class="onb-sh"><b>2. Borrower &amp; Operative Account</b><small>Existing CIF auto-fills details — Bureau check WAIVED</small></div>
+  <div class="onb-sh"><b>2. Borrower &amp; Operative Account</b><small>Search existing CIF to auto-fill</small></div>
   <div class="g">
     ${I('mf_cif','CIF ID / Account / PAN / Mobile','text','placeholder="Search existing customer…"')}
     <div><label>&nbsp;</label><button type="button" class="btn s" style="margin:0" onclick="mlnFetch()">Fetch Customer</button></div>
     ${I('mf_nm','Borrower Full Name *')}
-    <div><label>PAN Card (Optional if Exempt)</label><input id="mf_pan" maxlength="10" style="text-transform:uppercase" oninput="onbPanLive('mf_pan','mf_pan_m')"><div id="mf_pan_m" class="fld-meta"><span>Optional for manual file</span><span class="cnt-pill">0/10</span></div></div>
+    <div><label>PAN Card</label><input id="mf_pan" maxlength="10" style="text-transform:uppercase" oninput="onbPanLive('mf_pan','mf_pan_m')"><div id="mf_pan_m" class="fld-meta"><span>Optional</span><span class="cnt-pill">0/10</span></div></div>
     <div><label>Mobile Number *</label><input id="mf_mob" type="tel" maxlength="10" oninput="onbDigitsLive('mf_mob','mf_mob_m',10,'Mobile')"><div id="mf_mob_m" class="fld-meta"><span>10 digits</span><span class="cnt-pill">0/10</span></div></div>
-    ${I('mf_dac','Operative CASA Account (for Disbursal / EMI) *','text','placeholder="9250…"')}
+    ${I('mf_dac','Operative CASA Account *','text','placeholder="9250…"')}
   </div>
 </div>
 <div class="onb-sec g">
-  <div class="onb-sh"><b>3. Loan Terms, Security, Guarantor &amp; Execution</b><small>Generates live LN… account, HLRPSI schedule &amp; File Cover Sheet</small></div>
+  <div class="onb-sh"><b>3. Loan Terms, Security &amp; Execution</b><small>Schedule and account cover sheet</small></div>
   <div class="g">
     ${S('mf_pt','Loan Product / Scheme',Object.entries(LP).map(([k,a])=>[k,`${a[0]} (Base ${a[1]}%)`]),'onchange="mlnCalc()"')}
     ${I('mf_amt','Sanctioned Loan Amount (₹) *','number','oninput="mlnCalc()"')}
@@ -1388,29 +1391,29 @@ mln:`<h3>Open Loan Account — Manual Discretionary Loan File (HOAACLA-M)</h3>
     ${S('mf_rep','Repayment Mode',[['E','Monthly EMI'],['B','Bullet / Maturity'],['S','Step-Up / Seasonal']])}
     ${I('mf_fee','Processing Fee (%)','number','step=0.1 value=0.5 oninput="mlnCalc()"')}
     ${I('mf_emi','Calculated EMI (₹/month)','text','readonly')}
-    <div><label>Link Verified Collateral (Optional)</label><select id="mf_colid"><option value="">-- No Core Collateral / Physical File Only --</option></select></div>
-    ${I('mf_sec','Security Description (in Physical File)','text','placeholder="e.g. Sale Deed #1422/2021 / Gold 85g / DPN"')}
+    <div><label>Link Collateral (Optional)</label><select id="mf_colid"><option value="">-- Optional: Select Collateral --</option></select></div>
+    ${I('mf_sec','Security Description','text','placeholder="e.g. Sale Deed #1422/2021 / Gold 85g / DPN"')}
     ${I('mf_g_nm','Guarantor / Co-Borrower Name','text','placeholder="Optional"')}
     ${I('mf_g_ph','Guarantor Phone','tel','maxlength=10')}
   </div>
   <div id="mf_pv" class="subcard" style="margin:8px 0;background:#f0fdf4;border-color:#86efac">Enter Loan Amount, Rate and Tenure to preview EMI &amp; Total Interest.</div>
   <div class="g">
-    ${S('mf_exec','Action on Submit',[['DISB_NOW','Open Loan Account & Disburse Immediately to CASA'],['FILE_ONLY','Open Loan File Only (Sanctioned — Disburse in [F9])']])}
+    ${S('mf_exec','Action on Submit',[['DISB_NOW','Open Loan Account & Disburse Immediately to CASA'],['FILE_ONLY','Save Sanctioned File (Disburse in [F9])']])}
     ${S('mf_gst','Charge 18% GST on Processing Fee?',[['Y','Yes (Standard)'],['N','No (Waived)']])}
   </div>
-  <div class="chk"><label><input type="checkbox" id="mf_ok"> I confirm physical loan file, executed DPN/Agreement, and sanction order are safely filed in the branch cabinet (CIBIL score requirement waived under discretionary authority).</label></div>
+  <div class="chk"><label><input type="checkbox" id="mf_ok"> I confirm that the loan agreement, DPN, and sanction documents are executed and on file.</label></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <button type="button" class="btn gr" style="padding:11px 18px;font-size:13px;margin:0" onclick="mlnSubmit()">📁 Open Loan Account (Manual File)</button>
-    <button type="button" class="btn o" style="margin:0" onclick="mlnSaveDraft()">💾 Save Draft</button>
-    <button type="button" class="btn clr" style="margin:0" onclick="mlnClearForm()">✕ Clear Form</button>
+    <button type="button" class="btn gr" style="padding:11px 18px;font-size:13px;margin:0" onclick="mlnSubmit()">Open Loan Account</button>
+    <button type="button" class="btn o" style="margin:0" onclick="mlnSaveDraft()">Save Draft</button>
+    <button type="button" class="btn clr" style="margin:0" onclick="mlnClearForm()">Clear Form</button>
   </div>
   <div id="mf_res" style="margin-top:10px"></div>
 </div>
-<div class="card"><b>Manual / Discretionary Loan Files Register</b><div id="mf_list"></div></div>
+<div class="card"><b>Loan File Register</b><div id="mf_list"></div></div>
 <div id="mln_drafts"></div>`,
 
 pro:`<h3>Loan Processing, Disbursal &amp; Servicing Desk</h3>
-<div style="margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="go('los')">+ Auto-Scored LOS [F8]</button><button type="button" class="btn s gr" style="margin:0" onclick="go('mln')">+ Open Manual Loan File (No CIBIL)</button></div>
+<div style="margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="go('los')">+ New Loan Application [F8]</button><button type="button" class="btn s gr" style="margin:0" onclick="go('mln')">+ Open Loan Account</button></div>
 <div class="pipe" id="lpipe"><span class="act">1. Originated (LOS)</span><span class="act">2. Credit Appraisal &amp; Sanction</span><span class="act">3. Collateral &amp; Docs (HSCLM)</span><span class="act">4. Disbursal (HLADISB)</span><span class="act">5. Active Servicing</span></div>
 <div id="disb_ok" class="okban hid"></div>
 <div class="card" style="background:#fff5f5;border-color:#e53e3e"><b>Rejected Files (Declined — Escalate to Supervisor [F7])</b><div id="prj"></div></div>
@@ -1441,14 +1444,14 @@ pro:`<h3>Loan Processing, Disbursal &amp; Servicing Desk</h3>
     <div><label>Collateral Linkage (HSCLM)</label><select id="dcol"><option value="">-- No Collateral / Already Linked --</option></select></div>
     ${I('drem','Disbursement Remarks','text','value="Final Disbursement via HLADISB"')}
   </div>
-  <div class="chk"><label><input type="checkbox" id="d_agr" onchange="disbClearErr()"> Executed Loan Agreement, DPN &amp; Security Charge Confirmed</label></div>
+  <div class="chk"><label><input type="checkbox" id="disb_agr" onchange="disbClearErr()"> Executed Loan Agreement, DPN &amp; Security Charge Confirmed</label></div>
   <div id="d_err" class="d-err hid"></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
     <button type="button" class="btn gr" style="margin:0" id="dbtn" onclick="disb()">Execute Disbursement (HLADISB)</button>
     <button type="button" class="btn" style="margin:0" onclick="disbCancel()">Cancel</button>
   </div>
 </div></div>
-<div class="card"><b>Finacle Loan Servicing (HLAOPI · HLADGEN · HLAUPAY · HLARECAL · HCOLA · HRACO)</b><div class="g">${I('lsva','Loan Account Number','text','placeholder="LN..."')}${I('lsvm','Amount (for Prepayment / Recovery)','number')}</div><button class="btn s" onclick="hlaopi()">HLAOPI Overdue Inquiry</button><button class="btn s o" onclick="hladgen()">HLADGEN Demand Gen</button><button class="btn s gr" onclick="hlaupay()">HLAUPAY Prepayment</button><button class="btn s o" onclick="hlarecal()">HLARECAL Recall / Reverse</button><button class="btn s r" onclick="hcola()">HCOLA Write-Off / Charge-Off</button><button class="btn s" onclick="hraco()">HRACO Recovery After Charge-Off</button><div id="lsvo" style="margin-top:10px"></div></div>
+<div class="card"><b>Loan Servicing (HLAOPI · HLADGEN · HLAUPAY · HLARECAL · HCOLA · HRACO)</b><div class="g">${I('lsva','Loan Account Number','text','placeholder="LN..."')}${I('lsvm','Amount (for Prepayment / Recovery)','number')}</div><button class="btn s" onclick="hlaopi()">HLAOPI Overdue Inquiry</button><button class="btn s o" onclick="hladgen()">HLADGEN Demand Gen</button><button class="btn s gr" onclick="hlaupay()">HLAUPAY Prepayment</button><button class="btn s o" onclick="hlarecal()">HLARECAL Recall / Reverse</button><button class="btn s r" onclick="hcola()">HCOLA Write-Off / Charge-Off</button><button class="btn s" onclick="hraco()">HRACO Recovery After Charge-Off</button><div id="lsvo" style="margin-top:10px"></div></div>
 <div id="pro_bin"></div>`,
 
 tel:`<h3>Teller Cash &amp; Transaction Maintenance (HTM / HXFER / HDTE / HFTR)</h3><div class="card"><b>Account Lookup (SVS Signature &amp; Balance)</b><div class="g">${I('ta','Account / CIF / Loan A/C','text','placeholder="Enter Account/CIF"')}<div><label>&nbsp;</label><button class="btn" style="margin:0" onclick="tfetch()">Fetch Details</button></div></div><p id="ti"><b>HOLDER:</b> &nbsp; <b>BAL:</b></p></div>
@@ -1460,7 +1463,7 @@ tel:`<h3>Teller Cash &amp; Transaction Maintenance (HTM / HXFER / HDTE / HFTR)</
 crd:`<h3>Card Management (HCARD)</h3><div class="card"><b>Issue Debit Card</b><div class="g">${I('ka','Account Number')}${S('kt2','Card Type',Object.entries(CT).map(([k,a])=>[k,a[0]]))}${S('kd','Delivery',['Branch','KYC Address'])}</div><button class="btn" onclick="kissue()">Issue Card</button></div><div class="card" id="kl"></div>`,
 
 cic:`<h3>Credit Bureau Reporting Gateway (HCICR)</h3><div class="card"><b>1. Target Bureaus</b><br>${BU.map(b=>`<label style="display:inline-block;margin:8px 14px 0 0"><input type="checkbox" id="b${b}" style="width:auto" checked> ${BL[b]}</label>`).join('')}<hr><b>2. Loan Account Lookup</b><div class="g">${I('cl','Active Loan Account Number','text','placeholder="LN1234567"')}</div><button class="btn" onclick="cfetch()">Fetch Core Data</button></div>
-<div id="cf" class="card hid"><div id="csum"></div><br><b>Payment History Grid</b> <small>✓ on time · ! 1-89 days · ✖ 90+ days · – not reported</small><div id="cg" class="tw"></div><hr><b>3. Update Monthly Financials</b><div class="g">${I('cb','Current Outstanding (₹)','number')}${I('cd','Days Past Due (DPD)','number','value=0 oninput=cass()')}${I('cac','Asset Classification','text','readonly')}${S('cs','Reporting Status',[['ACTIVE','11 - Active / Open'],['CLOSED','13 - Closed'],['SETTLED','17 - Settled'],['WRITTEN_OFF','09 - Written-Off'],['WILLFUL_DEFAULT','89 - Willful Default']])}${I('cr','Reporting Date','date')}</div><button class="btn" onclick="cpush()">Push Data to Selected Bureaus</button></div>
+<div id="cf" class="card hid"><div id="csum"></div><br><b>Payment History Grid</b> <small><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> on time · ! 1-89 days · <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> 90+ days · – not reported</small><div id="cg" class="tw"></div><hr><b>3. Update Monthly Financials</b><div class="g">${I('cb','Current Outstanding (₹)','number')}${I('cd','Days Past Due (DPD)','number','value=0 oninput=cass()')}${I('cac','Asset Classification','text','readonly')}${S('cs','Reporting Status',[['ACTIVE','11 - Active / Open'],['CLOSED','13 - Closed'],['SETTLED','17 - Settled'],['WRITTEN_OFF','09 - Written-Off'],['WILLFUL_DEFAULT','89 - Willful Default']])}${I('cr','Reporting Date','date')}</div><button class="btn" onclick="cpush()">Push Data to Selected Bureaus</button></div>
 <div class="card"><b>Customer Credit Report &amp; Auto Creditworthiness Check</b><div class="g">${I('rc','CIF Number / Account No.')}</div><button type="button" class="cib-btn" style="padding:8px 12px;font-size:12px;margin:4px 4px 0 0" onclick="openCibilPortal(false)">Open CIBIL Portal</button><button class="btn gr" onclick="runAutoWorthiness(v('rc'),'cic_aw')">Run Auto Credit Score &amp; Worthiness</button><button class="btn o" onclick="creport(v('rc'))">Credit Report (A4)</button><button class="btn" onclick="cbulk()">Run Monthly Bureau Cycle (All)</button><div id="cic_aw" style="margin-top:12px"></div></div>`,
 
 si:`<h3>Standing Instruction Maintenance (HSSIM / HSIE / HSIRP)</h3><div class="card"><b>Add Standing Instruction</b><div class="g">${S('sit','SI Type',['CUSTOMER INDUCED','BANK INDUCED'])}${I('sif','Debit Account (CASA)')}${I('sit2','Credit Account / Loan A/C')}${I('sia','Amount (₹)','number')}${S('sir','Frequency',[['W','Weekly'],['M','Monthly'],['Q','Quarterly']])}${I('sin','Next Execution Date','date')}${I('sie','End Date','date')}${I('scf','Carry Forward if Failed (max times)','number','value=3')}</div><button class="btn" onclick="siadd()">Add Instruction</button></div><div class="card"><b>Standing Instruction Register</b><div id="sil"></div><button class="btn o" onclick="siexec()">Execute SI (HSIE)</button><button class="btn" onclick="hsirp()">Print SI Register (HSIRP)</button></div>`,
@@ -1660,7 +1663,7 @@ const c={...k,cif:k.cif||gen('CIF',6),acc:gen(accPref,8),ckyc:gen('100',11),ifsc
 if(k.dep>0)post(c,k.dep,'CR','Opening deposit ('+(k.fmod||'CASH')+(k.fref?' '+k.fref:'')+')',k.fmod=='CASH'||!k.fmod?1:0);const cd=k.cd?issue(c,k.cd.t,k.cd.d):null;
 logAudit(c,'HOAACVSB','ACCOUNT OPENED',`SOL ${c.sol} (${br.name}) · Scheme ${c.type} · Risk ${c.risk||'LOW'} · INB ${c.inb?'Enabled':'No'}`);
 save();RN.kyc();
-L('Account Opening Confirmation (HOAACVSB)',`<p>Dear ${E(c.name)},</p><p>Welcome to NEST Small Finance Bank. Your account has been verified and activated in Finacle Core.</p>`+KV([['Customer ID (CIF)',c.cif+' ('+(c.ctyp||'RETAIL')+')'],['Account Number',`<b>${c.acc}</b>`],['Home Branch / SOL / IFSC',`${E(br.name)} · SOL ${c.sol} / ${c.ifsc}`],['Product / Funding Mode',(PR[c.type]?PR[c.type][0]:c.type)+' · '+(c.fmod||'CASH')],['Mode of Operation / Cheque',(c.mop||'SELF')+' · '+(c.chqa=='N'?'No Cheque':'Cheque Allowed')],['CKYC ID / Risk Rating',`${c.ckyc} · <b>${c.risk||'LOW'}</b>${c.pep=='Y'?' (PEP)':''}`],['Opening Balance',M(c.bal)],['Nominee',E(c.nom||'-')+(c.nomr?' ('+E(c.nomr)+', '+(c.nompct||100)+'%)':'')+(c.grd?' · Guardian: '+E(c.grd):'')],['Digital Channels',`${c.inb?'Internet Banking (Self-Reg Enabled) · ':''}${c.upi?'UPI/Mobile · ':''}${c.sms?'SMS Alerts · ':''}${c.est?'e-Statement':''}`],['Debit Card',cd?CT[cd.type][0]+' '+mask(cd.no):'Not requested']])+(c.inb?`<div style="margin-top:12px;padding:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:4px;font:12px Arial"><b>Internet Banking Registration Guide:</b> Log out to the portal gateway → click <b>"New User? Register for Internet Banking"</b> → enter Account <b>${c.acc}</b>, CIF <b>${c.cif}</b>, PAN <b>${c.pan}</b>, Mobile <b>${c.mob}</b>, DOB <b>${c.dob}</b>.</div>`:''))})}
+L('Account Opening Confirmation (HOAACVSB)',`<p>Dear ${E(c.name)},</p><p>Welcome to NEST Small Finance Bank. Your account has been verified and activated in NEST Core Banking.</p>`+KV([['Customer ID (CIF)',c.cif+' ('+(c.ctyp||'RETAIL')+')'],['Account Number',`<b>${c.acc}</b>`],['Home Branch / SOL / IFSC',`${E(br.name)} · SOL ${c.sol} / ${c.ifsc}`],['Product / Funding Mode',(PR[c.type]?PR[c.type][0]:c.type)+' · '+(c.fmod||'CASH')],['Mode of Operation / Cheque',(c.mop||'SELF')+' · '+(c.chqa=='N'?'No Cheque':'Cheque Allowed')],['CKYC ID / Risk Rating',`${c.ckyc} · <b>${c.risk||'LOW'}</b>${c.pep=='Y'?' (PEP)':''}`],['Opening Balance',M(c.bal)],['Nominee',E(c.nom||'-')+(c.nomr?' ('+E(c.nomr)+', '+(c.nompct||100)+'%)':'')+(c.grd?' · Guardian: '+E(c.grd):'')],['Digital Channels',`${c.inb?'Internet Banking (Self-Reg Enabled) · ':''}${c.upi?'UPI/Mobile · ':''}${c.sms?'SMS Alerts · ':''}${c.est?'e-Statement':''}`],['Debit Card',cd?CT[cd.type][0]+' '+mask(cd.no):'Not requested']])+(c.inb?`<div style="margin-top:12px;padding:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:4px;font:12px Arial"><b>Internet Banking Registration Guide:</b> Log out to the portal gateway → click <b>"New User? Register for Internet Banking"</b> → enter Account <b>${c.acc}</b>, CIF <b>${c.cif}</b>, PAN <b>${c.pan}</b>, Mobile <b>${c.mob}</b>, DOB <b>${c.dob}</b>.</div>`:''))})}
 
 /* ---------- master ledger / account 360 / loan 360 / statements (HALM / HAFSM / HACLHM / HACM / HACLI) ---------- */
 let LDV={mode:'list',id:'',tab:'ov',book:'ACTIVE',chqSel:''};
@@ -1683,7 +1686,7 @@ function ledBook(b){LDV.mode='list';LDV.book=b;if($('lf'))$('lf').value=b;RN.led
 function ledToggleAdv(){
   const el=$('led_adv'),b=$('ladv_btn');if(!el)return;
   const open=el.classList.toggle('hid')===false;
-  if(b)b.textContent=open?'✕ Hide Filters':'⚙ Filters & Tools';
+  if(b)b.innerHTML=open?'<svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Hide Filters':'<svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Filters &amp; Tools';
 }
 RN.led=()=>{
   const listWrap=$('ldlist'),dvWrap=$('ldv');if(!listWrap||!dvWrap)return;
@@ -2063,11 +2066,11 @@ function renderAcc360(acc,tab){
           ${S('ac_pm','Payout Mode',[['CASH','Cash Payout from Vault'],['NEFT','External Transfer (note ref)']])}
         </div>
         ${I('ac_rm','Mandatory Closure Remarks','text','placeholder="Confirm customer surrendered kit/cards"')}
-        <p style="font-size:12px;margin:6px 0">${hasBlocker?'<b style="color:#991b1b">⚠ One or more policy blockers detected below — clear them before Supervisor approves closure.</b>':'<b style="color:#166534">✔ All hard closure blockers clear. Ready to raise closure ticket.</b>'}</p>
+        <p style="font-size:12px;margin:6px 0">${hasBlocker?'<b style="color:#991b1b"><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> One or more policy blockers detected below — clear them before Supervisor approves closure.</b>':'<b style="color:#166534"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> All hard closure blockers clear. Ready to raise closure ticket.</b>'}</p>
         <button class="btn r" onclick="accClsReq('${E(acc)}')">Submit Closure Ticket [F7]</button>
       </div>
     </div>`:''}
-    <div class="subcard"><b>Automated Finacle Pre-Closure Checklist (BCLSOP)</b>
+    <div class="subcard"><b>Automated Pre-Closure Checklist (BCLSOP)</b>
       <div class="cklist">${checks.map(x=>`<div class="ckitem ${x[1]?'pass':x[2]}"><span>${E(x[0])}</span><b>${E(x[3])}</b></div>`).join('')}</div>
     </div>
     <div class="subcard"><b>Exception &amp; Status Tickets for This Account (${excs.length})</b>${TB(['Ticket ID','Type','Maker','Details','Status','Supervisor','Date'],excs.slice().reverse().map(e=>TR([e.id,e.type,e.by||'-',E(e.srem||e.remark),`<span class="tag ${e.st=='APPROVED'?'ok':e.st=='DECLINED'?'er':'wn'}">${e.st}</span>`,e.by2||'-',e.dd||e.d])),1)}</div>`;
@@ -2119,7 +2122,7 @@ function renderAcc360(acc,tab){
     const hprs=(D.hpr||[]).filter(r=>(r.html||'').includes(acc)||(r.html||'').includes(c.cif)).slice(0,12);
     body=`<div class="split2">
       <div class="subcard"><b>SVS Specimen Signature Verification</b><div class="sig-wrap">${c.sig?`<img src="${c.sig}" alt="SVS"><br><small>Verify against cheque/instrument</small><br><button class="btn s o" onclick="svsZoom('${E(c.acc)}')">Enlarge [F9]</button>`:'<div style="padding:30px;color:#64748b">No signature on file</div>'}</div></div>
-      <div class="subcard"><b>Generate Official Finacle Certificates (A4)</b>
+      <div class="subcard"><b>Generate Official Certificates (A4)</b>
         <div class="doc-grid">
           <button class="doc-btn" onclick="accDocSheet('${E(acc)}')"><b>Account Master Sheet</b>Complete HACM profile &amp; limits</button>
           <button class="doc-btn" onclick="stmt('${E(acc)}')"><b>Statement of Account</b>Full HACLI ledger with totals</button>
@@ -2417,7 +2420,7 @@ function renderLoan360(loanNo,tab){
   }else if(tab=='col'){
     const anyActLinks=clinks.filter(k=>k.st!='UNLINKED'&&k.st!='LIQUIDATED');
     const colMismatch=col&&!anyActLinks.some(k=>k.colId==col.id);
-    body=`${l.st=='CLOSED'&&(anyActLinks.length||col||pledgedDep)?`<div class="okban" style="background:#fffbeb;border-color:#d97706;border-left-color:#d97706;color:#78350f"><b>Loan is CLOSED — Collateral Ready for Release</b><br><small>All dues are settled. You can safely unlink/release the collateral below to free the customer's Drawing Power and property.</small><br><button type="button" class="btn s gr" style="margin-top:6px" onclick="releaseLoanAllCol('${E(l.loan)}')">✔ Release &amp; Unlink All Collateral</button></div>`:''}
+    body=`${l.st=='CLOSED'&&(anyActLinks.length||col||pledgedDep)?`<div class="okban" style="background:#fffbeb;border-color:#d97706;border-left-color:#d97706;color:#78350f"><b>Loan is CLOSED — Collateral Ready for Release</b><br><small>All dues are settled. You can safely unlink/release the collateral below to free the customer's Drawing Power and property.</small><br><button type="button" class="btn s gr" style="margin-top:6px" onclick="releaseLoanAllCol('${E(l.loan)}')"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Release &amp; Unlink All Collateral</button></div>`:''}
     ${pledgedDep?`<div class="subcard"><b>Pledged Term Deposit (LAD — HALM Lien)</b>${KV([['Deposit No',`<b>${E(pledgedDep.id)}</b> (${pledgedDep.type})`],['Principal / Maturity Val',`${M(pledgedDep.amt)} / ${M(pledgedDep.mv)}`],['ROI / Matures',`${pledgedDep.roi}% / ${fd(pledgedDep.md)}`],['Status',pledgedDep.st+(pledgedDep.lien?' · Lien: '+pledgedDep.lien:' · Released')]])}${pledgedDep.lien==l.loan&&l.st=='CLOSED'?`<button type="button" class="btn s r" style="margin-top:6px" onclick="releaseLoanAllCol('${E(l.loan)}')">Release Deposit Lien</button>`:''}</div>`:''}
     ${col?`<div class="subcard"><b>Primary Collateral Record (HCLM)</b>${KV([['Col ID / Type',col.id+' ('+col.type+')'],['Description',E(col.desc)],['Charge / Insurance',E(col.chg||'-')+' / '+(col.ins||'Y')],['Market Val / Margin / DP',`${M(col.mv)} / ${col.mg}% / <b>${M(col.dp)}</b>`],['Status',`<span class="tag ${col.st=='VERIFIED'?'ok':col.st=='LIQUIDATED'?'er':'wn'}">${E(col.st)}</span>`]])}${colMismatch?`<div style="margin-top:8px"><button type="button" class="btn s r" onclick="unlinkLoanCol('${E(l.loan)}','${E(col.id)}')">Unlink Collateral ${E(col.id)} from Loan</button></div>`:''}</div>`:''}
     <div class="subcard"><b>HSCLM Collateral Linkages (${clinks.length})</b>${TB(['Link ID','Col ID','CIF','Apportioned Val','Priority','Status','Action'],clinks.map(k=>TR([k.id,`<b>${k.colId}</b>`,k.cif,M(k.val),k.pri,`<span class="tag ${k.st=='VERIFIED'?'ok':k.st=='UNLINKED'||k.st=='LIQUIDATED'?'er':'wn'}">${k.st}</span>`,k.st=='UNLINKED'||k.st=='LIQUIDATED'?`<button type="button" class="btn s o" onclick="hsclmDoc('${E(k.id)}')">Advice</button>`:`<button type="button" class="btn s r" onclick="hsclmUnlink('${E(k.id)}')">Unlink / Release</button> <button type="button" class="btn s o" onclick="hsclmDoc('${E(k.id)}')">Advice</button>`])),1)}
@@ -2427,7 +2430,7 @@ function renderLoan360(loanNo,tab){
     const h=l.hist||[];
     body=`<div class="subcard"><b>Credit Bureau Reporting History (HCICR)</b>
       <p style="font-size:12px">Borrower Composite Bureau Score: <b>${sc||'No Hit'}</b> · <button class="btn s o" onclick="creport('${E(l.cif)}')">Open Full Credit Report</button> <button class="btn s" onclick="$('cl').value='${E(l.loan)}';go('cic',cfetch)">Push Monthly Update (HCICR)</button></p>
-      <div class="hgrid">${h.length?h.slice(-24).map(x=>`<span class="hc ${x.dpd==0?'ok':x.dpd<90?'wn':'er'}">${x.dt.slice(0,7)} ${x.dpd==0?'✓':x.dpd<90?'! '+x.dpd:'✖ '+x.dpd}</span>`).join(''):'<span class="hc na">– Not reported yet</span>'}</div>
+      <div class="hgrid">${h.length?h.slice(-24).map(x=>`<span class="hc ${x.dpd==0?'ok':x.dpd<90?'wn':'er'}">${x.dt.slice(0,7)} ${x.dpd==0?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':x.dpd<90?'! '+x.dpd:'<svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> '+x.dpd}</span>`).join(''):'<span class="hc na">– Not reported yet</span>'}</div>
     </div>
     <div class="subcard"><b>Bureau Packet Log (${h.length})</b>${TB(['Reporting Date','Reported O/S','DPD','Status','Bureaus'],h.slice().reverse().map(x=>TR([fd(x.dt),M(x.out),x.dpd,x.st,(x.bs||[]).join(', ')])),1)}</div>`;
   }
@@ -2483,13 +2486,13 @@ function xcommit(dec){
   }
   const c=D.cust.find(x=>x.acc==t.acc);
   if(dec=='APPROVED'&&c){
-    if(t.type=='FREEZE'&&(D.pools||[]).some(p=>p.st=='ACTIVE'&&p.accs.includes(c.acc)))return T('Finacle Rule: Cannot freeze an account linked to an active Pool (HSWEEPS)');
+    if(t.type=='FREEZE'&&(D.pools||[]).some(p=>p.st=='ACTIVE'&&p.accs.includes(c.acc)))return T('Rule: Cannot freeze an account linked to an active Pool (HSWEEPS)');
     if(t.type=='CLOSE'){
       if(D.loans.some(l=>l.cif==c.cif&&l.st=='ACTIVE'))return T('Cannot close: active loan exists');
       if(D.dep.some(d=>d.acc==c.acc&&d.st=='ACTIVE'))return T('Cannot close: active FD/RD linked to this account');
-      if((D.chq||[]).some(b=>b.acc==c.acc&&b.st!='DESTROYED'))return T('Finacle Rule (HCHBM): Destroy all unused cheque books before closing account');
-      if((c.lien||0)>0)return T('Finacle Rule (HALM): Release all active liens ('+M(c.lien)+') before closing account');
-      if((c.shBal||0)>0)return T('Finacle Rule (HOCTM): Regularise shadow clearing balance ('+M(c.shBal)+') before closing account');
+      if((D.chq||[]).some(b=>b.acc==c.acc&&b.st!='DESTROYED'))return T('Rule (HCHBM): Destroy all unused cheque books before closing account');
+      if((c.lien||0)>0)return T('Rule (HALM): Release all active liens ('+M(c.lien)+') before closing account');
+      if((c.shBal||0)>0)return T('Rule (HOCTM): Regularise shadow clearing balance ('+M(c.shBal)+') before closing account');
       if(c.bal<0)return T('Cannot close overdrawn account (negative balance '+M(c.bal)+')');
       if(c.bal>0&&D.vault<c.bal)return T('Vault balance ('+M(D.vault)+') insufficient for cash closure payout '+M(c.bal));
     }
@@ -2515,7 +2518,7 @@ function xcommit(dec){
   },['Validating Supervisor PIN & Work Class','Checking policy & lien constraints','Updating Core Ledger & Audit Trail','Generating HEXC Disposal Memo']);
 }
 
-/* ---------- loan origination & processing (Enterprise Finacle 10.x HOAACLA + SBI/TCS-style LOS) ---------- */
+/* ---------- loan origination & processing (Enterprise LOS) ---------- */
 let LOS_STAGE=1,LOS_OBL=[],LOS_DRAFT_ID='';
 const LOS_FEE={PL:1.5,HL:0.5,CL:1.0,GL:0.5,BL:2.0,EL:1.0};
 const LOS_DOCS=[
@@ -2639,7 +2642,7 @@ function renderDraftZone(cfg){
       chip.textContent=`Last pending: ${lid} · Resume ↓`;
     }else if(binItems.length){
       chip.classList.remove('hid');
-      chip.textContent=`🗑 Bin (${binItems.length}) ↓`;
+      chip.textContent=`Bin (${binItems.length})`;
     }else{chip.classList.add('hid');chip.textContent='';}
   }
   if(!el)return;
@@ -2658,7 +2661,7 @@ function renderDraftZone(cfg){
       <b>${list.length?`Pending Saved ${cfg.label} (${list.length})`:`Saved Drafts &amp; Bin (${cfg.label})`}</b>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         ${older.length?`<button type="button" class="btn s soft" style="margin:0" onclick="DRAFT_ALL_OPEN['${cfg.sec}']=!DRAFT_ALL_OPEN['${cfg.sec}'];${cfg.refresh}()">${showAll?'Hide Older':'All Pending ('+list.length+')'}</button>`:''}
-        <button type="button" class="btn s ${binItems.length?'r':'soft'}" style="margin:0" onclick="BIN_OPEN['${cfg.sec}']=!BIN_OPEN['${cfg.sec}'];${cfg.refresh}()">🗑 Bin (${binItems.length})</button>
+        <button type="button" class="btn s ${binItems.length?'r':'soft'}" style="margin:0" onclick="BIN_OPEN['${cfg.sec}']=!BIN_OPEN['${cfg.sec}'];${cfg.refresh}()"><svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Bin (${binItems.length})</button>
       </div>
     </div>`;
   if(last){
@@ -2670,7 +2673,7 @@ function renderDraftZone(cfg){
       </div>
       <div class="draft-acts">
         <button type="button" class="btn s gr" onclick="${cfg.onResume}('${E(info.id)}')">↻ Resume</button>
-        <button type="button" class="btn s r" onclick="${cfg.onToBin}('${E(info.id)}')">🗑 Move to Bin</button>
+        <button type="button" class="btn s r" onclick="${cfg.onToBin}('${E(info.id)}')"><svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Move to Bin</button>
       </div>
     </div>`;
   }else{
@@ -2685,7 +2688,7 @@ function renderDraftZone(cfg){
   if(showBin){
     html+=`<div class="bin-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <b style="color:#991b1b;font-size:12px">🗑 RECYCLE BIN (${binItems.length})</b>
+        <b style="color:#991b1b;font-size:12px"><svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> RECYCLE BIN (${binItems.length})</b>
         ${binItems.length?`<button type="button" class="btn s clr" style="margin:0" onclick="emptyBin('${cfg.sec}','${cfg.refresh}')">Empty Bin</button>`:''}
       </div>
       ${binItems.length?binItems.map(b=>{const info=fmtInfo(b.rec||{});return `<div class="bin-item">
@@ -2919,7 +2922,7 @@ function renderProBin(){
   if(!binItems.length){el.innerHTML='';return;}
   const show=!!BIN_OPEN['PRO'];
   el.innerHTML=`<div class="draft-zone" style="background:#fef2f2;border-color:#dc2626">
-    <div class="draft-zone-h"><b style="color:#991b1b">🗑 Loan Applications Bin (${binItems.length})</b>
+    <div class="draft-zone-h"><b style="color:#991b1b"><svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Loan Applications Bin (${binItems.length})</b>
       <div style="display:flex;gap:6px"><button type="button" class="btn s soft" style="margin:0" onclick="BIN_OPEN['PRO']=!BIN_OPEN['PRO'];renderProBin()">${show?'Hide Bin':'View Bin ('+binItems.length+')'}</button>${show?`<button type="button" class="btn s clr" style="margin:0" onclick="emptyBin('PRO','renderProBin')">Empty Bin</button>`:''}</div>
     </div>
     ${show?binItems.map(b=>{const r=b.rec||{};return `<div class="bin-item"><div><span class="draft-id" style="background:#7f1d1d">${E(r.app||b.idVal)}</span><b>${E(r.name||'Unnamed')}</b> · ${M(r.req||0)} (${E(r.st||'-')})<br><small style="color:#64748b">Removed ${E(b.deletedAt||'-')} by ${E(b.deletedBy||'-')}</small></div><div class="draft-acts"><button type="button" class="btn s gr" onclick="restoreFromBin('${E(b.binId)}','RN_pro_refresh')">↩ Restore</button><button type="button" class="btn s r" onclick="deleteFromBin('${E(b.binId)}','renderProBin')">Delete Forever</button></div></div>`;}).join(''):''}
@@ -3019,7 +3022,7 @@ function lass(){
         <small style="text-transform:uppercase;letter-spacing:.6px;color:#dbeafe">Internal Risk Grade</small>
         <div class="grade-pill">${grade}</div>
         <div style="font-size:12px;font-weight:700">${pts} / 100 pts · ${band}</div>
-        <div style="font-size:11px;margin-top:6px;padding:3px 9px;border-radius:99px;background:#ffffff22">${w.length?w.length+' Policy Deviation(s)':'STP Eligible ✓'}</div>
+        <div style="font-size:11px;margin-top:6px;padding:3px 9px;border-radius:99px;background:#ffffff22">${w.length?w.length+' Policy Deviation(s)':'STP Eligible <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'}</div>
       </div>
       <div>
         <div class="kpi-row" style="margin-bottom:8px">
@@ -3100,7 +3103,7 @@ RN.pro=()=>{
   }),1);
   if(typeof renderProBin==='function')renderProBin();
 };
-function disbErr(msg){const el=$('d_err');if(el){el.textContent='⚠ '+msg;el.classList.remove('hid');el.scrollIntoView({behavior:'smooth',block:'nearest'});}T(msg);}
+function disbErr(msg){const el=$('d_err');if(el){el.innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> '+E(msg);el.classList.remove('hid');el.scrollIntoView({behavior:'smooth',block:'nearest'});}T(msg);}
 function disbClearErr(){const el=$('d_err');if(el){el.textContent='';el.classList.add('hid');}}
 function disbCancel(){if($('dp')){$('dp').classList.add('hid');delete $('dp').dataset.app;}disbClearErr();CA=null;}
 function extendSanction(a){
@@ -3140,7 +3143,7 @@ function dpanel(a){
   const s=app.sanc,sAmt=+s.amt||+app.req||0,sFeePct=+s.fee||0,sRoi=+s.roi||+app.roi||10,sTen=+s.ten||+app.ten||12;
   const sEmi=+s.emi||Math.round(EMI(sAmt,sRoi,sTen));
   const fee=Math.round(sAmt*sFeePct/100),gst=Math.round(fee*.18),totFee=fee+gst;
-  $('dp').classList.remove('hid');$('dp').dataset.app=a;$('sp').classList.add('hid');$('dbtn').disabled=false;$('d_agr').checked=false;disbClearErr();
+  $('dp').classList.remove('hid');$('dp').dataset.app=a;$('sp').classList.add('hid');$('dbtn').disabled=false;$('disb_agr').checked=false;disbClearErr();
   $('dh').textContent='Loan Disbursement (HLADISB) · '+a+' · '+app.name;
   $('dsum').innerHTML=KV([['Sanction Ref / Valid Till',(s.no||'-')+' · '+fd(s.exp)],['Sanctioned Amount / EMI',`<b>${M(sAmt)}</b> · EMI ${M(sEmi)}/m for ${sTen}m @ ${sRoi}%`],['Processing Fee ('+sFeePct+'%) + 18% GST',`${M(fee)} + ${M(gst)} = <b>${M(totFee)}</b>`],['Net Effective Credit',`<b>${M(sAmt-totFee)}</b> (Gross ${M(sAmt)} credited, fee debited separately)`]]);
   const isExp=s.exp&&!isNaN(new Date(s.exp))&&new Date(s.exp+'T23:59:59')<bd();
@@ -3169,7 +3172,7 @@ function disb(){
   if(appRef.st=='DISBURSED'||D.loans.some(l=>l.app==appRef.app))return disbErr('This loan has already been disbursed!');
   if(appRef.st!='SANCTIONED')return disbErr('Application status is '+appRef.st+' (must be SANCTIONED).');
   if(appRef._busy)return disbErr('Disbursement is already in progress. Please wait…');
-  if(!$('d_agr').checked)return disbErr('Please tick "Executed Loan Agreement, DPN & Security Charge Confirmed" before disbursing.');
+  if(!$('disb_agr').checked)return disbErr('Please tick "Executed Loan Agreement, DPN & Security Charge Confirmed" before disbursing.');
   const s=appRef.sanc;if(!s)return disbErr('Sanction details missing — re-sanction required.');
   const accNo=v('dac');
   if(!accNo)return disbErr('Select or enter a valid Operative CASA Account Number.');
@@ -3207,14 +3210,14 @@ function disb(){
       D.loans.push(l);logAudit(c,'HLADISB','LOAN DISBURSED',`${l.loan} · ${M(sAmt)} (${dmode}) · Fee ${M(fee)} · ${drem}`);
       save();$('dp').classList.add('hid');delete $('dp').dataset.app;CA=null;RN.pro();
       const bn=$('disb_ok');bn.classList.remove('hid');
-      bn.innerHTML=`<b>✔ DISBURSEMENT COMPLETED (HLADISB)</b> — Loan Account <b>${l.loan}</b> created for <b>${E(l.name)}</b>. <b>${M(sAmt)}</b> credited via <b>${E(dmode)}</b> to CASA <b>${c.acc}</b> (Fee+GST: ${M(fee)}). ${colLinkedMsg}<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="lstmt('${l.loan}')">View / Print Statement (HLRPSI)</button><button type="button" class="btn s gr" style="margin:0" onclick="openLoan360('${l.loan}')">Open Loan 360°</button></div>`;
+      bn.innerHTML=`<b><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> DISBURSEMENT COMPLETED (HLADISB)</b> — Loan Account <b>${l.loan}</b> created for <b>${E(l.name)}</b>. <b>${M(sAmt)}</b> credited via <b>${E(dmode)}</b> to CASA <b>${c.acc}</b> (Fee+GST: ${M(fee)}). ${colLinkedMsg}<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="lstmt('${l.loan}')">View / Print Statement (HLRPSI)</button><button type="button" class="btn s gr" style="margin:0" onclick="openLoan360('${l.loan}')">Open Loan 360°</button></div>`;
       bn.scrollIntoView({behavior:'smooth',block:'center'});
       T('Loan '+l.loan+' disbursed successfully!');
     }finally{
       delete appRef._busy;
       if($('dbtn'))$('dbtn').disabled=false;
     }
-  },['Validating Sanction Validity & Agreement','Verifying Operative CASA & Collateral (HSCLM)','Opening Loan Account in Finacle Core','Posting Gross Disbursal & Fee + GST','Generating HLRPSI Repayment Schedule']);
+  },['Validating Sanction Validity & Agreement','Verifying Operative CASA & Collateral (HSCLM)','Opening Loan Account in NEST Core','Posting Gross Disbursal & Fee + GST','Generating HLRPSI Repayment Schedule']);
 }
 function sched(l){let o=l.amt;const d=new Date(l.dd),r=[];for(let i=1;i<=l.ten;i++){d.setMonth(d.getMonth()+1);const it=o*l.roi/1200,pr=i==l.ten?o:Math.min(o,l.emi-it);o-=pr;r.push(TR([i,d.toLocaleDateString('en-IN'),M(pr+it),M(pr),M(it),M(Math.max(0,o))]))}return TB(['#','Due Date','EMI','Principal','Interest','Balance'],r,1)}
 function lstmt(n){const l=D.loans.find(x=>x.loan==n),f=l.fin||{};L('Loan Account Statement &amp; Repayment Schedule (HLRPSI)',KV([['Loan A/C',l.loan],['Borrower',E(l.name)+' ('+l.cif+')'],['Product / Type',E(l.type)+' ('+(f.cat||'NORMAL')+')'],['Sanctioned / Outstanding',M(l.amt)+' / '+M(l.out)],['ROI · Repricing · Tenure',l.roi+'% · '+(f.rep||'F')+' · '+l.ten+' months'],['EMI · Repayment Mode · Next Due',M(l.emi)+' · '+(f.rpm||'E')+' · '+fd(l.due)],['Disbursed To',l.acc+' on '+fd(l.dd)],['Collateral / Limit Node',(l.colId||'None')+' / '+(l.lim||'None')],['Guarantor / Related Party',f.rnm?(E(f.rt)+': '+E(f.rnm)):'None'],['Status · Asset Class',l.st+' · '+(l.ac||'STANDARD')+' · DPD '+(l.dpd||0)]])+'<h4>Repayments</h4>'+TB(['Date','Ref','Narration','Amount','Outstanding'],D.tx.filter(t=>t.acc==n).map(t=>TR([t.d,t.id,E(t.note),M(t.amt),M(t.bal)])),1)+'<h4>Repayment Schedule</h4>'+sched(l))}
@@ -3239,7 +3242,7 @@ function reportErr(acc){
     },'r');
 }
 
-/* ---------- Finacle Loan Servicing: HLAOPI, HLADGEN, HLAUPAY, HLARECAL, HCOLA, HRACO ---------- */
+/* ---------- Loan Servicing: HLAOPI, HLADGEN, HLAUPAY, HLARECAL, HCOLA, HRACO ---------- */
 function hlaopi(){const l=D.loans.find(x=>x.loan==v('lsva'));if(!l)return T('Enter valid Loan A/C');
 const intOd=Math.round((l.od||0)*(l.roi/(l.roi+12))),prOd=Math.max(0,(l.od||0)-intOd);
 $('lsvo').innerHTML=KV([['Loan A/C / Borrower',l.loan+' · '+E(l.name)],['Principal Outstanding',M(l.out)],['Non-Interest (Principal) Overdue',M(prOd)],['Interest Overdue',M(intOd)],['Total Overdue / DPD',M(l.od||0)+' / '+(l.dpd||0)+' days'],['Asset Classification / Provision',(l.ac||'STANDARD')+' / '+M(l.pv||0)],['Recalled / Charge-Off Status',(l.recalled?'RECALLED':'Normal')+' · '+l.st]])}
@@ -3275,7 +3278,7 @@ post(c,a,'DR','HTDREN Renewal booking '+nid);d.st='RENEWED';D.dep.push({...d,id:
 function fprev(){const t=v('fty'),a=+v('fam')||0,n=+v('ftn')||0,c=D.cust.find(x=>x.acc==v('fac'));if(!a||!n){$('fbx').innerHTML='Enter amount and tenure to see the rate card.';return null}
 const r=rt(t,n,c?c.dob:'01/01/90'),q=v('fpo')=='Q'&&t=='FD',mv=t=='FD'?(q?a:qc(a,r,n)):rdv(a,r,n,n),inv=t=='FD'?a:a*n,w=[];
 if(t=='FD'){if(a<5000)w.push('Minimum FD ₹5,000');if(a>2e7)w.push('Maximum FD ₹2 Cr');if(n<3)w.push('Minimum tenure 3 months')}else{if(a<500||a%100)w.push('RD instalment min ₹500, multiples of ₹100');if(n<6)w.push('Minimum tenure 6 months')}if(n>120)w.push('Maximum tenure 120 months');
-$('fbx').innerHTML=`Rate <b>${r}%</b>${c&&age(c.dob)>=60?' (senior +0.50%)':''} · Invested <b>${M(inv)}</b> · Maturity ${q?'principal':'value'} <b>${M(Math.round(mv))}</b> · Interest <b>${M(Math.round(q?a*r/400*n/3:mv-inv))}</b>${q?' (paid quarterly)':''} · Matures <b>${fd(am(bd(),n))}</b>`+(w.length?`<br><span style="color:#b3261e">⚠ ${w.join(' · ')}</span>`:'');return{t,a,n,c,r,q,mv,w}}
+$('fbx').innerHTML=`Rate <b>${r}%</b>${c&&age(c.dob)>=60?' (senior +0.50%)':''} · Invested <b>${M(inv)}</b> · Maturity ${q?'principal':'value'} <b>${M(Math.round(mv))}</b> · Interest <b>${M(Math.round(q?a*r/400*n/3:mv-inv))}</b>${q?' (paid quarterly)':''} · Matures <b>${fd(am(bd(),n))}</b>`+(w.length?`<br><span style="color:#b3261e"><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${w.join(' · ')}</span>`:'');return{t,a,n,c,r,q,mv,w}}
 function fbook(){const x=fprev();if(!x)return T('Enter amount and tenure');const c=x.c;if(!c||c.status!='ACTIVE'||(c.cs&&c.cs!='ACTIVE'))return T('Valid active CASA account required (check CIF status)');if(x.w.length)return T(x.w[0]);if(availBal(c)-x.a<c.mab)return T('Insufficient balance (MAB '+M(c.mab)+')');
 const id=gen(x.t,7),b=bd();post(c,x.a,'DR',x.t+(x.t=='FD'?' booking ':' instalment 1 ')+id);
 D.dep.push({id,type:x.t,cif:c.cif,name:c.name,pan:c.pan,dob:c.dob,acc:c.acc,amt:x.a,roi:x.r,ten:x.n,od:iso(b),md:iso(am(b,x.n)),mv:Math.round(x.mv),payout:x.q?'Q':'C',ar:x.t=='FD'&&v('far')=='YES'?1:0,nom:v('fnm')||c.nom||'',paid:x.t=='RD'?1:0,due:x.t=='RD'?1:0,missed:0,ip:0,pq:0,st:'ACTIVE',lien:''});
@@ -3314,7 +3317,7 @@ function felig(explicit){
     ['Deposit Type / Maturity',`${d.type} · Principal/Paid: ${M(d.type=='FD'?d.amt:d.amt*d.paid)} · Matures ${fd(d.md)} (${rem}m left)`],
     ['Accrued Value / LTV / Max Loan',`${M(Math.round(val))} · LTV ${pc*100}% → <b>Max Eligible: ${M(el)}</b>`],
     ['Applicable ROI / Fee+GST / Est. EMI',`<b>${roi}% p.a.</b> (${d.roi}% + 2%) · Fee+GST: ${M(fee)} · Est. EMI: <b>${emi?M(emi)+'/m':'Enter Amt & Tenure'}</b>`]
-  ])+(w.length?`<div style="color:#b3261e;margin-top:6px;font-weight:700">⚠ ${w.join(' · ')}</div>`:'');
+  ])+(w.length?`<div style="color:#b3261e;margin-top:6px;font-weight:700"><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${w.join(' · ')}</div>`:'');
   return{d,el,roi,rem,w};
 }
 function floan(){
@@ -3340,7 +3343,7 @@ function fdoc(id){const d=D.dep.find(x=>x.id==id);L(d.type=='FD'?'Fixed Deposit 
 +(d.type=='RD'?'<h4>Instalment Schedule</h4>'+TB(['#','Due Date','Status'],Array.from({length:d.ten},(_,i)=>TR([i+1,fd(am(d.od,i)),i<d.paid?'Paid':i<d.due?'Missed':'Upcoming'])),1):'')
 +'<h4>Terms</h4><ol><li>Premature closure: interest at the rate for the period run less 1.00%; no interest if closed within 7 days.</li><li>TDS is deducted as per the Income Tax Act.</li><li>Loan up to 90% (FD) / 80% (RD) of deposit value is available at deposit rate + 2%; the deposit is lien marked.</li>'+(d.type=='RD'?'<li>Instalments are auto-debited on the due date; overdue instalments attract 1.5% fee.</li>':'')+'</ol>')}
 
-/* ---------- Finacle controls: SVS, lien, CIF status, verification, SI, EOD, GL, HPDB ---------- */
+/* ---------- Core Controls: SVS, lien, CIF status, verification, SI, EOD, GL, HPDB ---------- */
 function sgInit(){const c=$('sg'),x=c.getContext('2d');let d=0;x.lineWidth=2;x.lineCap='round';const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
 c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke();c.dataset.s=1}};c.onpointerup=()=>d=0}
 function sgClr(){const c=$('sg');c.getContext('2d').clearRect(0,0,c.width,c.height);delete c.dataset.s}
@@ -3484,7 +3487,7 @@ function hacxfsol(acc){
   if(c.status=='FREEZED')warns.push('Account is currently FREEZED ('+(c.frz||'T')+').');
   dlgOpen('Inter-Branch Transfer (HACXFSOL) — '+acc,
     KV([['Account / Holder',`${acc} · <b>${E(c.name)}</b> (CIF ${c.cif})`],['Current Branch / SOL',`<b>${curBr.sol} — ${E(curBr.name)}</b> (${curBr.ifsc}, ${E(curBr.dist)})`],['Related Holdings',`${sibAccs.length} other CASA/OD · ${lnCnt} active loan(s)`]])+
-    (warns.length?`<div style="margin:8px 0;padding:8px 10px;background:#fef3c7;border:1px solid #f59e0b;border-radius:4px;font-size:12px;color:#92400e"><b>⚠ Pre-Transfer Checks:</b> ${warns.join(' · ')}</div>`:'')+
+    (warns.length?`<div style="margin:8px 0;padding:8px 10px;background:#fef3c7;border:1px solid #f59e0b;border-radius:4px;font-size:12px;color:#92400e"><b><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Pre-Transfer Checks:</b> ${warns.join(' · ')}</div>`:'')+
     `<div class="g" style="margin-top:10px">
       ${S('do_sol','Target Tripura Branch (SOL)',BRANCHES.map(b=>[b.sol,`${b.sol} · ${b.name} (${b.dist}, ${b.ifsc})`]))}
       ${S('do_scope','Transfer Scope',[['ACC','This Account Only ('+acc+')'],['CIF','Entire CIF Relationship (All Accounts & Loans)']])}
@@ -3685,7 +3688,7 @@ function cscore(){openCibilPortal(cur=='los');}
 function cfetch(){const l=D.loans.find(x=>x.loan==v('cl'));if(!l)return T('Loan account not found');CL=l;$('cf').classList.remove('hid');
 $('csum').innerHTML=KV([['Loan A/C',l.loan],['Borrower / CIF',E(l.name)+' / '+l.cif],['Product',l.type],['Sanctioned / O/S',M(l.amt)+' / '+M(l.out)],['Current DPD / Status',(l.dpd||0)+' days · '+l.st]]);
 $('cb').value=l.out;$('cd').value=l.dpd||0;$('cs').value=l.st;$('cr').value=iso(bd());cass();
-const h=l.hist||[];$('cg').innerHTML='<div class="hgrid">'+(h.length?h.slice(-12).map(x=>`<span class="hc ${x.dpd==0?'ok':x.dpd<90?'wn':'er'}">${x.dt.slice(0,7)} ${x.dpd==0?'✓':x.dpd<90?'! '+x.dpd:'✖ '+x.dpd}</span>`).join(''):'<span class="hc na">– Not reported yet</span>')+'</div>'}
+const h=l.hist||[];$('cg').innerHTML='<div class="hgrid">'+(h.length?h.slice(-12).map(x=>`<span class="hc ${x.dpd==0?'ok':x.dpd<90?'wn':'er'}">${x.dt.slice(0,7)} ${x.dpd==0?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':x.dpd<90?'! '+x.dpd:'<svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> '+x.dpd}</span>`).join(''):'<span class="hc na">– Not reported yet</span>')+'</div>'}
 function cpush(){if(!CL)return;const bs=BU.filter(b=>$('b'+b).checked);if(!bs.length)return T('Select at least one bureau');
 const out=+v('cb'),dpd=+v('cd')||0,st2=v('cs'),dt=v('cr')||iso(bd());
 busy('Transmitting TUDF / Metro2 bureau packet to '+bs.join(', ')+'…',1300,()=>{
@@ -3875,13 +3878,13 @@ RN.clm=()=>{
       `<b>${x.id}</b>`,x.cif,x.type,E(x.desc),E(x.chg||'Mortgage'),M(x.mv),x.mg+'%',M(x.dp),M(x.st=='LIQUIDATED'?0:colAvailDP(x.id)),stTag,
       x.st=='PENDING'?`<button class="btn s" onclick="colVer('${x.id}')">Verify (HCLM)</button>`:
       x.st=='LIQUIDATED'?`<button class="btn s o" onclick="sarMemo('${x.id}')">Liq. Memo</button>`:
-      `<button class="btn s o" onclick="colLink('${x.id}')">HSCLM</button>`+(hasClosedLinked?`<button class="btn s gr" onclick="releaseColClosed('${x.id}')">Release Closed</button>`:'')+`<button class="btn s ${hasNpa?'r':''}" onclick="colSarfaesi('${x.id}')">${hasNpa?'⚡ Liquidate (NPA)':'SARFAESI'}</button>`
+      `<button class="btn s o" onclick="colLink('${x.id}')">HSCLM</button>`+(hasClosedLinked?`<button class="btn s gr" onclick="releaseColClosed('${x.id}')">Release Closed</button>`:'')+`<button class="btn s ${hasNpa?'r':''}" onclick="colSarfaesi('${x.id}')">${hasNpa?'<svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Liquidate (NPA)':'SARFAESI'}</button>`
     ]);
   }));
   const vc=(D.col||[]).filter(x=>x.st=='VERIFIED');
   $('hs_cid').innerHTML='<option value="">-- Select Verified Collateral --</option>'+vc.map(x=>`<option value="${x.id}">${x.id} · ${x.cif} · ${E(x.desc)} (Avail DP ${M(colAvailDP(x.id))})</option>`).join('');
   hsEntList();hsColInfo();
-  const relBan=(releasableLinks.length+orphanClosedLoans.length)>0?`<div class="okban" style="background:#fffbeb;border-color:#d97706;border-left-color:#d97706;color:#78350f;margin-bottom:8px"><b>${releasableLinks.length+orphanClosedLoans.length} Collateral Link(s) Ready to Release</b> — Linked loan(s) are already CLOSED/WRITTEN-OFF. <button type="button" class="btn s gr" style="margin-left:6px" onclick="releaseAllClosedCol()">✔ Release All Closed-Loan Collateral</button></div>`:'';
+  const relBan=(releasableLinks.length+orphanClosedLoans.length)>0?`<div class="okban" style="background:#fffbeb;border-color:#d97706;border-left-color:#d97706;color:#78350f;margin-bottom:8px"><b>${releasableLinks.length+orphanClosedLoans.length} Collateral Link(s) Ready to Release</b> — Linked loan(s) are already CLOSED/WRITTEN-OFF. <button type="button" class="btn s gr" style="margin-left:6px" onclick="releaseAllClosedCol()"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Release All Closed-Loan Collateral</button></div>`:'';
   $('hs_list').innerHTML=relBan+TB(['Link ID','Col ID','CIF','Linkage Type','Linked Entity','Entity Status','Apportioned Val','Priority','Status','Actions'],(D.clinks||[]).slice().reverse().map(k=>{
     const ln=D.loans.find(x=>x.loan==k.ent);
     const est=ln?`<span class="tag ${ln.st=='ACTIVE'?'ok':ln.st=='CLOSED'?'wn':'er'}">${ln.st}</span>`:(k.ltype=='N'?'<span class="tag in">LIMIT</span>':'<span class="tag gy">CASA/OD</span>');
@@ -4050,7 +4053,7 @@ RN.usr=()=>{
     `<b>${id}</b>`,E(u.name),u.role,u.wc,u.type,`<span class="tag ${u.st=='V'?'ok':'wn'}">${u.st=='V'?'VERIFIED':'PENDING'}</span>`,
     u.st!='V'?`<button class="btn s" onclick="uVer('${id}')">Verify (HUPM)</button>`:''
   ])));
-  $('roll').innerHTML=TB(['Role ID','Description','Add','Modify','Delete','Verify'],(D.roles||[]).map(r=>TR([`<b>${r.id}</b>`,E(r.desc),r.add?'✔':'–',r.mod?'✔':'–',r.del?'✔':'–',r.ver?'✔':'–'])));
+  $('roll').innerHTML=TB(['Role ID','Description','Add','Modify','Delete','Verify'],(D.roles||[]).map(r=>TR([`<b>${r.id}</b>`,E(r.desc),r.add?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–',r.mod?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–',r.del?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–',r.ver?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–'])));
   $('sacl').innerHTML=TB(['User ID','Logged In Since','SOL','Action'],Object.entries(D.act||{}).map(([id,ts])=>TR([id,ts,'001',`<button class="btn s r" onclick="hsac('${id}')">Force Clear (HSAC)</button>`])));
   $('hprl').innerHTML=TB(['Report ID','Document Title','User','Generated','Action'],(D.hpr||[]).map(r=>TR([r.id,E(r.title),r.u,r.d,`<button class="btn s o" onclick="hprView('${r.id}')">View / Print</button>`])));
   if($('usr_br'))$('usr_br').innerHTML=TB(['SOL','Branch Name','IFSC','District','Address','PIN','Phone'],BRANCHES.map(b=>TR([`<b>${b.sol}</b>`,E(b.name),b.ifsc,E(b.dist),E(b.addr),b.pin,b.tel])),1);
@@ -4163,7 +4166,7 @@ function renderC360(cif,tab){
   const head=`<div class="dv-head cust">
     <div class="dv-top">
       <div>
-        <div class="dv-crumb">Finacle 10.x › CRM Customer 360 (HCUDET / HACCBAL) › <b>${E(c.cif)}</b></div>
+        <div class="dv-crumb">NEST Core › CRM Customer 360 (HCUDET / HACCBAL) › <b>${E(c.cif)}</b></div>
         <h2 class="dv-title">${E(c.name)} <span class="tag ${(c.cs||'ACTIVE')=='ACTIVE'?'ok':'er'}">${E(c.cs||'ACTIVE')}</span> <span class="tag in">${E(c.ctyp||'RETAIL')}</span> ${(()=>{const nu=Object.values(D.nbUsers||{}).find(u=>u.cif==c.cif);return nu?`<span class="tag ok">NB: ${E(nu.uid)}</span>`:'<span class="tag gy">NB: Not Registered</span>';})()}</h2>
         <div class="dv-sub"><span>CIF: <b>${E(c.cif)}</b></span><span>PAN: <b>${E(c.pan||'-')}</b></span><span>CKYC: <b>${E(c.ckyc||'-')}</b></span><span>Mobile: <b>${E(c.mob||'-')}</b></span><span>Accounts: <b>${accs.length}</b></span><span>Primary SOL: <b>${E(c.sol||'001')}</b></span></div>
         ${alerts.length?`<div class="alert-strip">${alerts.map(a=>`<span class="ab ${a[0]}">${E(a[1])}</span>`).join('')}</div>`:'<div class="alert-strip"><span class="ab ok">All Compliance &amp; Credit Checks Clear</span></div>'}
@@ -4355,7 +4358,7 @@ function nbPwScore(p){
 function nbPwMeter(inpId,barId,lblId){
   const p=v(inpId),sc=nbPwScore(p),pct=Math.min(100,Math.round(sc/6*100));
   const col=sc<=2?'#dc2626':sc<=4?'#d97706':'#16a34a';
-  const txt=!p?'':sc<=2?'Weak — add uppercase, numbers or symbol':sc<=4?'Fair — almost there':'Strong password ✓';
+  const txt=!p?'':sc<=2?'Weak — add uppercase, numbers or symbol':sc<=4?'Fair — almost there':'Strong password';
   if($(barId)){$(barId).style.width=pct+'%';$(barId).style.background=col}
   if($(lblId)){$(lblId).textContent=txt;$(lblId).style.color=col}
 }
@@ -4516,7 +4519,7 @@ function nbRender(){
   const fdTot=actDeps.reduce((s,d)=>s+(d.type=='FD'?d.amt:d.amt*d.paid),0);
   const lnTot=actLns.reduce((s,l)=>s+(+l.out||0),0);
   const init=String(rec.name||'N').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const navItems=[['home','⌂ Home'],['acc','◫ My Accounts'],['txf','⇄ Fund Transfer'],['dep','◷ Deposits (FD/RD)'],['ln','◈ Loans & EMI'],['crd','▭ Cards & Cheques'],['prof','☺ Profile & Security'],['help','? Service Requests']];
+  const navItems=[['home','<svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Home'],['acc','<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> My Accounts'],['txf','<svg class="ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Fund Transfer'],['dep','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg> Deposits (FD/RD)'],['ln','<svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg> Loans &amp; EMI'],['crd','<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg> Cards &amp; Cheques'],['prof','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg> Profile &amp; Security'],['help','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Service Requests']];
 
   let main='';
   if(NB_TAB=='home'){
@@ -4535,12 +4538,12 @@ function nbRender(){
       </div>
     </div>
     <div class="nb-qa">
-      <button type="button" class="nb-qbtn" onclick="nbGo('txf')"><span>⇄</span>Send Money</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('dep')"><span>◷</span>Open FD / RD</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('ln')"><span>◈</span>Pay Loan EMI</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('crd')"><span>▭</span>Card Controls</button>
-      <button type="button" class="nb-qbtn" onclick="stmt('${E(c.acc)}')"><span>⎙</span>Statement</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('ln');setTimeout(()=>{if($('nbl_form'))$('nbl_form').scrollIntoView({behavior:'smooth'})},50)"><span>＋</span>Apply Loan</button>
+      <button type="button" class="nb-qbtn" onclick="nbGo('txf')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>Send Money</button>
+      <button type="button" class="nb-qbtn" onclick="nbGo('dep')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>Open FD / RD</button>
+      <button type="button" class="nb-qbtn" onclick="nbGo('ln')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Pay Loan EMI</button>
+      <button type="button" class="nb-qbtn" onclick="nbGo('crd')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>Card Controls</button>
+      <button type="button" class="nb-qbtn" onclick="stmt('${E(c.acc)}')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>Statement</button>
+      <button type="button" class="nb-qbtn" onclick="nbGo('ln');setTimeout(()=>{if($('nbl_form'))$('nbl_form').scrollIntoView({behavior:'smooth'})},50)"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Apply Loan</button>
     </div>
     <div class="nb-card">
       <div class="nb-card-h"><b>My Accounts (${accs.length})</b><button type="button" class="nb-btn soft" style="margin:0;padding:5px 10px" onclick="NB_MASK=!NB_MASK;nbRender()">${NB_MASK?'Show Account Nos':'Mask Account Nos'}</button></div>
@@ -4719,7 +4722,7 @@ function nbRender(){
         <div class="g"><input id="nt_old" type="password" maxlength="6" placeholder="Current TPIN"><input id="nt_new" type="password" maxlength="6" placeholder="New TPIN (4–6 digits)"></div>
         <button type="button" class="nb-btn o" onclick="nbChgTpin()">Update TPIN</button>
         <hr style="margin:14px 0">
-        <button type="button" class="nb-btn m" style="width:100%" onclick="nbLogout()">⏻ Securely Logout of Net Banking</button>
+        <button type="button" class="nb-btn m" style="width:100%" onclick="nbLogout()"><svg class="ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Securely Logout of Net Banking</button>
       </div>
     </div>
     <div class="nb-card"><div class="nb-card-h"><b>Recent Login &amp; Security Activity</b></div>${TB(['Timestamp','Event','Channel'],(rec.logins||[]).map(x=>TR([x.d,x.ev,x.ch])),1)}</div>`;
@@ -4742,13 +4745,13 @@ function nbRender(){
       <span class="nb-pill">PERSONAL INTERNET BANKING</span>
       <div class="nb-tr">
         <div class="nb-user"><div class="nb-umeta"><b style="display:block;color:#0b2c5f">${E(rec.name)}</b><small style="color:#64748b">ID: ${E(rec.uid)} · CIF ${E(rec.cif)}</small></div><span class="nb-avatar">${E(init)}</span></div>
-        <button type="button" class="logout-btn" onclick="nbLogout()">⏻ Logout</button>
+        <button type="button" class="logout-btn" onclick="nbLogout()"><svg class="ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Logout</button>
       </div>
     </div>
     <div class="nb-shell">
       <div class="nb-nav">
         ${navItems.map(([k,lbl])=>`<button type="button" class="${NB_TAB==k?'on':''}" onclick="nbGo('${k}')">${lbl}</button>`).join('')}
-        <button type="button" class="nb-out" onclick="nbLogout()">⏻ Logout</button>
+        <button type="button" class="nb-out" onclick="nbLogout()"><svg class="ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Logout</button>
       </div>
       <div style="min-width:0">${main}</div>
     </div>
@@ -4904,7 +4907,7 @@ function signon(){
   const db=PW(),rec=db[u];
   if(!rec){
     if(p!='Nest@1234')return le.textContent='Invalid password (first-login default: Nest@1234)';
-    $('cp').style.display='block';return le.textContent='First login detected – please change your password per Finacle SSO policy.';
+    $('cp').style.display='block';return le.textContent='First login detected – please change your password to continue.';
   }
   if(rec.h!==hp(p,u))return le.textContent='Invalid password';
   if(Date.now()-(rec.ts||0)>60*864e5){$('cp').style.display='block';return le.textContent='Password expired (60-day limit) – please set a new password.'}
@@ -4957,7 +4960,7 @@ const CMD_MAP={
   HUPM:'usr',HRPM:'usr',HSAC:'usr',HPR:'usr',HEFM:'usr',
   HSCOD:'dash',EOD:'dash'
 };
-function cmdGo(){const c=v('cmd').toUpperCase();if(!c)return;const t=CMD_MAP[c];if(!t)return T('Unknown Finacle menu code: '+c);$('cmd').value='';go(t);T('Menu '+c+' loaded')}
+function cmdGo(){const c=v('cmd').toUpperCase();if(!c)return;const t=CMD_MAP[c];if(!t)return T('Unknown menu code: '+c);$('cmd').value='';go(t);T('Menu '+c+' loaded')}
 function cmdk(e){if(e.key=='Enter')cmdGo()}
 
 addEventListener('keydown',e=>{
@@ -4975,45 +4978,45 @@ addEventListener('keydown',e=>{
 RN.mln=()=>{
   if($('mf_sdt')&&!$('mf_sdt').value)$('mf_sdt').value=iso(bd());
   const vcs=(D.col||[]).filter(x=>x.st=='VERIFIED');
-  if($('mf_colid'))$('mf_colid').innerHTML='<option value="">-- No Core Collateral / Physical File Only --</option>'+vcs.map(x=>`<option value="${x.id}">${x.id} · ${x.cif} · ${E(x.desc)} (Avail DP ${M(colAvailDP(x.id))})</option>`).join('');
+  if($('mf_colid'))$('mf_colid').innerHTML='<option value="">-- Optional: Select Collateral --</option>'+vcs.map(x=>`<option value="${x.id}">${x.id} · ${x.cif} · ${E(x.desc)} (Avail DP ${M(colAvailDP(x.id))})</option>`).join('');
   mlnCalc();mlnDraftsRender();
   const files=D.loans.filter(l=>l.manualFile).concat(D.apps.filter(a=>a.manualFile&&a.st!='DISBURSED'));
-  if($('mf_list'))$('mf_list').innerHTML=files.length?TB(['Loan / App ID','File Ref No.','Cabinet / Rack','Borrower','Product','Amount / ROI','Authority','Status','Action'],files.map(x=>{
+  if($('mf_list'))$('mf_list').innerHTML=files.length?TB(['Loan / App ID','File Ref No.','Location','Borrower','Product','Amount / ROI','Authority','Status','Action'],files.map(x=>{
     const id=x.loan||x.app,isLn=!!x.loan;
     return TR([
       isLn?`<button class="lnk" onclick="openLoan360('${E(id)}')">${E(id)}</button>`:`<b>${E(id)}</b>`,
       E(x.fileRef||'-'),E(x.rackLoc||'-'),E(x.name),E(x.type||(LP[x.pt]?LP[x.pt][0]:x.pt)),
       `${M(x.amt||x.req||0)}<br><small>${x.roi||0}% · ${x.ten||0}m</small>`,
       E(x.authBy||'-'),
-      `<span class="tag ${x.st=='ACTIVE'||x.st=='SANCTIONED'?'ok':'wn'}">${E(x.st)}</span> <span class="tag gy">NO CIBIL</span>`,
+      `<span class="tag ${x.st=='ACTIVE'||x.st=='SANCTIONED'?'ok':'wn'}">${E(x.st)}</span>`,
       isLn?`<button class="btn s o" onclick="mlnPrintCover('${E(id)}')">File Cover</button><button class="btn s" onclick="lstmt('${E(id)}')">Schedule</button>`:`<button class="btn s gr" onclick="go('pro')">Disburse [F9]</button>`
     ]);
-  }),1):'<small style="color:#64748b">No manual discretionary loan files opened yet. Use the form above to open one without a CIBIL score.</small>';
+  }),1):'<small style="color:#64748b">No loan files recorded yet.</small>';
 };
 function mlnFetch(){
   const q=v('mf_cif').toUpperCase();if(!q)return T('Enter CIF / Account / PAN / Mobile');
   const c=D.cust.find(x=>x.cif.toUpperCase()==q||x.acc==q||(x.pan||'').toUpperCase()==q||x.mob==q);
-  if(!c)return T('Customer not found — you can still type details manually');
+  if(!c)return T('Customer not found');
   $('mf_nm').value=c.name||'';$('mf_pan').value=c.pan||'';$('mf_mob').value=c.mob||'';
   $('mf_dac').value=c.acc||'';if($('mf_sol'))$('mf_sol').value=c.sol||'001';
   if($('mf_pan_m'))onbPanLive('mf_pan','mf_pan_m');
   if($('mf_mob_m'))onbDigitsLive('mf_mob','mf_mob_m',10,'Mobile');
   const vcs=(D.col||[]).filter(x=>x.st=='VERIFIED'&&x.cif==c.cif);
-  if($('mf_colid'))$('mf_colid').innerHTML='<option value="">-- No Core Collateral / Physical File Only --</option>'+vcs.map(x=>`<option value="${x.id}">${x.id} · ${E(x.desc)} (Avail DP ${M(colAvailDP(x.id))})</option>`).join('');
-  T('Loaded '+c.name+' ('+c.cif+') — CIBIL check WAIVED for manual file');
+  if($('mf_colid'))$('mf_colid').innerHTML='<option value="">-- Optional: Select Collateral --</option>'+vcs.map(x=>`<option value="${x.id}">${x.id} · ${E(x.desc)} (Avail DP ${M(colAvailDP(x.id))})</option>`).join('');
+  T('Loaded '+c.name+' ('+c.cif+')');
 }
 function mlnCalc(){
   const a=+v('mf_amt')||0,r=+v('mf_roi')||0,n=+v('mf_ten')||0,f=+v('mf_fee')||0,gst=$('mf_gst')?.value!='N'?1.18:1;
   const emi=a>0&&n>0?Math.round(EMI(a,r,n)):0;
   if($('mf_emi'))$('mf_emi').value=emi?M(emi):'';
   const totPay=emi*n,totInt=Math.max(0,totPay-a),feeAmt=Math.round(a*f/100*gst);
-  if($('mf_pv'))$('mf_pv').innerHTML=a&&n?`<div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px"><span>Sanctioned: <b>${M(a)}</b></span><span>EMI: <b>${M(emi)}/m</b></span><span>Total Interest: <b>${M(totInt)}</b></span><span>Total Payable: <b>${M(totPay)}</b></span><span>Proc. Fee${gst>1?' + GST':''}: <b>${M(feeAmt)}</b></span><span>CIBIL Status: <span class="tag wn">WAIVED / MANUAL FILE</span></span></div>`:'Enter Loan Amount, Rate and Tenure to preview EMI & Total Interest.';
+  if($('mf_pv'))$('mf_pv').innerHTML=a&&n?`<div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px"><span>Sanctioned: <b>${M(a)}</b></span><span>EMI: <b>${M(emi)}/m</b></span><span>Total Interest: <b>${M(totInt)}</b></span><span>Total Payable: <b>${M(totPay)}</b></span><span>Processing Fee${gst>1?' + GST':''}: <b>${M(feeAmt)}</b></span></div>`:'Enter Loan Amount, Rate and Tenure to preview EMI & Total Interest.';
 }
 function mlnSubmit(){
-  if(!$('mf_ok').checked)return T('Confirm physical file & DPN declaration checkbox first');
+  if(!$('mf_ok').checked)return T('Please confirm the loan documentation checkbox first');
   const ref=v('mf_ref'),ord=v('mf_ord'),nm=v('mf_nm').toUpperCase(),mob=v('mf_mob'),dac=v('mf_dac');
   const amt=+v('mf_amt')||0,roi=+v('mf_roi')||0,ten=+v('mf_ten')||0,mor=+v('mf_mor')||0,fee=+v('mf_fee')||0;
-  if(!ref||!ord)return T('Physical File Reference No. and Sanction Order No. are mandatory');
+  if(!ref||!ord)return T('File Reference No. and Sanction Order No. are required');
   if(!nm||!/^\d{10}$/.test(mob))return T('Borrower name and valid 10-digit mobile are required');
   const c=D.cust.find(x=>x.acc==dac);
   if(!c||c.status!='ACTIVE')return T('Valid active Operative CASA Account ('+dac+') is required');
@@ -5026,31 +5029,31 @@ function mlnSubmit(){
   if(MLN_DRAFT_ID){D.drafts=(D.drafts||[]).filter(d=>d.id!=MLN_DRAFT_ID);MLN_DRAFT_ID='';}
   if(exec=='FILE_ONLY'){
     const exp=new Date(bd());exp.setDate(exp.getDate()+30);
-    const app={...meta,by:cu(),ch:'MANUAL_FILE',app:mId,cif:c.cif,name:nm,pan:v('mf_pan').toUpperCase()||c.pan,mob,inc:c.inc||0,pt,req:amt,ten,col:0,colId,sc:0,band:'WAIVED',grade:'MAN',roi,foir:0,ltv:0,st:'SANCTIONED',why:'Manual Discretionary File — '+ref,d:now(),sanc:{no:ord,amt,roi,ten,mor,fee,emi,exp:iso(exp),rem:'Discretionary File: '+ref+' | '+v('mf_dev'),by:v('mf_auth')},fin:{dac:c.acc,opac:c.acc,rpm:v('mf_rep'),rt:'Guarantor',rnm:v('mf_g_nm'),rph:v('mf_g_ph')}};
-    D.apps.push(app);logAudit(c,'HOAACLA-M','MANUAL FILE OPENED',`File ${ref} · ${ptNm} ${M(amt)} · Pending disbursal (${app.app})`);
+    const app={...meta,by:cu(),ch:'BRANCH_FILE',app:mId,cif:c.cif,name:nm,pan:v('mf_pan').toUpperCase()||c.pan,mob,inc:c.inc||0,pt,req:amt,ten,col:0,colId,sc:0,band:'APPROVED',grade:'STD',roi,foir:0,ltv:0,st:'SANCTIONED',why:'Loan File — '+ref,d:now(),sanc:{no:ord,amt,roi,ten,mor,fee,emi,exp:iso(exp),rem:'File: '+ref+' | '+v('mf_dev'),by:v('mf_auth')},fin:{dac:c.acc,opac:c.acc,rpm:v('mf_rep'),rt:'Guarantor',rnm:v('mf_g_nm'),rph:v('mf_g_ph')}};
+    D.apps.push(app);logAudit(c,'HOAACLA-M','LOAN FILE OPENED',`File ${ref} · ${ptNm} ${M(amt)} · Pending disbursal (${app.app})`);
     save();RN.mln();
-    $('mf_res').innerHTML=`<div class="okban"><b>✔ Manual Loan File ${app.app} (${E(ref)}) opened &amp; SANCTIONED</b> — CIBIL waived. Proceed to <b>Loan Processing [F9]</b> to disburse when ready.</div>`;
-    T('Manual loan file '+app.app+' created (Sanctioned)');return;
+    $('mf_res').innerHTML=`<div class="okban"><b>Loan File ${app.app} (${E(ref)}) Saved &amp; Sanctioned</b> — Proceed to <b>Loan Processing [F9]</b> to disburse.</div>`;
+    T('Loan file '+app.app+' saved (Sanctioned)');return;
   }
   const d=bd(),du=bd();du.setMonth(du.getMonth()+1+mor);
   const loanNo=gen('LN',7);
   const ln={...meta,loan:loanNo,app:mId,cif:c.cif,name:nm,pan:v('mf_pan').toUpperCase()||c.pan,type:ptNm,amt,out:amt,roi,ten,emi,acc:c.acc,dd:iso(d),due:iso(du),paid:0,od:0,st:'ACTIVE',dpd:0,ac:'STANDARD',pv:Math.round(amt*.004),hist:[],colId,fin:{dac:c.acc,opac:c.acc,rpm:v('mf_rep'),rep:'F',rt:'Guarantor',rnm:v('mf_g_nm'),rph:v('mf_g_ph')}};
   D.loans.push(ln);
-  post(c,amt,'CR','HOAACLA-M Manual Loan Disbursal '+loanNo+' ('+ref+')');
+  post(c,amt,'CR','Loan Disbursal '+loanNo+' ('+ref+')');
   if(feeAmt>0)post(c,feeAmt,'DR','Proc. fee'+(gst?'+GST':'')+' '+loanNo);
-  if(colId){const col=(D.col||[]).find(k=>k.id==colId);if(col&&col.st=='VERIFIED'&&colAvailDP(col.id)>0){D.clinks.push({id:gen('LNK',5),colId:col.id,cif:c.cif,ltype:'A',ent:loanNo,val:Math.min(colAvailDP(col.id),amt),pri:'PRIMARY',rem:'Linked at HOAACLA-M '+ref,st:'VERIFIED',by:cu(),vb:cu(),d:now()});syncColLink(col.id);}else{ln.colId='';}}
-  logAudit(c,'HOAACLA-M','MANUAL LOAN DISBURSED',`${loanNo} · File ${ref} · ${M(amt)} @ ${roi}% · Auth: ${v('mf_auth')} · CIBIL Waived`);
+  if(colId){const col=(D.col||[]).find(k=>k.id==colId);if(col&&col.st=='VERIFIED'&&colAvailDP(col.id)>0){D.clinks.push({id:gen('LNK',5),colId:col.id,cif:c.cif,ltype:'A',ent:loanNo,val:Math.min(colAvailDP(col.id),amt),pri:'PRIMARY',rem:'Linked at '+ref,st:'VERIFIED',by:cu(),vb:cu(),d:now()});syncColLink(col.id);}else{ln.colId='';}}
+  logAudit(c,'HOAACLA-M','LOAN DISBURSED',`${loanNo} · File ${ref} · ${M(amt)} @ ${roi}% · Auth: ${v('mf_auth')}`);
   save();RN.mln();
-  $('mf_res').innerHTML=`<div class="okban"><b>✔ Manual Loan Account ${loanNo} OPENED &amp; DISBURSED</b> — ${M(amt)} credited to ${c.acc} (File: <b>${E(ref)}</b>). <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="mlnPrintCover('${loanNo}')">View / Print File Cover</button><button type="button" class="btn s gr" style="margin:0" onclick="openLoan360('${loanNo}')">Open Loan 360°</button></div></div>`;
+  $('mf_res').innerHTML=`<div class="okban"><b>Loan Account ${loanNo} Opened &amp; Disbursed</b> — ${M(amt)} credited to ${c.acc} (File: <b>${E(ref)}</b>). <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="mlnPrintCover('${loanNo}')">View / Print File Cover</button><button type="button" class="btn s gr" style="margin:0" onclick="openLoan360('${loanNo}')">Open Loan 360°</button></div></div>`;
   $('mf_res').scrollIntoView({behavior:'smooth',block:'center'});
-  T('Manual loan '+loanNo+' opened & disbursed!');
+  T('Loan '+loanNo+' opened & disbursed');
 }
 function mlnPrintCover(loanNo){
   const l=D.loans.find(x=>x.loan==loanNo);if(!l)return T('Loan not found');
   const f=l.fin||{},br=branchOf(l.sol||'001');
-  L('PHYSICAL LOAN FILE COVER SHEET (HOAACLA-M)',`<div style="background:#fef3c7;border:2px solid #d97706;padding:10px;text-align:center;margin-bottom:12px"><b>DISCRETIONARY / MANUAL CREDIT FILE — CIBIL WAIVED</b><br><span style="font-size:12px">File Ref: <b>${E(l.fileRef||'-')}</b> · Cabinet / Rack: <b>${E(l.rackLoc||'-')}</b></span></div>`+
-    KV([['Loan Account Number',`<b>${l.loan}</b>`],['Borrower / CIF',`<b>${E(l.name)}</b> (${l.cif})`],['Operative CASA / Branch',`${l.acc} · SOL ${br.sol} (${E(br.name)})`],['Product / Scheme',E(l.type)],['Sanctioned Amount / EMI',`<b>${M(l.amt)}</b> · ${M(l.emi)}/month`],['ROI / Tenure / Repayment',`${l.roi}% p.a. · ${l.ten} months · ${f.rpm||'EMI'}`],['Sanction Order / Date',`${E(l.sanctOrd||'-')} · ${fd(l.sanctDt||l.dd)}`],['Sanctioning Authority',E(l.authBy||'-')],['Discretionary Basis',E(l.devBasis||'-')],['Justification Remarks',E(l.devNote||'-')],['Security in Physical File',E(l.secDesc||'-')+(l.colId?' (Core Col ID: '+l.colId+')':'')],['Guarantor / Co-Borrower',f.rnm?`${E(f.rnm)} (${E(f.rph||'-')})`:'None'],['Status / Created By',`${l.st} · ${cu()}`]])+
-    '<h4>Physical Document Checklist (Tick Inside Folder)</h4><p style="font:12px/1.8 Arial">☐ Sanction Letter (Signed Copy) &nbsp;&nbsp; ☐ DPN / Loan Agreement &nbsp;&nbsp; ☐ Title Deed / Security Docs<br>☐ KYC Copies (PAN/Aadhaar/OVD) &nbsp;&nbsp; ☐ Guarantor Form &nbsp;&nbsp; ☐ Disbursement Memo &nbsp;&nbsp; ☐ Deviation Approval Note</p>');
+  L('LOAN FILE COVER SHEET',`<div style="background:#f0f6fc;border:2px solid #0b2c5f;padding:10px;text-align:center;margin-bottom:12px"><b>SANCTIONED LOAN ACCOUNT FILE</b><br><span style="font-size:12px">File Ref: <b>${E(l.fileRef||'-')}</b> · Location: <b>${E(l.rackLoc||'-')}</b></span></div>`+
+    KV([['Loan Account Number',`<b>${l.loan}</b>`],['Borrower / CIF',`<b>${E(l.name)}</b> (${l.cif})`],['Operative CASA / Branch',`${l.acc} · SOL ${br.sol} (${E(br.name)})`],['Product / Scheme',E(l.type)],['Sanctioned Amount / EMI',`<b>${M(l.amt)}</b> · ${M(l.emi)}/month`],['ROI / Tenure / Repayment',`${l.roi}% p.a. · ${l.ten} months · ${f.rpm||'EMI'}`],['Sanction Order / Date',`${E(l.sanctOrd||'-')} · ${fd(l.sanctDt||l.dd)}`],['Sanctioning Authority',E(l.authBy||'-')],['Approval Category',E(l.devBasis||'-')],['Remarks',E(l.devNote||'-')],['Security Description',E(l.secDesc||'-')+(l.colId?' (Collateral ID: '+l.colId+')':'')],['Guarantor / Co-Borrower',f.rnm?`${E(f.rnm)} (${E(f.rph||'-')})`:'None'],['Status / Created By',`${l.st} · ${cu()}`]])+
+    '<h4>Document Checklist</h4><p style="font:12px/1.9 Arial"><span style="display:inline-block;width:11px;height:11px;border:1.5px solid #334155;vertical-align:-1px;margin-right:4px"></span>Sanction Letter (Signed Copy) &nbsp;&nbsp; <span style="display:inline-block;width:11px;height:11px;border:1.5px solid #334155;vertical-align:-1px;margin-right:4px"></span>DPN / Loan Agreement &nbsp;&nbsp; <span style="display:inline-block;width:11px;height:11px;border:1.5px solid #334155;vertical-align:-1px;margin-right:4px"></span>Title Deed / Security Docs<br><span style="display:inline-block;width:11px;height:11px;border:1.5px solid #334155;vertical-align:-1px;margin-right:4px"></span>KYC Copies (PAN/Aadhaar/OVD) &nbsp;&nbsp; <span style="display:inline-block;width:11px;height:11px;border:1.5px solid #334155;vertical-align:-1px;margin-right:4px"></span>Guarantor Form &nbsp;&nbsp; <span style="display:inline-block;width:11px;height:11px;border:1.5px solid #334155;vertical-align:-1px;margin-right:4px"></span>Disbursement Memo &nbsp;&nbsp; <span style="display:inline-block;width:11px;height:11px;border:1.5px solid #334155;vertical-align:-1px;margin-right:4px"></span>Approval Note</p>');
 }
 
 /* =====================================================================
@@ -5236,7 +5239,7 @@ function renderAutoScoreHTML(cifOrAcc){
       </div>
     </div>
   </div>
-  ${r.flags.length?`<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#991b1b"><b>⚠ Risk Flags:</b> ${r.flags.join(' · ')}</div>`:'<div style="background:#dcfce7;border:1px solid #86efac;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#166534"><b>✔ Clear Profile:</b> No adverse repayment, freeze, or leverage flags detected.</div>'}
+  ${r.flags.length?`<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#991b1b"><b><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Risk Flags:</b> ${r.flags.join(' · ')}</div>`:'<div style="background:#dcfce7;border:1px solid #86efac;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#166534"><b><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Clear Profile:</b> No adverse repayment, freeze, or leverage flags detected.</div>'}
   <div class="drv-grid">${r.factors.map(f=>`<div class="drv-card"><b><span>${E(f.label)}</span><span class="${f.impact>=0?'imp-p':'imp-n'}">${f.impact>=0?'+':''}${f.impact} pts</span></b><div style="font-size:13px;font-weight:800;color:#1e293b">${E(f.val)}</div><small style="color:#64748b">${E(f.note)}</small></div>`).join('')}</div>`;
 }
 function runAutoWorthiness(q,targetId){
@@ -5712,7 +5715,7 @@ function cibRender(){
       <div class="chk" style="background:#e6f7fb;border-color:#7fd0e3;margin-top:10px">
         <label><input type="checkbox" id="cb_ok" ${f.consent?'checked':''}> I confirm that the applicant has provided consent to access their Credit Information Report (CIR) for credit assessment.</label>
       </div>
-      ${CIB.err?`<div class="d-err">⚠ ${E(CIB.err)}</div>`:''}
+      ${CIB.err?`<div class="d-err"><svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${E(CIB.err)}</div>`:''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end">
         <button type="button" class="cib-btn soft" onclick="closeCibilPortal()">Cancel</button>
         <button type="button" class="cib-btn" onclick="cibGetReport()">Get Credit Report →</button>
@@ -5722,7 +5725,7 @@ function cibRender(){
     const r=CIB.report,[bLbl,bCol,bCls,bDesc]=cibScoreBand(r.score);
     const pct=Math.max(4,Math.min(100,Math.round((r.score-300)/600*100)));
     body=`<div class="cib-stepper">
-      <div class="cib-stp dn"><i>✓</i><span>Applicant Details</span></div>
+      <div class="cib-stp dn"><i><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></i><span>Applicant Details</span></div>
       <div class="cib-stp on"><i>2</i><span>Credit Report</span></div>
     </div>
     <div class="cib-rep-top">
@@ -5795,7 +5798,7 @@ function cibRender(){
 /* ---------- boot sequence ---------- */
 (async function boot(){
   document.querySelectorAll('.lg').forEach(i=>i.src=LOGO);
-  const steps=[[25,'Connecting to Finacle Core Data Centre…'],[55,'Loading Master Ledgers & Scheme Definitions…'],[82,'Mounting Security, Clearing & Digital Channels…'],[100,'Ready']];
+  const steps=[[25,'Connecting to NEST Core Data Centre…'],[55,'Loading Master Ledgers & Scheme Definitions…'],[82,'Mounting Security, Clearing & Digital Channels…'],[100,'Ready']];
   build();
   const ldP=load();
   for(const [p,m] of steps){$('bp').style.width=p+'%';$('bm').textContent=m;await new Promise(r=>setTimeout(r,200))}
