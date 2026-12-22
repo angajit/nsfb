@@ -515,36 +515,29 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
   #nbapp .tw td::before{content:attr(data-l);font-weight:700;font-size:10.5px;color:#556;text-transform:uppercase;text-align:left;flex:none}
 }
 
-/* ---------- Dedicated TransUnion CIBIL® Bureau Portal (Simulated Gateway) ---------- */
+/* ---------- TransUnion CIBIL® Credit Bureau Portal ---------- */
 .cib-top-btn{background:#00a6ca;color:#062335!important;border:2px solid #fcd800;border-radius:5px;padding:5px 10px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;transition:all .15s;box-shadow:0 2px 6px #00a6ca33}
 .cib-top-btn:hover{background:#008fb0;color:#fff!important}
 .cib-top-btn .cib-dot{width:7px;height:7px;border-radius:50%;background:#fcd800;display:inline-block}
-#cib_otp_popup{position:fixed;top:12px;left:50%;transform:translateX(-50%) translateY(-140%);z-index:260;width:min(440px,94vw);background:#00263a;color:#fff;border:2px solid #fcd800;border-radius:12px;padding:12px 14px;box-shadow:0 16px 40px #00000070;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s;opacity:0;pointer-events:none}
-#cib_otp_popup.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
-.cib-pop-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.cib-pop-sender{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.4px;color:#fcd800}
-.cib-pop-code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#003b5c;border:1px dashed #00a6ca;border-radius:8px;padding:8px 12px;margin:6px 0}
-.cib-pop-code strong{font:900 22px/1 Consolas,"Courier New",monospace;letter-spacing:5px;color:#fcd800}
-.cib-pop-x{background:none;border:0;color:#cbd5e1;font-size:16px;font-weight:700;cursor:pointer;padding:0 4px}
-.cib-pop-meta{font-size:11px;color:#dbeafe;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
 #cibil_portal{position:fixed;inset:0;z-index:130;background:#f0f6f9;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#0f2738}
 #cibil_portal.open{display:flex}
 .cib-hdr{background:#fff;border-bottom:4px solid #00a6ca;box-shadow:0 2px 12px #003b5c14;position:sticky;top:0;z-index:10;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cib-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.cib-brand img{height:30px}
+.cib-brand img{height:28px;max-width:165px;object-fit:contain;display:block}
 .cib-brand-txt b{display:block;font-size:13px;color:#003b5c;line-height:1.15}
 .cib-brand-txt small{display:block;font-size:10.5px;color:#4f6d7f;font-weight:600}
-.cib-sandbox-pill{background:#fff7d1;color:#7a5800;border:1px solid #fcd800;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap}
 .cib-shell{max-width:960px;width:100%;margin:16px auto 40px;padding:0 14px}
-.cib-hero{background:linear-gradient(125deg,#003b5c 0%,#006d8c 65%,#00a6ca 100%);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:4px solid #fcd800}
-.cib-hero h2{margin:0 0 4px;font-size:20px;font-weight:800}
-.cib-hero p{margin:0;font-size:12.5px;color:#dff6fc;line-height:1.45}
+.cib-hero{background:linear-gradient(125deg,rgba(0,34,53,.90) 0%,rgba(0,82,110,.84) 62%,rgba(0,145,178,.78) 100%),url('https://images.unsplash.com/photo-1582139329536-e7284fece509?fm=jpg&q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;color:#fff;border-radius:12px;padding:22px 24px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:4px solid #fcd800;box-shadow:0 8px 24px #003b5c26}
+.cib-hero h2{margin:0 0 5px;font-size:21px;font-weight:800;letter-spacing:-.2px}
+.cib-hero p{margin:0;font-size:12.5px;color:#e0f4fa;line-height:1.5;max-width:560px}
+.cib-hero-burs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.95);padding:7px 10px;border-radius:8px;box-shadow:0 2px 10px #0003}
+.cib-hero-burs img{height:18px;max-width:86px;object-fit:contain;display:block}
 .cib-navtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .cib-navtabs button{border:1px solid #bfd7e2;background:#fff;color:#003b5c;border-radius:8px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .cib-navtabs button.on{background:#003b5c;color:#fcd800;border-color:#003b5c}
-.cib-stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.cib-stp{background:#fff;border:1px solid #cbd9e2;border-top:3px solid #94a3b8;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:700;color:#64748b;display:flex;align-items:center;gap:8px}
+.cib-stepper{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.cib-stp{background:#fff;border:1px solid #cbd9e2;border-top:3px solid #94a3b8;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:700;color:#64748b;display:flex;align-items:center;gap:8px}
 .cib-stp i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#e2e8f0;color:#334155;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none}
 .cib-stp.on{border-color:#00a6ca;border-top-color:#fcd800;color:#003b5c;background:#e6f7fb}
 .cib-stp.on i{background:#00a6ca;color:#fff}
@@ -558,35 +551,35 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
 .cib-btn.nv{background:#003b5c;color:#fff}.cib-btn.nv:hover{background:#00263a}
 .cib-btn.gr{background:#15803d;color:#fff}.cib-btn.gr:hover{background:#166534}
 .cib-btn.soft{background:#e8f2f7;color:#003b5c;border:1px solid #bfd7e2}
-.cib-otp-in{font:800 26px/1.2 Consolas,"Courier New",monospace!important;letter-spacing:10px;text-align:center;max-width:260px;padding:10px 12px!important;border:2px solid #00a6ca!important;border-radius:8px!important;margin:8px 0}
-.cib-rep-top{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,#002b44,#004d73);color:#fff;border-radius:10px;padding:16px;margin-bottom:14px;border-bottom:4px solid #fcd800}
+.cib-rep-top{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,#002b44,#004d73);color:#fff;border-radius:10px;padding:18px;margin-bottom:14px;border-bottom:4px solid #fcd800}
 .cib-gauge{width:168px;height:168px;border-radius:50%;margin:0 auto;background:conic-gradient(var(--gc,#22c55e) var(--gp,75%),#ffffff22 0);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px #0004}
 .cib-gauge-in{width:132px;height:132px;border-radius:50%;background:#002b44;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cib-gauge-in b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
 .cib-gauge-in small{font-size:10.5px;color:#fcd800;font-weight:800;letter-spacing:.6px;margin-top:3px;text-transform:uppercase}
 .cib-scale{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 4px}
 .cib-scale span{flex:1}
-.cib-bur-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.cib-bur-mini{background:#ffffff16;border:1px solid #ffffff2b;border-radius:7px;padding:7px 9px;text-align:center}
-.cib-bur-mini small{display:block;font-size:10px;color:#bae6fd;font-weight:700}
-.cib-bur-mini b{font-size:16px;color:#fff}
+.cib-bur-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.cib-bur-mini{background:#ffffff18;border:1px solid #ffffff2e;border-radius:8px;padding:8px 8px 7px;text-align:center}
+.cib-bur-logo{background:#fff;border-radius:5px;padding:4px 6px;height:28px;display:flex;align-items:center;justify-content:center;margin-bottom:5px}
+.cib-bur-logo img{max-height:18px;max-width:100%;object-fit:contain;display:block}
+.cib-bur-mini b{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
 .cib-ver-bar{background:#ecfdf5;border:1.5px solid #16a34a;border-left:5px solid #15803d;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:#14532d}
-.cib-unver-bar{background:#fffbeb;border:1.5px dashed #d97706;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:#78350f}
+.cib-unver-bar{background:#f8fafc;border:1.5px dashed #94a3b8;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:#334155}
 .cib-los-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:middle}
 @media(max-width:700px){
   .cib-top-btn{padding:5px 8px;font-size:10px}
   .cib-hdr{padding:8px 10px}
-  .cib-sandbox-pill{display:none}
   .cib-shell{padding:0 8px;margin-top:10px}
-  .cib-hero{padding:14px}
-  .cib-hero h2{font-size:17px}
-  .cib-stepper{gap:5px}
-  .cib-stp{padding:7px 6px;font-size:10.5px;gap:5px}
+  .cib-hero{padding:15px 14px}
+  .cib-hero h2{font-size:18px}
+  .cib-hero-burs{width:100%;justify-content:space-between}
+  .cib-stepper{gap:6px}
+  .cib-stp{padding:7px 8px;font-size:11px;gap:6px}
   .cib-stp i{width:19px;height:19px;font-size:10px}
   .cib-rep-top{grid-template-columns:1fr;text-align:center}
   .cib-bur-strip{grid-template-columns:1fr 1fr}
   .cib-card{padding:12px}
-  .cib-otp-in{max-width:100%;font-size:22px!important;letter-spacing:7px}
   .cib-los-actions .btn,.cib-los-actions .cib-btn{flex:1;min-width:130px;text-align:center;margin:0}
   #cibil_portal .tw table,#cibil_portal .tw thead,#cibil_portal .tw tbody,#cibil_portal .tw tr,#cibil_portal .tw td{display:block}
   #cibil_portal .tw thead{display:none}
@@ -747,24 +740,12 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 <div id="to"></div>
-<div id="cib_otp_popup" role="alert" aria-live="polite">
-  <div class="cib-pop-h">
-    <span class="cib-pop-sender">📩 SMS · TU-CIBIL VERIFICATION OTP</span>
-    <button type="button" class="cib-pop-x" onclick="cibHideOtpPop()" title="Dismiss">✕</button>
-  </div>
-  <div style="font-size:11.5px;color:#e2f4fa" id="cib_pop_to">Sent to your registered mobile</div>
-  <div class="cib-pop-code">
-    <strong id="cib_pop_code">000000</strong>
-    <button type="button" class="cib-btn y" style="padding:6px 10px;font-size:11px" onclick="cibCopyOtp()">Fill / Copy</button>
-  </div>
-  <div class="cib-pop-meta"><span id="cib_pop_ref">Ref: —</span><span id="cib_pop_exp">Valid for 03:00</span></div>
-</div>
 <div id="cibil_portal" role="dialog" aria-modal="true" aria-label="TransUnion CIBIL Credit Bureau Portal"></div>
 <div id="doc"><div id="dbar"><button class="btn o" onclick="print()">Print / Save PDF</button><button class="btn" onclick="$('doc').style.display='none'">Close</button></div><div id="dw"><div id="dz"><div class="a4" id="da"></div></div></div></div>
 <div id="dlg" role="dialog" aria-modal="true" onclick="if(event.target===this)dlgClose()"><div class="dbox"><div class="dhead"><b id="dlgt">Maintenance</b><button class="btn s r" style="margin:0" onclick="dlgClose()">✕ Close [Esc]</button></div><div class="dbody" id="dlgb"></div><div class="dfoot" id="dlgf"></div></div></div>
 <div id="nbapp"></div>
 <div id="staffapp">
-<header><img class="lg" alt="NEST"><span class="bn" style="border-left:2px solid #cbd5e0;padding-left:12px;color:#718096">Core Banking System · Finacle 10.x</span><div class="hs"><input id="cmd" class="bn" placeholder="Menu Shortcut: HTM, HICHB, HPDB…" style="width:205px;padding:5px;font-size:11px;text-transform:uppercase" onkeydown="cmdk(event)"><button class="btn s bn" style="margin:0;padding:5px 8px" onclick="cmdGo()">Go</button><span id="sy" style="font-weight:600;text-transform:none;color:#718096"></span><span>SOL: 001 | BOD <b id="hd"></b> | User <b id="hu"></b></span><button type="button" class="cib-top-btn" onclick="openCibilPortal()" title="Open CIBIL Credit Bureau Verification Portal"><span class="cib-dot"></span>CIBIL Portal</button><select id="usw" class="usw" title="Quick Role Switch" onchange="quickSwitch(this.value)"><option value="ADMIN">ADMIN (Mgr)</option><option value="MAKER1">MAKER1 (Clerk)</option><option value="CHECKER1">CHECKER1 (Officer)</option></select><button type="button" class="logout-btn" onclick="logout()">⏻ Logout</button></div></header>
+<header><img class="lg" alt="NEST"><span class="bn" style="border-left:2px solid #cbd5e0;padding-left:12px;color:#718096">Core Banking System · Finacle 10.x</span><div class="hs"><input id="cmd" class="bn" placeholder="Menu Shortcut: HTM, HICHB, HPDB…" style="width:205px;padding:5px;font-size:11px;text-transform:uppercase" onkeydown="cmdk(event)"><button class="btn s bn" style="margin:0;padding:5px 8px" onclick="cmdGo()">Go</button><span id="sy" style="font-weight:600;text-transform:none;color:#718096"></span><span>SOL: 001 | BOD <b id="hd"></b> | User <b id="hu"></b></span><button type="button" class="cib-top-btn" onclick="openCibilPortal()" title="Open TransUnion CIBIL Credit Bureau Portal"><span class="cib-dot"></span>CIBIL Portal</button><select id="usw" class="usw" title="Quick Role Switch" onchange="quickSwitch(this.value)"><option value="ADMIN">ADMIN (Mgr)</option><option value="MAKER1">MAKER1 (Clerk)</option><option value="CHECKER1">CHECKER1 (Officer)</option></select><button type="button" class="logout-btn" onclick="logout()">⏻ Logout</button></div></header>
 <div class="nav-wrap"><button type="button" id="mob-menu-btn" onclick="mobMenuTog()">☰ Menus</button><nav id="nav"></nav></div>
 <div id="mob-menu-sheet" onclick="if(event.target===this)mobMenuTog(false)"><div class="mob-sheet-box"><div class="mob-sheet-h"><b style="color:#0b2c5f;font-size:14px">ALL BANKING MENUS (21)</b><button type="button" class="btn s r" style="margin:0" onclick="mobMenuTog(false)">✕ Close</button></div><div class="mob-sheet-grid" id="mob-menu-grid"></div></div></div>
 <div class="wrap"><aside id="staff-aside">
@@ -780,8 +761,21 @@ body{padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
 </div>
 <script>
 const LOGO='data:image/png;base64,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';
-const LG={eq:'data:image/png;base64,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',ex:'data:image/png;base64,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',tu:'data:image/png;base64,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'},I_=(u,n)=>`<img class="bl" src="${u}" alt="${n}" title="${n}">`,
-BL={CIBIL:I_(LG.tu,'TransUnion CIBIL'),Experian:'<b style="color:#1d4f91;font-size:15px;letter-spacing:-.3px">experian.</b>',Equifax:I_(LG.eq,'Equifax'),CRIF:'<b style="color:#e4002b;font-size:15px">CRIF</b> <small>High Mark</small>'};
+const LG={eq:'data:image/png;base64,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',ex:'data:image/png;base64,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',tu:'data:image/png;base64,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'},
+BURL={
+  CIBIL:'https://upload.wikimedia.org/wikipedia/commons/f/fb/TU.png',
+  Experian:'https://upload.wikimedia.org/wikipedia/commons/3/31/Experian_logo.svg',
+  Equifax:'https://upload.wikimedia.org/wikipedia/commons/1/18/Equifax_Logo.svg',
+  CRIF:'https://upload.wikimedia.org/wikipedia/commons/f/fc/Crif-high-mark.png'
+},
+BFALL={CIBIL:LG.tu,Experian:LG.ex,Equifax:LG.eq},
+I_=(u,n,fb)=>`<img class="bl" src="${u}" alt="${n}" title="${n}" referrerpolicy="no-referrer"${fb?` onerror="this.onerror=null;this.src='${fb}'"`:` onerror="this.onerror=null;this.outerHTML='&lt;b style=&quot;color:#e4002b;font-size:13px&quot;&gt;${n}&lt;/b&gt;'"`}>`,
+BL={
+  CIBIL:I_(BURL.CIBIL,'TransUnion CIBIL',BFALL.CIBIL),
+  Experian:I_(BURL.Experian,'Experian',BFALL.Experian),
+  Equifax:I_(BURL.Equifax,'Equifax',BFALL.Equifax),
+  CRIF:I_(BURL.CRIF,'CRIF High Mark','')
+};
 
 const vts=()=>{$('vt').textContent=$('vt3').textContent=M(D.vault);$('hd').textContent=fd(bd())};
 const DEF_USR={
@@ -1223,21 +1217,21 @@ los:`<h3>Loan Origination System (LOS · Finacle 10.x HOAACLA Underwriting Workb
       <div><label>&nbsp;</label><button type="button" class="btn gr" style="margin:0;width:100%" onclick="lfetch()">Fetch Customer from Core</button></div>
     </div>
   </div>
-  <div class="card" style="background:#f0f9fc;border-color:#00a6ca"><b>1B. Official Credit Bureau Inquiry (CIBIL Portal OTP-Verified)</b>
+  <div class="card" style="background:#f0f9fc;border-color:#00a6ca"><b>1B. Credit Bureau Inquiry</b>
     <div id="los_cib_status" class="cib-unver-bar">
-      <div><b>No OTP-verified CIBIL report attached yet.</b><br><small>Manual score entry is disabled for audit compliance. Launch the CIBIL Portal to verify consumer identity via OTP and pull the live Credit Information Report (CIR).</small></div>
-      <span class="tag wn">PENDING VERIFICATION</span>
+      <div><b>No credit report fetched for this applicant yet.</b><br><small>Open the CIBIL Portal to retrieve the applicant's credit score and Credit Information Report (CIR).</small></div>
+      <span class="tag gy">NOT FETCHED</span>
     </div>
     <div class="bur-grid" id="los_burgrid"></div>
     <div class="g">
-      ${I('sc1','Applicant CIF / PAN (Auto-synced)','text','placeholder="e.g. CIF200001 or ABCDE1234F"')}
-      <div><label>Verified Control No. (ECN)</label><input id="los_cib_ecn" readonly placeholder="Auto-filled after CIBIL pull"></div>
-      <div><label>Verification Mode</label><input id="los_cib_src" readonly value="OTP-Verified CIBIL Gateway"></div>
+      ${I('sc1','Applicant CIF / PAN','text','placeholder="e.g. CIF200001 or ABCDE1234F"')}
+      <div><label>Control No. (ECN)</label><input id="los_cib_ecn" readonly placeholder="Auto-filled from report"></div>
+      <div><label>Bureau Source</label><input id="los_cib_src" readonly value="TransUnion CIBIL®"></div>
     </div>
     <div class="cib-los-actions">
-      <button type="button" class="cib-btn" onclick="openCibilPortal(true)">🔐 Launch CIBIL Portal (Verify OTP &amp; Pull Report) →</button>
-      <button type="button" class="btn gr" style="margin:0" onclick="losFetchCibil()">↻ Fetch Verified CIBIL Report</button>
-      <button type="button" class="btn o" style="margin:0" onclick="losViewCibilRep()">View CIR Report</button>
+      <button type="button" class="cib-btn" onclick="openCibilPortal(true)">Open CIBIL Portal →</button>
+      <button type="button" class="btn gr" style="margin:0" onclick="losFetchCibil()">Fetch Credit Score</button>
+      <button type="button" class="btn o" style="margin:0" onclick="losViewCibilRep()">View Report</button>
     </div>
     <div class="los-nav">
       <button type="button" class="btn o" onclick="losSaveDraft()">Save Draft</button>
@@ -1293,7 +1287,7 @@ los:`<h3>Loan Origination System (LOS · Finacle 10.x HOAACLA Underwriting Workb
       ${I('lamt','Requested Loan Amount (₹)','number','oninput=lass()')}
       ${I('lten','Tenure (Months)','number','oninput=lass()')}
       ${I('lro','Effective ROI (%) — auto, editable','number','step=0.01 oninput="this.dataset.m=1;lass()"')}
-      <div><label>Verified CIBIL Score (Auto-Pulled) <a style="color:#00a6ca;cursor:pointer;text-decoration:underline;margin-left:4px;font-weight:800" onclick="openCibilPortal(true)">Pull / Re-fetch</a></label><input id="lsc" type="number" readonly placeholder="Pull via CIBIL Portal"></div>
+      <div><label>CIBIL Score <a style="color:#00a6ca;cursor:pointer;text-decoration:underline;margin-left:4px;font-weight:700" onclick="openCibilPortal(true)">Fetch Score</a></label><input id="lsc" type="number" readonly placeholder="Via CIBIL Portal"></div>
       ${I('lcol','Collateral / Property Value (₹)','number','oninput=lass()')}
       <div><label>Link Verified Collateral (HSCLM)</label><select id="lcolid" onchange="lcolPick()"><option value="">-- Optional: Pick Verified Collateral --</option></select></div>
       <div><label>KYC Risk Band &amp; Grade</label><input id="lrk" readonly></div>
@@ -1467,7 +1461,7 @@ crd:`<h3>Card Management (HCARD)</h3><div class="card"><b>Issue Debit Card</b><d
 
 cic:`<h3>Credit Bureau Reporting Gateway (HCICR)</h3><div class="card"><b>1. Target Bureaus</b><br>${BU.map(b=>`<label style="display:inline-block;margin:8px 14px 0 0"><input type="checkbox" id="b${b}" style="width:auto" checked> ${BL[b]}</label>`).join('')}<hr><b>2. Loan Account Lookup</b><div class="g">${I('cl','Active Loan Account Number','text','placeholder="LN1234567"')}</div><button class="btn" onclick="cfetch()">Fetch Core Data</button></div>
 <div id="cf" class="card hid"><div id="csum"></div><br><b>Payment History Grid</b> <small>✓ on time · ! 1-89 days · ✖ 90+ days · – not reported</small><div id="cg" class="tw"></div><hr><b>3. Update Monthly Financials</b><div class="g">${I('cb','Current Outstanding (₹)','number')}${I('cd','Days Past Due (DPD)','number','value=0 oninput=cass()')}${I('cac','Asset Classification','text','readonly')}${S('cs','Reporting Status',[['ACTIVE','11 - Active / Open'],['CLOSED','13 - Closed'],['SETTLED','17 - Settled'],['WRITTEN_OFF','09 - Written-Off'],['WILLFUL_DEFAULT','89 - Willful Default']])}${I('cr','Reporting Date','date')}</div><button class="btn" onclick="cpush()">Push Data to Selected Bureaus</button></div>
-<div class="card"><b>Customer Credit Report &amp; Auto Creditworthiness Check</b><div class="g">${I('rc','CIF Number / Account No.')}</div><button type="button" class="cib-btn" style="padding:8px 12px;font-size:12px;margin:4px 4px 0 0" onclick="openCibilPortal(false)">🔐 Launch CIBIL Portal (OTP)</button><button class="btn gr" onclick="runAutoWorthiness(v('rc'),'cic_aw')">Run Auto Credit Score &amp; Worthiness</button><button class="btn o" onclick="creport(v('rc'))">Credit Report (A4)</button><button class="btn" onclick="cbulk()">Run Monthly Bureau Cycle (All)</button><div id="cic_aw" style="margin-top:12px"></div></div>`,
+<div class="card"><b>Customer Credit Report &amp; Auto Creditworthiness Check</b><div class="g">${I('rc','CIF Number / Account No.')}</div><button type="button" class="cib-btn" style="padding:8px 12px;font-size:12px;margin:4px 4px 0 0" onclick="openCibilPortal(false)">Open CIBIL Portal</button><button class="btn gr" onclick="runAutoWorthiness(v('rc'),'cic_aw')">Run Auto Credit Score &amp; Worthiness</button><button class="btn o" onclick="creport(v('rc'))">Credit Report (A4)</button><button class="btn" onclick="cbulk()">Run Monthly Bureau Cycle (All)</button><div id="cic_aw" style="margin-top:12px"></div></div>`,
 
 si:`<h3>Standing Instruction Maintenance (HSSIM / HSIE / HSIRP)</h3><div class="card"><b>Add Standing Instruction</b><div class="g">${S('sit','SI Type',['CUSTOMER INDUCED','BANK INDUCED'])}${I('sif','Debit Account (CASA)')}${I('sit2','Credit Account / Loan A/C')}${I('sia','Amount (₹)','number')}${S('sir','Frequency',[['W','Weekly'],['M','Monthly'],['Q','Quarterly']])}${I('sin','Next Execution Date','date')}${I('sie','End Date','date')}${I('scf','Carry Forward if Failed (max times)','number','value=3')}</div><button class="btn" onclick="siadd()">Add Instruction</button></div><div class="card"><b>Standing Instruction Register</b><div id="sil"></div><button class="btn o" onclick="siexec()">Execute SI (HSIE)</button><button class="btn" onclick="hsirp()">Print SI Register (HSIRP)</button></div>`,
 
@@ -2789,7 +2783,7 @@ function losLoadDraft(id){
   LOS_CIB_ECN=v('los_cib_ecn')||a.cibilEcn||'';
   const cRep=LOS_CIB_ECN?cibFindReport(LOS_CIB_ECN):(cibFindReport(v('lcif'))||cibFindReport(v('lpan')));
   if(cRep)losUpdateCibBanner(cRep);
-  else if(+v('lsc')>0)losUpdateCibBanner({ecn:LOS_CIB_ECN||'DRAFT-CIBIL',otpRef:'SAVED',name:v('lnm'),idNo:v('lpan')||v('lcif'),score:+v('lsc'),verifiedAt:'Saved with Draft'});
+  else if(+v('lsc')>0)losUpdateCibBanner({ecn:LOS_CIB_ECN||'',name:v('lnm'),idNo:v('lpan')||v('lcif'),score:+v('lsc'),verifiedAt:'Saved with Application'});
   else losUpdateCibBanner(null);
   losRefreshDrops(v('lcif'));if(a.colId&&$('lcolid'))$('lcolid').value=a.colId;
   losRenderProds();losOblRender();losStage(a.stage||1);lass();
@@ -2964,11 +2958,11 @@ function lfetch(){
     $('lsc').value=D.bur[c.cif]||'';
     if($('los_cib_ecn'))$('los_cib_ecn').value='';
     if(D.bur[c.cif]){
-      losUpdateCibBanner({ecn:'CORE-BUREAU',otpRef:'CORE-SYNC',name:c.name,idNo:c.pan||c.cif,score:D.bur[c.cif],verifiedAt:'Existing Bureau Record'});
+      losUpdateCibBanner({ecn:'',name:c.name,idNo:c.pan||c.cif,score:D.bur[c.cif],verifiedAt:'Bureau Record'});
     }else{losUpdateCibBanner(null);}
   }
   $('lshn').value=c.name.split(' ')[0].toUpperCase();$('lopac').value=c.acc;$('ldac').value=c.acc;
-  losRefreshDrops(c.cif);lass();T('CIF '+c.cif+' ('+c.name+') populated'+(vRep?' · Verified CIBIL '+vRep.score+' loaded':' — launch CIBIL Portal to verify fresh OTP score'));
+  losRefreshDrops(c.cif);lass();T('CIF '+c.cif+' ('+c.name+') populated'+(vRep?' · CIBIL Score '+vRep.score+' loaded':''));
 }
 function lass(){
   const pt=v('lpt')||'PL',p=LP[pt]||LP.PL;
@@ -3224,7 +3218,7 @@ function disb(){
 }
 function sched(l){let o=l.amt;const d=new Date(l.dd),r=[];for(let i=1;i<=l.ten;i++){d.setMonth(d.getMonth()+1);const it=o*l.roi/1200,pr=i==l.ten?o:Math.min(o,l.emi-it);o-=pr;r.push(TR([i,d.toLocaleDateString('en-IN'),M(pr+it),M(pr),M(it),M(Math.max(0,o))]))}return TB(['#','Due Date','EMI','Principal','Interest','Balance'],r,1)}
 function lstmt(n){const l=D.loans.find(x=>x.loan==n),f=l.fin||{};L('Loan Account Statement &amp; Repayment Schedule (HLRPSI)',KV([['Loan A/C',l.loan],['Borrower',E(l.name)+' ('+l.cif+')'],['Product / Type',E(l.type)+' ('+(f.cat||'NORMAL')+')'],['Sanctioned / Outstanding',M(l.amt)+' / '+M(l.out)],['ROI · Repricing · Tenure',l.roi+'% · '+(f.rep||'F')+' · '+l.ten+' months'],['EMI · Repayment Mode · Next Due',M(l.emi)+' · '+(f.rpm||'E')+' · '+fd(l.due)],['Disbursed To',l.acc+' on '+fd(l.dd)],['Collateral / Limit Node',(l.colId||'None')+' / '+(l.lim||'None')],['Guarantor / Related Party',f.rnm?(E(f.rt)+': '+E(f.rnm)):'None'],['Status · Asset Class',l.st+' · '+(l.ac||'STANDARD')+' · DPD '+(l.dpd||0)]])+'<h4>Repayments</h4>'+TB(['Date','Ref','Narration','Amount','Outstanding'],D.tx.filter(t=>t.acc==n).map(t=>TR([t.d,t.id,E(t.note),M(t.amt),M(t.bal)])),1)+'<h4>Repayment Schedule</h4>'+sched(l))}
-function bfetch(){if(typeof losFetchCibil=='function')return losFetchCibil();T('Open the CIBIL Portal to fetch verified bureau score')}
+function bfetch(){if(typeof losFetchCibil=='function')return losFetchCibil();T('Open the CIBIL Portal to fetch the credit score')}
 function esc(a){const x=D.apps.find(y=>y.app==a);x.esc=1;D.exc.push({by:cu(),id:gen('EXC',4),app:a,cif:x.cif,acc:'-',type:'LOAN_REJECT',remark:a+': '+x.why,st:'OPEN',d:now()});save();RN.pro();T('Escalated to Supervisor [F7]')}
 function reportErr(acc){
   const pre=acc?D.cust.find(x=>x.acc==acc||x.cif==acc):null;
@@ -3687,7 +3681,7 @@ function kLet(n){const k=D.cards.find(x=>x.no==n);L('Debit Card Issuance Advice'
 /* ---------- credit reporting (completed cleanly!) ---------- */
 const ass=d=>d==0?'STANDARD':d<=30?'SMA-0 ('+d+' days)':d<=60?'SMA-1 ('+d+' days)':d<=90?'SMA-2 ('+d+' days)':'NPA ('+d+' days)';
 function cass(){$('cac').value=ass(+v('cd')||0)}
-function cscore(){openCibilPortal(cur=='los');T('Manual score editing is disabled — verify consumer identity with OTP in the CIBIL Portal to fetch the official report.')}
+function cscore(){openCibilPortal(cur=='los');}
 function cfetch(){const l=D.loans.find(x=>x.loan==v('cl'));if(!l)return T('Loan account not found');CL=l;$('cf').classList.remove('hid');
 $('csum').innerHTML=KV([['Loan A/C',l.loan],['Borrower / CIF',E(l.name)+' / '+l.cif],['Product',l.type],['Sanctioned / O/S',M(l.amt)+' / '+M(l.out)],['Current DPD / Status',(l.dpd||0)+' days · '+l.st]]);
 $('cb').value=l.out;$('cd').value=l.dpd||0;$('cs').value=l.st;$('cr').value=iso(bd());cass();
@@ -5446,16 +5440,16 @@ function seedTripuraBtn(){
 }
 
 /* =====================================================================
-   TRANSUNION CIBIL® CREDIT BUREAU PORTAL (SIMULATED OTP-VERIFIED GATEWAY)
+   TRANSUNION CIBIL® CREDIT BUREAU PORTAL
    ===================================================================== */
-let CIB={tab:'new',step:1,fromLos:false,form:null,otp:'',otpRef:'',otpExp:0,timer:null,report:null,err:''};
+let CIB={tab:'new',step:1,fromLos:false,form:null,report:null,err:''};
 let LOS_CIB_ECN='';
 
-function cibMaskMob(m){const s=String(m||'').replace(/\D/g,'');return s.length>=10?'+91 XXXXXX'+s.slice(-4):s||'Registered Mobile'}
+function cibMaskMob(m){const s=String(m||'').replace(/\D/g,'');return s.length>=10?'+91 XXXXXX'+s.slice(-4):s||'—'}
 function cibHashScore(str){
   let h=0;const s=String(str||'NEST').toUpperCase();
   for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;
-  const base=Math.abs(h)%240; // 0..239
+  const base=Math.abs(h)%240;
   return Math.max(580,Math.min(865,625+base));
 }
 function cibScoreBand(sc){
@@ -5470,38 +5464,14 @@ function cibFindReport(q){
   const k=String(q||'').trim().toUpperCase();if(!k)return null;
   return list.find(r=>String(r.ecn||'').toUpperCase()==k||String(r.cif||'').toUpperCase()==k||String(r.idNo||'').toUpperCase()==k||String(r.mob||'')==k)||null;
 }
-function cibShowOtpPop(code,mob,ref){
-  const pop=$('cib_otp_popup');if(!pop)return;
-  $('cib_pop_code').textContent=code;
-  $('cib_pop_to').textContent=`Your one-time password for CIBIL report pull on ${cibMaskMob(mob)}`;
-  $('cib_pop_ref').textContent='Ref: '+ref;
-  pop.classList.add('show');
-  clearInterval(CIB.timer);
-  const tick=()=>{
-    const left=Math.max(0,Math.floor((CIB.otpExp-Date.now())/1000));
-    const mm=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
-    if($('cib_pop_exp'))$('cib_pop_exp').textContent=left>0?`Expires in ${mm}:${ss}`:'OTP Expired — Resend';
-    if($('cib_otp_tleft'))$('cib_otp_tleft').textContent=left>0?`${mm}:${ss}`:'Expired';
-    if(left<=0)clearInterval(CIB.timer);
-  };
-  tick();CIB.timer=setInterval(tick,1000);
-}
-function cibHideOtpPop(){const pop=$('cib_otp_popup');if(pop)pop.classList.remove('show');}
-function cibCopyOtp(){
-  if(!CIB.otp)return;
-  if($('cib_otp_in'))$('cib_otp_in').value=CIB.otp;
-  try{navigator.clipboard&&navigator.clipboard.writeText(CIB.otp)}catch(e){}
-  T('OTP '+CIB.otp+' filled into verification box');
-}
 function openCibilPortal(fromLos,viewEcn){
   D.cibilReports=D.cibilReports||[];
   CIB.fromLos=!!fromLos;CIB.err='';
   if(viewEcn){
     const r=cibFindReport(viewEcn);
-    if(r){CIB.tab='new';CIB.step=3;CIB.report=r;cibRender();$('cibil_portal').classList.add('open');return;}
+    if(r){CIB.tab='new';CIB.step=2;CIB.report=r;cibRender();$('cibil_portal').classList.add('open');document.body.style.overflow='hidden';return;}
   }
   CIB.tab='new';CIB.step=1;CIB.report=null;
-  // Pre-fill from LOS if opened while originating a loan or if LOS already has applicant details
   const cifPref=v('lcif')||v('sc1')||'';
   const matched=cifPref?D.cust.find(x=>x.cif.toUpperCase()==cifPref.toUpperCase()||x.acc==cifPref||String(x.pan||'').toUpperCase()==cifPref.toUpperCase()||x.mob==cifPref):null;
   CIB.form={
@@ -5519,10 +5489,11 @@ function openCibilPortal(fromLos,viewEcn){
   };
   cibRender();
   $('cibil_portal').classList.add('open');
+  document.body.style.overflow='hidden';
 }
 function closeCibilPortal(){
-  clearInterval(CIB.timer);cibHideOtpPop();
   if($('cibil_portal'))$('cibil_portal').classList.remove('open');
+  document.body.style.overflow='';
 }
 function cibGrabForm(){
   CIB.form={
@@ -5542,31 +5513,13 @@ function cibGrabForm(){
 function cibQuickFill(){
   const q=v('cb_q').toUpperCase();if(!q)return T('Enter a CIF, Account No., PAN, or Mobile');
   const c=D.cust.find(x=>x.cif.toUpperCase()==q||x.acc==q||String(x.pan||'').toUpperCase()==q||x.mob==q);
-  if(!c)return T('No matching Core Banking customer found — you can fill details manually');
+  if(!c)return T('No matching customer found');
   CIB.form={
     cif:c.cif,name:c.name||'',idType:'PAN',idNo:(c.pan||'').toUpperCase(),
     dob:c.dob||'',mob:String(c.mob||'').slice(0,10),em:c.em||'',addr:c.addr||'',pin:c.pin||'',
     purpose:(CIB.form&&CIB.form.purpose)||'Personal Loan',consent:true
   };
-  CIB.err='';cibRender();T('Loaded '+c.name+' ('+c.cif+') from Core Banking');
-}
-function cibSendOtp(isResend){
-  if(!isResend)cibGrabForm();
-  const f=CIB.form||{};
-  if(!f.name){CIB.err='Full Name (as per PAN / ID) is required.';cibRender();return;}
-  if(f.idType=='PAN'&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(f.idNo)){CIB.err='Enter a valid 10-character PAN (e.g. ABCDE1234F).';cibRender();return;}
-  if(!f.idNo){CIB.err='ID Number is required.';cibRender();return;}
-  if(!f.dob){CIB.err='Date of Birth is required (DD/MM/YY).';cibRender();return;}
-  if(!/^\d{10}$/.test(f.mob)){CIB.err='Enter a valid 10-digit registered mobile number.';cibRender();return;}
-  if(!f.consent){CIB.err='Please tick the consumer authorization consent checkbox.';cibRender();return;}
-  CIB.err='';
-  CIB.otp=String(rnd(100000,999999));
-  CIB.otpRef='CIB'+gen('',6);
-  CIB.otpExp=Date.now()+180*1000;
-  CIB.step=2;
-  cibRender();
-  cibShowOtpPop(CIB.otp,f.mob,CIB.otpRef);
-  T('OTP sent! Check the pop-up notification at the top of the screen.');
+  CIB.err='';cibRender();T('Loaded '+c.name+' ('+c.cif+')');
 }
 function cibBuildReport(f){
   const matchedCust=(f.cif?D.cust.find(c=>c.cif.toUpperCase()==f.cif.toUpperCase()):null)
@@ -5574,7 +5527,6 @@ function cibBuildReport(f){
     ||D.cust.find(c=>String(c.mob||'')==f.mob);
   const cif=matchedCust?matchedCust.cif:(f.cif||'NTB');
   const lns=matchedCust?D.loans.filter(l=>l.cif==matchedCust.cif):[];
-  // Compute realistic CIBIL score from Core Banking history if available, else consistent hash
   let score;
   if(matchedCust&&D.bur&&D.bur[matchedCust.cif]){
     score=+D.bur[matchedCust.cif];
@@ -5596,16 +5548,16 @@ function cibBuildReport(f){
     member:'NEST Small Finance Bank',
     acc:l.loan,type:l.type,amt:l.amt,bal:l.out,od:l.od||0,dpd:l.dpd||0,st:l.st,ac:l.ac||'STANDARD',dd:l.dd||'-'
   })):[{
-    member:score>=700?'HDFC Bank Ltd (External Bureau)':'State Bank of India (External Bureau)',
+    member:score>=700?'HDFC Bank Ltd':'State Bank of India',
     acc:'EXT'+f.idNo.slice(-4)+String(Math.abs(cibHashScore(f.idNo))).slice(-3),
-    type:score>=725?'Credit Card / Consumer':'Personal Loan (Closed)',
+    type:score>=725?'Credit Card':'Personal Loan',
     amt:score>=725?150000:250000,bal:score>=725?Math.round(150000*utilPct/100):0,od:0,dpd:score<650?32:0,
     st:score>=725?'ACTIVE':'CLOSED',ac:score<650?'SMA-1':'STANDARD',dd:'2024-06-15'
   }];
   const prevEnq=(D.cibilReports||[]).filter(r=>r.idNo==f.idNo).length;
   const ecn='ECN'+String(Date.now()).slice(-7)+rnd(10,99);
   const rep={
-    ecn,otpRef:CIB.otpRef,verified:true,verifiedAt:now(),ts:Date.now(),by:cu(),
+    ecn,verifiedAt:now(),ts:Date.now(),by:cu(),
     cif,name:f.name,idType:f.idType,idNo:f.idNo,dob:f.dob,mob:f.mob,em:f.em,addr:f.addr||(matchedCust&&matchedCust.addr)||'',
     pin:f.pin||(matchedCust&&matchedCust.pin)||'',purpose:f.purpose,
     score,
@@ -5618,33 +5570,37 @@ function cibBuildReport(f){
   };
   return rep;
 }
-function cibVerifyOtp(){
-  const entered=v('cib_otp_in').replace(/\D/g,'');
-  if(!CIB.otp||Date.now()>CIB.otpExp){CIB.err='OTP expired. Please click "Resend OTP" to get a new code at the top of the screen.';cibRender();return;}
-  if(entered.length!==6||entered!==CIB.otp){CIB.err='Invalid OTP entered. Please check the 6-digit code in the top TU-CIBIL SMS pop-up.';cibRender();return;}
-  CIB.err='';clearInterval(CIB.timer);cibHideOtpPop();
-  busy('Authenticating OTP & Pulling Official CIBIL Report (CIR)…',1200,()=>{
-    const rep=cibBuildReport(CIB.form);
+function cibGetReport(){
+  cibGrabForm();
+  const f=CIB.form||{};
+  if(!f.name){CIB.err='Full Name (as per PAN / ID) is required.';cibRender();return;}
+  if(f.idType=='PAN'&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(f.idNo)){CIB.err='Enter a valid 10-character PAN (e.g. ABCDE1234F).';cibRender();return;}
+  if(!f.idNo){CIB.err='ID Number is required.';cibRender();return;}
+  if(!f.dob){CIB.err='Date of Birth is required (DD/MM/YY).';cibRender();return;}
+  if(!/^\d{10}$/.test(f.mob)){CIB.err='Enter a valid 10-digit mobile number.';cibRender();return;}
+  if(!f.consent){CIB.err='Please confirm applicant consent before fetching the report.';cibRender();return;}
+  CIB.err='';
+  busy('Fetching Credit Information Report…',900,()=>{
+    const rep=cibBuildReport(f);
     D.cibilReports=D.cibilReports||[];
     D.cibilReports.unshift(rep);
     if(D.cibilReports.length>60)D.cibilReports.pop();
     if(rep.cif&&rep.cif!='NTB'){D.bur=D.bur||{};D.bur[rep.cif]=rep.score;}
     const cust=rep.cif&&rep.cif!='NTB'?D.cust.find(c=>c.cif==rep.cif):null;
-    if(cust)logAudit(cust,'CIBIL','CIR PULLED (OTP)',`${rep.ecn} · Score ${rep.score}/900 · Purpose: ${rep.purpose}`);
-    CIB.report=rep;CIB.step=3;CIB.otp='';
+    if(cust)logAudit(cust,'CIBIL','CIR PULLED',`${rep.ecn} · Score ${rep.score}/900 · Purpose: ${rep.purpose}`);
+    CIB.report=rep;CIB.step=2;
     save();
-    // Auto-apply to LOS in the background if originating a loan or if LOS already matches this applicant
     losApplyCibilReport(rep,false);
     cibRender();
-    T(`CIBIL Report ${rep.ecn} verified! Score: ${rep.score}/900${CIB.fromLos?' — auto-synced to LOS':''}`);
-  },['Validating SMS OTP & Consent Token','Querying TransUnion CIBIL® Bureau Engine','Compiling Tradelines & Payment History','Computing Multi-Bureau Snapshot & ECN','Auto-Syncing Verified Score to Core LOS']);
+    T(`Credit Report ${rep.ecn} ready · Score: ${rep.score}/900`);
+  },['Validating Applicant Details','Connecting to TransUnion CIBIL®','Retrieving Account & Repayment History','Generating Credit Information Report']);
 }
 function losApplyCibilReport(rep,jumpToLos){
   if(!rep)return;
   LOS_CIB_ECN=rep.ecn;
   if($('lsc'))$('lsc').value=rep.score;
   if($('los_cib_ecn'))$('los_cib_ecn').value=rep.ecn;
-  if($('los_cib_src'))$('los_cib_src').value=`OTP Verified (${rep.otpRef||'SMS'})`;
+  if($('los_cib_src'))$('los_cib_src').value='TransUnion CIBIL®';
   if($('sc1'))$('sc1').value=(rep.cif&&rep.cif!='NTB')?rep.cif:rep.idNo;
   if($('lcif')&&!v('lcif')&&rep.cif&&rep.cif!='NTB')$('lcif').value=rep.cif;
   if($('lnm')&&!v('lnm')&&rep.name)$('lnm').value=rep.name;
@@ -5658,50 +5614,57 @@ function losApplyCibilReport(rep,jumpToLos){
   if(typeof lass=='function')lass();
   if(jumpToLos){
     closeCibilPortal();
-    if(cur!='los')go('los',()=>{losUpdateCibBanner(rep);lass();T('Verified CIBIL Score '+rep.score+' ('+rep.ecn+') applied to Loan Origination!')});
-    else{losStage(LOS_STAGE||1);T('Verified CIBIL Score '+rep.score+' ('+rep.ecn+') applied to Loan Origination!')}
+    const syncFields=()=>{
+      if($('lsc'))$('lsc').value=rep.score;
+      if($('los_cib_ecn'))$('los_cib_ecn').value=rep.ecn;
+      if($('los_cib_src'))$('los_cib_src').value='TransUnion CIBIL®';
+      losUpdateCibBanner(rep);lass();
+      T('CIBIL Score '+rep.score+' ('+rep.ecn+') applied to Loan Application');
+    };
+    if(cur!='los')go('los',syncFields);
+    else{losStage(LOS_STAGE||1);syncFields();}
   }
 }
 function losUpdateCibBanner(rep){
   const el=$('los_cib_status');if(!el)return;
   if(!rep){
     el.className='cib-unver-bar';
-    el.innerHTML=`<div><b>No OTP-verified CIBIL report attached yet.</b><br><small>Manual score entry is disabled for audit compliance. Launch the CIBIL Portal to verify consumer identity via OTP and pull the live Credit Information Report (CIR).</small></div><span class="tag wn">PENDING VERIFICATION</span>`;
+    el.innerHTML=`<div><b>No credit report fetched for this applicant yet.</b><br><small>Open the CIBIL Portal to retrieve the applicant's credit score and Credit Information Report (CIR).</small></div><span class="tag gy">NOT FETCHED</span>`;
     if($('los_cib_ecn'))$('los_cib_ecn').value='';
     return;
   }
   const [bLbl,,bCls]=cibScoreBand(rep.score);
   el.className='cib-ver-bar';
-  el.innerHTML=`<div><b>✔ CIBIL Report Verified &amp; Auto-Applied</b> · Score: <b style="font-size:15px">${rep.score}/900</b> <span class="tag ${bCls}">${bLbl}</span><br><small>ECN: <b>${E(rep.ecn)}</b> · ${E(rep.name)} (${E(rep.idNo)}) · Pulled: ${E(rep.verifiedAt||'-')}</small></div><button type="button" class="btn s o" style="margin:0" onclick="openCibilPortal(true,'${E(rep.ecn)}')">View CIR</button>`;
+  el.innerHTML=`<div><b>Credit Report Attached</b> · Score: <b style="font-size:15px">${rep.score}/900</b> <span class="tag ${bCls}">${bLbl}</span><br><small>${rep.ecn?`ECN: <b>${E(rep.ecn)}</b> · `:''}${E(rep.name)} (${E(rep.idNo)}) · ${E(rep.verifiedAt||'-')}</small></div>${rep.ecn?`<button type="button" class="btn s o" style="margin:0" onclick="openCibilPortal(true,'${E(rep.ecn)}')">View Report</button>`:''}`;
 }
 function losFetchCibil(){
   const q=(v('lcif')||v('lpan')||v('sc1')||v('lmob')).toUpperCase();
-  if(!q)return T('Enter Applicant CIF or PAN first, or launch the CIBIL Portal to verify via OTP');
+  if(!q)return T('Enter Applicant CIF or PAN, or open the CIBIL Portal');
   const rep=cibFindReport(q);
-  if(rep){losApplyCibilReport(rep,false);T('Fetched verified CIBIL Report '+rep.ecn+' (Score: '+rep.score+'/900)');return;}
+  if(rep){losApplyCibilReport(rep,false);T('Loaded Credit Report '+rep.ecn+' (Score: '+rep.score+'/900)');return;}
   const c=D.cust.find(x=>x.cif.toUpperCase()==q||x.acc==q||String(x.pan||'').toUpperCase()==q||x.mob==q);
   if(c){
     const r2=cibFindReport(c.cif)||cibFindReport(c.pan);
-    if(r2){losApplyCibilReport(r2,false);T('Fetched verified CIBIL Report '+r2.ecn+' (Score: '+r2.score+'/900)');return;}
+    if(r2){losApplyCibilReport(r2,false);T('Loaded Credit Report '+r2.ecn+' (Score: '+r2.score+'/900)');return;}
   }
-  T('No OTP-verified CIBIL report found for "'+q+'". Launching CIBIL Portal…');
+  T('No recent report found for "'+q+'" — opening CIBIL Portal');
   openCibilPortal(true);
 }
 function losViewCibilRep(){
   if(LOS_CIB_ECN){openCibilPortal(true,LOS_CIB_ECN);return;}
   const rep=cibFindReport(v('lcif')||v('lpan')||v('sc1'));
   if(rep){openCibilPortal(true,rep.ecn);return;}
-  T('No verified CIBIL report attached yet — pull one via CIBIL Portal first');
+  T('No credit report attached yet');
 }
 function cibPrintReport(ecn){
   const r=(ecn?cibFindReport(ecn):null)||CIB.report;if(!r)return T('No report to print');
   const [bLbl,bCol]=cibScoreBand(r.score);
-  L('TransUnion CIBIL® Credit Information Report (Simulated Sandbox)',
+  L('Credit Information Report (CIR)',
     `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbdce6;background:#f0f9fc;padding:12px;border-radius:6px;margin-bottom:12px">
-      <div>${BL.CIBIL}<br><small style="color:#475569">Control No: <b>${E(r.ecn)}</b> · OTP Ref: ${E(r.otpRef||'-')}</small></div>
+      <div>${BL.CIBIL}<br><small style="color:#475569">Control No: <b>${E(r.ecn)}</b> · Date: ${E(r.verifiedAt||'-')}</small></div>
       <div style="text-align:right"><div style="font-size:28px;font-weight:900;color:${bCol};line-height:1">${r.score} <small style="font-size:13px;color:#475569">/ 900</small></div><b>${bLbl}</b></div>
     </div>`+
-    KV([['Consumer Name',`<b>${E(r.name)}</b>`],['CIF / ID Verified',`${E(r.cif)} · ${E(r.idType)}: ${E(r.idNo)}`],['Date of Birth / Mobile',`${E(r.dob)} · ${cibMaskMob(r.mob)}`],['Inquiry Purpose / Verified At',`${E(r.purpose)} · ${E(r.verifiedAt)}`],['4-Bureau Snapshot',`CIBIL ${r.bureaus.CIBIL} · Experian ${r.bureaus.Experian} · Equifax ${r.bureaus.Equifax} · CRIF ${r.bureaus.CRIF}`]])+
+    KV([['Consumer Name',`<b>${E(r.name)}</b>`],['CIF / ID',`${E(r.cif)} · ${E(r.idType)}: ${E(r.idNo)}`],['Date of Birth / Mobile',`${E(r.dob)} · ${cibMaskMob(r.mob)}`],['Inquiry Purpose / Report Date',`${E(r.purpose)} · ${E(r.verifiedAt||'-')}`],['Bureau Scores',`CIBIL ${r.bureaus.CIBIL} · Experian ${r.bureaus.Experian} · Equifax ${r.bureaus.Equifax} · CRIF ${r.bureaus.CRIF}`]])+
     '<h4>Account Summary</h4>'+
     KV([['Total / Active / Closed',`${r.summary.total} / ${r.summary.active} / ${r.summary.closed}`],['Total Sanctioned / Current Balance',`${M(r.summary.sanc)} / ${M(r.summary.bal)}`],['Overdue / Max DPD / Utilization',`${M(r.summary.overdue)} / ${r.summary.maxDpd} days / ${r.summary.utilPct}%`]])+
     '<h4>Credit Facilities (Tradelines)</h4>'+
@@ -5716,73 +5679,51 @@ function cibRender(){
   const reps=(D.cibilReports||[]);
   let body='';
   if(CIB.tab=='hist'){
-    body=`<div class="cib-card"><b><span>Verified CIBIL Reports Log (${reps.length})</span><button type="button" class="cib-btn" style="padding:6px 12px;font-size:12px" onclick="CIB.tab='new';CIB.step=1;cibRender()">+ New Bureau Pull</button></b>
-      ${reps.length?TB(['Control No (ECN)','Consumer','ID / CIF','CIBIL Score','Purpose','Verified At','Actions'],reps.map(r=>{
+    body=`<div class="cib-card"><b><span>Recent Credit Reports (${reps.length})</span><button type="button" class="cib-btn" style="padding:6px 12px;font-size:12px" onclick="CIB.tab='new';CIB.step=1;cibRender()">+ New Inquiry</button></b>
+      ${reps.length?TB(['Control No (ECN)','Applicant','ID / CIF','CIBIL Score','Purpose','Date','Actions'],reps.map(r=>{
         const [bLbl,,bCls]=cibScoreBand(r.score);
-        return TR([`<b>${E(r.ecn)}</b>`,E(r.name),`${E(r.idNo)}<br><small>${E(r.cif)}</small>`,`<b style="font-size:15px">${r.score}</b> <span class="tag ${bCls}">${bLbl}</span>`,E(r.purpose),E(r.verifiedAt||'-'),`<button type="button" class="btn s gr" onclick="losApplyCibilReport(cibFindReport('${E(r.ecn)}'),true)">Apply to LOS</button> <button type="button" class="btn s o" onclick="CIB.tab='new';CIB.step=3;CIB.report=cibFindReport('${E(r.ecn)}');cibRender()">View CIR</button> <button type="button" class="btn s" onclick="cibPrintReport('${E(r.ecn)}')">PDF</button>`]);
-      }),1):'<p style="color:#64748b;font-size:13px">No OTP-verified CIBIL reports pulled yet. Start a new inquiry to verify a consumer via OTP.</p>'}
+        return TR([`<b>${E(r.ecn)}</b>`,E(r.name),`${E(r.idNo)}<br><small>${E(r.cif)}</small>`,`<b style="font-size:15px">${r.score}</b> <span class="tag ${bCls}">${bLbl}</span>`,E(r.purpose),E(r.verifiedAt||'-'),`<button type="button" class="btn s gr" onclick="losApplyCibilReport(cibFindReport('${E(r.ecn)}'),true)">Apply to Loan</button> <button type="button" class="btn s o" onclick="CIB.tab='new';CIB.step=2;CIB.report=cibFindReport('${E(r.ecn)}');cibRender()">View</button> <button type="button" class="btn s" onclick="cibPrintReport('${E(r.ecn)}')">PDF</button>`]);
+      }),1):'<p style="color:#64748b;font-size:13px">No credit reports generated yet. Start a new inquiry to view a report.</p>'}
     </div>`;
   }else if(CIB.step==1){
     body=`<div class="cib-stepper">
-      <div class="cib-stp on"><i>1</i><span>Identity &amp; Consent</span></div>
-      <div class="cib-stp"><i>2</i><span>OTP Verify</span></div>
-      <div class="cib-stp"><i>3</i><span>CIBIL Report</span></div>
+      <div class="cib-stp on"><i>1</i><span>Applicant Details</span></div>
+      <div class="cib-stp"><i>2</i><span>Credit Report</span></div>
     </div>
-    <div class="cib-card"><b><span>Quick-Fill from Core Banking (Optional)</span><span class="tag in">CORE LINK</span></b>
+    <div class="cib-card"><b><span>Member Lookup</span></b>
       <div class="fbar" style="margin:0;background:#f0f9fc;border-color:#bfd7e2">
-        <div class="wide"><label>Search Existing CIF / Account No. / PAN / Mobile</label><input id="cb_q" placeholder="e.g. CIF200001 or ABCDE1234F" onkeydown="event.key=='Enter'&&cibQuickFill()"></div>
-        <div class="fit"><button type="button" class="cib-btn nv" style="padding:8px 14px" onclick="cibQuickFill()">Fetch Core Profile</button></div>
+        <div class="wide"><label>CIF, Account No., PAN, or Mobile</label><input id="cb_q" placeholder="e.g. CIF200001 or ABCDE1234F" onkeydown="event.key=='Enter'&&cibQuickFill()"></div>
+        <div class="fit"><button type="button" class="cib-btn nv" style="padding:8px 16px" onclick="cibQuickFill()">Search</button></div>
       </div>
     </div>
-    <div class="cib-card"><b><span>Consumer Identity &amp; Authorization Form</span><span class="tag wn">OTP REQUIRED</span></b>
+    <div class="cib-card"><b><span>Applicant Information</span></b>
       <div class="g">
         <div><label>Full Name (as per PAN / ID) *</label><input id="cb_nm" value="${E(f.name||'')}" placeholder="e.g. SUBHASHISH DEBBARMA" style="text-transform:uppercase"></div>
-        <div><label>Core CIF (Auto / Optional)</label><input id="cb_cif" value="${E(f.cif||'')}" placeholder="Blank for New-to-Bank" style="text-transform:uppercase"></div>
-        <div><label>ID Type *</label><select id="cb_idt"><option value="PAN" ${f.idType=='PAN'?'selected':''}>Income Tax ID (PAN Card)</option><option value="AADHAAR" ${f.idType=='AADHAAR'?'selected':''}>Aadhaar (UIDAI)</option><option value="PASSPORT" ${f.idType=='PASSPORT'?'selected':''}>Passport</option><option value="VOTER_ID" ${f.idType=='VOTER_ID'?'selected':''}>Voter ID (EPIC)</option><option value="DL" ${f.idType=='DL'?'selected':''}>Driving Licence</option></select></div>
+        <div><label>Customer ID (CIF)</label><input id="cb_cif" value="${E(f.cif||'')}" placeholder="Optional" style="text-transform:uppercase"></div>
+        <div><label>ID Type *</label><select id="cb_idt"><option value="PAN" ${f.idType=='PAN'?'selected':''}>PAN Card</option><option value="AADHAAR" ${f.idType=='AADHAAR'?'selected':''}>Aadhaar</option><option value="PASSPORT" ${f.idType=='PASSPORT'?'selected':''}>Passport</option><option value="VOTER_ID" ${f.idType=='VOTER_ID'?'selected':''}>Voter ID (EPIC)</option><option value="DL" ${f.idType=='DL'?'selected':''}>Driving Licence</option></select></div>
         <div><label>ID Number *</label><input id="cb_idn" maxlength="16" value="${E(f.idNo||'')}" placeholder="e.g. ABCDE1234F" style="text-transform:uppercase"></div>
         <div><label>Date of Birth (DD/MM/YY) *</label><input id="cb_dob" value="${E(f.dob||'')}" placeholder="e.g. 14/05/88"></div>
-        <div><label>Registered Mobile Number *</label><input id="cb_mob" type="tel" maxlength="10" inputmode="numeric" value="${E(f.mob||'')}" placeholder="10-digit mobile for OTP"></div>
+        <div><label>Mobile Number *</label><input id="cb_mob" type="tel" maxlength="10" inputmode="numeric" value="${E(f.mob||'')}" placeholder="10-digit mobile number"></div>
         <div><label>Email Address</label><input id="cb_em" type="email" value="${E(f.em||'')}" placeholder="Optional"></div>
-        <div><label>Inquiry Purpose *</label><select id="cb_purp">${Object.values(LP).map(a=>`<option ${f.purpose==a[0]?'selected':''}>${a[0]}</option>`).join('')}<option ${f.purpose=='Credit Assessment'?'selected':''}>Credit Assessment</option></select></div>
+        <div><label>Loan Purpose *</label><select id="cb_purp">${Object.values(LP).map(a=>`<option ${f.purpose==a[0]?'selected':''}>${a[0]}</option>`).join('')}<option ${f.purpose=='Credit Assessment'?'selected':''}>Credit Assessment</option></select></div>
         <div><label>PIN Code</label><input id="cb_pin" type="tel" maxlength="6" value="${E(f.pin||'')}" placeholder="e.g. 799001"></div>
-        <div><label>Address (Optional)</label><input id="cb_addr" value="${E(f.addr||'')}" placeholder="Current residential address"></div>
+        <div><label>Residential Address</label><input id="cb_addr" value="${E(f.addr||'')}" placeholder="Current address"></div>
       </div>
       <div class="chk" style="background:#e6f7fb;border-color:#7fd0e3;margin-top:10px">
-        <label><input type="checkbox" id="cb_ok" ${f.consent?'checked':''}> I authorize TransUnion CIBIL® (Simulated Sandbox Gateway) to authenticate my identity using a one-time password (OTP) and fetch my Credit Information Report (CIR) for loan underwriting.</label>
+        <label><input type="checkbox" id="cb_ok" ${f.consent?'checked':''}> I confirm that the applicant has provided consent to access their Credit Information Report (CIR) for credit assessment.</label>
       </div>
       ${CIB.err?`<div class="d-err">⚠ ${E(CIB.err)}</div>`:''}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:flex-end">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end">
         <button type="button" class="cib-btn soft" onclick="closeCibilPortal()">Cancel</button>
-        <button type="button" class="cib-btn" onclick="cibSendOtp(false)">Verify Identity &amp; Send OTP →</button>
+        <button type="button" class="cib-btn" onclick="cibGetReport()">Get Credit Report →</button>
       </div>
     </div>`;
-  }else if(CIB.step==2){
-    body=`<div class="cib-stepper">
-      <div class="cib-stp dn"><i>✓</i><span>Identity &amp; Consent</span></div>
-      <div class="cib-stp on"><i>2</i><span>OTP Verify</span></div>
-      <div class="cib-stp"><i>3</i><span>CIBIL Report</span></div>
-    </div>
-    <div class="cib-card" style="text-align:center;padding:24px 16px">
-      <div style="font-size:12px;font-weight:800;color:#00a6ca;letter-spacing:.8px;text-transform:uppercase">Two-Factor SMS Authentication</div>
-      <h3 style="margin:6px 0;color:#003b5c">Enter the 6-Digit Verification OTP</h3>
-      <p style="font-size:13px;color:#4f6d7f;margin:0 0 10px">A 6-digit OTP was sent to <b>${cibMaskMob(f.mob)}</b> for <b>${E(f.name)}</b> (${E(f.idNo)}).<br><small>Check the <b>TU-CIBIL SMS pop-up</b> at the <b>top of your screen</b>.</small></p>
-      <div style="margin:6px 0;font-size:12px;color:#003b5c">Reference: <b>${E(CIB.otpRef)}</b> · Time remaining: <b id="cib_otp_tleft">03:00</b></div>
-      <input id="cib_otp_in" class="cib-otp-in" maxlength="6" inputmode="numeric" placeholder="••••••" onkeydown="event.key=='Enter'&&cibVerifyOtp()">
-      ${CIB.err?`<div class="d-err" style="max-width:440px;margin:8px auto">⚠ ${E(CIB.err)}</div>`:''}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
-        <button type="button" class="cib-btn soft" onclick="CIB.step=1;CIB.err='';cibHideOtpPop();cibRender()">← Edit Details</button>
-        <button type="button" class="cib-btn y" onclick="cibSendOtp(true)">↻ Resend OTP</button>
-        <button type="button" class="cib-btn gr" onclick="cibVerifyOtp()">✔ Verify OTP &amp; Get CIBIL Report</button>
-      </div>
-      <p style="margin-top:12px;font-size:11.5px;color:#64748b">Dismissed the top pop-up? <a style="color:#00a6ca;font-weight:700;cursor:pointer;text-decoration:underline" onclick="cibShowOtpPop(CIB.otp,CIB.form.mob,CIB.otpRef)">Show OTP Pop-up Again</a></p>
-    </div>`;
-  }else if(CIB.step==3&&CIB.report){
+  }else if(CIB.step==2&&CIB.report){
     const r=CIB.report,[bLbl,bCol,bCls,bDesc]=cibScoreBand(r.score);
     const pct=Math.max(4,Math.min(100,Math.round((r.score-300)/600*100)));
     body=`<div class="cib-stepper">
-      <div class="cib-stp dn"><i>✓</i><span>Identity &amp; Consent</span></div>
-      <div class="cib-stp dn"><i>✓</i><span>OTP Verified</span></div>
-      <div class="cib-stp dn"><i>✓</i><span>CIBIL Report Ready</span></div>
+      <div class="cib-stp dn"><i>✓</i><span>Applicant Details</span></div>
+      <div class="cib-stp on"><i>2</i><span>Credit Report</span></div>
     </div>
     <div class="cib-rep-top">
       <div>
@@ -5792,23 +5733,23 @@ function cibRender(){
       </div>
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
-          <span class="tag ok" style="font-weight:800">✔ OTP VERIFIED REPORT</span>
+          <span class="tag ok" style="font-weight:800">CREDIT REPORT</span>
           <span style="font-size:11.5px;color:#fcd800;font-weight:700">ECN: ${E(r.ecn)}</span>
         </div>
         <h2 style="margin:2px 0;font-size:21px;color:#fff">${E(r.name)}</h2>
         <div style="font-size:12px;color:#dff6fc;margin-bottom:6px">${E(r.idType)}: <b>${E(r.idNo)}</b> · CIF: <b>${E(r.cif)}</b> · ${bDesc}</div>
-        <div style="font-size:11.5px;color:#bae6fd">Purpose: <b>${E(r.purpose)}</b> · Pulled: ${E(r.verifiedAt)}</div>
+        <div style="font-size:11.5px;color:#bae6fd">Purpose: <b>${E(r.purpose)}</b> · Report Date: ${E(r.verifiedAt||'-')}</div>
         <div class="cib-bur-strip">
-          ${Object.entries(r.bureaus).map(([bn,bv])=>`<div class="cib-bur-mini"><small>${bn}</small><b>${bv}</b></div>`).join('')}
+          ${Object.entries(r.bureaus).map(([bn,bv])=>`<div class="cib-bur-mini"><div class="cib-bur-logo">${BL[bn]||bn}</div><b>${bv}</b></div>`).join('')}
         </div>
       </div>
     </div>
     <div class="cib-ver-bar" style="background:#e6f7fb;border-color:#00a6ca;border-left-color:#003b5c;color:#003b5c">
-      <div><b>✔ Automatically Saved &amp; Synced with Core Banking LOS</b><br><small>Click below to apply this verified score straight into Loan Origination (LOS) Stage 1 &amp; Stage 3.</small></div>
+      <div><b>Credit Report Ready</b><br><small>Link this report directly to Loan Origination or save a copy as PDF.</small></div>
       <div class="cib-los-actions" style="margin:0">
-        <button type="button" class="cib-btn gr" onclick="losApplyCibilReport(CIB.report,true)">✔ Apply Score &amp; Open LOS →</button>
-        <button type="button" class="cib-btn y" onclick="cibPrintReport('${E(r.ecn)}')">⎙ Print CIR (A4)</button>
-        <button type="button" class="cib-btn soft" onclick="CIB.step=1;CIB.report=null;cibRender()">+ New Pull</button>
+        <button type="button" class="cib-btn gr" onclick="losApplyCibilReport(CIB.report,true)">Apply to Loan Application →</button>
+        <button type="button" class="cib-btn y" onclick="cibPrintReport('${E(r.ecn)}')">Print Report (PDF)</button>
+        <button type="button" class="cib-btn soft" onclick="CIB.step=1;CIB.report=null;cibRender()">New Inquiry</button>
       </div>
     </div>
     <div class="kpi-row">
@@ -5817,38 +5758,37 @@ function cibRender(){
       <div class="kpi ${r.summary.overdue>0?'red':'green'}"><small>Overdue / Max DPD</small><strong>${M(r.summary.overdue)}</strong><em>Max DPD: ${r.summary.maxDpd} day(s)</em></div>
       <div class="kpi amber"><small>Utilization / Enquiries</small><strong>${r.summary.utilPct}%</strong><em>Recent Enquiries: ${r.summary.enquiries}</em></div>
     </div>
-    <div class="cib-card"><b><span>Credit Account Information (Tradelines)</span><span class="tag gy">${r.tradelines.length} Account(s)</span></b>
+    <div class="cib-card"><b><span>Credit Accounts (Tradelines)</span><span class="tag gy">${r.tradelines.length} Account(s)</span></b>
       ${TB(['Reporting Member','Account No','Type','Sanctioned','Current Bal','Overdue / DPD','Status'],r.tradelines.map(t=>TR([E(t.member),`<b>${E(t.acc)}</b>`,E(t.type),M(t.amt),M(t.bal),`${M(t.od)} / ${t.dpd}d`,`<span class="tag ${t.st=='ACTIVE'?'ok':'gy'}">${E(t.st)}</span>`])),1)}
     </div>
-    <div class="cib-card"><b><span>Recent Hard Enquiries</span><span class="tag in">${r.enquiries.length}</span></b>
+    <div class="cib-card"><b><span>Recent Enquiries</span><span class="tag in">${r.enquiries.length}</span></b>
       ${TB(['Date','Member Institution','Purpose','Control No (ECN)'],r.enquiries.map(e=>TR([E(e.date),E(e.member),E(e.purpose),`<b>${E(e.ecn)}</b>`])),1)}
     </div>`;
   }
   host.innerHTML=`
     <div class="cib-hdr">
       <div class="cib-brand">
-        <img src="${LG.tu}" alt="TransUnion CIBIL">
-        <div class="cib-brand-txt"><b>CIBIL® Credit Bureau Gateway</b><small>OTP-Verified Consumer CIR &amp; LOS Integration</small></div>
+        <img src="${BURL.CIBIL}" alt="TransUnion CIBIL" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${BFALL.CIBIL}'">
+        <div class="cib-brand-txt"><b>TransUnion CIBIL®</b><small>Credit Bureau Portal</small></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="cib-sandbox-pill">Simulated Sandbox Bureau</span>
-        <button type="button" class="cib-btn nv" style="padding:7px 12px;font-size:12px" onclick="closeCibilPortal()">← Back to Core Banking</button>
+        <button type="button" class="cib-btn nv" style="padding:7px 14px;font-size:12px" onclick="closeCibilPortal()">← Back to Core Banking</button>
       </div>
     </div>
     <div class="cib-shell">
       <div class="cib-hero">
         <div>
-          <h2>Official Bureau Score &amp; CIR Verification</h2>
-          <p>Verify consumer identity with SMS OTP, generate a full Credit Information Report (CIR), and automatically sync the verified score into Loan Origination (LOS).</p>
+          <h2>Credit Score &amp; Information Report</h2>
+          <p>Retrieve applicant credit scores, multi-bureau snapshots, account tradelines, and enquiry history directly for loan processing.</p>
         </div>
-        <span class="tag" style="background:#fcd800;color:#00263a;font-weight:800;padding:5px 10px">NO MANUAL SCORE OVERRIDE</span>
+        <div class="cib-hero-burs" title="Supported Credit Bureaus">${BU.map(b=>BL[b]).join('')}</div>
       </div>
       <div class="cib-navtabs">
-        <button type="button" class="${CIB.tab=='new'?'on':''}" onclick="CIB.tab='new';cibRender()">Pull CIBIL Report (OTP)</button>
-        <button type="button" class="${CIB.tab=='hist'?'on':''}" onclick="CIB.tab='hist';cibRender()">Verified Reports History (${reps.length})</button>
+        <button type="button" class="${CIB.tab=='new'?'on':''}" onclick="CIB.tab='new';cibRender()">Credit Inquiry</button>
+        <button type="button" class="${CIB.tab=='hist'?'on':''}" onclick="CIB.tab='hist';cibRender()">Recent Reports (${reps.length})</button>
       </div>
       ${body}
-      <p style="text-align:center;font-size:11px;color:#64748b;margin-top:16px">Simulated TransUnion CIBIL® Bureau Gateway inside NEST Small Finance Bank Finacle 10.x Demo Sandbox. Scores use live Core Banking history (or deterministic PAN-based scoring for New-to-Bank) — no external bureau credentials or personal data leave this browser/Firebase sandbox.</p>
+      <p style="text-align:center;font-size:11px;color:#64748b;margin-top:16px">TransUnion CIBIL® · Credit Information Report Service · NEST Small Finance Bank</p>
     </div>`;
 }
 
