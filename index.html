@@ -23,6 +23,7 @@ section>h3:first-child{background:linear-gradient(120deg,#1e293b,#334155);color:
 .card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px 14px;margin-bottom:12px;align-items:end}
 label{font-size:11px;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.35px;display:block;margin-bottom:5px;line-height:1.3}
+.req{color:#dc2626!important;font-weight:800;font-size:13px;line-height:1;margin-left:3px;vertical-align:middle;display:inline}
 input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;height:40px;padding:8px 13px;border:1px solid #cbd5e1;border-radius:8px;font:500 13.5px/1.4 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:#0f172a;letter-spacing:.01em;transition:border-color .15s,box-shadow .15s,background .15s;appearance:auto;-webkit-font-smoothing:antialiased}
 input:not([type=checkbox]):not([type=radio])::placeholder,textarea::placeholder{color:#94a3b8;font-weight:400;font-size:13px;letter-spacing:0;opacity:1}
 select option{font:500 13px "Inter",system-ui,sans-serif;color:#0f172a}
@@ -690,10 +691,10 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
         <div id="nba-login">
           <h3>Personal Banking Login</h3>
           <p class="gw-hint">Enter your User ID (or Customer ID) and Password to continue.</p>
-          <label>User ID / Customer ID (CIF)</label>
+          <label>User ID / Customer ID (CIF) <span class="req">*</span></label>
           <input id="nbu" placeholder="Example: CIF200028 or your User ID" autocomplete="username">
           <br><br>
-          <label>Password</label>
+          <label>Password <span class="req">*</span></label>
           <div class="pw-wrap"><input id="nbpw" type="password" placeholder="Enter your password" autocomplete="current-password" onkeydown="event.key=='Enter'&&nbSignon()"><button type="button" class="pw-eye" onclick="togglePw('nbpw',this)">SHOW</button></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;font-size:12.5px">
             <button type="button" class="gw-link" onclick="nbAuthTab('reg')">New User? Register</button>
@@ -716,12 +717,12 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
           </div>
           <div id="reg-s1">
             <div class="g">
-              <div><label>Account Number</label><input id="rg_acc" placeholder="9250…"></div>
-              <div><label>CIF ID</label><input id="rg_cif" placeholder="CIF…" style="text-transform:uppercase"></div>
-              <div><label>PAN Card</label><input id="rg_pan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase" oninput="onbPanLive('rg_pan','rg_pan_m')"><div id="rg_pan_m" class="fld-meta"><span>PAN format</span><span class="cnt-pill">0/10</span></div></div>
-              <div><label>Registered Mobile</label><input id="rg_mob" type="tel" maxlength="10" placeholder="10-digit mobile" oninput="onbDigitsLive('rg_mob','rg_mob_m',10,'Mobile')"><div id="rg_mob_m" class="fld-meta"><span>Mobile digits</span><span class="cnt-pill">0/10</span></div></div>
+              <div><label>Account Number <span class="req">*</span></label><input id="rg_acc" placeholder="9250…"></div>
+              <div><label>CIF ID <span class="req">*</span></label><input id="rg_cif" placeholder="CIF…" style="text-transform:uppercase"></div>
+              <div><label>PAN Card <span class="req">*</span></label><input id="rg_pan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase" oninput="onbPanLive('rg_pan','rg_pan_m')"><div id="rg_pan_m" class="fld-meta"><span>PAN format</span><span class="cnt-pill">0/10</span></div></div>
+              <div><label>Registered Mobile <span class="req">*</span></label><input id="rg_mob" type="tel" maxlength="10" placeholder="10-digit mobile" oninput="onbDigitsLive('rg_mob','rg_mob_m',10,'Mobile')"><div id="rg_mob_m" class="fld-meta"><span>Mobile digits</span><span class="cnt-pill">0/10</span></div></div>
             </div>
-            <label>Date of Birth</label>
+            <label>Date of Birth <span class="req">*</span></label>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
               <input id="rg_dob_d" type="date" onchange="syncDobPick('rg_dob_d','rg_dob','rg_dob_m')">
               <input id="rg_dob" placeholder="DD/MM/YY (e.g. 14/05/88)" oninput="syncDobText('rg_dob','rg_dob_d','rg_dob_m')">
@@ -732,7 +733,7 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
           </div>
           <div id="reg-s2" class="hid">
             <div id="rg_otp_box" class="otp-banner"></div>
-            <label>Enter 6-Digit SMS OTP</label>
+            <label>Enter 6-Digit SMS OTP <span class="req">*</span></label>
             <input id="rg_otp" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit OTP">
             <div style="display:flex;gap:8px;margin-top:10px">
               <button type="button" class="gw-btn m" onclick="nbRegOtp()">Verify OTP &amp; Continue</button>
@@ -740,18 +741,18 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
             </div>
           </div>
           <div id="reg-s3" class="hid">
-            <label>Choose Login User ID</label>
+            <label>Choose Login User ID <span class="req">*</span></label>
             <input id="rg_uid" placeholder="4–20 letters/numbers (e.g. ananya88)">
             <br><br>
-            <label>Set Login Password</label>
+            <label>Set Login Password <span class="req">*</span></label>
             <div class="pw-wrap"><input id="rg_p1" type="password" placeholder="7–17 chars (Upper, Lower, Num, Symbol)" oninput="nbPwMeter('rg_p1','rg_str','rg_strl')"><button type="button" class="pw-eye" onclick="togglePw('rg_p1',this)">SHOW</button></div>
             <div class="str-bar"><i id="rg_str" style="width:0"></i></div>
             <small id="rg_strl" style="color:#64748b;display:block;margin-bottom:8px"></small>
-            <label>Confirm Login Password</label>
+            <label>Confirm Login Password <span class="req">*</span></label>
             <input id="rg_p2" type="password" placeholder="Re-enter password">
             <div class="g" style="margin-top:8px">
-              <div><label>Set Transaction PIN (4–6 digits)</label><input id="rg_tp1" type="password" maxlength="6" inputmode="numeric" placeholder="TPIN for transfers"></div>
-              <div><label>Confirm Transaction PIN</label><input id="rg_tp2" type="password" maxlength="6" inputmode="numeric" placeholder="Re-enter TPIN"></div>
+              <div><label>Set Transaction PIN (4–6 digits) <span class="req">*</span></label><input id="rg_tp1" type="password" maxlength="6" inputmode="numeric" placeholder="TPIN for transfers"></div>
+              <div><label>Confirm Transaction PIN <span class="req">*</span></label><input id="rg_tp2" type="password" maxlength="6" inputmode="numeric" placeholder="Re-enter TPIN"></div>
             </div>
             <div class="chk"><label><input type="checkbox" id="rg_ok"> I accept the Internet Banking Terms &amp; Security Policy.</label></div>
             <button type="button" class="gw-btn g" onclick="nbRegFinish()">Complete Registration</button>
@@ -770,18 +771,18 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
           <h3>Reset Net Banking Password</h3>
           <p class="gw-hint">Verify your registered credentials to reset password</p>
           <div id="fg-s1">
-            <label>User ID / CIF</label><input id="fg_u" placeholder="Your Net Banking User ID or CIF">
+            <label>User ID / CIF <span class="req">*</span></label><input id="fg_u" placeholder="Your Net Banking User ID or CIF">
             <div class="g" style="margin-top:8px">
-              <div><label>PAN Card</label><input id="fg_pan" maxlength="10" style="text-transform:uppercase"></div>
-              <div><label>Registered Mobile</label><input id="fg_mob" maxlength="10" type="tel"></div>
+              <div><label>PAN Card <span class="req">*</span></label><input id="fg_pan" maxlength="10" style="text-transform:uppercase"></div>
+              <div><label>Registered Mobile <span class="req">*</span></label><input id="fg_mob" maxlength="10" type="tel"></div>
             </div>
             <button type="button" class="gw-btn m" onclick="nbFgSend()">Send Reset OTP</button>
           </div>
           <div id="fg-s2" class="hid">
             <div id="fg_otp_box" class="otp-banner"></div>
-            <label>Enter OTP</label><input id="fg_otp" maxlength="6" inputmode="numeric">
-            <div style="margin-top:8px"><label>New Password</label><input id="fg_p1" type="password" oninput="nbPwMeter('fg_p1','fg_str','fg_strl')"><div class="str-bar"><i id="fg_str" style="width:0"></i></div><small id="fg_strl" style="color:#64748b"></small></div>
-            <div style="margin-top:6px"><label>Confirm New Password</label><input id="fg_p2" type="password"></div>
+            <label>Enter OTP <span class="req">*</span></label><input id="fg_otp" maxlength="6" inputmode="numeric">
+            <div style="margin-top:8px"><label>New Password <span class="req">*</span></label><input id="fg_p1" type="password" oninput="nbPwMeter('fg_p1','fg_str','fg_strl')"><div class="str-bar"><i id="fg_str" style="width:0"></i></div><small id="fg_strl" style="color:#64748b"></small></div>
+            <div style="margin-top:6px"><label>Confirm New Password <span class="req">*</span></label><input id="fg_p2" type="password"></div>
             <button type="button" class="gw-btn g" style="margin-top:10px" onclick="nbFgReset()">Reset Password &amp; Sign In</button>
           </div>
           <p id="fg_err" class="gw-err"></p>
@@ -792,8 +793,8 @@ img.bl{height:22px;max-width:130px;width:auto;object-fit:contain;vertical-align:
       <div id="gw-staff" class="hid">
         <h3>SSO Core Banking Sign-On</h3>
         <p class="gw-hint">Authorised NEST staff portal · Core Banking</p>
-        <label>User ID (Case Sensitive)</label><input id="lu" value="ADMIN" autocomplete="username"><br><br>
-        <label>Password</label>
+        <label>User ID (Case Sensitive) <span class="req">*</span></label><input id="lu" value="ADMIN" autocomplete="username"><br><br>
+        <label>Password <span class="req">*</span></label>
         <div class="pw-wrap"><input id="lpw" type="password" autocomplete="current-password" onkeydown="event.key=='Enter'&&signon()"><button type="button" class="pw-eye" onclick="togglePw('lpw',this)">SHOW</button></div><br>
         <label>Solution Module</label><select id="lsol"><option value="FINCORE">FINCORE - Core Banking</option><option value="CRM">CRM - Customer 360</option><option value="SSOADMIN">SSOAdmin - User &amp; Role Admin</option></select><br><br>
         <button type="button" class="gw-btn" onclick="signon()">Sign On to Core Banking</button>
@@ -901,8 +902,9 @@ E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fd=s=>{if(!s)
 iso=d=>d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),
 EMI=(P,r,n)=>{r/=1200;return r?P*r*(1+r)**n/((1+r)**n-1):P/n},mask=n=>{const s=String(n||'');return s.length>=8?s.slice(0,4)+' XXXX XXXX '+s.slice(-4):s||'—'},
 luhn=s=>{let t=0;[...s].reverse().forEach((d,i)=>{d=+d;if(i%2==0){d*=2;if(d>9)d-=9}t+=d});return(10-t%10)%10},
-I=(i,l,t='text',x='')=>`<div><label>${l}</label><input id="${i}" type="${t}" ${x}></div>`,
-S=(i,l,o,x='')=>`<div><label>${l}</label><select id="${i}" ${x}>${o.map(a=>Array.isArray(a)?`<option value="${a[0]}">${a[1]}</option>`:`<option>${a}</option>`).join('')}</select></div>`,
+fmtLbl=l=>String(l||'').replace(/\s*\*(\s*)$/,'<span class="req">*</span>$1'),
+I=(i,l,t='text',x='')=>`<div><label>${fmtLbl(l)}</label><input id="${i}" type="${t}" ${x}></div>`,
+S=(i,l,o,x='')=>`<div><label>${fmtLbl(l)}</label><select id="${i}" ${x}>${o.map(a=>Array.isArray(a)?`<option value="${a[0]}">${a[1]}</option>`:`<option>${a}</option>`).join('')}</select></div>`,
 TR=c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`,
 TB=(h,r,all)=>{const n=r.length;if(!all&&n>50)r=r.slice(0,50);return `<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>{let i=0;return x.replace(/<td(\s|>)/g,(_,s)=>`<td data-l="${E(h[i++]||'')}"${s}`)}).join('')||`<tr><td colspan=${h.length}>No records</td></tr>`}${n>50&&!all?`<tr><td colspan=${h.length}>Showing 50 of ${n} records</td></tr>`:''}</tbody></table></div>`},
 KV=a=>'<table>'+a.map(r=>`<tr><th width="35%">${r[0]}</th><td>${r[1]}</td></tr>`).join('')+'</table>';
@@ -1135,12 +1137,12 @@ onb:`<h3>Account Creation &amp; CIF Generation (HOAACSB / HOAACCA / QDE)</h3>
 <div class="onb-sec">
   <div class="onb-sh"><b>1. Branch, Entity &amp; Product Setup</b><small>SOL Assignment · Scheme Eligibility · Initial Funding</small></div>
   <div class="g">
-    ${S('osol','Home Branch (SOL / IFSC)',BRANCHES.map(b=>[b.sol,`${b.sol} · ${b.name} (${b.ifsc})`]))}
+    ${S('osol','Home Branch (SOL / IFSC) *',BRANCHES.map(b=>[b.sol,`${b.sol} · ${b.name} (${b.ifsc})`]))}
     ${S('ctyp','Entity Type',[['RETAIL','Retail Individual'],['CORP','Corporate / Firm Entity']])}
     ${S('occat','Customer Category',['GENERAL','SENIOR CITIZEN','MINOR','STAFF','NRI','SHG / MICRO'])}
     ${S('och','Onboarding Channel',['BRANCH WALK-IN','TAB BANKING (BC)','VIDEO KYC (V-CIP)','CAMP / FI'])}
-    ${S('at','Account Product / Scheme',Object.entries(PR).filter(([k])=>!/^(OD|CC)/.test(k)).map(([k,a])=>[k,a[0]+(a[2]?' (Min salary '+a[2]+')':' (MAB '+a[1]+')')]),'onchange="cardOpts()"')}
-    ${I('dep','Opening Deposit (₹)','number','placeholder="Check min MAB"')}
+    ${S('at','Account Product / Scheme *',Object.entries(PR).filter(([k])=>!/^(OD|CC)/.test(k)).map(([k,a])=>[k,a[0]+(a[2]?' (Min salary '+a[2]+')':' (MAB '+a[1]+')')]),'onchange="cardOpts()"')}
+    ${I('dep','Opening Deposit (₹) *','number','placeholder="Check min MAB"')}
     ${S('ofmod','Funding Mode',[['CASH','Cash Receipt (Teller)'],['TRANSFER','Account Transfer (HXFER)'],['CHQ','Clearing Cheque'],['ZERO','Zero Balance (BSBD/Salary)']])}
     ${I('ofref','Funding Ref / Cheque No.','text','placeholder="Optional ref no."')}
   </div>
@@ -1150,9 +1152,9 @@ onb:`<h3>Account Creation &amp; CIF Generation (HOAACSB / HOAACCA / QDE)</h3>
   <div class="onb-sh"><b>2. Personal / Entity Identity &amp; Family Details</b><small>Mandatory RBI KYC Core Fields</small></div>
   <div class="g">
     ${S('otit','Title',['Mr','Ms','Mrs','Dr','Sri','Smt','M/s'])}
-    ${I('n','Full Name / Corporate Name','text','placeholder="As per PAN / Aadhaar"')}
+    ${I('n','Full Name / Corporate Name *','text','placeholder="As per PAN / Aadhaar"')}
     <div style="grid-column:span 1">
-      <label>Date of Birth / Inc. Date</label>
+      <label>Date of Birth / Inc. Date <span class="req">*</span></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
         <input id="dob_d" type="date" onchange="syncDobPick('dob_d','dob','dob_m')">
         <input id="dob" type="text" placeholder="DD/MM/YY" oninput="syncDobText('dob','dob_d','dob_m')">
@@ -1528,7 +1530,7 @@ doc:`<h3>Official Correspondence &amp; Certificate Desk</h3>
     <div style="grid-column:span 2"><label>Addressee (To Block)</label><textarea id="doc_to" rows="2" placeholder="Name, Organization / Authority, Address"></textarea></div>
     <div style="grid-column:span 2"><label>Subject Line</label><input id="doc_subj" placeholder="e.g. Issuance of Loan Closure No Objection Certificate"></div>
   </div>
-  <label>Official Letter Content (Editable)</label>
+  <label>Official Letter Content (Editable) <span class="req">*</span></label>
   <textarea id="doc_body" rows="11" placeholder="Select one of the 100 pre-written formats above, or type your own official letter here…"></textarea>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
     <button type="button" class="btn gr" style="margin:0" onclick="docIssue(false)">Issue &amp; Print Official A4 Letter</button>
@@ -1555,7 +1557,7 @@ los:`<h3>Loan Origination System (LOS · Underwriting Workbench)</h3>
   <div class="card"><b>1A. Select Loan Scheme</b>
     <div class="lp-grid" id="los_pgrid"></div>
     <div class="g">
-      ${S('lpt','Selected Loan Product',Object.entries(LP).map(([k,a])=>[k,a[0]]),'onchange="losPickProd(this.value)"')}
+      ${S('lpt','Selected Loan Product *',Object.entries(LP).map(([k,a])=>[k,a[0]]),'onchange="losPickProd(this.value)"')}
       ${S('lch','Origination Channel',['BRANCH','NETBANKING','DSA / PARTNER','CAMP / CORPORATE'])}
       ${I('lcif','Existing CIF / Acc / PAN (blank = New-to-Bank)','text','placeholder="e.g. CIF100101"')}
       <div><label>&nbsp;</label><button type="button" class="btn gr" style="margin:0;width:100%" onclick="lfetch()">Fetch Customer from Core</button></div>
@@ -1588,10 +1590,10 @@ los:`<h3>Loan Origination System (LOS · Underwriting Workbench)</h3>
 <div id="los-s2" class="hid">
   <div class="card"><b>2A. Primary Applicant Profile &amp; KYC</b>
     <div class="g">
-      ${I('lnm','Applicant Full Name')}
-      ${I('ldob','Date of Birth (DD/MM/YY)','text','placeholder="e.g. 14/05/88" oninput=lass()')}
-      ${I('lpan','PAN Card','text','maxlength=10 style="text-transform:uppercase"')}
-      ${I('lmob','Mobile Number','tel','maxlength=10')}
+      ${I('lnm','Applicant Full Name *')}
+      ${I('ldob','Date of Birth (DD/MM/YY) *','text','placeholder="e.g. 14/05/88" oninput=lass()')}
+      ${I('lpan','PAN Card *','text','maxlength=10 style="text-transform:uppercase"')}
+      ${I('lmob','Mobile Number *','tel','maxlength=10')}
       ${I('lem','Email Address','email')}
       ${S('letyp','Employment / Entity Type',['Salaried','Self-Employed Professional','Business / MSME','Corporate','Student / Pensioner'])}
       ${I('lemp','Employer / Business Name')}
@@ -1601,7 +1603,7 @@ los:`<h3>Loan Origination System (LOS · Underwriting Workbench)</h3>
   </div>
   <div class="card"><b>2B. Income, Itemized Existing Liabilities &amp; Co-Applicant</b>
     <div class="g">
-      ${I('linc','Net Monthly Income (₹)','number','oninput=lass()')}
+      ${I('linc','Net Monthly Income (₹) *','number','oninput=lass()')}
       ${I('loinc','Other / Rental Income (₹)','number','value=0 oninput=lass()')}
       ${I('lobl','Total Existing EMIs / Month (₹)','number','value=0 oninput=lass()')}
       <div><label>Co-Applicant Monthly Income (₹)</label><input id="lcoinc" type="number" value="0" oninput="lass()"></div>
@@ -1628,8 +1630,8 @@ los:`<h3>Loan Origination System (LOS · Underwriting Workbench)</h3>
 <div id="los-s3" class="hid">
   <div class="card"><b>3A. Facility Parameters, Pricing &amp; Collateral Selection</b>
     <div class="g">
-      ${I('lamt','Requested Loan Amount (₹)','number','oninput=lass()')}
-      ${I('lten','Tenure (Months)','number','oninput=lass()')}
+      ${I('lamt','Requested Loan Amount (₹) *','number','oninput=lass()')}
+      ${I('lten','Tenure (Months) *','number','oninput=lass()')}
       ${I('lro','Effective ROI (%) — auto, editable','number','step=0.01 oninput="this.dataset.m=1;lass()"')}
       <div><label>CIBIL Score <a style="color:#00a6ca;cursor:pointer;text-decoration:underline;margin-left:4px;font-weight:700" onclick="openCibilPortal(true)">Fetch Score</a></label><input id="lsc" type="number" readonly placeholder="Via CIBIL Portal"></div>
       ${I('lcol','Collateral / Property Value (₹)','number','oninput=lass()')}
@@ -1811,8 +1813,8 @@ pro:`<h3>Loan Processing, Disbursal &amp; Servicing Desk</h3>
 <div class="card"><b>Loan Servicing (HLAOPI · HLADGEN · HLAUPAY · HLARECAL · HCOLA · HRACO)</b><div class="g">${I('lsva','Loan Account Number','text','placeholder="LN..."')}${I('lsvm','Amount (for Prepayment / Recovery)','number')}</div><button class="btn s" onclick="hlaopi()">HLAOPI Overdue Inquiry</button><button class="btn s o" onclick="hladgen()">HLADGEN Demand Gen</button><button class="btn s gr" onclick="hlaupay()">HLAUPAY Prepayment</button><button class="btn s o" onclick="hlarecal()">HLARECAL Recall / Reverse</button><button class="btn s r" onclick="hcola()">HCOLA Write-Off / Charge-Off</button><button class="btn s" onclick="hraco()">HRACO Recovery After Charge-Off</button><div id="lsvo" style="margin-top:10px"></div></div>
 <div id="pro_bin"></div>`,
 
-tel:`<h3>Teller Cash &amp; Transaction Maintenance (HTM / HXFER / HDTE / HFTR)</h3><div class="card"><b>Account Lookup (SVS Signature &amp; Balance)</b><div class="g">${I('ta','Account / CIF / Loan A/C','text','placeholder="Enter Account/CIF"')}<div><label>&nbsp;</label><button class="btn" style="margin:0" onclick="tfetch()">Fetch Details</button></div></div><p id="ti"><b>HOLDER:</b> &nbsp; <b>BAL:</b></p></div>
-<div class="card"><b>Post Transaction (HTM)</b><div class="g">${S('tt','Transaction Type',[['DEP','C/NR - Cash Normal Receipt (Deposit)'],['WID','C/NP - Cash Normal Payment (Withdrawal)']])}${I('tm','Amount (₹)','number')}${I('tpn','Tran Particulars')}${S('tins','Instrument Type',[['','None / Cash Slip'],['CHQ','CHQ - Cheque'],['DD','DD - Demand Draft']])}${I('tchn','Instrument / Cheque No.')}${I('tvd','Value Date / GL Date','date')}<div style="display:flex;flex-direction:column;gap:8px;justify-content:center;padding:4px 0"><label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;color:#1e293b;cursor:pointer"><input type="checkbox" id="ttod"> Grant Instant TOD (TODIN)</label><label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;color:#1e293b;cursor:pointer"><input type="checkbox" id="tent"> Save as Entered Only (E)</label></div></div><small style="color:#64748b">Cash ≥ ₹50,000 requires Checker verification (HTM-V). Cheque withdrawals validate against Stop Payment (HSPP) &amp; Destroyed status (HCHBM).</small><br><button class="btn" onclick="texec()">Execute &amp; Print Advice</button></div>
+tel:`<h3>Teller Cash &amp; Transaction Maintenance (HTM / HXFER / HDTE / HFTR)</h3><div class="card"><b>Account Lookup (SVS Signature &amp; Balance)</b><div class="g">${I('ta','Account / CIF / Loan A/C *','text','placeholder="Enter Account/CIF"')}<div><label>&nbsp;</label><button class="btn" style="margin:0" onclick="tfetch()">Fetch Details</button></div></div><p id="ti"><b>HOLDER:</b> &nbsp; <b>BAL:</b></p></div>
+<div class="card"><b>Post Transaction (HTM)</b><div class="g">${S('tt','Transaction Type',[['DEP','C/NR - Cash Normal Receipt (Deposit)'],['WID','C/NP - Cash Normal Payment (Withdrawal)']])}${I('tm','Amount (₹) *','number')}${I('tpn','Tran Particulars')}${S('tins','Instrument Type',[['','None / Cash Slip'],['CHQ','CHQ - Cheque'],['DD','DD - Demand Draft']])}${I('tchn','Instrument / Cheque No.')}${I('tvd','Value Date / GL Date','date')}<div style="display:flex;flex-direction:column;gap:8px;justify-content:center;padding:4px 0"><label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;color:#1e293b;cursor:pointer"><input type="checkbox" id="ttod"> Grant Instant TOD (TODIN)</label><label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;color:#1e293b;cursor:pointer"><input type="checkbox" id="tent"> Save as Entered Only (E)</label></div></div><small style="color:#64748b">Cash ≥ ₹50,000 requires Checker verification (HTM-V). Cheque withdrawals validate against Stop Payment (HSPP) &amp; Destroyed status (HCHBM).</small><br><button class="btn" onclick="texec()">Execute &amp; Print Advice</button></div>
 <div class="card"><b>Transfer Transaction (HXFER · T/BI)</b><div class="g">${I('xf1','Debit Account')}${I('xf2','Credit Account')}${I('xfa','Amount (₹)','number')}${I('xfp','Tran Particulars')}</div><button class="btn" onclick="xfer()">Post Transfer</button></div>
 <div class="card"><b>Transactions Pending Verification (HTM - V) &amp; Entered Status (HDTE)</b><div id="tvq"></div></div>
 <div class="card"><b>Financial Transaction Report (HFTR) &amp; Debit/Credit Advice (HADVC)</b><div class="g">${I('rf1','Account ID')}${S('rf2','Status',['ALL',['E','Entered - unposted'],['P','Posted - unverified'],['V','Verified'],['D','Deleted']])}${I('rf3','Amount Low','number')}${I('rf4','Amount High','number')}</div><button class="btn" onclick="hftr()">Submit</button><div id="rfo" style="margin-top:8px"></div></div>`,
@@ -1823,14 +1825,14 @@ cic:`<h3>Credit Bureau Reporting Gateway (HCICR)</h3><div class="card"><b>1. Tar
 <div id="cf" class="card hid"><div id="csum"></div><br><b>Payment History Grid</b> <small><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> on time · ! 1-89 days · <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> 90+ days · – not reported</small><div id="cg" class="tw"></div><hr><b>3. Update Monthly Financials</b><div class="g">${I('cb','Current Outstanding (₹)','number')}${I('cd','Days Past Due (DPD)','number','value=0 oninput=cass()')}${I('cac','Asset Classification','text','readonly')}${S('cs','Reporting Status',[['ACTIVE','11 - Active / Open'],['CLOSED','13 - Closed'],['SETTLED','17 - Settled'],['WRITTEN_OFF','09 - Written-Off'],['WILLFUL_DEFAULT','89 - Willful Default']])}${I('cr','Reporting Date','date')}</div><button class="btn" onclick="cpush()">Push Data to Selected Bureaus</button></div>
 <div class="card"><b>Customer Credit Report &amp; Auto Creditworthiness Check</b><div class="g">${I('rc','CIF Number / Account No.')}</div><button type="button" class="cib-btn" style="padding:8px 12px;font-size:12px;margin:4px 4px 0 0" onclick="openCibilPortal(false)">Open CIBIL Portal</button><button class="btn gr" onclick="runAutoWorthiness(v('rc'),'cic_aw')">Run Auto Credit Score &amp; Worthiness</button><button class="btn o" onclick="creport(v('rc'))">Credit Report (A4)</button><button class="btn" onclick="cbulk()">Run Monthly Bureau Cycle (All)</button><div id="cic_aw" style="margin-top:12px"></div></div>`,
 
-si:`<h3>Standing Instruction Maintenance (HSSIM / HSIE / HSIRP)</h3><div class="card"><b>Add Standing Instruction</b><div class="g">${S('sit','SI Type',['CUSTOMER INDUCED','BANK INDUCED'])}${I('sif','Debit Account (CASA)')}${I('sit2','Credit Account / Loan A/C')}${I('sia','Amount (₹)','number')}${S('sir','Frequency',[['W','Weekly'],['M','Monthly'],['Q','Quarterly']])}${I('sin','Next Execution Date','date')}${I('sie','End Date','date')}${I('scf','Carry Forward if Failed (max times)','number','value=3')}</div><button class="btn" onclick="siadd()">Add Instruction</button></div><div class="card"><b>Standing Instruction Register</b><div id="sil"></div><button class="btn o" onclick="siexec()">Execute SI (HSIE)</button><button class="btn" onclick="hsirp()">Print SI Register (HSIRP)</button></div>`,
+si:`<h3>Standing Instruction Maintenance (HSSIM / HSIE / HSIRP)</h3><div class="card"><b>Add Standing Instruction</b><div class="g">${S('sit','SI Type',['CUSTOMER INDUCED','BANK INDUCED'])}${I('sif','Debit Account (CASA) *')}${I('sit2','Credit Account / Loan A/C *')}${I('sia','Amount (₹) *','number')}${S('sir','Frequency',[['W','Weekly'],['M','Monthly'],['Q','Quarterly']])}${I('sin','Next Execution Date *','date')}${I('sie','End Date','date')}${I('scf','Carry Forward if Failed (max times)','number','value=3')}</div><button class="btn" onclick="siadd()">Add Instruction</button></div><div class="card"><b>Standing Instruction Register</b><div id="sil"></div><button class="btn o" onclick="siexec()">Execute SI (HSIE)</button><button class="btn" onclick="hsirp()">Print SI Register (HSIRP)</button></div>`,
 
 gl:`<h3>General Ledger Inquiry &amp; Day Book (HIOGLT / HPDB / HPR)</h3><div class="card"><b>General Ledger Position (SOL 001 · INR)</b><div id="glt"></div></div>
 <div class="card"><b>Inquire on GL Transactions (HIOGLT)</b><div class="g">${S('glc','GL Subhead Code',GLS.map(g=>[g[0],g[0]+' · '+g[1]]))}${I('gld1','Date Low','date')}${I('gld2','Date High','date')}${S('glccy','Currency',['INR'])}</div><button class="btn" onclick="glinq()">Submit (HIOGLT)</button><div id="glo" style="margin-top:8px"></div></div>
 <div class="card" style="background:#f8fafc"><b>Print Day Book cum Trial Balance (HPDB)</b><p style="margin:4px 0 8px;font-size:12px;color:#4a5568">Generates GL-level Opening Balance, Total Debits, Total Credits, and Closing Balance across all GL Subheads.</p><div class="g">${I('pdbd','Date for Day Book','date')}${I('pdbr','Report To','text','value="BRANCH MANAGER"')}</div><button class="btn o" onclick="hpdb()">Generate Day Book / Trial Balance (HPDB)</button></div>`,
 
 dep:`<h3>Deposits - FD / RD Management (HOAACTD / HCAACTD / HTDREN / HDEPMOD)</h3>
-<div class="card"><b>New Deposit (HOAACTD)</b><div class="g">${S('fty','Deposit Type',[['FD','Fixed Deposit (FD)'],['RD','Recurring Deposit (RD)']],'onchange=fprev()')}${I('fac','Funding CASA Account','text','oninput=fprev()')}${I('fam','FD Principal / RD Monthly Instalment (₹)','number','oninput=fprev()')}${I('ftn','Tenure (Months)','number','oninput=fprev()')}${S('fpo','FD Interest Mode',[['C','Cumulative (reinvest)'],['Q','Quarterly payout to CASA']],'onchange=fprev()')}${S('far','FD Auto-renew at Maturity',['NO','YES'])}${I('fnm','Nominee (blank = account nominee)')}</div><div id="fbx" style="background:#f2f5fa;padding:10px;border-radius:8px;margin-bottom:8px"></div><button class="btn" onclick="fbook()">Book Deposit</button></div>
+<div class="card"><b>New Deposit (HOAACTD)</b><div class="g">${S('fty','Deposit Type *',[['FD','Fixed Deposit (FD)'],['RD','Recurring Deposit (RD)']],'onchange=fprev()')}${I('fac','Funding CASA Account *','text','oninput=fprev()')}${I('fam','FD Principal / RD Monthly Instalment (₹) *','number','oninput=fprev()')}${I('ftn','Tenure (Months) *','number','oninput=fprev()')}${S('fpo','FD Interest Mode',[['C','Cumulative (reinvest)'],['Q','Quarterly payout to CASA']],'onchange=fprev()')}${S('far','FD Auto-renew at Maturity',['NO','YES'])}${I('fnm','Nominee (blank = account nominee)')}</div><div id="fbx" style="background:#f2f5fa;padding:10px;border-radius:8px;margin-bottom:8px"></div><button class="btn" onclick="fbook()">Book Deposit</button></div>
 <div class="card"><b>Deposit Register &amp; Renewal (HTDREN / HCAACTD)</b><div id="fl"></div></div>
 <div class="card" style="background:#f0fdf8;border-color:#059669"><b>Loan Against Term Deposit — FD / RD Overdraft &amp; Term Loan (LAD / HALM Lien)</b>
 <div class="g">
@@ -1865,27 +1867,36 @@ odp:`<h3>Overdraft, Temporary Overdraft (TOD) &amp; Fund Pools (HOAACOD / HACTOD
 <div class="card"><b>2. Temporary Overdraft Maintenance (HACTODM)</b><div class="g">${I('toda','Operative Account ID')}${I('todm','TOD Amount (₹)','number')}${S('todt','Advance Type',['ADHOC','SINGLE','RUNNING'])}${S('todcat','Category',['CLEAN','SECURED'])}${I('todr','Normal / Penal ROI (%)','text','value="14 / 18"')}${I('tode','Expiry Date','date')}</div><button class="btn o" onclick="hactodm()">Grant TOD (HACTODM)</button><div id="todl" style="margin-top:10px"></div></div>
 <div class="card"><b>3. Pool of Funds / Auto-Sweeps (HSWEEPS / HMPRPT)</b><div class="g">${I('plcif','Customer CIF ID')}${I('pld','Pool Description','text','placeholder="e.g. Primary Liquidity Pool"')}${I('plac','Account IDs (comma-separated, sweep order)')}${S('plm','Auto-Regularisation',[['S','S - System Auto-Sweep'],['M','M - Manual Regularisation']])}</div><button class="btn" onclick="hsweeps()">Create Pool (HSWEEPS)</button><button class="btn o" onclick="hmprpt()">Manual Pools Report (HMPRPT)</button><div id="pll" style="margin-top:10px"></div></div>`,
 
-clm:`<h3>Collateral Maintenance &amp; Limit Nodes (HCMM / HCLM / HSCLM / HLNM / HLTL)</h3>
-<div class="card"><b>1. Collateral Register Maintenance — Lodge Security (HCMM / HCLM)</b><div class="g">${I('clcif','CIF ID')}${S('clty','Collateral Type',[['I','I - Immovable Property'],['D','D - Term Deposits'],['G','G - Gold / Jewellery'],['R','R - Bank Guarantee / Shares']])}${I('clds','Security Description / Property Doc No.')}${I('clmv','Market Value (₹)','number')}${I('clmg','Margin (%)','number','value=25')}${I('cllk','Quick Link Account / Limit ID (Optional)')}${S('clchg','Nature of Charge',['Equitable Mortgage','Hypothecation','Pledge','Assignment / Lien'])}${S('clins','Insurance Required',[['Y','Yes'],['N','No']])}</div><button class="btn" onclick="hclm()">Lodge Collateral (HCLM)</button><div id="coll" style="margin-top:10px"></div></div>
-<div class="card" style="background:#f5f3ff;border-color:#6d28d9"><b>2. Collateral Linkage Maintenance (HSCLM — Link / Verify / Unlink)</b>
+clm:`<h3>Collateral Management, Security Release &amp; Limit Nodes</h3>
+<div class="card"><b>1. Collateral Register Maintenance — Lodge Security (HCMM / HCLM)</b><div class="g">${I('clcif','CIF ID *')}${S('clty','Collateral Type',[['I','I - Immovable Property'],['D','D - Term Deposits'],['G','G - Gold / Jewellery'],['R','R - Bank Guarantee / Shares']])}${I('clds','Security Description / Property Doc No. *')}${I('clmv','Market Value (₹) *','number')}${I('clmg','Margin (%)','number','value=25')}${I('cllk','Quick Link Account / Limit ID (Optional)')}${S('clchg','Nature of Charge',['Equitable Mortgage','Hypothecation','Pledge','Assignment / Lien'])}${S('clins','Insurance Required',[['Y','Yes'],['N','No']])}</div><button class="btn" onclick="hclm()">Lodge Collateral (HCLM)</button><div id="coll" style="margin-top:10px"></div></div>
+<div class="card" style="background:#f8f5ff;border-color:#8b5cf6"><b>2. Collateral Linkage Maintenance (HSCLM — Link &amp; Verify)</b>
 <div class="g">
-  <div><label>Verified Collateral ID (HCLM)</label><select id="hs_cid" onchange="hsColInfo()"><option value="">-- Select Verified Collateral --</option></select></div>
+  <div><label>Verified Collateral ID (HCLM) <span class="req">*</span></label><select id="hs_cid" onchange="hsColInfo()"><option value="">-- Select Verified Collateral --</option></select></div>
   ${S('hs_ltype','Linkage Type',[['A','A - Account / Loan A/C'],['N','N - Limit Node']],'onchange="hsEntList()"')}
   <div><label>Target Account / Limit Node (Quick Pick)</label><select id="hs_pick" onchange="$('hs_ent').value=this.value"><option value="">-- Or type ID below --</option></select></div>
-  ${I('hs_ent','Target Account ID / Limit Node ID')}
-  ${I('hs_val','Apportioned Value (₹)','number')}
+  ${I('hs_ent','Target Account ID / Limit Node ID *')}
+  ${I('hs_val','Apportioned Value (₹) *','number')}
   ${S('hs_pri','Security Priority',['PRIMARY','SECONDARY'])}
   ${I('hs_rem','Linkage Remarks','text','placeholder="e.g. Primary security for Home Loan"')}
 </div>
 <div id="hs_info" style="font-size:12px;color:#4c1d95;margin-bottom:8px"></div>
 <button class="btn" style="background:#5b21b6" onclick="hsclmLink()">Link Collateral (HSCLM - L)</button>
 <div id="hs_list" style="margin-top:10px"></div></div>
-<div class="card"><b>3. Limit Node Maintenance (HLNM) &amp; Limit Tree Lookup (HLTL)</b><div class="g">${I('lmcif','CIF ID (Prefix)')}${S('lmsuf','Limit Suffix',[['TOT','TOT - Total Exposure (Parent)'],['FB','FB - Fund Based'],['NFB','NFB - Non-Fund Based'],['TL','TL - Term Loan'],['WC','WC - Working Capital / OD']])}${I('lmpar','Parent Limit ID (blank = Top Parent)')}${I('lmamt','Sanction Limit (₹)','number')}${S('lmdp','Drawing Power Ind.',[['E','E - Equal to Limit'],['D','D - Derived from Collateral']])}${I('lmexp','Expiry Date','date')}</div><button class="btn" onclick="hlnm()">Create Limit Node (HLNM)</button><div id="liml" style="margin-top:10px"></div></div>
-<div class="card"><b>4. Customer Collateral Inquiry (HCOLINI) &amp; Register Lookup (HCLL)</b><div class="g">${I('ciq','CIF ID or Collateral ID','text','placeholder="Enter CIF... or COL..."')}<div><label>&nbsp;</label><button class="btn s" style="margin:0" onclick="hcolini()">Inquire (HCOLINI / HCLL)</button><button class="btn s o" style="margin:0 0 0 6px" onclick="hcolCert()">Print Exposure Certificate (A4)</button></div></div><div id="ciqo" style="margin-top:8px"></div></div>
-<div class="card" style="background:#fef2f2;border-color:#dc2626"><b>5. NPA Recovery &amp; Collateral Liquidation Workbench (SARFAESI Act Sec 13)</b><p style="font-size:12px;color:#7f1d1d;margin:4px 0 8px">Issue Sec 13(2) Demand Notice, Sec 13(4) Possession Notice, record E-Auction reserve value, liquidate security against NPA/Defaulted loans, auto-apply recovery to Loan O/S, credit surplus to CASA or book shortfall write-off.</p><div id="sar_list"></div></div>`,
+<div class="card" id="srd_card" style="background:#f0fdf8;border:1.5px solid #0f5c52"><b>3. Security Release &amp; Collateral De-Linking Desk</b>
+  <p style="font-size:12.5px;color:#134e4a;margin:0 0 10px">Release, de-link, and free Drawing Power for securities tied to closed, written-off, or active loans — including direct loan-level links. Issue an official A4 <b>Security Release &amp; No-Lien Certificate</b> after release.</p>
+  <div class="fbar">
+    <div class="wide"><label>Search Col ID, Loan No., CIF, or Description</label><input id="srd_q" placeholder="Search linked securities…" oninput="srdRender()"></div>
+    <div><label>Filter Status</label><select id="srd_f" onchange="srdRender()"><option value="ALL">All Linked Securities</option><option value="CLOSED">Ready to Release (Closed / Written-Off)</option><option value="ACTIVE">Active Loans Only</option></select></div>
+    <div class="fit"><button type="button" class="btn gr" style="margin:0" onclick="releaseAllClosedCol()">Release All Closed-Loan Securities</button></div>
+  </div>
+  <div id="srd_list" style="margin-top:10px"></div>
+</div>
+<div class="card"><b>4. Limit Node Maintenance (HLNM) &amp; Limit Tree Lookup (HLTL)</b><div class="g">${I('lmcif','CIF ID (Prefix) *')}${S('lmsuf','Limit Suffix',[['TOT','TOT - Total Exposure (Parent)'],['FB','FB - Fund Based'],['NFB','NFB - Non-Fund Based'],['TL','TL - Term Loan'],['WC','WC - Working Capital / OD']])}${I('lmpar','Parent Limit ID (blank = Top Parent)')}${I('lmamt','Sanction Limit (₹) *','number')}${S('lmdp','Drawing Power Ind.',[['E','E - Equal to Limit'],['D','D - Derived from Collateral']])}${I('lmexp','Expiry Date *','date')}</div><button class="btn" onclick="hlnm()">Create Limit Node (HLNM)</button><div id="liml" style="margin-top:10px"></div></div>
+<div class="card"><b>5. Customer Collateral Inquiry (HCOLINI) &amp; Register Lookup (HCLL)</b><div class="g">${I('ciq','CIF ID or Collateral ID','text','placeholder="Enter CIF... or COL..."')}<div><label>&nbsp;</label><button class="btn s" style="margin:0" onclick="hcolini()">Inquire (HCOLINI / HCLL)</button><button class="btn s o" style="margin:0 0 0 6px" onclick="hcolCert()">Print Exposure Certificate (A4)</button></div></div><div id="ciqo" style="margin-top:8px"></div></div>
+<div class="card" style="background:#fef2f2;border-color:#dc2626"><b>6. NPA Recovery &amp; Collateral Liquidation Workbench (SARFAESI Act Sec 13)</b><p style="font-size:12px;color:#7f1d1d;margin:4px 0 8px">Issue Sec 13(2) Demand Notice, Sec 13(4) Possession Notice, record E-Auction reserve value, liquidate security against NPA/Defaulted loans, auto-apply recovery to Loan O/S, credit surplus to CASA or book shortfall write-off.</p><div id="sar_list"></div></div>`,
 
 trd:`<h3>Trade Finance &amp; SWIFT Gateway (HBG / HDC / HBILLS / HSWIFT)</h3>
-<div class="card"><b>1. Bank Guarantee (HBG) &amp; Documentary Credit / LC (HDC)</b><div class="g">${S('tft','Instrument Type',[['BG','Bank Guarantee (HBG)'],['LC','Documentary Credit / LC (HDC)'],['BILL','Inland / Foreign Bill (HBILLS)']])}${I('tfc','Applicant CIF / Account ID')}${I('tfb','Beneficiary Name')}${I('tfm','Amount (₹)','number')}${I('tfmg','Cash Margin (%)','number','value=10')}${I('tfe','Expiry / Due Date','date')}</div><button class="btn" onclick="tfadd()">Issue Trade Instrument</button><div id="tfl" style="margin-top:10px"></div></div>
+<div class="card"><b>1. Bank Guarantee (HBG) &amp; Documentary Credit / LC (HDC)</b><div class="g">${S('tft','Instrument Type',[['BG','Bank Guarantee (HBG)'],['LC','Documentary Credit / LC (HDC)'],['BILL','Inland / Foreign Bill (HBILLS)']])}${I('tfc','Applicant CIF / Account ID *')}${I('tfb','Beneficiary Name *')}${I('tfm','Amount (₹) *','number')}${I('tfmg','Cash Margin (%)','number','value=10')}${I('tfe','Expiry / Due Date *','date')}</div><button class="btn" onclick="tfadd()">Issue Trade Instrument</button><div id="tfl" style="margin-top:10px"></div></div>
 <div class="card"><b>2. SWIFT Message Generator (HSWIFT)</b><div class="g">${S('swm','Message Type',[['MT103','MT103 - Single Customer Credit Transfer'],['MT700','MT700 - Issue of Documentary Credit'],['MT760','MT760 - Bank Guarantee'],['MT940','MT940 - Customer Statement Message']])}${I('swbic','Receiver BIC / SWIFT Code','text','value="SBININBBXXX"')}${I('swa','Account / Ref ID')}${I('swamt','Amount (INR)','number')}</div><button class="btn o" onclick="hswift()">Generate SWIFT Message</button><pre id="swo" style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:12px;display:none"></pre></div>`,
 
 usr:`<h3>SSO Administration, User Profiles &amp; Print Queue (HUPM / HRPM / HSAC / HPR)</h3>
@@ -2832,8 +2843,8 @@ function renderLoan360(loanNo,tab){
     </div>`:'';
     body=`${vehCard}${l.st=='CLOSED'&&(anyActLinks.length||col||pledgedDep)?`<div class="okban" style="background:#fffbeb;border-color:#d97706;border-left-color:#d97706;color:#78350f"><b>Loan is CLOSED — Collateral Ready for Release</b><br><small>All dues are settled. You can safely unlink/release the collateral below to free the customer's Drawing Power and property.</small><br><button type="button" class="btn s gr" style="margin-top:6px" onclick="releaseLoanAllCol('${E(l.loan)}')"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Release &amp; Unlink All Collateral</button></div>`:''}
     ${pledgedDep?`<div class="subcard"><b>Pledged Term Deposit (LAD — HALM Lien)</b>${KV([['Deposit No',`<b>${E(pledgedDep.id)}</b> (${pledgedDep.type})`],['Principal / Maturity Val',`${M(pledgedDep.amt)} / ${M(pledgedDep.mv)}`],['ROI / Matures',`${pledgedDep.roi}% / ${fd(pledgedDep.md)}`],['Status',pledgedDep.st+(pledgedDep.lien?' · Lien: '+pledgedDep.lien:' · Released')]])}${pledgedDep.lien==l.loan&&l.st=='CLOSED'?`<button type="button" class="btn s r" style="margin-top:6px" onclick="releaseLoanAllCol('${E(l.loan)}')">Release Deposit Lien</button>`:''}</div>`:''}
-    ${col?`<div class="subcard"><b>Primary Collateral Record (HCLM)</b>${KV([['Col ID / Type',col.id+' ('+col.type+')'],['Description',E(col.desc)],['Charge / Insurance',E(col.chg||'-')+' / '+(col.ins||'Y')],['Market Val / Margin / DP',`${M(col.mv)} / ${col.mg}% / <b>${M(col.dp)}</b>`],['Status',`<span class="tag ${col.st=='VERIFIED'?'ok':col.st=='LIQUIDATED'?'er':'wn'}">${E(col.st)}</span>`]])}${colMismatch?`<div style="margin-top:8px"><button type="button" class="btn s r" onclick="unlinkLoanCol('${E(l.loan)}','${E(col.id)}')">Unlink Collateral ${E(col.id)} from Loan</button></div>`:''}</div>`:''}
-    <div class="subcard"><b>Collateral Linkages (${clinks.length})</b>${TB(['Link ID','Col ID','CIF','Apportioned Val','Priority','Status','Action'],clinks.map(k=>TR([k.id,`<b>${k.colId}</b>`,k.cif,M(k.val),k.pri,`<span class="tag ${k.st=='VERIFIED'?'ok':k.st=='UNLINKED'||k.st=='LIQUIDATED'?'er':'wn'}">${k.st}</span>`,k.st=='UNLINKED'||k.st=='LIQUIDATED'?`<button type="button" class="btn s o" onclick="hsclmDoc('${E(k.id)}')">Advice</button>`:`<button type="button" class="btn s r" onclick="hsclmUnlink('${E(k.id)}')">Unlink / Release</button> <button type="button" class="btn s o" onclick="hsclmDoc('${E(k.id)}')">Advice</button>`])),1)}
+    ${col?`<div class="subcard"><b>Primary Collateral Record (HCLM)</b>${KV([['Col ID / Type',col.id+' ('+col.type+')'],['Description',E(col.desc)],['Charge / Insurance',E(col.chg||'-')+' / '+(col.ins||'Y')],['Market Val / Margin / DP',`${M(col.mv)} / ${col.mg}% / <b>${M(col.dp)}</b>`],['Status',`<span class="tag ${col.st=='VERIFIED'?'ok':col.st=='LIQUIDATED'?'er':'wn'}">${E(col.st)}</span>`]])}${colMismatch?`<div style="margin-top:8px"><button type="button" class="btn s r" onclick="unlinkLoanCol('${E(l.loan)}','${E(col.id)}')">Release &amp; De-Link ${E(col.id)}</button> <button type="button" class="btn s o" onclick="hsclmReleaseCert('${E(col.id)}','${E(l.loan)}')">Release Cert</button></div>`:''}</div>`:''}
+    <div class="subcard"><b>Collateral Linkages (${clinks.length})</b>${TB(['Link ID','Col ID','CIF','Apportioned Val','Priority','Status','Action'],clinks.map(k=>TR([k.id,`<b>${k.colId}</b>`,k.cif,M(k.val),k.pri,`<span class="tag ${k.st=='VERIFIED'?'ok':k.st=='UNLINKED'||k.st=='LIQUIDATED'?'er':'wn'}">${k.st}</span>`,k.st=='UNLINKED'||k.st=='LIQUIDATED'?`<button type="button" class="btn s o" onclick="hsclmReleaseCert('${E(k.colId)}','${E(k.ent)}')">Release Cert</button>`:`<button type="button" class="btn s r" onclick="hsclmUnlink('${E(k.id)}')">Release &amp; De-Link</button> <button type="button" class="btn s o" onclick="hsclmReleaseCert('${E(k.colId)}','${E(k.ent)}')">Release Cert</button>`])),1)}
     ${(!clinks.length&&!col&&!pledgedDep&&!vh)?'<small style="color:#64748b">No collateral currently linked to this loan.</small>':''}</div>
     <div class="subcard"><b>Guarantor / Co-Applicant / Related Party</b>${f.rnm?KV([['Relation',E(f.rt||'Guarantor')],['CIF',E(f.rcif||'New / External')],['Name',E(f.rnm)],['Phone',E(f.rph||'-')],['Address',E(f.radr||'-')]]):'<small style="color:#64748b">No guarantor or related party recorded.</small>'}</div>`;
   }else if(tab=='bur'){
@@ -5282,10 +5293,11 @@ RN.clm=()=>{
       est,M(k.val),k.pri,
       `<span class="tag ${k.st=='VERIFIED'?'ok':k.st=='UNLINKED'||k.st=='LIQUIDATED'?'er':'wn'}">${k.st}</span>`,
       (k.st=='PENDING'?`<button class="btn s" onclick="hsclmVer('${k.id}')">Verify (HSCLM-V)</button>`:'')+
-      (canUnlink?`<button class="btn s ${ln&&ln.st=='CLOSED'?'gr':'r'}" onclick="hsclmUnlink('${k.id}')">${ln&&ln.st=='CLOSED'?'Release / Unlink':'Unlink'}</button>`:'')+
-      `<button class="btn s o" onclick="hsclmDoc('${k.id}')">Advice</button>`
+      (canUnlink?`<button class="btn s ${ln&&ln.st=='CLOSED'?'gr':'r'}" onclick="hsclmUnlink('${k.id}')">Release &amp; De-Link</button>`:'')+
+      `<button class="btn s o" onclick="hsclmReleaseCert('${k.colId}','${k.ent}')">Release Cert</button>`
     ]);
   }));
+  if(typeof srdRender=='function')srdRender();
   const parents=(D.lim||[]).filter(l=>!l.par);
   $('liml').innerHTML=TB(['Limit Node ID','Parent','CIF','Sanction Limit','DP Ind','Liability','Available','Expiry','Status','Action'],(D.lim||[]).map(l=>{
     const liab=D.loans.filter(x=>x.cif==l.cif&&x.st=='ACTIVE').reduce((s,x)=>s+x.out,0)+D.cust.filter(x=>x.cif==l.cif&&x.bal<0).reduce((s,x)=>s+Math.abs(x.bal),0);
@@ -5394,6 +5406,61 @@ function releaseAllClosedCol(){
   lnks.forEach(k=>{k.st='UNLINKED';k.ub=cu();k.ud=now();syncColLink(k.colId);});
   lns.forEach(l=>{const cid=l.colId;l.colId='';syncColLink(cid);});
   save();refreshAfterColChange();T('Released all closed-loan collateral — Drawing Power updated!');
+}
+function srdRender(){
+  const box=$('srd_list');if(!box)return;
+  const q=v('srd_q').trim().toUpperCase(),flt=v('srd_f')||'ALL';
+  const rows=[];const seen=new Set();
+  (D.clinks||[]).filter(k=>k.st!='UNLINKED'&&k.st!='LIQUIDATED').forEach(k=>{
+    const col=(D.col||[]).find(x=>x.id==k.colId)||{};
+    const ln=D.loans.find(l=>l.loan==k.ent);
+    const est=ln?ln.st:(k.ltype=='N'?'LIMIT':'CASA/OD');
+    seen.add(k.colId+'::'+k.ent);
+    rows.push({kind:'LINK',id:k.id,colId:k.colId,cif:k.cif,desc:col.desc||'-',type:col.type||'-',ent:k.ent,ln,est,val:k.val,pri:k.pri});
+  });
+  D.loans.filter(l=>l.colId&&!seen.has(l.colId+'::'+l.loan)).forEach(l=>{
+    const col=(D.col||[]).find(x=>x.id==l.colId)||{};
+    rows.push({kind:'DIRECT',id:'DIRECT',colId:l.colId,cif:l.cif,desc:col.desc||'-',type:col.type||'-',ent:l.loan,ln:l,est:l.st,val:col.dp||l.amt||0,pri:'PRIMARY'});
+  });
+  const filtered=rows.filter(r=>{
+    if(flt=='CLOSED'&&r.est!='CLOSED'&&r.est!='WRITTEN_OFF'&&r.est!='SETTLED'&&r.est!='REVERSED')return false;
+    if(flt=='ACTIVE'&&r.est!='ACTIVE'&&r.est!='RESTRUCTURED')return false;
+    if(!q)return true;
+    return [r.colId,r.ent,r.cif,r.desc,r.ln?r.ln.name:''].some(x=>String(x||'').toUpperCase().includes(q));
+  });
+  box.innerHTML=filtered.length?TB(['Security / Description','Borrower / Linked A/C','Status','Value','Actions'],filtered.map(r=>{
+    const isReady=r.est=='CLOSED'||r.est=='WRITTEN_OFF'||r.est=='SETTLED'||r.est=='REVERSED';
+    const actBtn=r.kind=='LINK'?`<button type="button" class="btn s ${isReady?'gr':'r'}" style="margin:0" onclick="hsclmUnlink('${E(r.id)}')">Release &amp; De-Link</button>`:`<button type="button" class="btn s ${isReady?'gr':'r'}" style="margin:0" onclick="unlinkLoanCol('${E(r.ent)}','${E(r.colId)}')">Release &amp; De-Link</button>`;
+    return TR([
+      `<b>${E(r.colId)}</b> <small>(${E(r.type)})</small><br><span style="white-space:normal;display:inline-block;max-width:210px;color:#475569;font-size:11.5px">${E(r.desc)}</span>`,
+      `${r.ln?`<button class="lnk" onclick="openLoan360('${E(r.ent)}','col')">${E(r.ent)}</button>`:`<b>${E(r.ent)}</b>`}<br><small>${E(r.cif)}${r.ln?' · '+E(r.ln.name):''}</small>`,
+      `<span class="tag ${isReady?'wn':r.est=='ACTIVE'?'ok':'gy'}">${E(r.est)}</span>${isReady?'<br><small style="color:#0f5c52;font-weight:600">Ready</small>':''}`,
+      M(r.val),
+      `${actBtn} <button type="button" class="btn s o" style="margin:0" onclick="hsclmReleaseCert('${E(r.colId)}','${E(r.ent)}')">Release Cert</button>`
+    ]);
+  }),1):'<p style="color:#475569;font-size:12.5px;margin:4px 0">No linked securities match your current filter. All clear!</p>';
+}
+function hsclmReleaseCert(colId,ent){
+  const col=(D.col||[]).find(x=>x.id==colId)||{};
+  const ln=D.loans.find(l=>l.loan==ent);
+  const cust=D.cust.find(c=>c.cif==(col.cif||(ln&&ln.cif)));
+  const isRel=!(D.clinks||[]).some(k=>k.colId==colId&&k.ent==ent&&k.st!='UNLINKED'&&k.st!='LIQUIDATED')&&!(ln&&ln.colId==colId);
+  L('Security Release &amp; No-Lien Certificate',
+    `<p style="margin-bottom:12px">This is to certify that the security / collateral detailed hereunder, previously charged to <b>NEST Small Finance Bank Ltd.</b> against facility <b>${E(ent)}</b>, stands <b>${isRel?'RELEASED AND DE-LINKED':'ELIGIBLE / RECORDED FOR RELEASE'}</b> in our Core Banking Security Register.</p>`+
+    KV([
+      ['Security / Collateral ID',`<b>${E(colId)}</b> (${E(col.type||'-')})`],
+      ['Security Description / Deed',E(col.desc||'-')],
+      ['Nature of Charge',E(col.chg||'Equitable Mortgage / Hypothecation')],
+      ['Market Value / Drawing Power',`${M(col.mv||0)} / ${M(col.dp||0)}`],
+      ['Borrower / Owner Name',`<b>${E((cust&&cust.name)||(ln&&ln.name)||'-')}</b> (CIF ${E(col.cif||(ln&&ln.cif)||'-')})`],
+      ['Linked Loan / Account',`<b>${E(ent)}</b>${ln?' ('+E(ln.type)+' · '+E(ln.st)+')':''}`],
+      ['Release Status',`<b>${isRel?'RELEASED — NO LIEN / FREE FROM CHARGE':'LINKED (De-Link pending)'}</b>`],
+      ['Released / Certified Date',`${fd(bd())} · ${now()}`]
+    ])+
+    `<p style="margin-top:12px;font-size:12px;color:#334155">The Bank confirms that the customer’s Drawing Power has been updated accordingly. Original title/security documents may be collected by the owner against valid photo ID proof and signed receipt.</p>`,
+    false,
+    {to:cust?`${cust.name}\n${cust.addr||'Agartala, Tripura'}`:'',subject:`Security Release & No-Lien Confirmation — ${colId} (${ent})`}
+  );
 }
 function hsclmDoc(id){const k=(D.clinks||[]).find(x=>x.id==id),c=(D.col||[]).find(x=>x.id==k.colId)||{};
 L('Collateral Linkage Confirmation (HSCLM)',KV([['Linkage ID',k.id],['Collateral ID / Type',k.colId+' ('+(c.type||'-')+')'],['Security Description',E(c.desc||'-')],['Nature of Charge / Insurance',E(c.chg||'-')+' / '+(c.ins||'Y')],['Customer CIF',k.cif],['Linkage Type',k.ltype=='N'?'Limit Node':'Account / Loan A/C'],['Linked Entity ID',`<b>${k.ent}</b>`],['Market Value / Total DP',M(c.mv||0)+' / '+M(c.dp||0)],['Apportioned Value',`<b>${M(k.val)}</b>`],['Security Priority',k.pri],['Status / Maker / Verifier',`${k.st} · ${k.by||'-'} / ${k.vb||'-'}`]]))}
@@ -5994,14 +6061,14 @@ function nbRender(){
     main=`<div class="split2">
       <div class="nb-card"><div class="nb-card-h"><b>Send Money (Internal / IMPS / NEFT)</b></div>
         <div class="g">
-          ${S('nt_from','From Account',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,`${nbMaskAcc(a.acc)} · Avail ${M(availBal(a))}`]))}
+          ${S('nt_from','From Account *',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,`${nbMaskAcc(a.acc)} · Avail ${M(availBal(a))}`]))}
           ${S('nt_mode','Transfer Mode',[['IMPS','IMPS (Instant 24×7)'],['NEFT','NEFT (Zero Fee)'],['INTERNAL','NEST Self / Internal']])}
           ${S('nt_bp','Select Saved Beneficiary',[['','-- Or enter Account No below --']].concat(bens.map(b=>[b.acc,`${b.nick} · ${b.acc}`])),'onchange="if(this.value)$(\'nt_to\').value=this.value"')}
-          ${I('nt_to','Beneficiary Account No.','text','placeholder="e.g. 9250…"')}
-          ${I('nt_amt','Amount (₹)','number','placeholder="Enter amount"')}
+          ${I('nt_to','Beneficiary Account No. *','text','placeholder="e.g. 9250…"')}
+          ${I('nt_amt','Amount (₹) *','number','placeholder="Enter amount"')}
           ${I('nt_rem','Remarks / Purpose','text','placeholder="e.g. Family Transfer / Rent"')}
         </div>
-        ${I('nt_tpin','Transaction PIN (TPIN)','password','maxlength=6 placeholder="Enter your 4–6 digit TPIN"')}
+        ${I('nt_tpin','Transaction PIN (TPIN) *','password','maxlength=6 placeholder="Enter your 4–6 digit TPIN"')}
         <button type="button" class="nb-btn m" style="width:100%;margin-top:12px;padding:12px" onclick="nbTransfer()">Authorise &amp; Transfer Money</button>
         <p id="nt_err" class="gw-err"></p>
       </div>
@@ -6026,14 +6093,14 @@ function nbRender(){
     <div class="nb-card"><div class="nb-card-h"><b>Open New FD / RD Instantly</b></div>
       <div class="g">
         ${S('nd_ty','Deposit Type',[['FD','Fixed Deposit (FD)'],['RD','Recurring Deposit (RD)']],'onchange="nbDepPrev()"')}
-        ${S('nd_ac','Funding Account',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,`${nbMaskAcc(a.acc)} · Avail ${M(availBal(a))}`]),'onchange="nbDepPrev()"')}
-        ${I('nd_am','Amount / Monthly Inst. (₹)','number','value=10000 oninput="nbDepPrev()"')}
-        ${I('nd_tn','Tenure (Months)','number','value=12 oninput="nbDepPrev()"')}
+        ${S('nd_ac','Funding Account *',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,`${nbMaskAcc(a.acc)} · Avail ${M(availBal(a))}`]),'onchange="nbDepPrev()"')}
+        ${I('nd_am','Amount / Monthly Inst. (₹) *','number','value=10000 oninput="nbDepPrev()"')}
+        ${I('nd_tn','Tenure (Months) *','number','value=12 oninput="nbDepPrev()"')}
         ${S('nd_po','FD Payout',[['C','Cumulative (At Maturity)'],['Q','Quarterly Payout']],'onchange="nbDepPrev()"')}
         ${I('nd_nm','Nominee Name','text','value="'+E(c.nom||'')+'"')}
       </div>
       <div id="nd_pv" class="subcard" style="margin:8px 0"></div>
-      <div class="g">${S('nd_ar','Auto-Renew FD',['NO','YES'])}${I('nd_tp','Transaction PIN (TPIN)','password','maxlength=6 placeholder="Confirm with TPIN"')}</div>
+      <div class="g">${S('nd_ar','Auto-Renew FD',['NO','YES'])}${I('nd_tp','Transaction PIN (TPIN) *','password','maxlength=6 placeholder="Confirm with TPIN"')}</div>
       <button type="button" class="nb-btn g" onclick="nbBookDep()">Book Deposit Now</button>
     </div>`;
   }else if(NB_TAB=='ln'){
@@ -7470,11 +7537,39 @@ function cibRender(){
     </div>`;
 }
 
+/* ---------- global mandatory red-star highlighter ---------- */
+function markReqStars(root){
+  const scope=root&&root.querySelectorAll?root:document;
+  const list=scope.tagName==='LABEL'?[scope]:scope.querySelectorAll('label');
+  list.forEach(lb=>{
+    if(lb.dataset.reqDone||lb.querySelector('.req'))return;
+    const w=document.createTreeWalker(lb,NodeFilter.SHOW_TEXT);
+    const hits=[];let n;
+    while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.includes('*'))hits.push(n);}
+    hits.forEach(tn=>{
+      const parts=tn.nodeValue.split('*');
+      const frag=document.createDocumentFragment();
+      parts.forEach((p,i)=>{
+        if(p)frag.appendChild(document.createTextNode(p));
+        if(i<parts.length-1){const sp=document.createElement('span');sp.className='req';sp.textContent='*';frag.appendChild(sp);}
+      });
+      tn.parentNode.replaceChild(frag,tn);
+    });
+    lb.dataset.reqDone='1';
+  });
+}
+
 /* ---------- boot sequence ---------- */
 (async function boot(){
   document.querySelectorAll('.lg').forEach(i=>i.src=LOGO);
   const steps=[[25,'Connecting to NEST Core Data Centre…'],[55,'Loading Master Ledgers & Scheme Definitions…'],[82,'Mounting Security, Clearing & Digital Channels…'],[100,'Ready']];
   build();
+  markReqStars(document);
+  try{
+    new MutationObserver(muts=>{
+      muts.forEach(m=>m.addedNodes.forEach(nd=>{if(nd&&nd.nodeType===1)markReqStars(nd);}));
+    }).observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
   const ldP=load();
   for(const [p,m] of steps){$('bp').style.width=p+'%';$('bm').textContent=m;await new Promise(r=>setTimeout(r,200))}
   await ldP;vts();live();
