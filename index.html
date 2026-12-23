@@ -74,6 +74,25 @@ aside .card:first-child{display:flex;gap:8px;padding:8px;align-items:center}asid
 .card{padding:13px}section>h3:first-child{font-size:12.5px;padding:10px 12px}nav button{padding:12px 10px;font-size:11px}.g{grid-template-columns:1fr}.g>[style*="span 2"]{grid-column:auto!important}.tabs .btn{flex:1}#sb{font-size:10px;gap:4px 10px;flex-wrap:wrap;white-space:normal;line-height:1.35;max-width:100%}body{padding-bottom:54px}.kv,.kv2{display:block;overflow-x:auto;max-width:100%}.kv th,.kv td,.kv2 th,.kv2 td{white-space:normal;word-break:break-word}.tranche-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .tranche-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--b);border-radius:8px;margin-top:8px;background:#fff}
 .tranche-wrap .tranche-tbl{margin-top:0;border:0;border-radius:0;min-width:440px}
+.exc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.exc-tabs button{border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:8px;padding:0 13px;height:36px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.exc-tabs button:hover{border-color:#8a1545;color:#8a1545}
+.exc-tabs button.on{background:#1e293b;color:#fff;border-color:#1e293b;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.exc-tabs button .ecnt{background:#ffffff26;color:#fff;font-size:10.5px;padding:1px 6px;border-radius:99px}
+.exc-tabs button:not(.on) .ecnt{background:#e2e8f0;color:#334155}
+.exc-authbar{background:linear-gradient(135deg,#1e293b 0%,#2d1b2e 100%);color:#fff;border-radius:10px;padding:12px 15px;margin-bottom:12px;border-left:4px solid #c88a2e;display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:end}
+.exc-authbar label{color:#e2e8f0}
+.exc-authbar input{background:#fff;color:#0f172a;border-color:#cbd5e1}
+.exc-box{background:#f8fafc;border:1px solid #d5dde6;border-radius:9px;padding:12px 14px;margin-top:8px;overflow-x:auto;max-width:100%}
+.exc-box.danger{background:#fef6f6;border-color:#eab5b5}
+.exc-box.teal{background:#f2faf8;border-color:#99d5c9}
+.exc-box .kv{width:100%;border-collapse:collapse}
+.exc-box .kv th,.exc-box .kv td{white-space:normal;word-break:break-word}
+#ex_txlist td:nth-child(3){white-space:normal;min-width:150px;max-width:240px}
+#ex_txlist td:last-child{white-space:nowrap}
+.cib-auto-bar{background:linear-gradient(135deg,#0f3d4c 0%,#0f5c52 100%);color:#fff;border-radius:10px;padding:13px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:3px solid #fcd800}
+.cib-auto-bar small{color:#d1fae5}
+@media(max-width:700px){.exc-authbar{grid-template-columns:1fr}.exc-tabs button{flex:1;min-width:130px;justify-content:center;font-size:11.5px;padding:0 10px}.exc-box .kv tr,.exc-box .kv th,.exc-box .kv td{display:block;width:100%!important;box-sizing:border-box;text-align:left}.exc-box .kv th{background:transparent;border-bottom:0;padding:6px 0 1px;color:#475569;font-size:10.5px}.exc-box .kv td{padding:0 0 7px;border-bottom:1px solid #e2e8f0}}
 .bl{height:24px;vertical-align:middle}#m-inq>h3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .mo{font-size:10.5px;color:#64748b;font-weight:600;margin:-8px 0 12px;letter-spacing:.4px}
 
@@ -1192,38 +1211,209 @@ led:`<h3>Master Ledger &amp; Account 360°</h3>
 </div>
 <div id="ldv" class="hid"></div>`,
 
-exc:`<h3>Supervisor Exception &amp; Override Desk (HEXC / HTEA)</h3>
-<div class="card"><b>Open CASA Exception Tickets</b><div id="xt"></div></div>
-<div class="card" style="background:#fffbeb;border-color:#d97706"><b>Open Loan Credit Escalations</b><div id="xl"></div></div>
-<div id="xpanel" class="card hid" style="border:2px solid #8a1545;background:#fff5f7">
-  <b id="xph">Supervisor Appraisal &amp; Override Disposal</b>
-  <div id="xpsnap" style="margin-bottom:10px"></div>
-  <div id="xploan" class="hid">
+exc:`<h3>Supervisor Exception, Reversal &amp; Master Override Desk</h3>
+<div class="exc-authbar">
+  <div><label>Supervisor Justification / Reason (Applies to Power Actions) *</label><input id="exp_rem" placeholder="e.g. Mistaken duplicate entry / erroneous disbursal reversal"></div>
+  <div><label>Supervisor Authorization PIN *</label><input id="exp_pin" type="password" placeholder="Enter PIN (1234)"></div>
+  <div><button type="button" class="btn w" style="margin:0;height:38px" onclick="openCibilPortal(false)">Bureau Reporting &amp; Restructuring</button></div>
+</div>
+<div class="exc-tabs">
+  <button type="button" id="extab-power" class="on" onclick="excTab('power')">Reversal &amp; Force-Close</button>
+  <button type="button" id="extab-loan" onclick="excTab('loan')">Loan Master Editor</button>
+  <button type="button" id="extab-prof" onclick="excTab('prof')">Profile &amp; Account Editor</button>
+  <button type="button" id="extab-tickets" onclick="excTab('tickets')">Tickets &amp; Overrides <span class="ecnt" id="extab_cnt">0</span></button>
+  <button type="button" id="extab-log" onclick="excTab('log')">Audit &amp; Power Log</button>
+</div>
+
+<!-- TAB 1: REVERSAL & FORCE-CLOSE CENTER -->
+<div id="excp-power">
+  <div class="card" style="border-left:4px solid #b3261e">
+    <b>1. Reverse Mistaken Loan Account</b>
+    <div class="fbar" style="margin-bottom:8px">
+      <div class="wide"><label>Select Loan Account (Active / Closed / Written-Off / Mistaken)</label><select id="ex_rln" onchange="excRevLoanPrev()"></select></div>
+      <div class="fit"><button type="button" class="btn o" onclick="excRevLoanPrev()">Preview Impact</button></div>
+    </div>
+    <div id="ex_rln_prev" class="exc-box danger">Select a loan account to preview disbursement reversals, fee refunds, collateral release, SI cancellation, and bureau removal.</div>
     <div class="chk">
-      <label><input type="checkbox" id="xm1"> Additional Collateral / Security Verified</label>
-      <label><input type="checkbox" id="xm2"> Co-Applicant / Guarantor Income Considered</label>
-      <label><input type="checkbox" id="xm3"> Risk-Adjusted Interest Premium Applied</label>
-      <label><input type="checkbox" id="xm4"> Branch Manager Discretionary Power Exercised</label>
+      <label><input type="checkbox" id="ex_rl_tx" checked> Reverse disbursement credit(s) &amp; refund fee/GST on operative CASA</label>
+      <label><input type="checkbox" id="ex_rl_del" checked> Remove mistaken loan account &amp; reset/remove linked application</label>
+      <label><input type="checkbox" id="ex_rl_col" checked> Release &amp; unlink all collateral and deposit liens</label>
+      <label><input type="checkbox" id="ex_rl_si" checked> Cancel &amp; remove linked Standing Instructions</label>
+      <label><input type="checkbox" id="ex_rl_bur" checked> Remove loan tradeline from CIBIL &amp; recompute score</label>
+    </div>
+    <button type="button" class="btn r" onclick="excRevLoan()">Reverse Mistaken Loan</button>
+  </div>
+
+  <div class="card" style="border-left:4px solid #0f5c52">
+    <b>2. Reverse Transaction / Statement Entry (Loan, Fee, EMI, OD, Teller)</b>
+    <div class="fbar">
+      <div class="wide"><label>Search by Account No., CIF, Loan No., Narration, or Tran ID</label><input id="ex_txq" placeholder="e.g. 9258100028, LN7318378, FT..., or OD" oninput="excTxSearch()" onkeydown="event.key=='Enter'&&excTxSearch()"></div>
+      <div class="fit"><button type="button" class="btn" onclick="excTxSearch()">Search Statements</button></div>
+    </div>
+    <div id="ex_txlist" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #8a1545">
+    <b>3. Overdraft (OD) Force-Close &amp; Error Reversal</b>
+    <div class="g">
+      <div style="grid-column:span 2"><label>Select OD / CC Account</label><select id="ex_odacc" onchange="excOdPrev()"></select></div>
+      <div><label>Settle Negative Balance From CASA (For Force-Close)</label><select id="ex_odsettle"></select></div>
+    </div>
+    <div id="ex_odprev" class="exc-box">Select an Overdraft account to inspect balance, freeze code, liens, linked SIs, and transfer entries.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" class="btn w" style="margin:0" onclick="excOdAction('CLOSE')">Force-Close OD (Release Liens &amp; Unfreeze)</button>
+      <button type="button" class="btn r" style="margin:0" onclick="excOdAction('REVERSE')">Reverse &amp; Delete Mistaken OD Completely</button>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #c88a2e">
+    <b>4. Instant Unfreeze &amp; Release All Liens</b>
+    <div class="fbar">
+      <div class="wide"><label>Select Any Account</label><select id="ex_fzacc" onchange="excFzPrev()"></select></div>
+    </div>
+    <div id="ex_fzprev" class="exc-box teal" style="margin-bottom:10px">Select an account to inspect freeze status and active liens.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn o" style="margin:0" onclick="excClearFrzLien('FRZ')">Lift Freeze → ACTIVE</button>
+      <button type="button" class="btn o" style="margin:0" onclick="excClearFrzLien('LIEN')">Release All Active Liens</button>
+      <button type="button" class="btn gr" style="margin:0" onclick="excClearFrzLien('BOTH')">Lift Freeze &amp; Release All Liens</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: LOAN MASTER EDITOR -->
+<div id="excp-loan" class="hid">
+  <div class="card">
+    <b>Master Loan Details Editor (Full Override)</b>
+    <div class="fbar">
+      <div class="wide"><label>Select Loan Account to Edit</label><select id="ex_el_pick" onchange="excLoadLoan()"></select></div>
+      <div class="fit"><button type="button" class="btn o" onclick="excCalcEmi()">Auto-Calc EMI</button></div>
+    </div>
+    <div id="ex_el_form" class="hid">
+      <div class="g">
+        <div><label>Loan Account No.</label><input id="el_no" readonly></div>
+        <div><label>Borrower Name</label><input id="el_nm"></div>
+        <div><label>Product Name / Type</label><input id="el_type"></div>
+        <div><label>Operative CASA Account</label><input id="el_acc"></div>
+        <div><label>Sanctioned Amount (₹)</label><input id="el_amt" type="number"></div>
+        <div><label>Disbursed Amount (₹)</label><input id="el_disb" type="number"></div>
+        <div><label>Principal Outstanding (₹)</label><input id="el_out" type="number"></div>
+        <div><label>Interest Rate (% p.a.)</label><input id="el_roi" type="number" step="0.01"></div>
+        <div><label>Tenure (Months)</label><input id="el_ten" type="number"></div>
+        <div><label>Monthly EMI (₹)</label><input id="el_emi" type="number"></div>
+        <div><label>Total Repaid (₹)</label><input id="el_paid" type="number"></div>
+        <div><label>Overdue Amount (₹)</label><input id="el_od" type="number"></div>
+        <div><label>DPD (Days Past Due)</label><input id="el_dpd" type="number"></div>
+        <div><label>Provision Held (₹)</label><input id="el_pv" type="number"></div>
+        <div><label>Asset Classification</label><select id="el_ac"><option>STANDARD</option><option>SMA-0</option><option>SMA-1</option><option>SMA-2</option><option>SUB-STANDARD (NPA)</option><option>DOUBTFUL-1 (NPA)</option><option>DOUBTFUL-2 (NPA)</option><option>DOUBTFUL-3 (NPA)</option><option>LOSS</option><option>RESTRUCTURED</option><option>WRITTEN OFF</option></select></div>
+        <div><label>Loan Status</label><select id="el_st"><option>ACTIVE</option><option>CLOSED</option><option>SETTLED</option><option>RESTRUCTURED</option><option>WRITTEN_OFF</option><option>RECALLED</option><option>REVERSED</option></select></div>
+        <div><label>Disbursement Date</label><input id="el_dd" type="date"></div>
+        <div><label>Next Due Date</label><input id="el_due" type="date"></div>
+        <div><label>Recalled Flag</label><select id="el_rec"><option value="0">Normal (No)</option><option value="1">Recalled (Yes)</option></select></div>
+      </div>
+      <div class="chk">
+        <label><input type="checkbox" id="el_sync_bur" checked> Automatically push updated loan status to all 4 Credit Bureaus</label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn gr" style="margin:0" onclick="excSaveLoan()">Save Loan Changes</button>
+        <button type="button" class="btn r" style="margin:0" onclick="excDeleteLoanOnly()">Delete Loan Record Completely</button>
+        <button type="button" class="btn o" style="margin:0" onclick="if(v('el_no'))openLoan360(v('el_no'))">Open Loan 360°</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: PROFILE & ACCOUNT EDITOR -->
+<div id="excp-prof" class="hid">
+  <div class="card">
+    <b>Customer Profile &amp; Account Master Editor</b>
+    <div class="fbar">
+      <div class="wide"><label>Select Customer / Account</label><select id="ex_ep_pick" onchange="excLoadProfile()"></select></div>
+    </div>
+    <div id="ex_ep_form" class="hid">
+      <div class="chk" style="margin-bottom:10px">
+        <label><input type="checkbox" id="ep_sync_cif" checked> Sync KYC / Profile fields across ALL accounts under this CIF</label>
+      </div>
+      <div class="g">
+        <div><label>Account No.</label><input id="ep_acc" readonly></div>
+        <div><label>CIF ID</label><input id="ep_cif" readonly></div>
+        <div><label>Full Name</label><input id="ep_name" style="text-transform:uppercase"></div>
+        <div><label>Father / Spouse Name</label><input id="ep_fa"></div>
+        <div><label>Mother Name</label><input id="ep_mo"></div>
+        <div><label>DOB (DD/MM/YY)</label><input id="ep_dob"></div>
+        <div><label>Gender</label><select id="ep_gen"><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select></div>
+        <div><label>Mobile Number</label><input id="ep_mob" maxlength="10"></div>
+        <div><label>Email</label><input id="ep_em"></div>
+        <div><label>PAN</label><input id="ep_pan" maxlength="10" style="text-transform:uppercase"></div>
+        <div><label>Aadhaar</label><input id="ep_aad" maxlength="12"></div>
+        <div style="grid-column:span 2"><label>Full Address</label><input id="ep_addr"></div>
+        <div><label>PIN Code</label><input id="ep_pin" maxlength="6"></div>
+        <div><label>District</label><input id="ep_dist"></div>
+        <div><label>State</label><input id="ep_state"></div>
+        <div><label>Occupation</label><input id="ep_occ"></div>
+        <div><label>Employer</label><input id="ep_emp"></div>
+        <div><label>Monthly Income (₹)</label><input id="ep_inc" type="number"></div>
+        <div><label>Nominee Name</label><input id="ep_nom"></div>
+        <div><label>Nominee Relation</label><input id="ep_nomr"></div>
+        <div><label>Nominee Share (%)</label><input id="ep_nompct" type="number"></div>
+        <div><label>Account Type / Scheme</label><input id="ep_type"></div>
+        <div><label>Account Status</label><select id="ep_status"><option>ACTIVE</option><option>FREEZED</option><option>DORMANT</option><option>CLOSED</option><option>PENDING_KYC</option></select></div>
+        <div><label>Freeze Code</label><select id="ep_frz"><option value="">None</option><option value="T">T - Total</option><option value="D">D - Debit</option><option value="C">C - Credit</option></select></div>
+        <div><label>Compliance Status (CIF)</label><select id="ep_cs"><option>ACTIVE</option><option>CKYC_PENDING</option><option>SUSPENDED</option></select></div>
+        <div><label>Risk Category</label><select id="ep_risk"><option>LOW</option><option>MEDIUM</option><option>HIGH</option></select></div>
+        <div><label>Direct Ledger Balance Override (₹)</label><input id="ep_bal" type="number"></div>
+        <div><label>Shadow Clearing Balance (₹)</label><input id="ep_shbal" type="number"></div>
+        <div><label>OD Sanction Limit (₹)</label><input id="ep_odlim" type="number"></div>
+        <div><label>Drawing Power Limit (₹)</label><input id="ep_dplim" type="number"></div>
+        <div><label>OD Interest Rate (%)</label><input id="ep_odroi" type="number" step="0.05"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="btn gr" style="margin:0" onclick="excSaveProfile()">Save Profile &amp; Account Changes</button>
+        <button type="button" class="btn r" style="margin:0" onclick="excDeleteDupAcc()">Delete Duplicate / Mistaken Account</button>
+        <button type="button" class="btn o" style="margin:0" onclick="if(v('ep_acc'))openAcc360(v('ep_acc'))">Open Account 360°</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4: PENDING TICKETS & CREDIT OVERRIDES -->
+<div id="excp-tickets" class="hid">
+  <div class="card"><b>Open CASA Exception Tickets</b><div id="xt"></div></div>
+  <div class="card" style="background:#fffbeb;border-color:#d97706"><b>Open Loan Credit Escalations</b><div id="xl"></div></div>
+  <div id="xpanel" class="card hid" style="border:2px solid #8a1545;background:#fff5f7">
+    <b id="xph">Supervisor Appraisal &amp; Override Disposal</b>
+    <div id="xpsnap" style="margin-bottom:10px"></div>
+    <div id="xploan" class="hid">
+      <div class="chk">
+        <label><input type="checkbox" id="xm1"> Additional Collateral / Security Verified</label>
+        <label><input type="checkbox" id="xm2"> Co-Applicant / Guarantor Income Considered</label>
+        <label><input type="checkbox" id="xm3"> Risk-Adjusted Interest Premium Applied</label>
+        <label><input type="checkbox" id="xm4"> Branch Manager Discretionary Power Exercised</label>
+      </div>
+      <div class="g">
+        ${I('xoa','Approved Override Amount (₹)','number')}
+        ${I('xor','Approved Risk-Adjusted ROI (%)','number','step=0.05')}
+        ${I('xot','Approved Tenure (Months)','number')}
+        ${S('xoc','Override Reason Code',[['BM_DISC','BM_DISC - Branch Manager Discretion'],['HIGH_COL','HIGH_COL - Strong Collateral Coverage'],['CO_APP','CO_APP - Co-Applicant / Guarantor Strength'],['REL_VAL','REL_VAL - High-Value Existing Relationship']])}
+      </div>
+    </div>
+    <div id="xpcasa" class="hid">
+      <div class="g">${S('xfrz','Freeze Code (for Freeze Tickets)',[['T','T - Total Freeze'],['D','D - Debit Freeze Only'],['C','C - Credit Freeze Only']])}</div>
     </div>
     <div class="g">
-      ${I('xoa','Approved Override Amount (₹)','number')}
-      ${I('xor','Approved Risk-Adjusted ROI (%)','number','step=0.05')}
-      ${I('xot','Approved Tenure (Months)','number')}
-      ${S('xoc','Override Reason Code',[['BM_DISC','BM_DISC - Branch Manager Discretion'],['HIGH_COL','HIGH_COL - Strong Collateral Coverage'],['CO_APP','CO_APP - Co-Applicant / Guarantor Strength'],['REL_VAL','REL_VAL - High-Value Existing Relationship']])}
+      ${I('xrem','Supervisor Justification / Disposal Remarks','text','placeholder="Mandatory detailed remarks for audit trail"')}
+      ${I('xpin','Supervisor Authorization PIN','password','placeholder="Enter PIN (1234)"')}
     </div>
+    <button class="btn gr" id="xokbtn" onclick="xcommit('APPROVED')">Authorize &amp; Approve Override</button>
+    <button class="btn r" onclick="xcommit('DECLINED')">Decline &amp; Close Ticket</button>
+    <button class="btn" onclick="$('xpanel').classList.add('hid')">Cancel</button>
   </div>
-  <div id="xpcasa" class="hid">
-    <div class="g">${S('xfrz','Freeze Code (for Freeze Tickets)',[['T','T - Total Freeze'],['D','D - Debit Freeze Only'],['C','C - Credit Freeze Only']])}</div>
-  </div>
-  <div class="g">
-    ${I('xrem','Supervisor Justification / Disposal Remarks','text','placeholder="Mandatory detailed remarks for audit trail"')}
-    ${I('xpin','Supervisor Authorization PIN','password','placeholder="Enter PIN (1234)"')}
-  </div>
-  <button class="btn gr" id="xokbtn" onclick="xcommit('APPROVED')">Authorize &amp; Approve Override</button>
-  <button class="btn r" onclick="xcommit('DECLINED')">Decline &amp; Close Ticket</button>
-  <button class="btn" onclick="$('xpanel').classList.add('hid')">Cancel</button>
 </div>
-<div class="card"><b>Disposed Exceptions &amp; Override Audit Log</b><div id="xhist"></div></div>`,
+
+<!-- TAB 5: AUDIT & POWER LOG -->
+<div id="excp-log" class="hid">
+  <div class="card"><b>Supervisor Power Action &amp; Reversal Log</b><div id="xpowerlog"></div></div>
+  <div class="card"><b>Disposed Exceptions &amp; Override Audit Log</b><div id="xhist"></div></div>
+</div>`,
 
 los:`<h3>Loan Origination System (LOS · Underwriting Workbench)</h3>
 <div class="form-top-bar"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" onclick="losSaveDraft()"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Draft</button><button type="button" class="btn s clr" onclick="losClearForm()"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear Form</button></div><span id="los_draft_chip" class="hid draft-chip" onclick="$('los_drafts').scrollIntoView({behavior:'smooth',block:'center'})"></span></div>
@@ -2564,11 +2754,64 @@ function vehPrintForm35(loanNo){
 /* ---------- exception desk (Deep Supervisor Appraisal & Override) ---------- */
 let CX=null;
 function xraise(){const q=v('xa'),c=D.cust.find(x=>x.acc==q||x.cif==q);if(!c||!v('xr'))return T('Valid account/CIF and remark required');D.exc.push({by:cu(),id:gen('EXC',4),cif:c.cif,acc:c.acc,type:'ERROR',remark:v('xr'),st:'OPEN',d:now()});save();RN.exc()}
+let EXC_TAB='power';
+function excTab(t){
+  EXC_TAB=t||'power';
+  ['power','loan','prof','tickets','log'].forEach(k=>{
+    const b=$('extab-'+k),p=$('excp-'+k);
+    if(b)b.classList.toggle('on',k==EXC_TAB);
+    if(p)p.classList.toggle('hid',k!=EXC_TAB);
+  });
+  if(EXC_TAB=='power'){excRevLoanPrev();excOdPrev();excFzPrev();excTxSearch();}
+  if(EXC_TAB=='log')excRenderPowerLog();
+}
+function excCheckAuth(){
+  const rem=v('exp_rem'),pin=v('exp_pin');
+  if(!rem){T('Enter Supervisor Justification / Reason in the top bar first');if($('exp_rem'))$('exp_rem').focus();return null;}
+  if(pin!='1234'){T('Invalid Supervisor Authorization PIN (use 1234)');if($('exp_pin'))$('exp_pin').focus();return null;}
+  return rem;
+}
+function excLogPower(type,target,summary,details){
+  D.excLog=D.excLog||[];
+  const rec={id:gen('PWR',5),type,target,summary,details:details||'',by:cu(),d:now()};
+  D.excLog.unshift(rec);
+  if(D.excLog.length>200)D.excLog.pop();
+  return rec;
+}
+function excPrintMemo(id){
+  const r=(D.excLog||[]).find(x=>x.id==id);if(!r)return T('Log entry not found');
+  L('Supervisor Power Action Memo',KV([['Action ID',`<b>${E(r.id)}</b>`],['Action Type',E(r.type)],['Target Account / Loan / Ref',`<b>${E(r.target)}</b>`],['Authorized By',E(r.by)],['Date / Time',E(r.d)],['Summary &amp; Justification',E(r.summary)],['Details',E(r.details||'-')]]));
+}
+function excRenderPowerLog(){
+  const el=$('xpowerlog');if(!el)return;
+  const rows=D.excLog||[];
+  el.innerHTML=rows.length?TB(['Action ID','Type','Target','Summary','User','Date','Memo'],rows.map(r=>TR([`<b>${E(r.id)}</b>`,`<span class="tag wn">${E(r.type)}</span>`,`<b>${E(r.target)}</b>`,E(r.summary),E(r.by),E(r.d),`<button type="button" class="btn s o" onclick="excPrintMemo('${E(r.id)}')">Memo</button>`])),1):'<p style="font-size:12.5px;color:#64748b">No supervisor power actions recorded yet.</p>';
+}
+function excPopSelects(){
+  const lnOpts=`<option value="">-- Select Loan Account --</option>`+D.loans.map(l=>`<option value="${E(l.loan)}">${E(l.loan)} · ${E(l.name)} · ${E(l.type)} · ${M(l.out)} (${E(l.st)})</option>`).join('');
+  ['ex_rln','ex_el_pick'].forEach(id=>{const el=$(id);if(!el)return;const prev=el.value;el.innerHTML=lnOpts;if(prev&&D.loans.some(l=>l.loan==prev))el.value=prev;});
+  const odList=D.cust.filter(c=>/^(OD|CC)/i.test(c.type||''));
+  if($('ex_odacc')){const prev=$('ex_odacc').value;$('ex_odacc').innerHTML=`<option value="">-- Select OD / CC Account (${odList.length}) --</option>`+odList.map(c=>`<option value="${E(c.acc)}">${E(c.acc)} · ${E(c.name)} · ${E(c.type)} · ${M(c.bal)} (${E(c.status)}${c.lien?' · Lien '+M(c.lien):''})</option>`).join('');if(prev&&odList.some(c=>c.acc==prev))$('ex_odacc').value=prev;}
+  const casaOpts=`<option value="">-- Optional: Select Operative CASA --</option>`+D.cust.filter(c=>!/^(OD|CC)/i.test(c.type||'')&&c.status=='ACTIVE').map(c=>`<option value="${E(c.acc)}">${E(c.acc)} · ${E(c.name)} (${M(c.bal)})</option>`).join('');
+  if($('ex_odsettle'))$('ex_odsettle').innerHTML=casaOpts;
+  const allAcc=`<option value="">-- Select Account / Customer --</option>`+D.cust.map(c=>`<option value="${E(c.acc)}">${E(c.acc)} · ${E(c.cif)} · ${E(c.name)} · ${E(c.type)} (${E(c.status)} · ${M(c.bal)})</option>`).join('');
+  ['ex_fzacc','ex_ep_pick'].forEach(id=>{const el=$(id);if(!el)return;const prev=el.value;el.innerHTML=allAcc;if(prev&&D.cust.some(c=>c.acc==prev))el.value=prev;});
+}
+function excDelTicket(id){
+  if(!confirm('Delete exception ticket '+id+' permanently?'))return;
+  D.exc=D.exc.filter(x=>x.id!=id);
+  excLogPower('DELETE_TICKET',id,'Deleted open exception ticket','Removed from queue by '+cu());
+  save();RN.exc();T('Ticket '+id+' deleted');
+}
 RN.exc=()=>{
   const o=D.exc.filter(t=>t.st=='OPEN');
-  $('xt').innerHTML=TB(['Ticket ID','Account','Issue','Type','Maker','Date','Action'],o.filter(t=>t.type!='LOAN_REJECT').map(t=>TR([t.id,t.acc,E(t.remark),t.type,t.by||'-',t.d,`<button class="btn s" onclick="xopen('${t.id}')">Appraise / Process</button>`])));
-  $('xl').innerHTML=TB(['Ticket ID','App ID','Policy Breach Reason','Maker','Action'],o.filter(t=>t.type=='LOAN_REJECT').map(t=>TR([t.id,t.app,E(t.remark),t.by||'-',`<button class="btn s o" onclick="xopen('${t.id}')">Credit Override Appraisal</button>`])));
+  if($('extab_cnt'))$('extab_cnt').textContent=o.length;
+  $('xt').innerHTML=TB(['Ticket ID','Account','Issue','Type','Maker','Date','Action'],o.filter(t=>t.type!='LOAN_REJECT').map(t=>TR([t.id,t.acc,E(t.remark),t.type,t.by||'-',t.d,`<button class="btn s" onclick="xopen('${t.id}')">Appraise / Process</button> <button class="btn s r" onclick="excDelTicket('${t.id}')">Delete</button>`])));
+  $('xl').innerHTML=TB(['Ticket ID','App ID','Policy Breach Reason','Maker','Action'],o.filter(t=>t.type=='LOAN_REJECT').map(t=>TR([t.id,t.app,E(t.remark),t.by||'-',`<button class="btn s o" onclick="xopen('${t.id}')">Credit Override Appraisal</button> <button class="btn s r" onclick="excDelTicket('${t.id}')">Delete</button>`])));
   $('xhist').innerHTML=TB(['Ticket ID','Type','Account / App','Decision','Supervisor','Remarks','Date'],D.exc.filter(t=>t.st!='OPEN').slice().reverse().map(t=>TR([t.id,t.type,t.app||t.acc,`<span class="tag ${t.st=='APPROVED'?'ok':'er'}">${t.st}</span>`,t.by2||'-',E(t.srem||t.remark),t.dd||t.d])));
+  excPopSelects();
+  excRenderPowerLog();
+  excTab(EXC_TAB);
 };
 function xopen(id){
   const t=D.exc.find(x=>x.id==id);if(!t)return;CX=t;
@@ -2629,6 +2872,261 @@ function xcommit(dec){
     save();$('xpanel').classList.add('hid');RN.exc();
     L('Supervisor Exception & Override Memo (HEXC)',KV([['Ticket ID',t.id],['Exception Type',t.type],['Target Account / App',t.app||t.acc],['Decision',`<b>${dec}</b>`],['Authorising Officer',cu()],['Justification Remarks',E(srem)],['Date / Time',t.dd]]));
   },['Validating Supervisor PIN & Work Class','Checking policy & lien constraints','Updating Core Ledger & Audit Trail','Generating HEXC Disposal Memo']);
+}
+
+/* --- High-Power Reversal, Force-Close & Master Override Helpers --- */
+function excRemoveTxByIndex(idx){
+  const tx=D.tx[idx];if(!tx)return null;
+  const c=D.cust.find(x=>x.acc==tx.acc);
+  const delta=tx.type=='CR'?-tx.amt:tx.amt;
+  if(c&&tx.st!='D'){
+    c.bal=Math.round((+c.bal||0)+delta);
+    for(let j=0;j<idx;j++){
+      if(D.tx[j].acc==tx.acc&&typeof D.tx[j].bal=='number'){
+        D.tx[j].bal=Math.round(D.tx[j].bal+delta);
+      }
+    }
+  }
+  D.tx.splice(idx,1);
+  return {tx,delta,newBal:c?c.bal:null};
+}
+function excRevLoanPrev(){
+  const lnNo=v('ex_rln'),box=$('ex_rln_prev');if(!box)return;
+  const l=D.loans.find(x=>x.loan==lnNo);
+  if(!l){box.innerHTML='Select a loan account to preview disbursement reversals, fee refunds, collateral release, SI cancellation, and bureau removal.';return;}
+  const c=D.cust.find(x=>x.acc==l.acc);
+  const relTxs=D.tx.filter(t=>t.acc==l.loan||(t.note||'').includes(l.loan));
+  const casaCr=relTxs.filter(t=>t.acc==l.acc&&t.type=='CR').reduce((s,t)=>s+(+t.amt||0),0);
+  const casaDr=relTxs.filter(t=>t.acc==l.acc&&t.type=='DR').reduce((s,t)=>s+(+t.amt||0),0);
+  const netDelta=casaDr-casaCr;
+  const cols=(D.clinks||[]).filter(k=>k.ent==l.loan&&k.st!='UNLINKED');
+  const sis=(D.si||[]).filter(s=>s.to==l.loan||s.from==l.loan);
+  box.innerHTML=KV([
+    ['Loan / Borrower',`<b>${E(l.loan)}</b> · ${E(l.name)} (${E(l.cif)}) · ${E(l.type)} (${E(l.st)})`],
+    ['Sanctioned / Outstanding',`${M(l.amt)} / <b>${M(l.out)}</b> · EMI ${M(l.emi)}`],
+    ['Operative CASA Impact',c?`${E(c.acc)}: Curr ${M(c.bal)} → Est. <b>${M(c.bal+netDelta)}</b> (Reverses CR ${M(casaCr)} &amp; DR ${M(casaDr)})`:'Direct external payout / no CASA'],
+    ['Related Transactions',`${relTxs.length} statement entry(s) matching ${E(l.loan)}`],
+    ['Collateral / Liens / SIs',`${cols.length+(l.colId?1:0)} collateral link(s)${l.lien?' · Deposit lien '+E(l.lien):''} · ${sis.length} SI(s) · ${(l.hist||[]).length} bureau packet(s)`]
+  ]);
+}
+function excRevLoan(){
+  const rem=excCheckAuth();if(!rem)return;
+  const lnNo=v('ex_rln'),l=D.loans.find(x=>x.loan==lnNo);
+  if(!l)return T('Select a loan account to reverse');
+  if(!confirm(`REVERSE MISTAKEN LOAN ${l.loan} (${l.name}, ${M(l.amt)})?\n\nThis will apply all checked reversals immediately.`))return;
+  const doTx=$('ex_rl_tx').checked,doDel=$('ex_rl_del').checked,doCol=$('ex_rl_col').checked,doSi=$('ex_rl_si').checked,doBur=$('ex_rl_bur').checked;
+  let txRevCnt=0,colCnt=0,siCnt=0;
+  if(doTx){
+    for(let i=D.tx.length-1;i>=0;i--){
+      const t=D.tx[i];
+      if(t.acc==l.loan||(t.note||'').includes(l.loan)){excRemoveTxByIndex(i);txRevCnt++;}
+    }
+  }
+  if(doCol){
+    if(l.lien){const dp=D.dep.find(d=>d.id==l.lien);if(dp)dp.lien='';}
+    colCnt=typeof releaseLoanAllCol=='function'?releaseLoanAllCol(l.loan,true):0;
+  }
+  if(doSi){
+    const before=D.si.length;
+    D.si=D.si.filter(s=>s.to!=l.loan&&s.from!=l.loan);
+    siCnt=before-D.si.length;
+  }
+  if(doBur&&typeof cibSuppressTradeline=='function'){cibSuppressTradeline(l.loan,true,true);}
+  const app=D.apps.find(a=>a.app==l.app||a.loan==l.loan);
+  if(doDel){
+    D.loans=D.loans.filter(x=>x.loan!=l.loan);
+    if(app){D.apps=D.apps.filter(a=>a.app!=app.app);}
+  }else{
+    l.st='REVERSED';l.out=0;l.od=0;l.dpd=0;l.pv=0;l.closed=now();
+    if(app){app.st='SANCTIONED';delete app.loan;app.disbAmt=0;}
+  }
+  const c=D.cust.find(x=>x.acc==l.acc);
+  const summary=`Reversed loan ${l.loan} (${M(l.amt)}): ${txRevCnt} tx removed, ${colCnt} collateral released, ${siCnt} SI cancelled. Reason: ${rem}`;
+  if(c)logAudit(c,'EXC-REV','LOAN REVERSED',summary);
+  const rec=excLogPower('REVERSE_LOAN',l.loan,summary,`Borrower: ${l.name} (${l.cif}) · Deleted loan record: ${doDel?'YES':'NO (marked REVERSED)'} · Bureau removed: ${doBur?'YES':'NO'}`);
+  save();RN.exc();excPrintMemo(rec.id);T('Reversed loan '+l.loan);
+}
+function excTxSearch(){
+  const box=$('ex_txlist');if(!box)return;
+  const q=v('ex_txq').trim().toUpperCase();
+  const rows=D.tx.map((t,idx)=>({t,idx})).filter(({t})=>{
+    if(!q)return true;
+    const c=D.cust.find(x=>x.acc==t.acc);
+    return String(t.id||'').toUpperCase().includes(q)||String(t.acc||'').toUpperCase().includes(q)||String(t.note||'').toUpperCase().includes(q)||(c&&String(c.cif||'').toUpperCase().includes(q))||(c&&String(c.name||'').toUpperCase().includes(q));
+  }).slice(0,30);
+  box.innerHTML=rows.length?TB(['Tran ID / Date','Account / Loan','Narration','Type / Amt','Bal','Actions'],rows.map(({t,idx})=>TR([
+    `<b>${E(t.id)}</b><br><small>${E(t.bdate||t.d||'-')}</small>`,`<b>${E(t.acc)}</b>`,E(t.note||'-'),
+    `<span class="tag ${t.type=='CR'?'ok':'er'}">${E(t.type)}</span> <b>${M(t.amt)}</b>`,M(t.bal||0),
+    `<button type="button" class="btn s r" style="margin:0" onclick="excTxHardDel('${E(t.id)}')" title="Hard delete and recalculate balance">Delete &amp; Recalc</button> <button type="button" class="btn s o" style="margin:0" onclick="excTxContra('${E(t.id)}')" title="Post opposite reversal entry">Contra</button>`
+  ])),1):'<p style="font-size:12.5px;color:#64748b">No matching transactions found.</p>';
+}
+function excTxHardDel(txId){
+  const rem=excCheckAuth();if(!rem)return;
+  const idx=D.tx.findIndex(t=>t.id==txId);if(idx<0)return T('Transaction not found');
+  const t=D.tx[idx];
+  if(!confirm(`HARD DELETE transaction ${t.id} (${t.type} ${M(t.amt)} on ${t.acc})?\n\nThis removes it completely from the statement and recalculates the account balance.`))return;
+  const res=excRemoveTxByIndex(idx);
+  const c=D.cust.find(x=>x.acc==t.acc);
+  if(c)logAudit(c,'EXC-TX','TXN HARD DELETED',`${t.id} (${t.type} ${M(t.amt)}) · New Bal ${M(c.bal)} · ${rem}`);
+  excLogPower('TX_HARD_DELETE',t.id,`Deleted ${t.type} ${M(t.amt)} on ${t.acc} ("${t.note}")`,res&&res.newBal!==null?`Updated balance: ${M(res.newBal)}. Reason: ${rem}`:rem);
+  save();excTxSearch();excPopSelects();T('Transaction '+t.id+' deleted & balance recalculated');
+}
+function excTxContra(txId){
+  const rem=excCheckAuth();if(!rem)return;
+  const t=D.tx.find(x=>x.id==txId);if(!t)return T('Transaction not found');
+  const c=D.cust.find(x=>x.acc==t.acc),l=D.loans.find(x=>x.loan==t.acc);
+  const revType=t.type=='CR'?'DR':'CR';
+  if(c){
+    post(c,t.amt,revType,`REVERSAL of ${t.id}: ${rem}`);
+    logAudit(c,'EXC-TX','CONTRA REVERSAL',`Reversed ${t.id} (${t.type} ${M(t.amt)}) via ${revType} · ${rem}`);
+  }else if(l){
+    if(t.type=='CR'){l.out=+(+l.out+t.amt).toFixed(2);l.paid=Math.max(0,(+l.paid||0)-t.amt);}
+    else{l.out=Math.max(0,+(+l.out-t.amt).toFixed(2));}
+    D.tx.unshift({id:gen('RV',8),d:now(),bdate:iso(bd()),vdate:iso(bd()),acc:l.loan,type:revType,amt:t.amt,note:`REVERSAL of ${t.id}: ${rem}`,bal:l.out,u:cu(),st:'V'});
+    cibAutoReport(l,'TX_CONTRA_REVERSAL');
+  }else{
+    D.tx.unshift({id:gen('RV',8),d:now(),bdate:iso(bd()),vdate:iso(bd()),acc:t.acc,type:revType,amt:t.amt,note:`REVERSAL of ${t.id}: ${rem}`,bal:0,u:cu(),st:'V'});
+  }
+  excLogPower('TX_CONTRA_REV',t.id,`Posted ${revType} contra reversal for ${M(t.amt)} on ${t.acc}`,`Original: "${t.note}". Reason: ${rem}`);
+  save();excTxSearch();excPopSelects();T('Contra reversal posted for '+t.id);
+}
+function excOdPrev(){
+  const acc=v('ex_odacc'),box=$('ex_odprev');if(!box)return;
+  const c=D.cust.find(x=>x.acc==acc);
+  if(!c){box.innerHTML='Select an Overdraft account to inspect balance, freeze code, liens, linked SIs, and transfer entries.';return;}
+  const sis=D.si.filter(s=>s.to==c.acc||s.from==c.acc);
+  const txs=D.tx.filter(t=>t.acc==c.acc||(t.note||'').includes(c.acc));
+  const excs=D.exc.filter(e=>e.acc==c.acc);
+  box.innerHTML=KV([
+    ['OD Account / Holder',`<b>${E(c.acc)}</b> · ${E(c.name)} (${E(c.cif)}) · ${E(c.type)}`],
+    ['Status / Freeze / Balance',`<span class="tag ${c.status=='ACTIVE'?'ok':'er'}">${E(c.status)}</span>${c.frz?' ('+E(c.frz)+')':''} · Bal: <b>${M(c.bal)}</b> · Limit: ${M(c.odLim||0)}`],
+    ['Active Liens',`<b>${M(c.lien||0)}</b> (${(c.liens||[]).filter(x=>x.st=='ACTIVE').length} active entry(s))`],
+    ['Linked Records',`${sis.length} SI(s) · ${txs.length} transaction(s) · ${excs.length} exception ticket(s)`]
+  ]);
+}
+function excOdAction(mode){
+  const rem=excCheckAuth();if(!rem)return;
+  const acc=v('ex_odacc'),c=D.cust.find(x=>x.acc==acc);
+  if(!c)return T('Select an OD / CC account');
+  if(mode=='CLOSE'){
+    if(!confirm(`FORCE-CLOSE OD account ${c.acc} (${c.name})?\n\nAll liens & freezes will be cleared, linked SIs cancelled, and account marked CLOSED.`))return;
+    const settleAcc=v('ex_odsettle');
+    if(c.bal<0&&settleAcc){
+      const sc=D.cust.find(x=>x.acc==settleAcc);
+      if(!sc)return T('Settlement CASA account not found');
+      post(sc,Math.abs(c.bal),'DR',`OD force-closure settlement ${c.acc}`);
+      post(c,Math.abs(c.bal),'CR',`Settled from ${sc.acc} on force-close`);
+    }
+    const prevBal=c.bal;
+    c.bal=0;c.lien=0;c.liens=[];c.frz='';c.status='CLOSED';c.closed=now();c.odLim=0;c.dpLim=0;
+    D.si.forEach(s=>{if(s.to==c.acc||s.from==c.acc)s.st='CLOSED';});
+    logAudit(c,'EXC-OD','OD FORCE CLOSED',`Prev Bal ${M(prevBal)} · Liens & freeze cleared · ${rem}`);
+    const rec=excLogPower('OD_FORCE_CLOSE',c.acc,`Force-closed OD ${c.acc} (${c.name})`,`Previous bal: ${M(prevBal)}. Settled from: ${settleAcc||'Direct write-off / waived'}. Reason: ${rem}`);
+    save();RN.exc();excPrintMemo(rec.id);T('OD '+c.acc+' force-closed');
+  }else{
+    if(!confirm(`REVERSE & DELETE mistaken OD account ${c.acc} (${c.name}) completely?\n\nRemoves OD account, reverses linked transfer txns on operative CASA, cancels SIs & OD exception tickets.`))return;
+    let txCnt=0;
+    for(let i=D.tx.length-1;i>=0;i--){
+      const t=D.tx[i];
+      if(t.acc==c.acc||(t.note||'').includes(c.acc)){excRemoveTxByIndex(i);txCnt++;}
+    }
+    const siBefore=D.si.length;D.si=D.si.filter(s=>s.to!=c.acc&&s.from!=c.acc);const siCnt=siBefore-D.si.length;
+    const excBefore=D.exc.length;D.exc=D.exc.filter(e=>e.acc!=c.acc);const excCnt=excBefore-D.exc.length;
+    D.cust=D.cust.filter(x=>x.acc!=c.acc);
+    const rec=excLogPower('OD_REVERSE_DELETE',c.acc,`Deleted mistaken OD ${c.acc} (${c.name})`,`Reversed ${txCnt} txn(s), ${siCnt} SI(s), ${excCnt} ticket(s). Reason: ${rem}`);
+    save();RN.exc();excPrintMemo(rec.id);T('Mistaken OD '+c.acc+' reversed & deleted');
+  }
+}
+function excFzPrev(){
+  const acc=v('ex_fzacc'),box=$('ex_fzprev');if(!box)return;
+  const c=D.cust.find(x=>x.acc==acc);
+  if(!c){box.innerHTML='Select an account to inspect freeze status and active liens.';return;}
+  const actLiens=(c.liens||[]).filter(x=>x.st=='ACTIVE');
+  box.innerHTML=`<b>${E(c.acc)}</b> · ${E(c.name)} — Status: <span class="tag ${c.status=='ACTIVE'?'ok':'er'}">${E(c.status)}</span> ${c.frz?`(Freeze Code: <b>${E(c.frz)}</b>)`:''} · Active Liens: <b>${M(c.lien||0)}</b> (${actLiens.length} entry(s))`;
+}
+function excClearFrzLien(kind){
+  const rem=excCheckAuth();if(!rem)return;
+  const c=D.cust.find(x=>x.acc==v('ex_fzacc'));if(!c)return T('Select an account');
+  if(kind=='FRZ'||kind=='BOTH'){c.frz='';if(c.status=='FREEZED')c.status='ACTIVE';}
+  if(kind=='LIEN'||kind=='BOTH'){c.lien=0;(c.liens||[]).forEach(x=>x.st='RELEASED');}
+  logAudit(c,'EXC-CLR',kind=='FRZ'?'UNFROZEN':kind=='LIEN'?'LIENS RELEASED':'UNFROZEN & LIENS CLEARED',rem);
+  excLogPower('CLEAR_'+kind,c.acc,`Cleared ${kind} on ${c.acc} (${c.name})`,rem);
+  save();excFzPrev();excPopSelects();T('Updated '+c.acc);
+}
+function excLoadLoan(){
+  const l=D.loans.find(x=>x.loan==v('ex_el_pick')),f=$('ex_el_form');if(!f)return;
+  if(!l){f.classList.add('hid');return;}
+  f.classList.remove('hid');
+  $('el_no').value=l.loan;$('el_nm').value=l.name||'';$('el_type').value=l.type||'';$('el_acc').value=l.acc||'';
+  $('el_amt').value=l.amt||0;$('el_disb').value=l.disbAmt||l.amt||0;$('el_out').value=l.out||0;
+  $('el_roi').value=l.roi||0;$('el_ten').value=l.ten||0;$('el_emi').value=l.emi||0;
+  $('el_paid').value=l.paid||0;$('el_od').value=l.od||0;$('el_dpd').value=l.dpd||0;
+  $('el_pv').value=l.pv||0;$('el_ac').value=l.ac||'STANDARD';$('el_st').value=l.st||'ACTIVE';
+  $('el_dd').value=l.dd||'';$('el_due').value=l.due||'';$('el_rec').value=l.recalled?'1':'0';
+}
+function excCalcEmi(){
+  const a=+v('el_out')||+v('el_amt')||0,r=+v('el_roi')||0,n=+v('el_ten')||0;
+  if(!a||!n)return T('Enter amount & tenure first');
+  $('el_emi').value=Math.round(EMI(a,r,n));
+}
+function excSaveLoan(){
+  const rem=excCheckAuth();if(!rem)return;
+  const l=D.loans.find(x=>x.loan==v('el_no'));if(!l)return T('Select a loan');
+  const before=`O/S ${M(l.out)}, ROI ${l.roi}%, Ten ${l.ten}m, EMI ${M(l.emi)}, DPD ${l.dpd||0}, ${l.ac}/${l.st}`;
+  l.name=v('el_nm')||l.name;l.type=v('el_type')||l.type;l.acc=v('el_acc');
+  l.amt=+v('el_amt')||0;l.disbAmt=+v('el_disb')||0;l.out=+v('el_out')||0;
+  l.roi=+v('el_roi')||0;l.ten=+v('el_ten')||0;l.emi=+v('el_emi')||0;
+  l.paid=+v('el_paid')||0;l.od=+v('el_od')||0;l.dpd=+v('el_dpd')||0;
+  l.pv=+v('el_pv')||0;l.ac=v('el_ac');l.st=v('el_st');
+  l.dd=v('el_dd')||l.dd;l.due=v('el_due')||l.due;l.recalled=+v('el_rec')?1:0;
+  if(l.st=='CLOSED'&&!l.closed)l.closed=now();
+  const after=`O/S ${M(l.out)}, ROI ${l.roi}%, Ten ${l.ten}m, EMI ${M(l.emi)}, DPD ${l.dpd||0}, ${l.ac}/${l.st}`;
+  if($('el_sync_bur').checked&&typeof cibAutoReport=='function'){cibAutoReport(l,'SUPERVISOR_LOAN_EDIT',{manual:true});}
+  const c=D.cust.find(x=>x.acc==l.acc);
+  if(c)logAudit(c,'EXC-LOAN','LOAN MODIFIED',`${l.loan} · ${before} → ${after} · ${rem}`);
+  const rec=excLogPower('EDIT_LOAN',l.loan,`Updated loan ${l.loan}: ${after}`,`Before: ${before}. Reason: ${rem}`);
+  save();excPopSelects();excPrintMemo(rec.id);T('Loan '+l.loan+' updated');
+}
+function excDeleteLoanOnly(){
+  const rem=excCheckAuth();if(!rem)return;
+  const lnNo=v('el_no'),l=D.loans.find(x=>x.loan==lnNo);if(!l)return;
+  if(!confirm(`DELETE loan record ${lnNo} permanently (without modifying CASA transactions)?`))return;
+  D.loans=D.loans.filter(x=>x.loan!=lnNo);
+  if(typeof cibSuppressTradeline=='function')cibSuppressTradeline(lnNo,true,true);
+  excLogPower('DELETE_LOAN',lnNo,`Deleted loan record ${lnNo} (${l.name}, ${M(l.amt)})`,rem);
+  save();$('ex_el_form').classList.add('hid');excPopSelects();T('Deleted loan '+lnNo);
+}
+function excLoadProfile(){
+  const c=D.cust.find(x=>x.acc==v('ex_ep_pick')),f=$('ex_ep_form');if(!f)return;
+  if(!c){f.classList.add('hid');return;}
+  f.classList.remove('hid');
+  const map={ep_acc:'acc',ep_cif:'cif',ep_name:'name',ep_fa:'fa',ep_mo:'mo',ep_dob:'dob',ep_gen:'gen',ep_mob:'mob',ep_em:'em',ep_pan:'pan',ep_aad:'aad',ep_addr:'addr',ep_pin:'pin',ep_dist:'dist',ep_state:'state',ep_occ:'occ',ep_emp:'emp',ep_inc:'inc',ep_nom:'nom',ep_nomr:'nomr',ep_nompct:'nompct',ep_type:'type',ep_status:'status',ep_frz:'frz',ep_cs:'cs',ep_risk:'risk',ep_bal:'bal',ep_shbal:'shBal',ep_odlim:'odLim',ep_dplim:'dpLim',ep_odroi:'odRoi'};
+  Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=c[k]!==undefined&&c[k]!==null?c[k]:'';});
+}
+function excSaveProfile(){
+  const rem=excCheckAuth();if(!rem)return;
+  const c=D.cust.find(x=>x.acc==v('ep_acc'));if(!c)return T('Select an account');
+  const kycPatch={name:v('ep_name').toUpperCase(),fa:v('ep_fa'),mo:v('ep_mo'),dob:v('ep_dob'),gen:v('ep_gen'),mob:v('ep_mob'),em:v('ep_em'),pan:v('ep_pan').toUpperCase(),aad:v('ep_aad'),addr:v('ep_addr'),pin:v('ep_pin'),dist:v('ep_dist'),state:v('ep_state'),occ:v('ep_occ'),emp:v('ep_emp'),inc:+v('ep_inc')||0,nom:v('ep_nom'),nomr:v('ep_nomr'),nompct:+v('ep_nompct')||100,cs:v('ep_cs'),risk:v('ep_risk')};
+  const syncCif=$('ep_sync_cif').checked;
+  const prevBal=c.bal;
+  Object.assign(c,kycPatch,{type:v('ep_type')||c.type,status:v('ep_status'),frz:v('ep_frz'),bal:+v('ep_bal')||0,shBal:+v('ep_shbal')||0,odLim:+v('ep_odlim')||0,dpLim:+v('ep_dplim')||0,odRoi:+v('ep_odroi')||0});
+  if(syncCif){
+    D.cust.filter(x=>x.cif==c.cif&&x.acc!=c.acc).forEach(x=>Object.assign(x,kycPatch));
+    D.loans.filter(l=>l.cif==c.cif).forEach(l=>{l.name=kycPatch.name;l.pan=kycPatch.pan;});
+  }
+  logAudit(c,'EXC-PROF','PROFILE/ACC OVERRIDE',`Bal ${M(prevBal)} → ${M(c.bal)} · Status ${c.status} · Sync CIF: ${syncCif?'YES':'NO'} · ${rem}`);
+  const rec=excLogPower('EDIT_PROFILE',c.acc,`Updated profile/account ${c.acc} (${c.name})`,`Balance: ${M(prevBal)} → ${M(c.bal)}, Status: ${c.status}, CIF sync: ${syncCif?'YES':'NO'}. Reason: ${rem}`);
+  save();excPopSelects();excPrintMemo(rec.id);T('Saved profile & account '+c.acc);
+}
+function excDeleteDupAcc(){
+  const rem=excCheckAuth();if(!rem)return;
+  const acc=v('ep_acc'),c=D.cust.find(x=>x.acc==acc);if(!c)return;
+  if(!confirm(`DELETE duplicate / mistaken account ${acc} (${c.name}, ${c.type}, Bal ${M(c.bal)})?\n\nThis removes the account record permanently.`))return;
+  D.cust=D.cust.filter(x=>x.acc!=acc);
+  D.si=D.si.filter(s=>s.from!=acc&&s.to!=acc);
+  D.exc=D.exc.filter(e=>e.acc!=acc);
+  excLogPower('DELETE_ACCOUNT',acc,`Deleted account ${acc} (${c.name}, ${c.type})`,rem);
+  save();$('ex_ep_form').classList.add('hid');excPopSelects();T('Deleted account '+acc);
 }
 
 /* ---------- loan origination & processing (Enterprise LOS) ---------- */
@@ -3598,6 +4096,7 @@ function disb(){
       appRef.disbAmt=(+appRef.disbAmt||0)+trAmt;
       const pendTr=(appRef.tranches||[]).filter(t=>t.st!='DISBURSED').length;
       appRef.st=(pendTr>0||appRef.disbAmt<sAmt-1)?'PART_DISBURSED':'DISBURSED';
+      if(typeof cibAutoReport=='function')cibAutoReport(l,appRef.st=='PART_DISBURSED'?'STAGE_DISBURSED':'DISBURSED');
       if(c)logAudit(c,'HLADISB',appRef.st=='PART_DISBURSED'?'STAGE DISBURSED':'LOAN DISBURSED',`${l.loan} · ${M(trAmt)} to ${benType} (${logEntry.benName}) via ${dmode} · Ref ${benRef}`);
       save();$('dp').classList.add('hid');delete $('dp').dataset.app;DISB_TR_IDX=-1;CA=null;RN.pro();
       const bn=$('disb_ok');bn.classList.remove('hid');
@@ -3653,14 +4152,14 @@ function hlaupay(){const l=D.loans.find(x=>x.loan==v('lsva')),amt=+v('lsvm');if(
 const c=D.cust.find(x=>x.acc==l.acc),fee=Math.round(amt*.01);if(!c||availBal(c)<amt+fee)return T('Insufficient balance in operative A/C '+l.acc);
 post(c,amt,'DR','Unscheduled loan prepayment '+l.loan);if(fee)post(c,fee,'DR','Prepayment fee (1%) '+l.loan);lrepay(l,amt);save();hlaopi();T('HLAUPAY Prepayment posted')}
 function hlarecal(){const l=D.loans.find(x=>x.loan==v('lsva'));if(!l||l.st!='ACTIVE')return T('Active Loan A/C required');
-if(l.recalled){if(!confirm('Reverse recall on '+l.loan+'?'))return;l.recalled=0;T('Recall reversed')}
-else{if(!confirm('Recall loan '+l.loan+'? Entire outstanding '+M(l.out)+' will become immediately overdue.'))return;l.recalled=1;l.od=Math.max(l.od||0,l.out);l.fdue=l.fdue||iso(bd());T('Loan recalled (HLARECAL)')}
+if(l.recalled){if(!confirm('Reverse recall on '+l.loan+'?'))return;l.recalled=0;if(typeof cibAutoReport=='function')cibAutoReport(l,'RECALL_REVERSED');T('Recall reversed')}
+else{if(!confirm('Recall loan '+l.loan+'? Entire outstanding '+M(l.out)+' will become immediately overdue.'))return;l.recalled=1;l.od=Math.max(l.od||0,l.out);l.fdue=l.fdue||iso(bd());if(typeof cibAutoReport=='function')cibAutoReport(l,'LOAN_RECALLED');T('Loan recalled (HLARECAL)')}
 save();hlaopi()}
 function hcola(){const l=D.loans.find(x=>x.loan==v('lsva'));if(!l||l.st!='ACTIVE')return T('Active Loan A/C required');
 if(!confirm('Write-Off / Charge-Off '+l.loan+' (O/S '+M(l.out)+') to P&L?'))return;
-l.woAmt=l.out;l.woDate=iso(bd());l.st='WRITTEN_OFF';l.out=0;l.ac='WRITTEN OFF';save();hlaopi();T('Loan written off (HCOLA)')}
+l.woAmt=l.out;l.woDate=iso(bd());l.st='WRITTEN_OFF';l.out=0;l.ac='WRITTEN OFF';if(typeof cibAutoReport=='function')cibAutoReport(l,'WRITTEN_OFF');save();hlaopi();T('Loan written off (HCOLA)')}
 function hraco(){const l=D.loans.find(x=>x.loan==v('lsva')),amt=+v('lsvm');if(!l||l.st!='WRITTEN_OFF')return T('Written-Off Loan A/C required');if(!(amt>0))return T('Enter recovery amount');
-l.woRec=(l.woRec||0)+amt;D.vault+=amt;D.tx.unshift({id:'RC'+Date.now().toString().slice(-8),d:now(),bdate:iso(bd()),vdate:iso(bd()),acc:l.loan,type:'CR',amt,note:'HRACO Recovery after Charge-Off (P&L Income)',bal:Math.max(0,(l.woAmt||0)-l.woRec),u:cu(),st:'V'});
+l.woRec=(l.woRec||0)+amt;D.vault+=amt;D.tx.unshift({id:'RC'+Date.now().toString().slice(-8),d:now(),bdate:iso(bd()),vdate:iso(bd()),acc:l.loan,type:'CR',amt,note:'HRACO Recovery after Charge-Off (P&L Income)',bal:Math.max(0,(l.woAmt||0)-l.woRec),u:cu(),st:'V'});if(typeof cibAutoReport=='function')cibAutoReport(l,'RECOVERY_POSTED');
 save();$('lsvo').innerHTML=`<p><b>HRACO Recovery Posted:</b> ${M(amt)} recovered on written-off loan ${l.loan}. Total recovered: ${M(l.woRec)} of ${M(l.woAmt||0)}.</p>`;T('Recovery posted (HRACO)')}
 
 /* ---------- deposits: FD / RD / HDEPMOD / HTDREN / loan against deposit ---------- */
@@ -3736,7 +4235,7 @@ function floan(){
     const fee=Math.round(Math.max(250,a*.005)*1.18);
     post(c,a,'CR','LAD Disbursal '+l.loan+' (HALM lien on '+d.id+')');
     post(c,fee,'DR','LAD Processing fee + 18% GST '+l.loan);
-    D.loans.push(l);d.lien=l.loan;save();
+    D.loans.push(l);d.lien=l.loan;if(typeof cibAutoReport=='function')cibAutoReport(l,'LAD_OPENED');save();
     $('fla').value=$('flt').value='';$('fl_ok').checked=false;$('flbtn').disabled=false;RN.dep();
     L('Loan Against Term Deposit — Sanction & Lien Advice',KV([['Loan Account No.',`<b>${l.loan}</b>`],['Borrower / CIF',E(d.name)+' ('+d.cif+')'],['Pledged Deposit (HALM Lien)',`<b>${d.id}</b> (${d.type} · Matures ${fd(d.md)})`],['Sanctioned & Disbursed Amount',`<b>${M(a)}</b> credited to ${c.acc}`],['Interest Rate / Tenure',`${x.roi}% p.a. (Deposit + 2%) · ${n} months`],['Repayment Mode / EMI',`${v('flrp')} · ${l.emi?M(l.emi)+'/m':'Bullet at Maturity'}`],['Processing Fee + 18% GST',M(fee)],['Purpose',E(v('flpur'))]])+'<p><i>System lien has been marked on deposit '+d.id+'. Deposit maturity/closure proceeds will automatically set off this loan.</i></p>');
   },['Verifying Deposit Encumbrance & Balance','Marking System Lien (HALM) on '+d.id,'Opening LAD Loan Account','Crediting CASA & Collecting Fee + GST','Generating A4 Sanction & Lien Advice']);
@@ -3966,9 +4465,9 @@ const dpdOf=(l,b)=>l.od>0&&l.fdue?Math.max(0,Math.floor(((b||bd())-new Date(l.fd
 ASC=d=>d<1?['STANDARD',.4]:d<=30?['SMA-0',.4]:d<=60?['SMA-1',.4]:d<=90?['SMA-2',.4]:d<=365?['SUB-STANDARD (NPA)',15]:d<=730?['DOUBTFUL-1 (NPA)',25]:d<=1460?['DOUBTFUL-2 (NPA)',40]:['DOUBTFUL-3 (NPA)',100],SBR={'SAV-LITE':2.75,'SAV-REG':3,'SAV-PRIME':3.5,'SAL-REG':3,'SAL-PRIME':3.25};
 function lrepay(l,amt){const i=l.out*l.roi/1200,p=Math.min(l.out,Math.max(0,amt-i));l.out=+(l.out-p).toFixed(2);l.paid+=amt;l.od=Math.max(0,(l.od||0)-amt);if(!l.od)l.fdue='';l.dpd=dpdOf(l);
 D.tx.unshift({id:'LR'+Date.now().toString().slice(-8)+rnd(0,99),d:now(),bdate:iso(bd()),vdate:iso(bd()),acc:l.loan,type:'CR',amt:Math.round(amt*100)/100,note:'Loan repayment',bal:l.out,u:cu(),st:'V'});
-if(l.out<=.5){l.out=0;l.od=0;l.fdue='';l.dpd=0;l.ac='STANDARD';l.pv=0;l.recalled=0;l.st='CLOSED';l.closed=now();if(l.lien){const d=D.dep.find(x=>x.id==l.lien);if(d)d.lien=''}}}
+if(l.out<=.5){l.out=0;l.od=0;l.fdue='';l.dpd=0;l.ac='STANDARD';l.pv=0;l.recalled=0;l.st='CLOSED';l.closed=now();if(l.lien){const d=D.dep.find(x=>x.id==l.lien);if(d)d.lien=''}if(typeof cibAutoReport=='function')cibAutoReport(l,'CLOSED_REPAID');}else{if(typeof cibAutoReport=='function')cibAutoReport(l,'REPAYMENT');}}
 function lgen(b){let n=0;D.loans.filter(l=>l.st=='ACTIVE').forEach(l=>{let g=0;while(l.due<=iso(b)&&l.out>.5&&g++<400){const i=l.out*l.roi/1200,e=Math.min(l.emi,l.out+i),t=Math.round((e+(l.od||0))*100)/100,c=D.cust.find(x=>x.acc==l.acc);n++;
-if(c&&c.status=='ACTIVE'&&availBal(c)>=t){post(c,t,'DR','Loan EMI recovery '+l.loan);lrepay(l,t)}else{l.od=(l.od||0)+e;l.fdue=l.fdue||l.due}l.due=iso(am(l.due,1))}l.dpd=dpdOf(l,b)});return n}
+if(c&&c.status=='ACTIVE'&&availBal(c)>=t){post(c,t,'DR','Loan EMI recovery '+l.loan);lrepay(l,t)}else{l.od=(l.od||0)+e;l.fdue=l.fdue||l.due}l.due=iso(am(l.due,1))}l.dpd=dpdOf(l,b);if(typeof cibAutoReport=='function')cibAutoReport(l,'EOD_AUTO_SYNC');});return n}
 function lcls(){D.loans.filter(l=>l.st=='ACTIVE').forEach(l=>{const a=ASC(l.dpd||0);l.ac=a[0];l.pv=Math.round(l.out*a[1]/100)})}
 function sacr(b){let n=0;D.cust.filter(c=>c.status=='ACTIVE'&&SBR[c.type]).forEach(c=>{c.acr=(c.acr||0)+c.bal*SBR[c.type]/36500;if(b.getDate()==1&&b.getMonth()%3==0&&c.acr>=1){const i=Math.round(c.acr);c.acr=0;post(c,i,'CR','Savings interest credit (quarterly)');n+=i}});return n}
 function sirun(b){let n=0;D.si.filter(s=>s.st=='ACTIVE').forEach(s=>{let g=0;const nx=d=>s.fr=='W'?iso(new Date(new Date(d).getTime()+6048e5)):iso(am(d,s.fr=='Q'?3:1));
@@ -3999,6 +4498,7 @@ if(!c||availBal(c)<amt)return T('Insufficient balance in operative account for p
 post(c,amt,'DR','Loan pay-off '+n);
 l.paid+=amt;l.out=0;l.od=0;l.fdue='';l.dpd=0;l.ac='STANDARD';l.pv=0;l.recalled=0;l.st='CLOSED';l.closed=now();
 if(l.lien){const d=D.dep.find(x=>x.id==l.lien);if(d)d.lien=''}
+if(typeof cibAutoReport=='function')cibAutoReport(l,'PAID_OFF_CLOSURE');
 const linkedCols=(D.clinks||[]).filter(k=>k.ent==n&&k.st!='UNLINKED'&&k.st!='LIQUIDATED');
 let relMsg='';
 if((linkedCols.length||l.colId)&&confirm('Loan '+n+' is now CLOSED.\nAlso unlink/release linked collateral now to free Drawing Power?')){
@@ -4068,7 +4568,8 @@ if(ty=='WID'){
 t=post(c,amt,ty=='DEP'?'CR':'DR',v('tpn')||(ty=='DEP'?'Cash deposit':'Cash withdrawal'),1,amt>=5e4,{vdate,inst,chq,entered})}
 else if(l){nm=l.name;if(l.st!='ACTIVE')return T('Loan is '+l.st);const i=l.out*l.roi/1200,p=Math.min(l.out,Math.max(0,amt-i));l.out=+(l.out-p).toFixed(2);l.paid+=amt;D.vault+=amt;l.od=Math.max(0,(l.od||0)-amt);if(!l.od)l.fdue='';l.dpd=dpdOf(l);
 if(amt>=l.emi*.99&&!l.od){const d=new Date(l.due);d.setMonth(d.getMonth()+1);l.due=iso(d)}t={id:'RC'+Date.now().toString().slice(-9),d:now(),bdate:iso(bd()),vdate,acc:l.loan,type:'CR',amt,note:'Loan EMI repayment',bal:l.out,u:cu(),st:'V'};D.tx.unshift(t);
-if(l.out<=.5){l.st='CLOSED';l.out=0;l.closed=now();if(l.lien){const dd=D.dep.find(x=>x.id==l.lien);if(dd)dd.lien=''}save();$('tm').value='';return L('No Objection Certificate',`<p>This is to certify that loan account <b>${l.loan}</b> of <b>${E(l.name)}</b> (CIF ${l.cif}) has been fully repaid and closed on <b>${l.closed}</b>.</p><p>The Bank has no further claim against the borrower under this facility, and any lien or charge is released.</p>`)}}
+if(l.out<=.5){l.st='CLOSED';l.out=0;l.closed=now();if(l.lien){const dd=D.dep.find(x=>x.id==l.lien);if(dd)dd.lien=''}if(typeof cibAutoReport=='function')cibAutoReport(l,'TELLER_CLOSED');save();$('tm').value='';return L('No Objection Certificate',`<p>This is to certify that loan account <b>${l.loan}</b> of <b>${E(l.name)}</b> (CIF ${l.cif}) has been fully repaid and closed on <b>${l.closed}</b>.</p><p>The Bank has no further claim against the borrower under this facility, and any lien or charge is released.</p>`)}
+if(typeof cibAutoReport=='function')cibAutoReport(l,'TELLER_REPAYMENT');}
 else return T('Account not found');
 save();$('tm').value='';$('tchn').value='';$('ttod').checked=$('tent').checked=false;RN.tel();tfetch();
 if(entered)return T('Transaction saved in ENTERED (E) status – post or delete via HDTE');
@@ -4093,18 +4594,17 @@ $('cb').value=l.out;$('cd').value=l.dpd||0;$('cs').value=l.st;$('cr').value=iso(
 const h=l.hist||[];$('cg').innerHTML='<div class="hgrid">'+(h.length?h.slice(-12).map(x=>`<span class="hc ${x.dpd==0?'ok':x.dpd<90?'wn':'er'}">${x.dt.slice(0,7)} ${x.dpd==0?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':x.dpd<90?'! '+x.dpd:'<svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> '+x.dpd}</span>`).join(''):'<span class="hc na">– Not reported yet</span>')+'</div>'}
 function cpush(){if(!CL)return;const bs=BU.filter(b=>$('b'+b).checked);if(!bs.length)return T('Select at least one bureau');
 const out=+v('cb'),dpd=+v('cd')||0,st2=v('cs'),dt=v('cr')||iso(bd());
-busy('Transmitting TUDF / Metro2 bureau packet to '+bs.join(', ')+'…',1300,()=>{
-  CL.out=out;CL.dpd=dpd;CL.st=st2;CL.ac=ASC(dpd)[0];CL.hist=CL.hist||[];CL.hist.push({dt,out,dpd,st:st2,bs});
-  const base=D.bur[CL.cif]||720;D.bur[CL.cif]=Math.max(300,Math.min(900,base+(dpd==0?5:dpd<30?-15:dpd<90?-40:-85)));
+busy('Transmitting bureau update to '+bs.join(', ')+'…',1000,()=>{
+  CL.out=out;CL.dpd=dpd;CL.st=st2;CL.ac=st2=='RESTRUCTURED'?'RESTRUCTURED':ASC(dpd)[0];
+  cibAutoReport(CL,'MANUAL_PUSH',{manual:true,unsuppress:true,dt,out,dpd,st:st2,ac:CL.ac,bs});
   save();cfetch();T('Reported to '+bs.join(', '))
 })}
-function cbulk(){busy('Running monthly CIC reporting cycle across all 4 bureaus…',1400,()=>{
-  let n=0;D.loans.forEach(l=>{l.hist=l.hist||[];l.hist.push({dt:iso(bd()),out:l.out,dpd:l.dpd||0,st:l.st,bs:BU});
-  const base=D.bur[l.cif]||720;D.bur[l.cif]=Math.max(300,Math.min(900,base+((l.dpd||0)==0?4:-25)));n++});
-  save();T('Monthly bureau cycle pushed for '+n+' loan account(s)')
+function cbulk(){busy('Running automatic credit bureau reporting cycle across all 4 bureaus…',1100,()=>{
+  let n=0;D.loans.forEach(l=>{if(l.burSuppressed||l.st=='REVERSED')return;cibAutoReport(l,'MONTHLY_CYCLE',{manual:true});n++});
+  save();T('Bureau reporting synced for '+n+' loan account(s)')
 })}
 function creport(cif){const c=D.cust.find(x=>x.cif==cif||x.acc==cif);if(!c)return T('CIF not found');
-const sc=D.bur[c.cif]||720,lns=D.loans.filter(l=>l.cif==c.cif);
+const sc=D.bur[c.cif]||720,lns=D.loans.filter(l=>l.cif==c.cif&&!l.burSuppressed&&l.st!='REVERSED');
 L('Multi-Bureau Credit Information Report (HCICR)',`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">${BU.map(b=>BL[b]).join(' ')}</div>`+
 KV([['Consumer Name',E(c.name)],['CIF ID / PAN',c.cif+' / '+c.pan],['Date of Birth / Mobile',c.dob+' / '+c.mob],['Composite Bureau Score',`<b style="font-size:18px;color:${sc>=750?'#166534':sc>=650?'#92400e':'#991b1b'}">${sc} / 900</b> (${sc>=750?'LOW RISK':sc>=650?'MEDIUM RISK':'HIGH RISK'})`],['Active / Closed Tradelines',lns.filter(l=>l.st=='ACTIVE').length+' / '+lns.filter(l=>l.st!='ACTIVE').length]])+
 '<h4>Credit Facilities &amp; Repayment Track</h4>'+TB(['Loan A/C','Product','Sanctioned','Outstanding','DPD','Asset Class','Status'],lns.map(l=>TR([l.loan,l.type,M(l.amt),M(l.out),l.dpd||0,l.ac||'STANDARD',l.st])),1))}
@@ -5441,6 +5941,7 @@ function mlnSubmit(){
   const loanNo=gen('LN',7);
   const ln={...meta,loan:loanNo,app:mId,cif:c.cif,name:nm,pan:v('mf_pan').toUpperCase()||c.pan,type:ptNm,amt,out:amt,roi,ten,emi,acc:c.acc,dd:iso(d),due:iso(du),paid:0,od:0,st:'ACTIVE',dpd:0,ac:'STANDARD',pv:Math.round(amt*.004),hist:[],colId,fin:{dac:c.acc,opac:c.acc,rpm:v('mf_rep'),rep:'F',rt:'Guarantor',rnm:v('mf_g_nm'),rph:v('mf_g_ph')}};
   D.loans.push(ln);
+  if(typeof cibAutoReport=='function')cibAutoReport(ln,'MANUAL_OPENED');
   post(c,amt,'CR','Loan Disbursal '+loanNo+' ('+ref+')');
   if(feeAmt>0)post(c,feeAmt,'DR','Proc. fee'+(gst?'+GST':'')+' '+loanNo);
   if(colId){const col=(D.col||[]).find(k=>k.id==colId);if(col&&col.st=='VERIFIED'&&colAvailDP(col.id)>0){D.clinks.push({id:gen('LNK',5),colId:col.id,cif:c.cif,ltype:'A',ent:loanNo,val:Math.min(colAvailDP(col.id),amt),pri:'PRIMARY',rem:'Linked at '+ref,st:'VERIFIED',by:cu(),vb:cu(),d:now()});syncColLink(col.id);}else{ln.colId='';}}
@@ -5847,8 +6348,177 @@ function seedTripuraBtn(){
 /* =====================================================================
    TRANSUNION CIBIL® CREDIT BUREAU PORTAL
    ===================================================================== */
-let CIB={tab:'new',step:1,fromLos:false,form:null,report:null,err:''};
+let CIB={tab:'new',step:1,fromLos:false,form:null,report:null,err:'',repLoan:'',rstLoan:''};
 let LOS_CIB_ECN='';
+
+function cibRecomputeScore(cif){
+  if(!cif||cif=='NEW')return;
+  const lns=D.loans.filter(l=>l.cif==cif&&!l.burSuppressed&&l.st!='REVERSED');
+  const seed=D.bur[cif]?Math.max(660,Math.min(820,D.bur[cif])):cibHashScore(cif);
+  let sc=lns.length?seed:(D.bur[cif]||cibHashScore(cif));
+  const maxDpd=lns.reduce((m,l)=>Math.max(m,l.dpd||0),0);
+  const hasWo=lns.some(l=>l.st=='WRITTEN_OFF');
+  const hasSetl=lns.some(l=>l.st=='SETTLED');
+  const hasRst=lns.some(l=>l.st=='RESTRUCTURED'||l.ac=='RESTRUCTURED');
+  const hasClosed=lns.some(l=>l.st=='CLOSED');
+  const totAmt=lns.reduce((s,l)=>s+(+l.amt||0),0);
+  const totOut=lns.reduce((s,l)=>s+(l.st=='ACTIVE'||l.st=='RESTRUCTURED'||l.st=='RECALLED'?(+l.out||0):0),0);
+  const util=totAmt?Math.round(totOut/totAmt*100):0;
+  if(lns.length){
+    let delta=0;
+    if(hasClosed)delta+=12;
+    if(maxDpd==0)delta+=6;
+    else if(maxDpd<=30)delta-=20;
+    else if(maxDpd<=90)delta-=55;
+    else delta-=105;
+    if(hasWo)delta-=95;
+    if(hasSetl)delta-=45;
+    if(hasRst)delta-=22;
+    if(util>75)delta-=12;
+    sc=Math.max(300,Math.min(900,seed+delta));
+  }
+  D.bur[cif]=sc;
+  // Keep saved CIBIL reports in sync automatically
+  (D.cibilReports||[]).forEach(r=>{
+    if(r.cif!=cif)return;
+    r.score=sc;
+    r.bureaus={CIBIL:sc,Experian:Math.max(300,Math.min(900,sc-6)),Equifax:Math.max(300,Math.min(900,sc+8)),CRIF:Math.max(300,Math.min(900,sc-11))};
+    r.tradelines=lns.map(l=>({member:'NEST Small Finance Bank',acc:l.loan,type:l.type,amt:l.amt,bal:l.out,od:l.od||0,dpd:l.dpd||0,st:l.st,ac:l.ac||'STANDARD',dd:l.dd}));
+    const activeCnt=lns.filter(l=>l.st=='ACTIVE'||l.st=='RESTRUCTURED'||l.st=='RECALLED').length;
+    const closedCnt=lns.length-activeCnt;
+    r.summary={
+      total:lns.length,active:activeCnt,closed:closedCnt,sanc:totAmt,bal:totOut,
+      overdue:lns.reduce((s,l)=>s+(+l.od||0),0),maxDpd,hasWo,utilPct:util,enquiries:(r.enquiries||[]).length
+    };
+  });
+  return sc;
+}
+function cibAutoReport(l,reason,opt){
+  if(!l)return;
+  if(!(opt&&opt.manual)&&D.cibAuto===false)return;
+  if(l.burSuppressed&&!(opt&&opt.unsuppress))return;
+  if(opt&&opt.unsuppress)delete l.burSuppressed;
+  l.hist=l.hist||[];
+  const pkt={
+    dt:(opt&&opt.dt)||iso(bd()),
+    out:Math.round((opt&&opt.out!==undefined?opt.out:l.out)||0),
+    od:Math.round((opt&&opt.od!==undefined?opt.od:l.od)||0),
+    dpd:(opt&&opt.dpd!==undefined?opt.dpd:(l.dpd||0)),
+    st:(opt&&opt.st)||l.st||'ACTIVE',
+    ac:(opt&&opt.ac)||l.ac||'STANDARD',
+    bs:(opt&&opt.bs)||BU.slice(),
+    reason:(opt&&opt.rem)||reason||'AUTO_SYNC',
+    by:cu(),
+    auto:!(opt&&opt.manual)
+  };
+  l.hist.push(pkt);
+  if(l.hist.length>60)l.hist.shift();
+  D.cibLastSync=now();
+  cibRecomputeScore(l.cif);
+  return pkt;
+}
+function cibToggleAuto(on){
+  D.cibAuto=!!on;
+  save();cibRender();
+  T('Automatic credit reporting '+(D.cibAuto?'enabled':'paused'));
+}
+function cibSyncAllLoans(){
+  let n=0;
+  D.loans.forEach(l=>{
+    if(l.burSuppressed||l.st=='REVERSED')return;
+    cibAutoReport(l,'BULK_AUTO_SYNC',{manual:true});
+    n++;
+  });
+  save();if($('cibil_portal')&&$('cibil_portal').classList.contains('open'))cibRender();
+  T('Auto-reported '+n+' loan account(s) to all 4 credit bureaus');
+}
+function cibSuppressTradeline(loanNo,silent,skipRender){
+  const l=D.loans.find(x=>x.loan==loanNo);
+  const cif=l?l.cif:'';
+  if(l){l.burSuppressed=true;l.hist=[];}
+  (D.cibilReports||[]).forEach(r=>{
+    if(Array.isArray(r.tradelines)){
+      r.tradelines=r.tradelines.filter(t=>t.acc!=loanNo);
+      if(cif&&r.cif==cif)cibRecomputeScore(cif);
+    }
+  });
+  if(cif)cibRecomputeScore(cif);
+  if(!silent&&typeof excLogPower=='function')excLogPower('BUREAU_SUPPRESS',loanNo,'Suppressed/removed loan tradeline from all credit bureaus','Loan '+loanNo);
+  save();
+  if(!skipRender&&$('cibil_portal')&&$('cibil_portal').classList.contains('open'))cibRender();
+  if(!silent)T('Tradeline '+loanNo+' removed from bureau reports & score recalculated');
+}
+function cibRepPickLoan(lnNo){CIB.repLoan=lnNo;cibRender();}
+function cibRstPickLoan(lnNo){CIB.rstLoan=lnNo;cibRender();}
+function cibRepPushManual(){
+  const lnNo=v('cr_loan'),l=D.loans.find(x=>x.loan==lnNo);
+  if(!l)return T('Select a loan account first');
+  const bs=BU.filter(b=>$('crb_'+b)&&$('crb_'+b).checked);
+  if(!bs.length)return T('Select at least one credit bureau');
+  const st2=v('cr_st')||l.st,out=+v('cr_out')||0,od=+v('cr_od')||0,dpd=+v('cr_dpd')||0,dt=v('cr_dt')||iso(bd()),rem=v('cr_rem')||'MANUAL_REPORT';
+  if(st2=='REMOVE_TRADELINE'){
+    if(!confirm('Suppress & remove '+l.loan+' from all bureau reports?'))return;
+    cibSuppressTradeline(l.loan,false,false);
+    return;
+  }
+  const ac=st2=='RESTRUCTURED'?'RESTRUCTURED':st2=='WRITTEN_OFF'?'WRITTEN OFF':st2=='SETTLED'?'SETTLED':st2=='CLOSED'?'STANDARD':ASC(dpd)[0];
+  if($('cr_upd_master')&&$('cr_upd_master').checked){
+    l.out=out;l.od=od;l.dpd=dpd;l.st=st2;l.ac=ac;
+    if(st2=='CLOSED'&&!l.closed)l.closed=now();
+  }
+  cibAutoReport(l,rem,{manual:true,unsuppress:true,dt,out,od,dpd,st:st2,ac,bs,rem});
+  if(typeof excLogPower=='function')excLogPower('BUREAU_MANUAL_PUSH',l.loan,`Reported ${l.loan} as ${st2} (O/S ${M(out)}, DPD ${dpd}) to ${bs.join(', ')}`,rem);
+  save();cibRender();T('Bureau update pushed for '+l.loan+' to '+bs.join(', '));
+}
+function cibRstCalcEmi(){
+  const a=+v('rst_out')||0,r=+v('rst_roi')||0,n=+v('rst_ten')||0;
+  if(!a||!n)return T('Enter balance & tenure first');
+  if($('rst_emi'))$('rst_emi').value=Math.round(EMI(a,r,n));
+}
+function cibRstExec(){
+  const lnNo=v('rst_loan'),l=D.loans.find(x=>x.loan==lnNo);
+  if(!l)return T('Select a loan to restructure or update');
+  const act=v('rst_act')||'RESTRUCTURE',rem=v('rst_rem')||('CIBIL Portal '+act);
+  if(act=='REMOVE_TRADELINE'){
+    if(!confirm('Suppress & remove '+l.loan+' from all credit bureaus?'))return;
+    cibSuppressTradeline(l.loan,false,false);
+    return;
+  }
+  const before=`O/S ${M(l.out)}, ROI ${l.roi}%, Ten ${l.ten}m, EMI ${M(l.emi)}, DPD ${l.dpd||0}, ${l.ac}/${l.st}`;
+  if(act=='RESTRUCTURE'){
+    l.out=Math.max(0,+v('rst_out')||0);
+    l.roi=+v('rst_roi')||l.roi;
+    l.ten=+v('rst_ten')||l.ten;
+    l.emi=+v('rst_emi')||Math.round(EMI(l.out,l.roi,l.ten));
+    l.od=Math.max(0,+v('rst_od')||0);
+    l.dpd=Math.max(0,+v('rst_dpd')||0);
+    l.ac='RESTRUCTURED';l.st='RESTRUCTURED';l.recalled=0;
+    if(!l.od)l.fdue='';
+    if(v('rst_due'))l.due=v('rst_due');
+  }else if(act=='SETTLE'){
+    l.setlAmt=+v('rst_out')||0;l.setlDate=iso(bd());
+    l.out=0;l.od=0;l.dpd=0;l.fdue='';l.recalled=0;l.pv=0;l.ac='SETTLED';l.st='SETTLED';l.closed=now();
+    if(l.lien){const dp=D.dep.find(d=>d.id==l.lien);if(dp)dp.lien='';}
+  }else if(act=='CLOSE_NOC'){
+    l.out=0;l.od=0;l.dpd=0;l.fdue='';l.recalled=0;l.pv=0;l.ac='STANDARD';l.st='CLOSED';l.closed=now();
+    if(l.lien){const dp=D.dep.find(d=>d.id==l.lien);if(dp)dp.lien='';}
+  }else if(act=='REACTIVATE'){
+    l.out=Math.max(0,+v('rst_out')||l.amt);
+    l.roi=+v('rst_roi')||l.roi;l.ten=+v('rst_ten')||l.ten;
+    l.emi=+v('rst_emi')||Math.round(EMI(l.out,l.roi,l.ten));
+    l.od=Math.max(0,+v('rst_od')||0);l.dpd=Math.max(0,+v('rst_dpd')||0);
+    l.ac=ASC(l.dpd)[0];l.st='ACTIVE';delete l.closed;
+    if(v('rst_due'))l.due=v('rst_due');
+  }
+  cibAutoReport(l,rem,{manual:true,unsuppress:true,rem:act+': '+rem});
+  const after=`O/S ${M(l.out)}, ROI ${l.roi}%, Ten ${l.ten}m, EMI ${M(l.emi)}, DPD ${l.dpd||0}, ${l.ac}/${l.st}`;
+  if(typeof excLogPower=='function')excLogPower('CIBIL_'+act,l.loan,`${act} on ${l.loan}: ${after}`,`Before: ${before}. ${rem}`);
+  const c=D.cust.find(x=>x.acc==l.acc);
+  if(c)logAudit(c,'CIBIL-RST',act,`${l.loan} · ${before} → ${after} · ${rem}`);
+  save();cibRender();
+  L('Credit Bureau Restructuring &amp; Reporting Advice',KV([['Loan Account',`<b>${E(l.loan)}</b>`],['Borrower / CIF',`${E(l.name)} (${E(l.cif)})`],['Action Performed',`<b>${E(act)}</b>`],['Before',E(before)],['After',`<b>${E(after)}</b>`],['Updated CIBIL Score',`<b>${D.bur[l.cif]||'-'} / 900</b>`],['Remarks',E(rem)],['Processed By / Date',`${cu()} · ${now()}`]]));
+  T(act+' completed & reported to all 4 credit bureaus');
+}
 
 function cibMaskMob(m){const s=String(m||'').replace(/\D/g,'');return s.length>=10?'+91 XXXXXX'+s.slice(-4):s||'—'}
 function cibHashScore(str){
@@ -5931,7 +6601,7 @@ function cibBuildReport(f){
     ||D.cust.find(c=>f.idType=='PAN'&&String(c.pan||'').toUpperCase()==f.idNo.toUpperCase())
     ||D.cust.find(c=>String(c.mob||'')==f.mob);
   const cif=matchedCust?matchedCust.cif:(f.cif||'NTB');
-  const lns=matchedCust?D.loans.filter(l=>l.cif==matchedCust.cif):[];
+  const lns=matchedCust?D.loans.filter(l=>l.cif==matchedCust.cif&&!l.burSuppressed&&l.st!='REVERSED'):[];
   let score;
   if(matchedCust&&D.bur&&D.bur[matchedCust.cif]){
     score=+D.bur[matchedCust.cif];
@@ -6083,7 +6753,85 @@ function cibRender(){
   const f=CIB.form||{idType:'PAN',consent:true,purpose:'Personal Loan'};
   const reps=(D.cibilReports||[]);
   let body='';
-  if(CIB.tab=='hist'){
+  const autoOn=D.cibAuto!==false;
+  if(CIB.tab=='rep'){
+    const rl=D.loans.find(x=>x.loan==CIB.repLoan)||D.loans[0]||null;
+    const xl=D.loans.find(x=>x.loan==CIB.rstLoan)||rl||null;
+    const actCnt=D.loans.filter(l=>l.st=='ACTIVE').length;
+    const rstCnt=D.loans.filter(l=>l.st=='RESTRUCTURED'||l.ac=='RESTRUCTURED').length;
+    const cldCnt=D.loans.filter(l=>l.st=='CLOSED'||l.st=='SETTLED').length;
+    const supCnt=D.loans.filter(l=>l.burSuppressed).length;
+    const loanOpts=D.loans.map(l=>`<option value="${E(l.loan)}">${E(l.loan)} · ${E(l.name)} · ${E(l.type)} · ${M(l.out)} (${E(l.st)}${l.burSuppressed?' · SUPPRESSED':''})</option>`).join('');
+    body=`
+    <div class="cib-auto-bar">
+      <div>
+        <div style="font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          Automatic Credit Bureau Reporting
+          <span class="tag ${autoOn?'ok':'er'}">${autoOn?'ENABLED':'PAUSED'}</span>
+        </div>
+        <small>Active: <b>${actCnt}</b> · Closed/Settled: <b>${cldCnt}</b> · Restructured: <b>${rstCnt}</b> · Suppressed: <b>${supCnt}</b> · Last Sync: <b>${E(D.cibLastSync||'Ready')}</b></small>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="display:inline-flex;align-items:center;gap:7px;margin:0;color:#fff;text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" ${autoOn?'checked':''} onchange="cibToggleAuto(this.checked)"> Auto-Report Events</label>
+        <button type="button" class="cib-btn y" style="padding:7px 14px;font-size:12px" onclick="cibSyncAllLoans()">Sync All Loans Now</button>
+      </div>
+    </div>
+
+    <div class="cib-card"><b><span>Manual Loan Reporting / Push to Credit Bureaus</span><span class="tag in">CIBIL · Experian · Equifax · CRIF</span></b>
+      <div class="g">
+        <div style="grid-column:span 2"><label>Select Loan Account</label><select id="cr_loan" onchange="cibRepPickLoan(this.value)"><option value="">-- Select Loan --</option>${loanOpts.replace(`value="${rl?E(rl.loan):''}"`,`value="${rl?E(rl.loan):''}" selected`)}</select></div>
+        <div><label>Reported Status</label><select id="cr_st">${['ACTIVE','CLOSED','SETTLED','RESTRUCTURED','WRITTEN_OFF','RECALLED','UNDER_DISPUTE','REMOVE_TRADELINE'].map(s=>`<option value="${s}" ${rl&&rl.st==s?'selected':''}>${s.replace('_',' ')}</option>`).join('')}</select></div>
+        <div><label>Reporting Date</label><input id="cr_dt" type="date" value="${iso(bd())}"></div>
+        <div><label>Reported Balance O/S (₹)</label><input id="cr_out" type="number" value="${rl?Math.round(rl.out||0):0}"></div>
+        <div><label>Reported Overdue Amt (₹)</label><input id="cr_od" type="number" value="${rl?Math.round(rl.od||0):0}"></div>
+        <div><label>Reported DPD (Days)</label><input id="cr_dpd" type="number" value="${rl?(rl.dpd||0):0}"></div>
+        <div><label>Reporting Remarks</label><input id="cr_rem" placeholder="e.g. Manual rectification / dispute resolution"></div>
+      </div>
+      <div class="chk">
+        ${BU.map(b=>`<label><input type="checkbox" id="crb_${b}" checked> ${E(b)}</label>`).join('')}
+        <label><input type="checkbox" id="cr_upd_master" checked> Also update core loan master record</label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="cib-btn" onclick="cibRepPushManual()">Push Bureau Update</button>
+        ${rl?`<button type="button" class="cib-btn soft" onclick="cibSuppressTradeline('${E(rl.loan)}',false,false)">Remove / Suppress Tradeline</button> <button type="button" class="cib-btn nv" onclick="creport('${E(rl.cif)}')">Print Borrower CIR</button>`:''}
+      </div>
+    </div>
+
+    <div class="cib-card"><b><span>Loan Restructuring, Settlement &amp; Tradeline Control</span><span class="tag wn">Full Bureau Control</span></b>
+      <div class="g">
+        <div style="grid-column:span 2"><label>Select Loan to Restructure / Modify</label><select id="rst_loan" onchange="cibRstPickLoan(this.value)"><option value="">-- Select Loan --</option>${loanOpts.replace(`value="${xl?E(xl.loan):''}"`,`value="${xl?E(xl.loan):''}" selected`)}</select></div>
+        <div><label>Restructuring / Bureau Action</label><select id="rst_act"><option value="RESTRUCTURE">Restructure Loan (ROI / Tenure / EMI)</option><option value="SETTLE">Mark Settled (Zero O/S)</option><option value="CLOSE_NOC">Mark Closed / NOC (STANDARD)</option><option value="REACTIVATE">Reactivate Closed / Written-Off Loan</option><option value="REMOVE_TRADELINE">Suppress / Remove from All Bureaus</option></select></div>
+      </div>
+      ${xl?`<div class="exc-box teal" style="margin-bottom:10px;font-size:12px"><b>${E(xl.loan)}</b> · ${E(xl.name)} (${E(xl.cif)}) — Current: <b>${M(xl.out)}</b> O/S · ${xl.roi}% · ${xl.ten}m · EMI ${M(xl.emi)} · DPD ${xl.dpd||0} · <span class="tag ${xl.st=='ACTIVE'?'ok':'wn'}">${E(xl.st)}</span> · Score: <b>${D.bur[xl.cif]||'-'}</b></div>`:''}
+      <div class="g">
+        <div><label>New Principal / Settlement Amt (₹)</label><input id="rst_out" type="number" value="${xl?Math.round(xl.out||0):0}"></div>
+        <div><label>New Interest Rate (%)</label><input id="rst_roi" type="number" step="0.05" value="${xl?(xl.roi||10):10}"></div>
+        <div><label>New Tenure (Months)</label><input id="rst_ten" type="number" value="${xl?(xl.ten||36):36}"></div>
+        <div><label>New EMI (₹) <a style="cursor:pointer;color:#00a6ca;text-transform:none" onclick="cibRstCalcEmi()">(Auto-Calc)</a></label><input id="rst_emi" type="number" value="${xl?(xl.emi||0):0}"></div>
+        <div><label>Adjusted Overdue (₹)</label><input id="rst_od" type="number" value="0"></div>
+        <div><label>Adjusted DPD (Days)</label><input id="rst_dpd" type="number" value="0"></div>
+        <div><label>New Next Due Date</label><input id="rst_due" type="date" value="${xl?(xl.due||iso(bd())):iso(bd())}"></div>
+        <div><label>Justification / Restructuring Note</label><input id="rst_rem" placeholder="e.g. RBI restructuring / settlement offer"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="cib-btn gr" onclick="cibRstExec()">Execute Restructuring &amp; Auto-Report</button>
+      </div>
+    </div>
+
+    <div class="cib-card"><b><span>Live Bureau Reporting Ledger (${D.loans.length} Loan Accounts)</span><span class="tag ok">${autoOn?'Auto-Sync ON':'Manual Mode'}</span></b>
+      ${TB(['Loan A/C','Borrower / Product','O/S · DPD','Status / Class','Bureau Sync','Actions'],D.loans.map(l=>{
+        const last=(l.hist||[]).slice(-1)[0];
+        return TR([
+          `<b>${E(l.loan)}</b>`,
+          `${E(l.name)}<br><small>${E(l.cif)} · ${E(l.type)}</small>`,
+          `<b>${M(l.out)}</b><br><small>${l.dpd||0}d DPD</small>`,
+          `<span class="tag ${l.burSuppressed?'er':l.st=='ACTIVE'?'ok':l.st=='RESTRUCTURED'?'wn':'gy'}">${l.burSuppressed?'SUPPRESSED':E(l.st)}</span><br><small>${E(l.ac||'STANDARD')}</small>`,
+          last?`${(l.hist||[]).length} pkt(s) · ${E(last.dt)}<br><small>${last.auto?'AUTO':'MANUAL'}</small>`:'0 pkts',
+          `<button type="button" class="btn s" style="margin:0" onclick="CIB.repLoan='${E(l.loan)}';cibRender()">Report</button> <button type="button" class="btn s o" style="margin:0" onclick="CIB.rstLoan='${E(l.loan)}';cibRender()">Restr.</button> <button type="button" class="btn s gr" style="margin:0" onclick="cibAutoReport(D.loans.find(x=>x.loan=='${E(l.loan)}'),'MANUAL_RESYNC',{manual:true,unsuppress:true});save();cibRender();T('Synced ${E(l.loan)}')">Sync</button>`
+        ]);
+      }),1)}
+    </div>`;
+  }else if(CIB.tab=='hist'){
     body=`<div class="cib-card"><b><span>Recent Credit Reports (${reps.length})</span><button type="button" class="cib-btn" style="padding:6px 12px;font-size:12px" onclick="CIB.tab='new';CIB.step=1;cibRender()">+ New Inquiry</button></b>
       ${reps.length?TB(['Control No (ECN)','Applicant','ID / CIF','CIBIL Score','Purpose','Date','Actions'],reps.map(r=>{
         const [bLbl,,bCls]=cibScoreBand(r.score);
@@ -6191,6 +6939,7 @@ function cibRender(){
       <div class="cib-navtabs">
         <button type="button" class="${CIB.tab=='new'?'on':''}" onclick="CIB.tab='new';cibRender()">Credit Inquiry</button>
         <button type="button" class="${CIB.tab=='hist'?'on':''}" onclick="CIB.tab='hist';cibRender()">Recent Reports (${reps.length})</button>
+        <button type="button" class="${CIB.tab=='rep'?'on':''}" onclick="CIB.tab='rep';cibRender()">Credit Reporting &amp; Restructuring</button>
       </div>
       ${body}
       <p style="text-align:center;font-size:11px;color:#64748b;margin-top:16px">TransUnion CIBIL® · Credit Information Report Service · NEST Small Finance Bank</p>
