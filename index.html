@@ -908,8 +908,103 @@ aside#staff-aside{width:236px!important;position:sticky;top:76px;max-height:calc
 .gw-trust-logos .logo-chip img{height:14px}
 .cib-ring-prog{stroke:#003b5c!important}
 [data-theme="dark"] .cib-ring-prog{stroke:#38bdf8!important}
+
+/* ========== AJAX coreX 1 · Universal Drill-Down, Clickable Affordances & Snappy Server Buffers ========== */
+#pb{background:var(--ax-accent)!important;box-shadow:0 0 10px var(--ax-accent-soft);height:3px}
+#sk{display:none;padding:2px 0 10px}
+#sk .sk-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--ax-ink-2);font-size:12.5px;font-weight:600}
+#sk .sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+#sk .sk-card{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:var(--ax-radius);padding:14px}
+.sh{height:14px;border-radius:7px;margin:8px 0;background:linear-gradient(90deg,#eaedf3 25%,#f7f8fb 50%,#eaedf3 75%);background-size:200% 100%;animation:sh .95s linear infinite}
+[data-theme="dark"] .sh{background:linear-gradient(90deg,#1a2232 25%,#263147 50%,#1a2232 75%);background-size:200% 100%}
+
+/* Frosted Server-Sync Buffer Pill */
+#ax_sync_pill{position:fixed;top:66px;left:50%;transform:translateX(-50%) translateY(-10px) scale(.96);z-index:258;display:flex;align-items:center;gap:9px;padding:7px 15px 7px 11px;border-radius:99px;background:rgba(15,23,42,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f8fafc;font:600 12px/1.2 inherit;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 32px rgba(15,23,42,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .22s var(--ax-spring);white-space:nowrap;max-width:92vw}
+#ax_sync_pill.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+#ax_sync_pill .ax-mini-sp{width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:r .65s linear infinite;flex:none}
+#ax_sync_pill span{overflow:hidden;text-overflow:ellipsis}
+[data-theme="dark"] #ax_sync_pill{background:rgba(30,41,59,.95);border-color:rgba(255,255,255,.16)}
+@media(max-width:900px){#ax_sync_pill{top:88px}}
+
+/* Staggered Card Entrance */
+@keyframes axCardIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ax-stagger{animation:axCardIn .32s var(--ax-spring) both;animation-delay:var(--ax-d,0ms)}
+
+/* Clickable KPI / Stat Cards */
+.ax-click{position:relative;cursor:pointer!important;user-select:none;transition:transform .16s var(--ax-spring),box-shadow .18s ease,border-color .16s ease,background .16s ease!important}
+.ax-click:hover{transform:translateY(-1.5px);border-color:var(--ax-accent)!important;box-shadow:0 8px 22px rgba(15,23,42,.09)!important}
+.ax-click:active{transform:scale(.982)!important}
+.ax-click:focus-visible{outline:2px solid var(--ax-accent);outline-offset:2px}
+.ax-kpi{padding:13px 34px 13px 14px!important;display:flex;flex-direction:column;justify-content:center;min-height:74px;background:var(--ax-surface)}
+.ax-kpi::after,.rbi-stat.ax-click::after{content:'';position:absolute;right:12px;top:50%;width:7px;height:7px;border-top:2px solid var(--ax-ink-3);border-right:2px solid var(--ax-ink-3);transform:translateY(-50%) rotate(45deg);opacity:.65;transition:transform .16s ease,border-color .16s ease,opacity .16s ease}
+.ax-kpi:hover::after,.rbi-stat.ax-click:hover::after{border-color:var(--ax-accent);opacity:1;transform:translateY(-50%) translateX(2px) rotate(45deg)}
+.ax-kpi small{color:var(--ax-ink-2);font-size:11.5px;font-weight:500}
+.ax-kpi h2{margin:4px 0 0;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ax-ink)}
+.ax-kpi .ax-kpi-cue{font-size:10.5px;color:var(--ax-ink-3);margin-top:3px;font-weight:500}
+.rbi-stat.ax-click{padding-right:30px}
+[data-theme="dark"] .ax-click:hover{box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+
+/* Clickable Table Rows & Inline Entity Links */
+tr.ax-row-click{cursor:pointer;transition:background .14s ease,transform .12s ease}
+tr.ax-row-click:hover td{background:var(--ax-accent-soft)!important}
+tr.ax-row-click:active td{opacity:.88}
+@media(max-width:700px){
+  main .tw tr.ax-row-click{position:relative;padding-right:10px;border-color:var(--ax-line-strong)!important;transition:transform .15s var(--ax-spring),border-color .15s ease,box-shadow .15s ease}
+  main .tw tr.ax-row-click:hover{border-color:var(--ax-accent)!important;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+  main .tw tr.ax-row-click:active{transform:scale(.988)}
+  main .tw tr.ax-row-click td:first-child{font-weight:700}
+}
+.ax-link{display:inline-flex;align-items:center;gap:3px;border:0;background:transparent;padding:1px 5px;margin:-1px -5px;border-radius:6px;color:var(--ax-accent);font:600 12.5px/1.3 inherit;cursor:pointer;text-align:left;text-decoration:none;transition:background .14s ease,color .14s ease;vertical-align:baseline}
+.ax-link:hover{background:var(--ax-accent-soft);text-decoration:underline;text-underline-offset:2px}
+.ax-link:active{transform:scale(.97)}
+.ax-link.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+[data-theme="dark"] .ax-link{color:#f472b6}
+[data-theme="dark"] .ax-link:hover{background:rgba(244,114,182,.14)}
+
+/* Universal Detail Drill-Down Sheet (#ax_sheet) */
+#ax_sheet{position:fixed;inset:0;z-index:268;background:rgba(15,23,42,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+#ax_sheet.open{display:flex}
+.ax-sheet-box{width:min(860px,96vw);max-height:86vh;display:flex;flex-direction:column;background:var(--ax-surface);border:1px solid var(--ax-line-strong);border-radius:20px;box-shadow:0 28px 80px rgba(15,23,42,.36);overflow:hidden;animation:axModalIn .24s var(--ax-spring)}
+.ax-sheet-grab{display:none;width:38px;height:4px;border-radius:99px;background:var(--ax-line-strong);margin:9px auto 0}
+.ax-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px 13px;border-bottom:1px solid var(--ax-line);background:var(--ax-surface);flex:none}
+.ax-sheet-head h4{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.02em;color:var(--ax-ink)}
+.ax-sheet-sub{font-size:12px;color:var(--ax-ink-2);margin-top:3px;line-height:1.35}
+.ax-sheet-x{width:32px;height:32px;border-radius:99px;border:1px solid var(--ax-line);background:var(--ax-surface-3);color:var(--ax-ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background .15s,color .15s,transform .12s}
+.ax-sheet-x:hover{background:var(--ax-surface-2);color:var(--ax-ink)}
+.ax-sheet-x:active{transform:scale(.92)}
+.ax-sheet-body{flex:1;overflow-y:auto;padding:16px 20px;color:var(--ax-ink);-webkit-overflow-scrolling:touch}
+.ax-sheet-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;padding:12px 20px;border-top:1px solid var(--ax-line);background:var(--ax-surface-2);flex:none}
+.ax-sheet-foot .btn{margin:0!important}
+.ax-sheet-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:14px}
+.ax-sheet-kpi{background:var(--ax-surface-2);border:1px solid var(--ax-line);border-radius:12px;padding:10px 12px}
+.ax-sheet-kpi small{display:block;font-size:10.5px;font-weight:600;color:var(--ax-ink-3);text-transform:uppercase;letter-spacing:.03em}
+.ax-sheet-kpi b{display:block;margin-top:3px;font-size:15.5px;font-weight:700;color:var(--ax-ink)}
+.ax-sheet-sec{margin-top:14px}
+.ax-sheet-sec>h5{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--ax-ink-2);text-transform:uppercase;letter-spacing:.04em}
+.ax-sheet-body .tw{overflow-x:auto;border:1px solid var(--ax-line);border-radius:12px;background:var(--ax-surface)}
+.ax-sheet-body .tw th{background:var(--ax-surface-2);color:var(--ax-ink-2)}
+.ax-sheet-body .tw td{color:var(--ax-ink);border-color:var(--ax-line)}
+.ax-sheet-body .tw tr:hover td{background:var(--ax-surface-3)}
+@media(max-width:700px){
+  #ax_sheet{align-items:flex-end;padding:0}
+  .ax-sheet-box{width:100%;max-height:89vh;border-radius:22px 22px 0 0;animation:axSheetIn .26s var(--ax-spring)}
+  .ax-sheet-grab{display:block}
+  .ax-sheet-head{padding:10px 16px 12px}
+  .ax-sheet-body{padding:13px 15px}
+  .ax-sheet-foot{padding:11px 15px 18px}
+  .ax-sheet-foot .btn{flex:1 1 calc(50% - 4px);height:40px!important;justify-content:center}
+  .ax-sheet-body .tw table,.ax-sheet-body .tw thead,.ax-sheet-body .tw tbody,.ax-sheet-body .tw tr,.ax-sheet-body .tw td{display:block}
+  .ax-sheet-body .tw thead{display:none}
+  .ax-sheet-body .tw tr{border:1px solid var(--ax-line);border-radius:10px;margin:8px;padding:7px 9px;background:var(--ax-surface)}
+  .ax-sheet-body .tw td{white-space:normal;border:0;display:block;text-align:right;padding:5px 4px;font-size:12px;line-height:1.35;min-height:24px}
+  .ax-sheet-body .tw td::before{content:attr(data-l);float:left;margin-right:12px;font-weight:600;font-size:10px;line-height:1.65;color:var(--ax-ink-3);text-transform:uppercase;text-align:left}
+  .ax-sheet-body .tw td::after{content:'';display:block;clear:both}
+  .ax-sheet-body .tw{border:0;background:transparent}
+  .ax-sheet-kpis{grid-template-columns:1fr 1fr}
+}
 </style></head><body>
 <div id="pb"></div>
+<div id="ax_sync_pill" role="status" aria-live="polite"><span class="ax-mini-sp"></span><span id="ax_sync_txt">Syncing core ledger…</span></div>
 <div id="ax_toasts" aria-live="polite"></div>
 <div id="ax_cmdk" role="dialog" aria-modal="true" aria-label="Command Palette" onclick="if(event.target===this)axCmdkClose()">
   <div class="ax-cmdk-box">
@@ -928,6 +1023,17 @@ aside#staff-aside{width:236px!important;position:sticky;top:76px;max-height:calc
     <p id="ax_dlg_m" class="ax-dlg-msg"></p>
     <input id="ax_dlg_in" class="hid" placeholder="Enter value">
     <div class="ax-dlg-acts" id="ax_dlg_acts"></div>
+  </div>
+</div>
+<div id="ax_sheet" role="dialog" aria-modal="true" aria-label="Detail View" onclick="if(event.target===this)axSheetClose()">
+  <div class="ax-sheet-box">
+    <div class="ax-sheet-grab"></div>
+    <div class="ax-sheet-head">
+      <div style="min-width:0"><h4 id="ax_sheet_t">Details</h4><div id="ax_sheet_sub" class="ax-sheet-sub"></div></div>
+      <button type="button" class="ax-sheet-x" aria-label="Close detail view" onclick="axSheetClose()"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div id="ax_sheet_body" class="ax-sheet-body"></div>
+    <div id="ax_sheet_foot" class="ax-sheet-foot"></div>
   </div>
 </div>
 <div id="cib_gen_ov" class="cib-gen-ov" role="dialog" aria-modal="true" aria-label="Generating CIBIL Score">
@@ -2325,12 +2431,13 @@ function build(){
     sec.insertAdjacentHTML('beforeend',secDraftFootHtml(sc.toUpperCase()));
   });
 }
-const SK='<div id="sk"><div class="sh" style="height:40px"></div><div class="card"><div class="sh"></div><div class="sh" style="width:70%"></div><div class="sh"></div><div class="sh" style="width:50%"></div></div></div>';
+const SK='<div id="sk"><div class="sk-hd"><span class="sp" style="width:16px;height:16px;border-width:2px;border-color:var(--ax-line-strong);border-top-color:var(--ax-accent)"></span><span id="sk_lbl">Syncing module from core server…</span></div><div class="sk-grid"><div class="sk-card"><div class="sh" style="width:55%;height:11px"></div><div class="sh" style="width:72%;height:22px"></div></div><div class="sk-card"><div class="sh" style="width:50%;height:11px"></div><div class="sh" style="width:64%;height:22px"></div></div><div class="sk-card"><div class="sh" style="width:62%;height:11px"></div><div class="sh" style="width:58%;height:22px"></div></div></div><div class="card"><div class="sh" style="width:42%;height:16px"></div><div class="sh"></div><div class="sh" style="width:82%"></div><div class="sh" style="width:65%"></div></div></div>';
 let cur='inq',gt;
 function go(m,cb){
   if(!H[m])return;
   cur=m;clearTimeout(gt);mobMenuTog(false);
   if($('ax_notif_pop'))$('ax_notif_pop').classList.remove('open');
+  const modLbl=(NV.find(x=>x[0]==m)||[m,m])[1];
   NV.forEach(a=>{
     if($('n-'+a[0]))$('n-'+a[0]).classList.toggle('on',a[0]==m);
     if($('rl-'+a[0]))$('rl-'+a[0]).classList.toggle('on',a[0]==m);
@@ -2338,15 +2445,24 @@ function go(m,cb){
     if($('m-'+a[0]))$('m-'+a[0]).classList.add('hid');
   });
   const sec=$('m-'+m);
-  if(sec){sec.classList.remove('hid');sec.style.animation='none';void sec.offsetWidth;sec.style.animation='';}
-  if($('sk'))$('sk').style.display='none';
-  prog(45);vts();
-  RN[m]&&RN[m]();
-  if(m=='chq'&&typeof ppsRender=='function')ppsRender();
-  if(SEC_DRAFT_MODS.includes(m)&&typeof secDraftsRender=='function')secDraftsRender(m.toUpperCase(),m.toUpperCase()+' Drafts');
-  if(typeof axUpdateBell=='function')axUpdateBell();
-  if(typeof cb=='function')cb();
-  prog(100);scrollTo({top:0,behavior:'auto'});
+  const sk=$('sk');
+  if($('sk_lbl'))$('sk_lbl').textContent=`Syncing ${modLbl}…`;
+  if(sk)sk.style.display='block';
+  axSyncShow(`Loading ${modLbl}…`);
+  prog(32);vts();scrollTo({top:0,behavior:'auto'});
+  gt=setTimeout(()=>{
+    prog(78);
+    if(sk)sk.style.display='none';
+    if(sec){sec.classList.remove('hid');sec.style.animation='none';void sec.offsetWidth;sec.style.animation='';}
+    RN[m]&&RN[m]();
+    if(m=='chq'&&typeof ppsRender=='function')ppsRender();
+    if(SEC_DRAFT_MODS.includes(m)&&typeof secDraftsRender=='function')secDraftsRender(m.toUpperCase(),m.toUpperCase()+' Drafts');
+    if(typeof axUpdateBell=='function')axUpdateBell();
+    if(typeof axTriggerStagger=='function')axTriggerStagger(sec);
+    if(typeof cb=='function')cb();
+    prog(100);
+    setTimeout(axSyncHide,140);
+  },220);
 }
 
 /* ---------- dashboard ---------- */
@@ -2358,28 +2474,28 @@ ddOut=(D.dd||[]).filter(x=>x.st=='ISSUED').reduce((s,x)=>s+x.amt,0),
 bgOut=(D.tf||[]).filter(x=>x.st=='ACTIVE').reduce((s,x)=>s+x.amt,0),
 nbCnt=Object.keys(D.nbUsers||{}).length;
 $('kp').innerHTML=[
-  ['Total Customers / Active',`${D.cust.length} / ${D.cust.filter(c=>c.status=='ACTIVE').length}`],
-  ['Total CASA / OD',M(dp)],
-  ['Loan Outstanding',M(o)],
-  ['NPA Loans (SARFAESI)',`${npaL.length} (${M(npaL.reduce((s,l)=>s+(+l.out||0),0))})`],
-  ['FD / RD Book',M(D.dep.filter(d=>d.st=='ACTIVE').reduce((t,d)=>t+(d.type=='FD'?d.amt:d.amt*d.paid),0))],
-  ['Net Banking Users',nbCnt],
-  ['Pending KYC',D.kyc.length],
-  ['Open Exceptions',D.exc.filter(t=>t.st=='OPEN').length],
-  ['Pending Sanction',D.apps.filter(a=>a.st=='PENDING_SANCTION').length],
-  ['Pending Disbursal',D.apps.filter(a=>a.st=='SANCTIONED').length],
-  ['Active Cards',D.cards.filter(k=>k.st=='ACTIVE').length],
-  ['Collaterals (Liquidated)',`${(D.col||[]).filter(x=>x.st=='VERIFIED').length} (${(D.col||[]).filter(x=>x.st=='LIQUIDATED').length})`],
-  ['DD Payable (GL 22001)',M(ddOut)],
-  ['Active BG/LC (GL 90001)',M(bgOut)],
-  ['Active TOD / Pools',`${(D.tod||[]).filter(x=>x.st=='ACTIVE').length} / ${(D.pools||[]).filter(x=>x.st=='ACTIVE').length}`]
-].map(a=>`<div class="card" style="margin:0"><small>${a[0]}</small><h2 style="margin:4px 0 0;font-size:18px">${a[1]}</h2></div>`).join('');
+  ['cust','Total Customers / Active',`${D.cust.length} / ${D.cust.filter(c=>c.status=='ACTIVE').length}`,'View directory'],
+  ['casa','Total CASA / OD',M(dp),'View accounts'],
+  ['loans','Loan Outstanding',M(o),'View loan book'],
+  ['npa','NPA Loans (SARFAESI)',`${npaL.length} (${M(npaL.reduce((s,l)=>s+(+l.out||0),0))})`,'View recovery queue'],
+  ['dep','FD / RD Book',M(D.dep.filter(d=>d.st=='ACTIVE').reduce((t,d)=>t+(d.type=='FD'?d.amt:d.amt*d.paid),0)),'View deposits'],
+  ['nb','Net Banking Users',nbCnt,'Manage access'],
+  ['kyc','Pending KYC',D.kyc.length,'Review & verify'],
+  ['exc','Open Exceptions',D.exc.filter(t=>t.st=='OPEN').length,'Open exception desk'],
+  ['sanc','Pending Sanction',D.apps.filter(a=>a.st=='PENDING_SANCTION').length,'Appraise files'],
+  ['disb','Pending Disbursal',D.apps.filter(a=>a.st=='SANCTIONED').length,'Release funds'],
+  ['cards','Active Cards',D.cards.filter(k=>k.st=='ACTIVE').length,'Card controls'],
+  ['col','Collaterals (Liquidated)',`${(D.col||[]).filter(x=>x.st=='VERIFIED').length} (${(D.col||[]).filter(x=>x.st=='LIQUIDATED').length})`,'View securities'],
+  ['dd','DD Payable (GL 22001)',M(ddOut),'View drafts'],
+  ['bg','Active BG/LC (GL 90001)',M(bgOut),'View trade book'],
+  ['tod','Active TOD / Pools',`${(D.tod||[]).filter(x=>x.st=='ACTIVE').length} / ${(D.pools||[]).filter(x=>x.st=='ACTIVE').length}`,'Manage limits']
+].map(a=>`<div class="card ax-click ax-kpi" role="button" tabindex="0" style="margin:0" onclick="openKpiDetail('${a[0]}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openKpiDetail('${a[0]}')}"><small>${a[1]}</small><h2>${a[2]}</h2><span class="ax-kpi-cue">${a[3]}</span></div>`).join('');
 if($('dash_br'))$('dash_br').innerHTML=TB(['SOL','Branch Name','District','IFSC','Accounts','CASA Deposits','Loan Book','NPA'],BRANCHES.map(b=>{
   const bc=D.cust.filter(c=>(c.sol||'001')==b.sol);
   const cifs=new Set(bc.map(c=>c.cif));
   const bl=D.loans.filter(l=>l.st=='ACTIVE'&&((l.sol&&l.sol==b.sol)||cifs.has(l.cif)));
   const bnpa=bl.filter(l=>(l.dpd||0)>90).length;
-  return TR([`<b>${b.sol}</b>`,E(b.name),E(b.dist),b.ifsc,bc.length,M(bc.reduce((s,c)=>s+(+c.bal||0),0)),M(bl.reduce((s,l)=>s+(+l.out||0),0)),bnpa?`<span class="tag er">${bnpa} NPA</span>`:'<span class="tag ok">0</span>']);
+  return TRK(`openBranch360('${b.sol}')`,[`<span class="ax-link mono">${b.sol}</span>`,`<b>${E(b.name)}</b>`,E(b.dist),b.ifsc,bc.length,M(bc.reduce((s,c)=>s+(+c.bal||0),0)),M(bl.reduce((s,l)=>s+(+l.out||0),0)),bnpa?`<span class="tag er">${bnpa} NPA</span>`:'<span class="tag ok">0</span>']);
 }),1);};
 
 function vault(){if(v('vp')!='1234')return T('Invalid authorization PIN');const a=+v('vm');if(!(a>0))return T('Enter a valid amount');
@@ -2429,7 +2545,7 @@ function onb(){
   ['dob_m','pan_m','aad_m','mob_m','opin_m'].forEach(id=>{if($(id)){$(id).className='fld-meta';$(id).innerHTML=''}});
   sgClr();onbDraftsRender();T('Submitted '+appId+' to Pending KYC — SOL '+sol);go('kyc');
 }
-RN.kyc=()=>$('kt').innerHTML=TB(['App ID','SOL','Name','PAN / Risk','Acc Type','Flags','Maker','Action'],D.kyc.map(a=>TR([a.app,a.sol||'001',E(a.name),`${a.pan}<br><span class="tag ${a.risk=='HIGH'?'er':a.risk=='MEDIUM'?'wn':'ok'}">${a.risk||'LOW'}</span>`,PR[a.type]?PR[a.type][0]:a.type,`${a.pep=='Y'?'<span class="tag er">PEP</span> ':''}${a.inb?'<span class="tag in">INB</span> ':''}${a.fatca=='Y'?'<span class="tag wn">FATCA</span>':''}`,a.by||'-',`<button class="btn s" onclick="kycOk('${a.app}')">Verify &amp; Open A/C</button><button class="btn s r" onclick="kycNo('${a.app}')">Reject</button>`])));
+RN.kyc=()=>$('kt').innerHTML=TB(['App ID','SOL','Name','PAN / Risk','Acc Type','Flags','Maker','Action'],D.kyc.map(a=>TRK(`openKycDetail('${E(a.app)}')`,[axIdLink(a.app,a.app,1),axIdLink(a.sol||'001',a.sol||'001',1),`<b>${E(a.name)}</b>`,`${a.pan}<br><span class="tag ${a.risk=='HIGH'?'er':a.risk=='MEDIUM'?'wn':'ok'}">${a.risk||'LOW'}</span>`,PR[a.type]?PR[a.type][0]:a.type,`${a.pep=='Y'?'<span class="tag er">PEP</span> ':''}${a.inb?'<span class="tag in">INB</span> ':''}${a.fatca=='Y'?'<span class="tag wn">FATCA</span>':''}`,a.by||'-',`<button class="btn s" onclick="event.stopPropagation();kycOk('${a.app}')">Verify &amp; Open A/C</button><button class="btn s r" onclick="event.stopPropagation();kycNo('${a.app}')">Reject</button>`])));
 async function kycNo(a){if(!(await axConfirm('Reject this application?')))return;D.kyc=D.kyc.filter(x=>x.app!=a);save();RN.kyc()}
 function kycOk(a){const k=D.kyc.find(x=>x.app==a);if(!canVerify(k.by))return T('Maker and checker must be different users (switch User in header)');busy('Querying CKYC registry · HCCFM core linkage · verifying PAN & Aadhaar…',1600,()=>{D.kyc=D.kyc.filter(x=>x.app!=a);
 const br=branchOf(k.sol||'001'),accPref='925'+br.sol.slice(-1);
@@ -2445,17 +2561,17 @@ function openAcc360(acc,tab){
   const c=D.cust.find(x=>x.acc==acc);if(!c)return T('Account '+acc+' not found');
   syncLien(c);
   LDV.mode='acc';LDV.id=acc;LDV.tab=tab||'ov';LDV.chqSel='';
-  const show=()=>{renderAcc360(acc,LDV.tab);scrollTo(0,0)};
-  if(cur=='led')show();else go('led',show);
+  const show=()=>{renderAcc360(acc,LDV.tab);if(typeof axTriggerStagger=='function')axTriggerStagger($('ldv'));scrollTo(0,0)};
+  if(cur=='led')axSyncOpen(`Syncing Account ${acc}…`,170,show);else go('led',show);
 }
 function openLoan360(loanNo,tab){
   const l=D.loans.find(x=>x.loan==loanNo);if(!l)return T('Loan '+loanNo+' not found');
   LDV.mode='loan';LDV.id=loanNo;LDV.tab=tab||'ov';
-  const show=()=>{renderLoan360(loanNo,LDV.tab);scrollTo(0,0)};
-  if(cur=='led')show();else go('led',show);
+  const show=()=>{renderLoan360(loanNo,LDV.tab);if(typeof axTriggerStagger=='function')axTriggerStagger($('ldv'));scrollTo(0,0)};
+  if(cur=='led')axSyncOpen(`Syncing Loan ${loanNo}…`,170,show);else go('led',show);
 }
-function ledBack(){LDV.mode='list';LDV.id='';RN.led()}
-function ledBook(b){LDV.mode='list';LDV.book=b;if($('lf'))$('lf').value=b;RN.led()}
+function ledBack(){LDV.mode='list';LDV.id='';axSyncOpen('Returning to Master Ledger…',150,RN.led)}
+function ledBook(b){LDV.mode='list';LDV.book=b;if($('lf'))$('lf').value=b;axSyncOpen(`Loading ${b} Book…`,170,RN.led)}
 
 function ledToggleAdv(){
   const el=$('led_adv'),b=$('ladv_btn');if(!el)return;
@@ -3350,9 +3466,9 @@ async function excDelTicket(id){
 RN.exc=()=>{
   const o=D.exc.filter(t=>t.st=='OPEN');
   if($('extab_cnt'))$('extab_cnt').textContent=o.length;
-  $('xt').innerHTML=TB(['Ticket ID','Account','Issue','Type','Maker','Date','Action'],o.filter(t=>t.type!='LOAN_REJECT').map(t=>TR([t.id,t.acc,E(t.remark),t.type,t.by||'-',t.d,`<button class="btn s" onclick="xopen('${t.id}')">Appraise / Process</button> <button class="btn s r" onclick="excDelTicket('${t.id}')">Delete</button>`])));
-  $('xl').innerHTML=TB(['Ticket ID','App ID','Policy Breach Reason','Maker','Action'],o.filter(t=>t.type=='LOAN_REJECT').map(t=>TR([t.id,t.app,E(t.remark),t.by||'-',`<button class="btn s o" onclick="xopen('${t.id}')">Credit Override Appraisal</button> <button class="btn s r" onclick="excDelTicket('${t.id}')">Delete</button>`])));
-  $('xhist').innerHTML=TB(['Ticket ID','Type','Account / App','Decision','Supervisor','Remarks','Date'],D.exc.filter(t=>t.st!='OPEN').slice().reverse().map(t=>TR([t.id,t.type,t.app||t.acc,`<span class="tag ${t.st=='APPROVED'?'ok':'er'}">${t.st}</span>`,t.by2||'-',E(t.srem||t.remark),t.dd||t.d])));
+  $('xt').innerHTML=TB(['Ticket ID','Account','Issue','Type','Maker','Date','Action'],o.filter(t=>t.type!='LOAN_REJECT').map(t=>TRK(`xopen('${E(t.id)}')`,[`<b>${E(t.id)}</b>`,axIdLink(t.acc,t.acc,1),E(t.remark),t.type,t.by||'-',t.d,`<button class="btn s" onclick="event.stopPropagation();xopen('${t.id}')">Appraise / Process</button> <button class="btn s r" onclick="event.stopPropagation();excDelTicket('${t.id}')">Delete</button>`])));
+  $('xl').innerHTML=TB(['Ticket ID','App ID','Policy Breach Reason','Maker','Action'],o.filter(t=>t.type=='LOAN_REJECT').map(t=>TRK(`xopen('${E(t.id)}')`,[`<b>${E(t.id)}</b>`,axIdLink(t.app,t.app,1),E(t.remark),t.by||'-',`<button class="btn s o" onclick="event.stopPropagation();xopen('${t.id}')">Credit Override Appraisal</button> <button class="btn s r" onclick="event.stopPropagation();excDelTicket('${t.id}')">Delete</button>`])));
+  $('xhist').innerHTML=TB(['Ticket ID','Type','Account / App','Decision','Supervisor','Remarks','Date'],D.exc.filter(t=>t.st!='OPEN').slice().reverse().map(t=>TR([t.id,t.type,t.app?axIdLink(t.app,t.app,1):axIdLink(t.acc,t.acc,1),`<span class="tag ${t.st=='APPROVED'?'ok':'er'}">${t.st}</span>`,t.by2||'-',E(t.srem||t.remark),t.dd||t.d])));
   excPopSelects();
   excRenderPowerLog();
   excTab(EXC_TAB);
@@ -4792,8 +4908,8 @@ function lsubmit(){
   if($('lscprev'))$('lscprev').innerHTML='';losSpecRender();lass();setTimeout(()=>go('pro'),0);
 }
 RN.pro=()=>{
-  $('prj').innerHTML=TB(['App ID','Name','Channel','Product','Amount','Grade','Deviation Reason','Action'],D.apps.filter(a=>a.st=='REJECTED').map(a=>TR([a.app,E(a.name),`<span class="tag gy">${E(a.ch||'BRANCH')}</span>`,LP[a.pt]?LP[a.pt][0]:a.pt,M(a.req),`<b>${E(a.grade||'-')}</b>`,E(a.why),(a.esc?'<span class="tag in">Escalated</span> ': `<button class="btn s" onclick="esc('${E(a.app)}')">Escalate F7</button> `)+`<button class="btn s r" onclick="appToBin('${E(a.app)}')">Bin</button>`])),1);
-  $('lst').innerHTML=TB(['App ID','Name','Channel','Product','Requested','Score / Grade','FOIR / Docs','Action'],D.apps.filter(a=>a.st=='PENDING_SANCTION').map(a=>TR([a.app,E(a.name),`<span class="tag ${a.ch=='NETBANKING'?'in':'gy'}">${E(a.ch||'BRANCH')}</span>`,LP[a.pt]?LP[a.pt][0]:a.pt,M(a.req),`${a.sc||'—'} · <b>${E(a.grade||'-')}</b>`,`${(a.foir||0).toFixed(1)}% · ${a.docs?a.docs.done+'/'+a.docs.total:'—'}`,`<button class="btn s" onclick="spanel('${E(a.app)}')">Appraise &amp; Sanction</button> <button class="btn s r" onclick="appToBin('${E(a.app)}')">Bin</button>`])),1);
+  $('prj').innerHTML=TB(['App ID','Name','Channel','Product','Amount','Grade','Deviation Reason','Action'],D.apps.filter(a=>a.st=='REJECTED').map(a=>TRK(`openAppDetail('${E(a.app)}')`,[axIdLink(a.app,a.app,1),`<b>${E(a.name)}</b>`,`<span class="tag gy">${E(a.ch||'BRANCH')}</span>`,LP[a.pt]?LP[a.pt][0]:a.pt,M(a.req),`<b>${E(a.grade||'-')}</b>`,E(a.why),(a.esc?'<span class="tag in">Escalated</span> ': `<button class="btn s" onclick="event.stopPropagation();esc('${E(a.app)}')">Escalate F7</button> `)+`<button class="btn s r" onclick="event.stopPropagation();appToBin('${E(a.app)}')">Bin</button>`])),1);
+  $('lst').innerHTML=TB(['App ID','Name','Channel','Product','Requested','Score / Grade','FOIR / Docs','Action'],D.apps.filter(a=>a.st=='PENDING_SANCTION').map(a=>TRK(`openAppDetail('${E(a.app)}')`,[axIdLink(a.app,a.app,1),`<b>${E(a.name)}</b>`,`<span class="tag ${a.ch=='NETBANKING'?'in':'gy'}">${E(a.ch||'BRANCH')}</span>`,LP[a.pt]?LP[a.pt][0]:a.pt,M(a.req),`${a.sc||'—'} · <b>${E(a.grade||'-')}</b>`,`${(a.foir||0).toFixed(1)}% · ${a.docs?a.docs.done+'/'+a.docs.total:'—'}`,`<button class="btn s" onclick="event.stopPropagation();spanel('${E(a.app)}')">Appraise &amp; Sanction</button> <button class="btn s r" onclick="event.stopPropagation();appToBin('${E(a.app)}')">Bin</button>`])),1);
   $('ldt').innerHTML=TB(['Loan App','Name','Product / Type','Sanctioned / Released','Expiry / Stage','Action'],D.apps.filter(a=>a.st=='SANCTIONED'||a.st=='PART_DISBURSED').map(a=>{
     const s=a.sanc||{amt:a.req||0,exp:''};
     const isExp=s.exp&&!isNaN(new Date(s.exp))&&new Date(s.exp+'T23:59:59')<bd();
@@ -4801,7 +4917,7 @@ RN.pro=()=>{
     const prodLbl=(LP[a.pt]?LP[a.pt][0]:a.pt)+(a.hl?`<br><small style="color:#64748b">${E(HL_SUB[a.hl.sub]||a.hl.sub)}</small>`:a.veh?`<br><small style="color:#64748b">${E(a.veh.make||'')} ${E(a.veh.model||'')} · HP</small>`:'');
     const amtLbl=a.st=='PART_DISBURSED'?`${M(a.disbAmt||0)} / <b>${M(s.amt)}</b>`:M(s.amt);
     const stLbl=a.st=='PART_DISBURSED'?`<span class="tag wn">STAGE ${doneTr}/${tr.length}</span>`:fd(s.exp)+(isExp?' <span class="tag er">EXPIRED</span>':'');
-    return TR([a.app+(a.loan?`<br><small>${E(a.loan)}</small>`:''),E(a.name),prodLbl,amtLbl,stLbl,`<button class="btn s gr" onclick="dpanel('${E(a.app)}')">${a.st=='PART_DISBURSED'?'Release Next Stage':'Disburse'}</button> <button class="btn s o" onclick="sLetter('${E(a.app)}')">Letter</button>`+(isExp&&a.st=='SANCTIONED'?` <button class="btn s" onclick="extendSanction('${E(a.app)}')">+30d</button>`:'')+(a.loan?` <button class="btn s" onclick="openLoan360('${E(a.loan)}')">360°</button>`:'')]);
+    return TRK(`openAppDetail('${E(a.app)}')`,[axIdLink(a.app,a.app,1)+(a.loan?`<br><small>${axIdLink(a.loan,a.loan,1)}</small>`:''),`<b>${E(a.name)}</b>`,prodLbl,amtLbl,stLbl,`<button class="btn s gr" onclick="event.stopPropagation();dpanel('${E(a.app)}')">${a.st=='PART_DISBURSED'?'Release Next Stage':'Disburse'}</button> <button class="btn s o" onclick="event.stopPropagation();sLetter('${E(a.app)}')">Letter</button>`+(isExp&&a.st=='SANCTIONED'?` <button class="btn s" onclick="event.stopPropagation();extendSanction('${E(a.app)}')">+30d</button>`:'')+(a.loan?` <button class="btn s" onclick="event.stopPropagation();openLoan360('${E(a.loan)}')">360°</button>`:'')]);
   }),1);
   if(typeof renderProBin==='function')renderProBin();
 };
@@ -5085,7 +5201,7 @@ rdv=(a,r,k,mm)=>{let t=0;for(let j=1;j<=k;j++)t+=qc(a,r,mm-j+1);return t};
 function hdepmod(){const a=+v('dma')||0,n=+v('dmn')||0,r=+v('dmr')||0;if(!a||!n){$('dmo').innerHTML='Enter values to compute.';return}
 const mv=Math.round(qc(a,r,n)),rdm=Math.round(rdv(a,r,n,n));
 $('dmo').innerHTML=`<b>FD Maturity:</b> ${M(mv)} (Interest ${M(mv-a)}) &nbsp;|&nbsp; <b>RD Maturity (${M(a)}/m):</b> ${M(rdm)} (Interest ${M(rdm-a*n)})`}
-RN.dep=()=>{$('fbd').textContent=fd(bd());hdepmod();$('fmt').innerHTML=TB(['Deposit No','Holder','Type','Matures','Maturity Value'],D.dep.filter(d=>d.st=='ACTIVE'&&new Date(d.md)<=new Date(bd().getTime()+30*864e5)).map(d=>TR([d.id,E(d.name),d.type,fd(d.md),M(d.mv)])));$('fl').innerHTML=TB(['Deposit No','Type','Holder','Amount','ROI','Matures','Maturity Value','Status','Actions'],D.dep.slice().reverse().map(d=>TR([d.id,d.type,E(d.name),M(d.amt)+(d.type=='RD'?' /m ('+d.paid+'/'+d.ten+')':''),d.roi+'%',fd(d.md),M(d.mv),`<span class="tag">${d.st}</span>`+(d.lien?` <span class="tag">LIEN ${d.lien}</span>`:'')+(d.missed?` <span class="tag er">${d.missed} missed</span>`:''),`<button class="btn s" onclick="fdoc('${d.id}')">Advice</button>`+(d.st=='ACTIVE'?(d.missed?`<button class="btn s o" onclick="fpay('${d.id}')">Pay Overdue</button>`:'')+(d.type=='FD'&&!d.lien?`<button class="btn s gr" onclick="htdren('${d.id}')">Renew</button>`:'')+`<button class="btn s r" onclick="fcl('${d.id}')">Close</button>`:'')])));
+RN.dep=()=>{$('fbd').textContent=fd(bd());hdepmod();$('fmt').innerHTML=TB(['Deposit No','Holder','Type','Matures','Maturity Value'],D.dep.filter(d=>d.st=='ACTIVE'&&new Date(d.md)<=new Date(bd().getTime()+30*864e5)).map(d=>TRK(`openDepDetail('${E(d.id)}')`,[axIdLink(d.id,d.id,1),axIdLink(d.cif,d.name),d.type,fd(d.md),M(d.mv)])));$('fl').innerHTML=TB(['Deposit No','Type','Holder','Amount','ROI','Matures','Maturity Value','Status','Actions'],D.dep.slice().reverse().map(d=>TRK(`openDepDetail('${E(d.id)}')`,[axIdLink(d.id,d.id,1),d.type,axIdLink(d.cif,d.name),M(d.amt)+(d.type=='RD'?' /m ('+d.paid+'/'+d.ten+')':''),d.roi+'%',fd(d.md),M(d.mv),`<span class="tag">${d.st}</span>`+(d.lien?` <span class="tag">LIEN ${axIdLink(d.lien,d.lien,1)}</span>`:'')+(d.missed?` <span class="tag er">${d.missed} missed</span>`:''),`<button class="btn s" onclick="event.stopPropagation();fdoc('${d.id}')">Advice</button>`+(d.st=='ACTIVE'?(d.missed?`<button class="btn s o" onclick="event.stopPropagation();fpay('${d.id}')">Pay Overdue</button>`:'')+(d.type=='FD'&&!d.lien?`<button class="btn s gr" onclick="event.stopPropagation();htdren('${d.id}')">Renew</button>`:'')+`<button class="btn s r" onclick="event.stopPropagation();fcl('${d.id}')">Close</button>`:'')])));
 $('frl').innerHTML='<b>FD</b> min ₹5,000, max ₹2 Cr, 3-120 months · '+FDR.map(x=>x[0]+'m+: '+x[1]+'%').join(' · ')+'<br><b>RD</b> min ₹500 (multiples of ₹100), 6-120 months · '+RDR.map(x=>x[0]+'m+: '+x[1]+'%').join(' · ')+'<br>Senior citizen (60+) +0.50% · quarterly compounding · TDS 10% if interest exceeds ₹40,000 (₹50,000 senior)<br><b>Premature closure</b>: rate for period run less 1.00% (min 3%); nothing if under 7 days · RD overdue instalment fee 1.5% · RD auto-debit on due date from CASA<br><b>Loan against deposit</b>: FD 90% / RD 80% (min 6 instalments paid) · ROI = deposit rate + 2% · fee 0.5% (min ₹250) + GST · tenure up to maturity · lien marked, deposit proceeds set off automatically';fprev();felig()};
 async function htdren(id){const d=D.dep.find(x=>x.id==id);if(!d||d.st!='ACTIVE'||d.type!='FD')return;const tn=+(await axPrompt('Renewal Tenure (Months):',d.ten));if(!tn||tn<3||tn>120)return;
 const r=fset(d);if(r.err)return T(r.err);const c=D.cust.find(x=>x.acc==d.acc),a=Math.round(r.net),rr=rt('FD',tn,d.dob),b=bd(),nid=gen('FD',7);
@@ -5387,7 +5503,7 @@ function sacr(b){let n=0;D.cust.filter(c=>c.status=='ACTIVE'&&SBR[c.type]).forEa
 function sirun(b){let n=0;D.si.filter(s=>s.st=='ACTIVE').forEach(s=>{let g=0;const nx=d=>s.fr=='W'?iso(new Date(new Date(d).getTime()+6048e5)):iso(am(d,s.fr=='Q'?3:1));
 while(s.next<=iso(b)&&(!s.end||s.next<=s.end)&&g++<400){const c=D.cust.find(x=>x.acc==s.from),l=D.loans.find(x=>x.loan==s.to&&x.st=='ACTIVE'),t=D.cust.find(x=>x.acc==s.to);
 if(c&&c.status=='ACTIVE'&&availBal(c)-s.amt>=c.mab&&(l||(t&&t.status!='CLOSED'))){post(c,s.amt,'DR','SI '+s.id+' to '+s.to);l?lrepay(l,s.amt):post(t,s.amt,'CR','SI '+s.id+' from '+s.from);s.fails=0;s.next=nx(s.next);n++}else{s.fails=(s.fails||0)+1;if(s.fails>s.cf)s.st='SUSPENDED';break}}});return n}
-RN.si=()=>{$('sil').innerHTML=TB(['SI No','Type','Debit A/c','Credit A/c','Amount','Freq','Next Exec','Failed','Status','Action'],D.si.map(s=>TR([s.id,s.ty,s.from,s.to,M(s.amt),s.fr,fd(s.next),s.fails||0,`<span class="tag">${s.st}</span>`,s.st=='CLOSED'?'':`<button class="btn s o" onclick="sist('${s.id}','${s.st=='ACTIVE'?'SUSPENDED':'ACTIVE'}')">${s.st=='ACTIVE'?'Suspend':'Resume'}</button><button class="btn s r" onclick="sist('${s.id}','CLOSED')">Close</button>`])))};
+RN.si=()=>{$('sil').innerHTML=TB(['SI No','Type','Debit A/c','Credit A/c','Amount','Freq','Next Exec','Failed','Status','Action'],D.si.map(s=>TR([`<b>${E(s.id)}</b>`,s.ty,axIdLink(s.from,s.from,1),axIdLink(s.to,s.to,1),M(s.amt),s.fr,fd(s.next),s.fails||0,`<span class="tag">${s.st}</span>`,s.st=='CLOSED'?'':`<button class="btn s o" onclick="sist('${s.id}','${s.st=='ACTIVE'?'SUSPENDED':'ACTIVE'}')">${s.st=='ACTIVE'?'Suspend':'Resume'}</button><button class="btn s r" onclick="sist('${s.id}','CLOSED')">Close</button>`])))};
 function sist(id,st){const s=D.si.find(x=>x.id==id);s.st=st;if(st=='ACTIVE')s.fails=0;save();RN.si()}
 function siadd(){const c=D.cust.find(x=>x.acc==v('sif')),a=+v('sia');if(!c||c.status!='ACTIVE')return T('Valid active debit account required');if(!D.cust.find(x=>x.acc==v('sit2')&&x.status!='CLOSED')&&!D.loans.find(x=>x.loan==v('sit2')&&x.st=='ACTIVE'))return T('Credit account / loan A/C not found');if(!(a>0)||!v('sin'))return T('Amount and next execution date required');
 D.si.push({id:gen('SI',6),ty:v('sit'),from:c.acc,to:v('sit2'),amt:a,fr:v('sir'),next:v('sin'),end:v('sie'),cf:+v('scf')||0,fails:0,st:'ACTIVE',by:cu()});save();RN.si();T('Standing instruction registered')}
@@ -5438,10 +5554,10 @@ function glVals(){
   return {'75000':sb,'70100':ca,'80000':td,'30000':ln,'31000':od,'11001':D.vault,'22001':ddp,'51001':clgs,'90001':cgl};
 }
 RN.gl=()=>{$('pdbd').value=$('pdbd').value||iso(bd());const v2=glVals();
-$('glt').innerHTML=TB(['GL Subhead','Description','Nature','CCY','Closing Balance'],GLS.map(g=>TR([g[0],g[1],g[2]=='A'?'ASSET (Dr)':'LIABILITY (Cr)','INR',M(v2[g[0]])])))};
+$('glt').innerHTML=TB(['GL Subhead','Description','Nature','CCY','Closing Balance'],GLS.map(g=>TRK(`glJump('${g[0]}')`,[`<span class="ax-link mono">${g[0]}</span>`,`<b>${E(g[1])}</b>`,g[2]=='A'?'ASSET (Dr)':'LIABILITY (Cr)','INR',`<b>${M(v2[g[0]])}</b>`])))};
 function glinq(){const code=v('glc'),d1=v('gld1'),d2=v('gld2');
 const rows=D.tx.filter(t=>glOf(t.acc)==code&&t.st!='D'&&(!d1||(t.bdate||'')>=d1)&&(!d2||(t.bdate||'')<=d2)).slice(0,100);
-$('glo').innerHTML=TB(['GL Date','SOL','Tran ID','Account','Particulars','Dr','Cr','Status'],rows.map(t=>TR([t.bdate||t.d,'001',t.id,t.acc,E(t.note),t.type=='DR'?M(t.amt):'',t.type=='CR'?M(t.amt):'',(t.st||'V')=='V'?'VERIFIED':'POSTED'])))}
+$('glo').innerHTML=TB(['GL Date','SOL','Tran ID','Account','Particulars','Dr','Cr','Status'],rows.map(t=>TRK(`openTxDetail('${E(t.id)}')`,[t.bdate||t.d,axIdLink('001','001',1),axIdLink(t.id,t.id,1),axIdLink(t.acc,t.acc,1),E(t.note),t.type=='DR'?M(t.amt):'',t.type=='CR'?M(t.amt):'',(t.st||'V')=='V'?'<span class="tag ok">VERIFIED</span>':'<span class="tag wn">POSTED</span>'])))}
 function hpdb(){const dt=v('pdbd')||iso(bd()),v2=glVals();
 let totDr=0,totCr=0;
 const rows=GLS.map(g=>{
@@ -5493,15 +5609,15 @@ L('Teller Transaction Advice',KV([['Txn ID',t.id],['Date / Value Date',t.d+' / '
 function kissue(){const c=D.cust.find(x=>x.acc==v('ka'));if(!c||c.status!='ACTIVE')return T('Valid active account required');const k=issue(c,v('kt2'),v('kd'));save();RN.crd();kLet(k.no)}
 RN.crd=()=>{if(!$('kl'))return;$('kl').innerHTML=`<b>Issued Cards &amp; Channel Controls (${D.cards.length})</b>`+TB(['Card No','Holder / Type','Expiry','Status','Daily Limits','Channel Controls','Actions'],D.cards.map(k=>{
   const ch=k.ch||{dom:1,intl:0,ecom:1,tap:1};
-  const tog=(key,lbl)=>`<button type="button" class="btn s ${ch[key]?'gr':'soft'}" style="margin:2px 2px 0 0;height:24px;padding:0 7px;font-size:10px" onclick="kTog('${k.no}','${key}')">${lbl}: ${ch[key]?'ON':'OFF'}</button>`;
-  return TR([
-    `<b>${mask(k.no)}</b>`,
-    `${E(k.name)}<br><div style="display:flex;align-items:center;gap:5px;margin-top:2px">${BLG('RUPAY')}<small>${CT[k.type]?CT[k.type][0]:k.type}</small></div>`,
+  const tog=(key,lbl)=>`<button type="button" class="btn s ${ch[key]?'gr':'soft'}" style="margin:2px 2px 0 0;height:24px;padding:0 7px;font-size:10px" onclick="event.stopPropagation();kTog('${k.no}','${key}')">${lbl}: ${ch[key]?'ON':'OFF'}</button>`;
+  return TRK(`openCardDetail('${E(k.no)}')`,[
+    axIdLink(k.no,mask(k.no),1),
+    `<b>${E(k.name)}</b><br><div style="display:flex;align-items:center;gap:5px;margin-top:2px">${BLG('RUPAY')}<small>${CT[k.type]?CT[k.type][0]:k.type}</small></div>`,
     k.exp,
     `<span class="tag ${k.st=='ACTIVE'?'ok':k.st=='BLOCKED'?'wn':'er'}">${k.st}</span>`,
     `ATM ${M(k.atm)}<br><small>POS ${M(k.pos)}</small>`,
     k.st!='HOTLISTED'?tog('dom','Dom')+tog('intl','Intl')+tog('ecom','E-Com')+tog('tap','Tap'):'<small style="color:var(--ax-ink-3)">Disabled</small>',
-    (k.st=='ACTIVE'?`<button type="button" class="btn s o" onclick="kSet('${k.no}','BLOCKED')">Freeze</button>`:'')+(k.st=='BLOCKED'?`<button type="button" class="btn s gr" onclick="kSet('${k.no}','ACTIVE')">Unfreeze</button>`:'')+(k.st!='HOTLISTED'?`<button type="button" class="btn s r" onclick="kSet('${k.no}','HOTLISTED')">Hotlist</button><button type="button" class="btn s soft" onclick="kLimOpen('${k.no}')">Limits</button>`:`<button type="button" class="btn s" onclick="kRe('${k.no}')">Reissue</button>`)+`<button type="button" class="btn s soft" onclick="kLet('${k.no}')">Letter</button>`
+    (k.st=='ACTIVE'?`<button type="button" class="btn s o" onclick="event.stopPropagation();kSet('${k.no}','BLOCKED')">Freeze</button>`:'')+(k.st=='BLOCKED'?`<button type="button" class="btn s gr" onclick="event.stopPropagation();kSet('${k.no}','ACTIVE')">Unfreeze</button>`:'')+(k.st!='HOTLISTED'?`<button type="button" class="btn s r" onclick="event.stopPropagation();kSet('${k.no}','HOTLISTED')">Hotlist</button><button type="button" class="btn s soft" onclick="event.stopPropagation();kLimOpen('${k.no}')">Limits</button>`:`<button type="button" class="btn s" onclick="event.stopPropagation();kRe('${k.no}')">Reissue</button>`)+`<button type="button" class="btn s soft" onclick="event.stopPropagation();kLet('${k.no}')">Letter</button>`
   ]);
 }),1)};
 async function kSet(n,s){if(s=='HOTLISTED'&&!(await axConfirm('Hotlisting permanently disables this card and requires reissue. Continue?','Hotlist Card',true)))return;D.cards.find(k=>k.no==n).st=s;save();RN.crd();T('Card '+mask(n)+' set to '+s)}
@@ -5537,7 +5653,7 @@ KV([['Consumer Name',E(c.name)],['CIF ID / PAN',c.cif+' / '+c.pan],['Date of Bir
 /* ---------- 1. CHEQUE BOOKS & SECURITY INVENTORY ---------- */
 RN.chq=()=>{
   $('cblist').innerHTML=TB(['Book ID','Account','Type','Leaf Range','Stopped','Used','Status','Actions'],(D.chq||[]).slice().reverse().map(b=>TR([
-    b.id,b.acc,b.type,`${b.start}–${b.end}`,(b.stopped||[]).length,(b.used||[]).length,`<span class="tag ${b.st=='VERIFIED'?'ok':b.st=='DESTROYED'?'er':'wn'}">${b.st}</span>`,
+    `<b>${E(b.id)}</b>`,axIdLink(b.acc,b.acc,1),b.type,`${b.start}–${b.end}`,(b.stopped||[]).length,(b.used||[]).length,`<span class="tag ${b.st=='VERIFIED'?'ok':b.st=='DESTROYED'?'er':'wn'}">${b.st}</span>`,
     (b.st=='PENDING'?`<button class="btn s" onclick="chqAct('${b.id}','V')">Verify</button>`:'')+
     (b.st=='VERIFIED'?`<button class="btn s gr" onclick="chqAct('${b.id}','A')">Acknowledge</button>`:'')+
     (b.st!='DESTROYED'?`<button class="btn s o" onclick="chqAct('${b.id}','C')">Caution</button><button class="btn s" onclick="chqAct('${b.id}','T')">Transfer</button><button class="btn s r" onclick="chqAct('${b.id}','D')">Destroy</button>`:'')
@@ -5578,17 +5694,17 @@ function invDel(id){D.inv=D.inv.filter(k=>k.id!=id);save();RN.chq();T('Movement 
 /* ---------- 2. CLEARING & DEMAND DRAFTS ---------- */
 RN.clg=()=>{
   $('ocl').innerHTML=TB(['Ref','Zone','Credit A/C','Cheque','Bank','Amount','Status','Actions'],(D.clg||[]).filter(x=>x.dir=='OUT').slice().reverse().map(x=>TR([
-    x.id,x.zone,x.acc,x.chq,E(x.bank),M(x.amt),`<span class="tag ${x.st=='CLOSED'?'ok':x.st=='PENDING'?'er':'wn'}">${x.st}</span>`,
+    `<b>${E(x.id)}</b>`,x.zone,axIdLink(x.acc,x.acc,1),x.chq,E(x.bank),M(x.amt),`<span class="tag ${x.st=='CLOSED'?'ok':x.st=='PENDING'?'er':'wn'}">${x.st}</span>`,
     (x.st=='LODGED'?`<button class="btn s" onclick="ocAct('${x.id}','SH')">Release Shadow</button>`:'')+
     (x.st=='SHADOW'?`<button class="btn s gr" onclick="ocAct('${x.id}','REG')">Regularise (HRZFSBO)</button><button class="btn s o" onclick="ocAct('${x.id}','PEN')">Mark Pending</button>`:'')+
     (x.st=='PENDING'?`<button class="btn s o" onclick="ocAct('${x.id}','REV')">Revoke Pending</button>`:'')
   ])));
   $('icl').innerHTML=TB(['Ref','Zone','Debit A/C','Cheque','Payee','Amount','Reject','Status','Action'],(D.clg||[]).filter(x=>x.dir=='INW').slice().reverse().map(x=>TR([
-    x.id,x.zone,x.acc,x.chq,E(x.payee),M(x.amt),x.rej=='I'?'<span class="tag er">REJECT: '+E(x.reas)+'</span>':'Pay',`<span class="tag ${x.st=='CLOSED'?'ok':'wn'}">${x.st}</span>`,
+    `<b>${E(x.id)}</b>`,x.zone,axIdLink(x.acc,x.acc,1),x.chq,E(x.payee),M(x.amt),x.rej=='I'?'<span class="tag er">REJECT: '+E(x.reas)+'</span>':'Pay',`<span class="tag ${x.st=='CLOSED'?'ok':'wn'}">${x.st}</span>`,
     x.st=='LODGED'?`<button class="btn s" onclick="icPost('${x.id}')">Post &amp; Close</button>`:''
   ])));
   $('ddl').innerHTML=TB(['DD No','Payee','Payable At','Amount','Fee','Status','Actions'],(D.dd||[]).slice().reverse().map(x=>TR([
-    x.id,E(x.payee),E(x.br),M(x.amt),M(x.fee),`<span class="tag ${x.st=='ISSUED'?'ok':x.st=='PAID'?'':'er'}">${x.st}</span>`,
+    axIdLink(x.id,x.id,1),E(x.payee),E(x.br),M(x.amt),M(x.fee),`<span class="tag ${x.st=='ISSUED'?'ok':x.st=='PAID'?'':'er'}">${x.st}</span>`,
     `<button class="btn s" onclick="ddDoc('${x.id}')">Print DD</button>`+
     (x.st=='ISSUED'?`<button class="btn s gr" onclick="ddAct('${x.id}','PAID')">Pay</button><button class="btn s o" onclick="ddAct('${x.id}','CANCELLED')">Cancel</button><button class="btn s r" onclick="ddAct('${x.id}','LOST')">Mark Lost</button>`:'')
   ])));
@@ -5629,11 +5745,11 @@ function ddDoc(id){const x=D.dd.find(k=>k.id==id);L('Demand Draft / Issuance Adv
 /* ---------- 3. OD, TOD & POOLS ---------- */
 RN.odp=()=>{
   $('todl').innerHTML=TB(['TOD ID','Account','Amount','Type / Cat','ROI','Event','Expiry','Status','Action'],(D.tod||[]).slice().reverse().map(x=>TR([
-    x.id,x.acc,M(x.amt),x.type+' / '+x.cat,E(x.roi),x.ev||'TODMN',fd(x.exp),`<span class="tag ${x.st=='ACTIVE'?'ok':x.st=='PENDING'?'wn':'er'}">${x.st}</span>`,
+    `<b>${E(x.id)}</b>`,axIdLink(x.acc,x.acc,1),M(x.amt),x.type+' / '+x.cat,E(x.roi),x.ev||'TODMN',fd(x.exp),`<span class="tag ${x.st=='ACTIVE'?'ok':x.st=='PENDING'?'wn':'er'}">${x.st}</span>`,
     x.st=='PENDING'?`<button class="btn s" onclick="todVer('${x.id}')">Verify</button>`:(x.st=='ACTIVE'?`<button class="btn s r" onclick="todCls('${x.id}')">Close</button>`:'')
   ])));
   $('pll').innerHTML=TB(['Pool ID','CIF','Description','Accounts (Sweep Order)','Mode','Pool Avail','Status','Action'],(D.pools||[]).slice().reverse().map(p=>TR([
-    p.id,p.cif,E(p.desc),p.accs.join(' → '),p.mode,M(p.accs.reduce((s,aid)=>{const a=D.cust.find(k=>k.acc==aid);return s+(a&&a.status=='ACTIVE'?Math.max(0,availBal(a)-a.mab):0)},0)),
+    `<b>${E(p.id)}</b>`,axIdLink(p.cif,p.cif,1),E(p.desc),p.accs.map(a=>axIdLink(a,a,1)).join(' → '),p.mode,M(p.accs.reduce((s,aid)=>{const a=D.cust.find(k=>k.acc==aid);return s+(a&&a.status=='ACTIVE'?Math.max(0,availBal(a)-a.mab):0)},0)),
     `<span class="tag ${p.st=='ACTIVE'?'ok':'wn'}">${p.st}</span>`,
     (p.st=='PENDING'?`<button class="btn s" onclick="plAct('${p.id}','ACTIVE')">Verify</button>`:'')+
     (p.st=='ACTIVE'?`<button class="btn s o" onclick="plAct('${p.id}','SUSPENDED')">Suspend</button>`:'')+
@@ -5701,11 +5817,11 @@ RN.clm=()=>{
     const hasNpa=actLns.some(l=>(l.dpd||0)>90||l.recalled||['SUBSTANDARD','DOUBTFUL','LOSS'].includes(l.ac));
     const hasClosedLinked=lns.some(l=>l.st=='CLOSED'||l.st=='WRITTEN_OFF');
     const stTag=x.st=='VERIFIED'?(hasNpa?'<span class="tag er">VERIFIED · NPA</span>':hasClosedLinked?'<span class="tag wn">LOAN CLOSED · UNLINK</span>':'<span class="tag ok">VERIFIED</span>'):x.st=='LIQUIDATED'?'<span class="tag er">LIQUIDATED</span>':`<span class="tag wn">${x.st}</span>`;
-    return TR([
-      `<b>${x.id}</b>`,x.cif,x.type,E(x.desc),E(x.chg||'Mortgage'),M(x.mv),x.mg+'%',M(x.dp),M(x.st=='LIQUIDATED'?0:colAvailDP(x.id)),stTag,
-      x.st=='PENDING'?`<button class="btn s" onclick="colVer('${x.id}')">Verify</button>`:
-      x.st=='LIQUIDATED'?`<button class="btn s o" onclick="sarMemo('${x.id}')">Liq. Memo</button>`:
-      `<button class="btn s o" onclick="colLink('${x.id}')">HSCLM</button>`+(hasClosedLinked?`<button class="btn s gr" onclick="releaseColClosed('${x.id}')">Release Closed</button>`:'')+`<button class="btn s ${hasNpa?'r':''}" onclick="colSarfaesi('${x.id}')">${hasNpa?'<svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Liquidate (NPA)':'SARFAESI'}</button>`
+    return TRK(`openColDetail('${E(x.id)}')`,[
+      axIdLink(x.id,x.id,1),axIdLink(x.cif,x.cif,1),x.type,E(x.desc),E(x.chg||'Mortgage'),M(x.mv),x.mg+'%',M(x.dp),M(x.st=='LIQUIDATED'?0:colAvailDP(x.id)),stTag,
+      x.st=='PENDING'?`<button class="btn s" onclick="event.stopPropagation();colVer('${x.id}')">Verify</button>`:
+      x.st=='LIQUIDATED'?`<button class="btn s o" onclick="event.stopPropagation();sarMemo('${x.id}')">Liq. Memo</button>`:
+      `<button class="btn s o" onclick="event.stopPropagation();colLink('${x.id}')">Link</button>`+(hasClosedLinked?`<button class="btn s gr" onclick="event.stopPropagation();releaseColClosed('${x.id}')">Release Closed</button>`:'')+`<button class="btn s ${hasNpa?'r':''}" onclick="event.stopPropagation();colSarfaesi('${x.id}')">${hasNpa?'<svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Liquidate (NPA)':'SARFAESI'}</button>`
     ]);
   }));
   const vc=(D.col||[]).filter(x=>x.st=='VERIFIED');
@@ -5717,11 +5833,11 @@ RN.clm=()=>{
     const est=ln?`<span class="tag ${ln.st=='ACTIVE'?'ok':ln.st=='CLOSED'?'wn':'er'}">${ln.st}</span>`:(k.ltype=='N'?'<span class="tag in">LIMIT</span>':'<span class="tag gy">CASA/OD</span>');
     const canUnlink=k.st!='UNLINKED'&&k.st!='LIQUIDATED';
     return TR([
-      k.id,`<b>${k.colId}</b>`,k.cif,k.ltype=='N'?'Limit Node':'Account / Loan',
-      ln?`<button class="lnk" onclick="openLoan360('${E(k.ent)}','col')">${E(k.ent)}</button>`:`<b>${E(k.ent)}</b>`,
+      k.id,axIdLink(k.colId,k.colId,1),axIdLink(k.cif,k.cif,1),k.ltype=='N'?'Limit Node':'Account / Loan',
+      ln?`<button class="ax-link mono" onclick="openLoan360('${E(k.ent)}','col')">${E(k.ent)}</button>`:axIdLink(k.ent,k.ent,1),
       est,M(k.val),k.pri,
       `<span class="tag ${k.st=='VERIFIED'?'ok':k.st=='UNLINKED'||k.st=='LIQUIDATED'?'er':'wn'}">${k.st}</span>`,
-      (k.st=='PENDING'?`<button class="btn s" onclick="hsclmVer('${k.id}')">Verify (HSCLM-V)</button>`:'')+
+      (k.st=='PENDING'?`<button class="btn s" onclick="hsclmVer('${k.id}')">Verify</button>`:'')+
       (canUnlink?`<button class="btn s ${ln&&ln.st=='CLOSED'?'gr':'r'}" onclick="hsclmUnlink('${k.id}')">Release &amp; De-Link</button>`:'')+
       `<button class="btn s o" onclick="hsclmReleaseCert('${k.colId}','${k.ent}')">Release Cert</button>`
     ]);
@@ -5730,7 +5846,7 @@ RN.clm=()=>{
   const parents=(D.lim||[]).filter(l=>!l.par);
   $('liml').innerHTML=TB(['Limit Node ID','Parent','CIF','Sanction Limit','DP Ind','Liability','Available','Expiry','Status','Action'],(D.lim||[]).map(l=>{
     const liab=D.loans.filter(x=>x.cif==l.cif&&x.st=='ACTIVE').reduce((s,x)=>s+x.out,0)+D.cust.filter(x=>x.cif==l.cif&&x.bal<0).reduce((s,x)=>s+Math.abs(x.bal),0);
-    return TR([`<b>${l.id}</b>`,l.par||'ROOT',l.cif,M(l.amt),l.dp,M(liab),M(Math.max(0,l.amt-liab)),fd(l.exp),`<span class="tag ${l.st=='VERIFIED'?'ok':'wn'}">${l.st}</span>`,l.st=='PENDING'?`<button class="btn s" onclick="limVer('${l.id}')">Verify</button>`:'']);
+    return TR([`<b>${l.id}</b>`,l.par||'ROOT',axIdLink(l.cif,l.cif,1),M(l.amt),l.dp,M(liab),M(Math.max(0,l.amt-liab)),fd(l.exp),`<span class="tag ${l.st=='VERIFIED'?'ok':'wn'}">${l.st}</span>`,l.st=='PENDING'?`<button class="btn s" onclick="limVer('${l.id}')">Verify</button>`:'']);
   }))+(parents.length?'<div style="margin-top:10px"><b>Limit Tree Hierarchy:</b>'+parents.map(p=>`<div class="tree"><b>${p.id}</b> (${M(p.amt)})`+(D.lim||[]).filter(c=>c.par==p.id).map(c=>`<div class="tree">${c.id} · ${M(c.amt)} (${c.dp})</div>`).join('')+'</div>').join('')+'</div>':'');
   // Section 5: SARFAESI / Liquidation Queue (only ACTIVE overdue/NPA loans or active/completed SARFAESI files!)
   if($('sar_list')){
@@ -5742,13 +5858,13 @@ RN.clm=()=>{
       const lns=findColLoans(x.id).filter(l=>l.st=='ACTIVE'||x.st=='LIQUIDATED'),ln=lns[0];
       const isNpa=lns.some(l=>l.st=='ACTIVE'&&((l.dpd||0)>90||l.recalled||['SUBSTANDARD','DOUBTFUL','LOSS'].includes(l.ac)));
       const stg=x.st=='LIQUIDATED'?'LIQUIDATED':(x.sarfaesi&&x.sarfaesi.stage)||(isNpa?'ELIGIBLE (NPA)':'SMA / OVERDUE');
-      return TR([
-        `<b>${x.id}</b>`,E((ln&&ln.name)||x.cif)+`<br><small>${x.cif}</small>`,
-        ln?`<button class="lnk" onclick="openLoan360('${E(ln.loan)}')">${E(ln.loan)}</button><br><small>O/S ${M(ln.out)} · DPD ${ln.dpd||0} (${E(ln.ac||'STD')})</small>`:'Unlinked',
+      return TRK(`openColDetail('${E(x.id)}')`,[
+        axIdLink(x.id,x.id,1),E((ln&&ln.name)||x.cif)+`<br><small>${axIdLink(x.cif,x.cif,1)}</small>`,
+        ln?`<button class="ax-link mono" onclick="event.stopPropagation();openLoan360('${E(ln.loan)}')">${E(ln.loan)}</button><br><small>O/S ${M(ln.out)} · DPD ${ln.dpd||0} (${E(ln.ac||'STD')})</small>`:'Unlinked',
         M(x.mv),
         `<span class="tag ${x.st=='LIQUIDATED'||isNpa?'er':stg=='SMA / OVERDUE'?'wn':'in'}">${stg}</span>`,
         x.liq?`<b>${M(x.liq.net)}</b><br><small>${x.liq.shortfall?'Shortfall '+M(x.liq.shortfall):x.liq.surplus?'Surplus '+M(x.liq.surplus):'Settled'}</small>`:'-',
-        x.st=='LIQUIDATED'?`<button class="btn s o" onclick="sarMemo('${x.id}')">Print Memo</button>`:`<button class="btn s r" onclick="colSarfaesi('${x.id}')">Manage / Liquidate</button>`
+        x.st=='LIQUIDATED'?`<button class="btn s o" onclick="event.stopPropagation();sarMemo('${x.id}')">Print Memo</button>`:`<button class="btn s r" onclick="event.stopPropagation();colSarfaesi('${x.id}')">Manage / Liquidate</button>`
       ]);
     }),1):'<small style="color:#7f1d1d">No NPA / overdue active loans linked to verified collateral right now. You can still trigger SARFAESI from any verified collateral row above or click <b>Load 50 Tripura Demo Customers</b> to load sample NPA collateral files.</small>';
   }
@@ -5910,7 +6026,7 @@ function limVer(id){const x=D.lim.find(k=>k.id==id);if(!canVerify(x.by))return T
 /* ---------- 5. TRADE FINANCE (HBG / HDC / HBILLS) & SWIFT ---------- */
 RN.trd=()=>{
   $('tfl').innerHTML=TB(['Ref ID','Type','Applicant','Beneficiary','Amount','Margin Held','Expiry','Status','Actions'],(D.tf||[]).slice().reverse().map(x=>TR([
-    x.id,x.type,x.cif,E(x.ben),M(x.amt),M(x.mamt),fd(x.exp),`<span class="tag ${x.st=='ACTIVE'?'ok':x.st=='PENDING'?'wn':'er'}">${x.st}</span>`,
+    axIdLink(x.id,x.id,1),x.type,axIdLink(x.cif,x.cif,1),E(x.ben),M(x.amt),M(x.mamt),fd(x.exp),`<span class="tag ${x.st=='ACTIVE'?'ok':x.st=='PENDING'?'wn':'er'}">${x.st}</span>`,
     `<button class="btn s" onclick="tfDoc('${x.id}')">Advice</button>`+
     (x.st=='PENDING'?`<button class="btn s gr" onclick="tfAct('${x.id}','ACTIVE')">Verify</button>`:'')+
     (x.st=='ACTIVE'?`<button class="btn s r" onclick="tfAct('${x.id}','CLOSED')">Close / Release</button>`:'')
@@ -5933,18 +6049,18 @@ const o=$('swo');o.textContent=msg;o.style.display='block';T('SWIFT '+m+' messag
 /* ---------- 6. SSO USER ADMIN ---------- */
 RN.usr=()=>{
   $('usrl').innerHTML=TB(['User ID','Name','Role','Work Class','SOL Access','Status','Action'],Object.entries(D.users||{}).map(([id,u])=>TR([
-    `<b>${id}</b>`,E(u.name),u.role,u.wc,u.type,`<span class="tag ${u.st=='V'?'ok':'wn'}">${u.st=='V'?'VERIFIED':'PENDING'}</span>`,
+    `<b>${id}</b>`,E(u.name),u.role,u.wc,axIdLink(u.sol||'001',u.type,0),`<span class="tag ${u.st=='V'?'ok':'wn'}">${u.st=='V'?'VERIFIED':'PENDING'}</span>`,
     u.st!='V'?`<button class="btn s" onclick="uVer('${id}')">Verify</button>`:''
   ])));
   $('roll').innerHTML=TB(['Role ID','Description','Add','Modify','Delete','Verify'],(D.roles||[]).map(r=>TR([`<b>${r.id}</b>`,E(r.desc),r.add?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–',r.mod?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–',r.del?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–',r.ver?'<svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'–'])));
-  $('sacl').innerHTML=TB(['User ID','Logged In Since','SOL','Action'],Object.entries(D.act||{}).map(([id,ts])=>TR([id,ts,'001',`<button class="btn s r" onclick="hsac('${id}')">Force Clear</button>`])));
-  $('hprl').innerHTML=TB(['Report ID','Document Title','User','Generated','Action'],(D.hpr||[]).map(r=>TR([r.id,E(r.title),r.u,r.d,`<button class="btn s o" onclick="hprView('${r.id}')">View / Print</button>`])));
-  if($('usr_br'))$('usr_br').innerHTML=TB(['SOL','Branch Name','IFSC','District','Address','PIN','Phone'],BRANCHES.map(b=>TR([`<b>${b.sol}</b>`,E(b.name),b.ifsc,E(b.dist),E(b.addr),b.pin,b.tel])),1);
+  $('sacl').innerHTML=TB(['User ID','Logged In Since','SOL','Action'],Object.entries(D.act||{}).map(([id,ts])=>TR([id,ts,axIdLink('001','001',1),`<button class="btn s r" onclick="hsac('${id}')">Force Clear</button>`])));
+  $('hprl').innerHTML=TB(['Report ID','Document Title','User','Generated','Action'],(D.hpr||[]).map(r=>TRK(`hprView('${E(r.id)}')`,[`<span class="ax-link mono">${E(r.id)}</span>`,E(r.title),r.u,r.d,`<button class="btn s o" onclick="event.stopPropagation();hprView('${r.id}')">View / Print</button>`])));
+  if($('usr_br'))$('usr_br').innerHTML=TB(['SOL','Branch Name','IFSC','District','Address','PIN','Phone'],BRANCHES.map(b=>TRK(`openBranch360('${b.sol}')`,[`<span class="ax-link mono">${b.sol}</span>`,`<b>${E(b.name)}</b>`,b.ifsc,E(b.dist),E(b.addr),b.pin,b.tel])),1);
   if($('usr_nb')){
     const nbs=Object.values(D.nbUsers||{});
-    $('usr_nb').innerHTML=nbs.length?TB(['User ID','CIF','Customer','Account','Registered','Last Login','Status','Action'],nbs.map(u=>TR([
-      `<b>${E(u.uid)}</b>`,E(u.cif),E(u.name),E(u.acc),E(u.regAt||'-'),E(u.lastLogin||'-'),`<span class="tag ${u.st=='ACTIVE'?'ok':'er'}">${E(u.st||'ACTIVE')}</span>`,
-      `<button class="btn s ${u.st=='ACTIVE'?'r':'gr'}" onclick="nbAdminToggle('${E(u.uid)}')">${u.st=='ACTIVE'?'Lock':'Unlock'}</button>`
+    $('usr_nb').innerHTML=nbs.length?TB(['User ID','CIF','Customer','Account','Registered','Last Login','Status','Action'],nbs.map(u=>TRK(`openSmartId('${E(u.cif)}')`,[
+      `<b>${E(u.uid)}</b>`,axIdLink(u.cif,u.cif,1),E(u.name),axIdLink(u.acc,u.acc,1),E(u.regAt||'-'),E(u.lastLogin||'-'),`<span class="tag ${u.st=='ACTIVE'?'ok':'er'}">${E(u.st||'ACTIVE')}</span>`,
+      `<button class="btn s ${u.st=='ACTIVE'?'r':'gr'}" onclick="event.stopPropagation();nbAdminToggle('${E(u.uid)}')">${u.st=='ACTIVE'?'Lock':'Unlock'}</button>`
     ])),1):'<small style="color:#64748b">No customers registered for Net Banking yet. Customers can self-register on the Login Gateway, or staff can enroll them from Customer 360° / Account 360°.</small>';
   }
 };
@@ -8246,32 +8362,32 @@ RN.rbi=()=>{
   let body='';
   if(RBI_TAB=='ratios'){
     body=`<div class="rbi-meter-grid">
-      <div class="rbi-stat"><small>Total Deposits (NDTL Proxy)</small><strong>${M(m.ndtl)}</strong><em>CASA ${M(m.casa)} · FD/RD ${M(m.td)}</em></div>
-      <div class="rbi-stat"><small>Total Advances / CD Ratio</small><strong>${m.cd.toFixed(1)}%</strong><em>Loans O/S: ${M(m.adv)} (${m.actCount} active)</em></div>
-      <div class="rbi-stat"><small>CRR (4%) / SLR (18%)</small><strong>${M(m.crrReq)}</strong><em>SLR Req: ${M(m.slrReq)} · Vault: ${M(m.vault)}</em></div>
-      <div class="rbi-stat"><small>Gross NPA / Net NPA</small><strong style="color:${m.gnpaPct>5?'#b91c1c':'#0f5c52'}">${m.gnpaPct.toFixed(2)}% / ${m.nnpaPct.toFixed(2)}%</strong><em>${m.npaCount} NPA account(s) · PCR ${m.pcr.toFixed(1)}%</em></div>
-      <div class="rbi-stat"><small>DICGC ₹5L Insurance Coverage</small><strong style="color:#0c3b5e">${m.insuredPct.toFixed(1)}%</strong><em>${m.fullInsCifs}/${m.totalCifs} CIFs fully insured (≤ ₹5L)</em></div>
-      <div class="rbi-stat"><small>PSL Share (SFB Target 75%)</small><strong style="color:${m.pslPct>=75?'#0f5c52':'#b45309'}">${m.pslPct.toFixed(1)}%</strong><em>Eligible Pool: ${M(m.pslAmt)}</em></div>
+      <div class="rbi-stat ax-click" role="button" tabindex="0" onclick="openKpiDetail('casa')"><small>Total Deposits (NDTL Proxy)</small><strong>${M(m.ndtl)}</strong><em>CASA ${M(m.casa)} · FD/RD ${M(m.td)}</em></div>
+      <div class="rbi-stat ax-click" role="button" tabindex="0" onclick="openKpiDetail('loans')"><small>Total Advances / CD Ratio</small><strong>${m.cd.toFixed(1)}%</strong><em>Loans O/S: ${M(m.adv)} (${m.actCount} active)</em></div>
+      <div class="rbi-stat ax-click" role="button" tabindex="0" onclick="go('gl')"><small>CRR (4%) / SLR (18%)</small><strong>${M(m.crrReq)}</strong><em>SLR Req: ${M(m.slrReq)} · Vault: ${M(m.vault)}</em></div>
+      <div class="rbi-stat ax-click" role="button" tabindex="0" onclick="openKpiDetail('npa')"><small>Gross NPA / Net NPA</small><strong style="color:${m.gnpaPct>5?'#b91c1c':'#0f5c52'}">${m.gnpaPct.toFixed(2)}% / ${m.nnpaPct.toFixed(2)}%</strong><em>${m.npaCount} NPA account(s) · PCR ${m.pcr.toFixed(1)}%</em></div>
+      <div class="rbi-stat ax-click" role="button" tabindex="0" onclick="openKpiDetail('casa')"><small>DICGC ₹5L Insurance Coverage</small><strong style="color:#0c3b5e">${m.insuredPct.toFixed(1)}%</strong><em>${m.fullInsCifs}/${m.totalCifs} CIFs fully insured (≤ ₹5L)</em></div>
+      <div class="rbi-stat ax-click" role="button" tabindex="0" onclick="RBI_TAB='fair';RN.rbi()"><small>PSL Share (SFB Target 75%)</small><strong style="color:${m.pslPct>=75?'#0f5c52':'#b45309'}">${m.pslPct.toFixed(1)}%</strong><em>Eligible Pool: ${M(m.pslAmt)}</em></div>
     </div>
     <div class="card"><b><span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">${BLG('RBI_LOGO')}<span>Regulatory Reserve &amp; Asset Quality Benchmark</span></span><button type="button" class="btn s o" style="margin:0" onclick="rbiPrintSnapshot()">Print Supervisory Return (A4)</button></b>
       ${TB(['Indicator','Current Value','RBI / SFB Benchmark','Status'],[
-        TR(['CD Ratio (Advances ÷ Deposits)',`<b>${m.cd.toFixed(1)}%</b>`,'70% – 85% Indicative',`<span class="tag ${m.cd<=85?'ok':'wn'}">${m.cd<=85?'HEALTHY':'WATCH'}</span>`]),
-        TR(['Gross NPA Ratio',`<b>${m.gnpaPct.toFixed(2)}%</b>`,'≤ 5.00% Threshold',`<span class="tag ${m.gnpaPct<=5?'ok':'er'}">${m.gnpaPct<=5?'COMPLIANT':'PCA WATCH'}</span>`]),
-        TR(['Provision Coverage Ratio (PCR)',`<b>${m.pcr.toFixed(1)}%</b>`,'≥ 70.0% Prudential',`<span class="tag ${m.pcr>=70?'ok':'wn'}">${m.pcr>=70?'STRONG':'BUILD PROV.'}</span>`]),
-        TR(['DICGC Deposit Protection',`<b>${m.insuredPct.toFixed(1)}%</b>`,'₹5,00,000 / Depositor',`<span class="tag ok">ACTIVE</span>`]),
-        TR(['Priority Sector Lending (PSL)',`<b>${m.pslPct.toFixed(1)}%</b>`,'75% ANBC (SFB Norm)',`<span class="tag ${m.pslPct>=75?'ok':'wn'}">${m.pslPct>=75?'MET':'GAP — ORIGINATE PSL'}</span>`]),
-        TR(['Maker-Checker Unverified Txns',`<b>${unvTx}</b>`,'0 Pending at EOD',`<span class="tag ${unvTx==0?'ok':'wn'}">${unvTx==0?'CLEAR':'PENDING CHECKER'}</span>`])
+        TRK("openKpiDetail('loans')",['CD Ratio (Advances ÷ Deposits)',`<b>${m.cd.toFixed(1)}%</b>`,'70% – 85% Indicative',`<span class="tag ${m.cd<=85?'ok':'wn'}">${m.cd<=85?'HEALTHY':'WATCH'}</span>`]),
+        TRK("openKpiDetail('npa')",['Gross NPA Ratio',`<b>${m.gnpaPct.toFixed(2)}%</b>`,'≤ 5.00% Threshold',`<span class="tag ${m.gnpaPct<=5?'ok':'er'}">${m.gnpaPct<=5?'COMPLIANT':'PCA WATCH'}</span>`]),
+        TRK("openKpiDetail('npa')",['Provision Coverage Ratio (PCR)',`<b>${m.pcr.toFixed(1)}%</b>`,'≥ 70.0% Prudential',`<span class="tag ${m.pcr>=70?'ok':'wn'}">${m.pcr>=70?'STRONG':'BUILD PROV.'}</span>`]),
+        TRK("openKpiDetail('casa')",['DICGC Deposit Protection',`<b>${m.insuredPct.toFixed(1)}%</b>`,'₹5,00,000 / Depositor',`<span class="tag ok">ACTIVE</span>`]),
+        TRK("RBI_TAB='fair';RN.rbi()",['Priority Sector Lending (PSL)',`<b>${m.pslPct.toFixed(1)}%</b>`,'75% ANBC (SFB Norm)',`<span class="tag ${m.pslPct>=75?'ok':'wn'}">${m.pslPct>=75?'MET':'GAP — ORIGINATE PSL'}</span>`]),
+        TRK("go('tel')",['Maker-Checker Unverified Txns',`<b>${unvTx}</b>`,'0 Pending at EOD',`<span class="tag ${unvTx==0?'ok':'wn'}">${unvTx==0?'CLEAR':'PENDING CHECKER'}</span>`])
       ],1)}
     </div>`;
   }else if(RBI_TAB=='aml'){
     body=`<div class="card"><b><span>AML / CTR / STR Transaction Surveillance (PMLA 2002)</span><span class="tag ${aml.length?'wn':'ok'}">${aml.length} Alert(s)</span></b>
       <p style="font-size:12px;color:#475569;margin:0 0 10px">Automatically flags Cash transactions ≥ ₹50,000 without valid PAN (IT Rule 114B), CTR-reportable Cash ≥ ₹10,00,000 (single/cumulative), unusually large non-loan transfers ≥ ₹5,00,000 (STR review), and Politically Exposed Persons (PEP).</p>
-      ${aml.length?TB(['Severity','Rule Triggered','CIF / Account','Customer','Amount','Reason','Action'],aml.map(a=>TR([`<span class="tag ${a.sev}">${a.sev=='er'?'HIGH':'REVIEW'}</span>`,`<b>${E(a.type)}</b>`,`${E(a.cif)}<br><small>${E(a.acc)}</small>`,E(a.name),`<b>${M(a.amt)}</b>`,E(a.reason),a.cif!='-'?`<button type="button" class="btn s" style="margin:0" onclick="inq('${E(a.cif)}')">Inspect 360°</button>`:'-'])),1):'<div class="okban">No AML, CTR, or STR alerts detected on current ledger.</div>'}
+      ${aml.length?TB(['Severity','Rule Triggered','CIF / Account','Customer','Amount','Reason','Action'],aml.map(a=>TRK(a.cif!='-'?`openSmartId('${E(a.cif)}')`:`void 0`,[`<span class="tag ${a.sev}">${a.sev=='er'?'HIGH':'REVIEW'}</span>`,`<b>${E(a.type)}</b>`,`${axIdLink(a.cif,a.cif,1)}<br><small>${axIdLink(a.acc,a.acc,1)}</small>`,E(a.name),`<b>${M(a.amt)}</b>`,E(a.reason),a.cif!='-'?`<button type="button" class="btn s" style="margin:0" onclick="event.stopPropagation();inq('${E(a.cif)}')">Inspect 360°</button>`:'-'])),1):'<div class="okban">No AML, CTR, or STR alerts detected on current ledger.</div>'}
     </div>`;
   }else if(RBI_TAB=='rekyc'){
     body=`<div class="card"><b><span>Re-KYC Periodic Updation Tracker (RBI KYC Master Direction)</span><span class="tag ${rkDue.length?'wn':'ok'}">${rkDue.length} Action Needed</span></b>
       <p style="font-size:12px;color:#475569;margin:0 0 10px">Periodic review cycles: <b>HIGH Risk = 2 yrs</b> · <b>MEDIUM Risk = 8 yrs</b> · <b>LOW Risk = 10 yrs</b>. Flags missing PAN, pending CKYC IDs, and overdue accounts.</p>
-      ${TB(['CIF / Customer','Risk &amp; Cycle','Last KYC / Due','Days Left','Compliance Flags','Action'],rk.slice(0,80).map(x=>TR([`<b>${E(x.c.cif)}</b><br><small>${E(x.c.name)}</small>`,`<span class="tag ${x.risk=='HIGH'?'er':x.risk=='MEDIUM'?'wn':'ok'}">${x.risk}</span><br><small>${x.cycle} yr cycle</small>`,`${E(x.lastDt)}<br><small>Due ${E(x.dueDt)}</small>`,`<b>${x.daysLeft<0?Math.abs(x.daysLeft)+'d overdue':x.daysLeft+'d'}</b>`,x.issues.length?x.issues.map(i=>`<span class="tag ${/Overdue|Missing|PEP/.test(i)?'er':'wn'}">${E(i)}</span>`).join(' '):'<span class="tag ok">COMPLIANT</span>',`<button type="button" class="btn s gr" style="margin:0" onclick="rbiMarkRekyc('${E(x.c.cif)}')">Mark Re-KYC Verified</button>`])),1)}
+      ${TB(['CIF / Customer','Risk &amp; Cycle','Last KYC / Due','Days Left','Compliance Flags','Action'],rk.slice(0,80).map(x=>TRK(`openSmartId('${E(x.c.cif)}')`,[`${axIdLink(x.c.cif,x.c.cif,1)}<br><small>${E(x.c.name)}</small>`,`<span class="tag ${x.risk=='HIGH'?'er':x.risk=='MEDIUM'?'wn':'ok'}">${x.risk}</span><br><small>${x.cycle} yr cycle</small>`,`${E(x.lastDt)}<br><small>Due ${E(x.dueDt)}</small>`,`<b>${x.daysLeft<0?Math.abs(x.daysLeft)+'d overdue':x.daysLeft+'d'}</b>`,x.issues.length?x.issues.map(i=>`<span class="tag ${/Overdue|Missing|PEP/.test(i)?'er':'wn'}">${E(i)}</span>`).join(' '):'<span class="tag ok">COMPLIANT</span>',`<button type="button" class="btn s gr" style="margin:0" onclick="event.stopPropagation();rbiMarkRekyc('${E(x.c.cif)}')">Mark Re-KYC Verified</button>`])),1)}
     </div>`;
   }else if(RBI_TAB=='griev'){
     body=`<div class="card"><b><span>Log Customer Complaint (RB-IOS 2021 · 30-Day Statutory SLA)</span></b>
@@ -8285,12 +8401,12 @@ RN.rbi=()=>{
       <div style="margin-top:8px"><button type="button" class="btn gr" onclick="rbiAddGriev()">Register Grievance &amp; Start 30-Day SLA</button></div>
     </div>
     <div class="card"><b><span>Grievance &amp; Internal Ombudsman Register (${grv.length})</span><span class="tag ${openG?'wn':'ok'}">${openG} Open</span></b>
-      ${grv.length?TB(['Ref ID','Customer / CIF','Category','Opened / SLA Due','Status','Actions'],grv.map(g=>TR([`<b>${E(g.id)}</b>`,`${E(g.name)}<br><small>${E(g.cif)} · ${E(g.acc)}</small>`,`${E(g.cat)}<br><small>${E(g.sev)}</small>`,`${fd(g.opened)}<br><small>SLA: ${fd(g.due)}</small>`,`<span class="tag ${g.st=='RESOLVED'?'ok':g.st=='ESCALATED_IO'?'er':'wn'}">${E(g.st)}</span>`,`<button type="button" class="btn s o" style="margin:0" onclick="rbiPrintGriev('${E(g.id)}')">Ack.</button> ${g.st!='RESOLVED'?`<button type="button" class="btn s r" style="margin:0" onclick="rbiUpdGriev('${E(g.id)}','ESCALATED_IO')">Escalate IO</button> <button type="button" class="btn s gr" style="margin:0" onclick="rbiUpdGriev('${E(g.id)}','RESOLVED')">Resolve</button>`:''}`])),1):'<p style="color:#64748b;font-size:13px">No grievances logged yet. Statutory Principal Nodal Officer: Chief Compliance Officer (nodal@nestbank.in) · RBI Ombudsman CMS: https://cms.rbi.org.in (Toll-Free 14448).</p>'}
+      ${grv.length?TB(['Ref ID','Customer / CIF','Category','Opened / SLA Due','Status','Actions'],grv.map(g=>TRK(g.cif&&g.cif!='-'?`openSmartId('${E(g.cif)}')`:`rbiPrintGriev('${E(g.id)}')`,[`<b>${E(g.id)}</b>`,`${E(g.name)}<br><small>${axIdLink(g.cif,g.cif,1)} · ${axIdLink(g.acc,g.acc,1)}</small>`,`${E(g.cat)}<br><small>${E(g.sev)}</small>`,`${fd(g.opened)}<br><small>SLA: ${fd(g.due)}</small>`,`<span class="tag ${g.st=='RESOLVED'?'ok':g.st=='ESCALATED_IO'?'er':'wn'}">${E(g.st)}</span>`,`<button type="button" class="btn s o" style="margin:0" onclick="event.stopPropagation();rbiPrintGriev('${E(g.id)}')">Ack.</button> ${g.st!='RESOLVED'?`<button type="button" class="btn s r" style="margin:0" onclick="event.stopPropagation();rbiUpdGriev('${E(g.id)}','ESCALATED_IO')">Escalate IO</button> <button type="button" class="btn s gr" style="margin:0" onclick="event.stopPropagation();rbiUpdGriev('${E(g.id)}','RESOLVED')">Resolve</button>`:''}`])),1):'<p style="color:#64748b;font-size:13px">No grievances logged yet. Statutory Principal Nodal Officer: Chief Compliance Officer (nodal@nestbank.in) · RBI Ombudsman CMS: https://cms.rbi.org.in (Toll-Free 14448).</p>'}
     </div>`;
   }else{
     body=`<div class="card"><b><span>Fair Lending, Key Fact Statement (KFS) &amp; Penal Charges Audit</span><span class="tag ok">DOR.STR.REC.13/2024-25</span></b>
       <div class="okban"><b>Penal Charges Compliance:</b> AJAX coreX 1 applies penal charges solely on overdue instalments without capitalisation/compounding, and discloses effective APR%, cooling-off period (3 working days), and Ombudsman contact on every Key Fact Statement.</div>
-      ${actL.length?TB(['Loan A/C','Borrower / Product','Sanctioned / ROI','O/S · DPD','Asset Class','KFS'],actL.map(l=>TR([`<b>${E(l.loan)}</b>`,`${E(l.name)}<br><small>${E(l.type)}</small>`,`${M(l.amt)}<br><small>${l.roi}% p.a.</small>`,`${M(l.out)}<br><small>${l.dpd||0}d DPD</small>`,`<span class="tag ${(l.dpd||0)>90?'er':'ok'}">${E(l.ac||'STANDARD')}</span>`,`<button type="button" class="btn s o" style="margin:0" onclick="printKfsLoan('${E(l.loan)}')">Generate KFS (A4)</button>`])),1):'<p style="color:#64748b">No active loan accounts found.</p>'}
+      ${actL.length?TB(['Loan A/C','Borrower / Product','Sanctioned / ROI','O/S · DPD','Asset Class','KFS'],actL.map(l=>TRK(`openSmartId('${E(l.loan)}')`,[axIdLink(l.loan,l.loan,1),`${E(l.name)}<br><small>${E(l.type)}</small>`,`${M(l.amt)}<br><small>${l.roi}% p.a.</small>`,`${M(l.out)}<br><small>${l.dpd||0}d DPD</small>`,`<span class="tag ${(l.dpd||0)>90?'er':'ok'}">${E(l.ac||'STANDARD')}</span>`,`<button type="button" class="btn s o" style="margin:0" onclick="event.stopPropagation();printKfsLoan('${E(l.loan)}')">Generate KFS (A4)</button>`])),1):'<p style="color:#64748b">No active loan accounts found.</p>'}
     </div>`;
   }
   root.innerHTML=`
@@ -8299,13 +8415,14 @@ RN.rbi=()=>{
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn o" style="margin:0" onclick="rbiPrintSnapshot()">Export Supervisory Snapshot</button></div>
     </div>
     <div class="tabs">
-      <button type="button" class="btn s ${RBI_TAB=='ratios'?'on':''}" onclick="RBI_TAB='ratios';RN.rbi()">Supervisory Ratios</button>
-      <button type="button" class="btn s ${RBI_TAB=='aml'?'on':''}" onclick="RBI_TAB='aml';RN.rbi()">AML / CTR / STR (${aml.length})</button>
-      <button type="button" class="btn s ${RBI_TAB=='rekyc'?'on':''}" onclick="RBI_TAB='rekyc';RN.rbi()">Re-KYC Tracker (${rkDue.length})</button>
-      <button type="button" class="btn s ${RBI_TAB=='griev'?'on':''}" onclick="RBI_TAB='griev';RN.rbi()">Ombudsman &amp; Grievances (${openG})</button>
-      <button type="button" class="btn s ${RBI_TAB=='fair'?'on':''}" onclick="RBI_TAB='fair';RN.rbi()">KFS &amp; Fair Lending</button>
+      <button type="button" class="btn s ${RBI_TAB=='ratios'?'on':''}" onclick="RBI_TAB='ratios';axSyncOpen('Loading Supervisory Ratios…',180,RN.rbi)">Supervisory Ratios</button>
+      <button type="button" class="btn s ${RBI_TAB=='aml'?'on':''}" onclick="RBI_TAB='aml';axSyncOpen('Running AML / CTR / STR scan…',220,RN.rbi)">AML / CTR / STR (${aml.length})</button>
+      <button type="button" class="btn s ${RBI_TAB=='rekyc'?'on':''}" onclick="RBI_TAB='rekyc';axSyncOpen('Checking Re-KYC cycles…',200,RN.rbi)">Re-KYC Tracker (${rkDue.length})</button>
+      <button type="button" class="btn s ${RBI_TAB=='griev'?'on':''}" onclick="RBI_TAB='griev';axSyncOpen('Loading Ombudsman register…',180,RN.rbi)">Ombudsman &amp; Grievances (${openG})</button>
+      <button type="button" class="btn s ${RBI_TAB=='fair'?'on':''}" onclick="RBI_TAB='fair';axSyncOpen('Loading KFS & Fair Lending…',180,RN.rbi)">KFS &amp; Fair Lending</button>
     </div>
     ${body}`;
+  if(typeof axTriggerStagger=='function')axTriggerStagger(root);
 };
 
 /* ========== AJAX coreX 1 · Dialogs, Toasts, Theme, Command Palette, Bell, PPS & Card Controls ========== */
@@ -8485,6 +8602,7 @@ document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('staffapp')&&$('staffapp').style.display!=='none')axCmdkOpen();}
   else if(e.key==='Escape'){
     if($('ax_dlg')&&$('ax_dlg').classList.contains('open'))axDlgResolve(null);
+    else if($('ax_sheet')&&$('ax_sheet').classList.contains('open'))axSheetClose();
     else if($('ax_cmdk')&&$('ax_cmdk').classList.contains('open'))axCmdkClose();
     else if($('ax_notif_pop')&&$('ax_notif_pop').classList.contains('open'))$('ax_notif_pop').classList.remove('open');
   }
@@ -8506,7 +8624,7 @@ function ppsSet(id,st){
 function ppsRender(){
   const el=$('pps_list');if(!el)return;
   const rows=D.pps||[];
-  el.innerHTML=rows.length?TB(['PPS ID','Account','Cheque No.','Amount','Payee','Date','Status','Actions'],rows.map(r=>TR([`<b>${E(r.id)}</b>`,E(r.acc),E(r.chq),`<b>${M(r.amt)}</b>`,E(r.pay),fd(r.dt),`<span class="tag ${r.st=='VERIFIED'?'ok':r.st=='CANCELLED'?'er':'wn'}">${E(r.st)}</span>`,r.st=='REGISTERED'?`<button type="button" class="btn s gr" style="margin:0" onclick="ppsSet('${E(r.id)}','VERIFIED')">Verify</button> <button type="button" class="btn s r" style="margin:0" onclick="ppsSet('${E(r.id)}','CANCELLED')">Cancel</button>`:''])),1):'<small style="color:var(--ax-ink-3)">No Positive Pay entries registered yet.</small>';
+  el.innerHTML=rows.length?TB(['PPS ID','Account','Cheque No.','Amount','Payee','Date','Status','Actions'],rows.map(r=>TR([`<b>${E(r.id)}</b>`,axIdLink(r.acc,r.acc,1),E(r.chq),`<b>${M(r.amt)}</b>`,E(r.pay),fd(r.dt),`<span class="tag ${r.st=='VERIFIED'?'ok':r.st=='CANCELLED'?'er':'wn'}">${E(r.st)}</span>`,r.st=='REGISTERED'?`<button type="button" class="btn s gr" style="margin:0" onclick="ppsSet('${E(r.id)}','VERIFIED')">Verify</button> <button type="button" class="btn s r" style="margin:0" onclick="ppsSet('${E(r.id)}','CANCELLED')">Cancel</button>`:''])),1):'<small style="color:var(--ax-ink-3)">No Positive Pay entries registered yet.</small>';
 }
 // Enhanced Card Controls
 function kTog(no,ch){
@@ -8523,6 +8641,324 @@ async function kLimOpen(no){
   if(p===null)return;
   if(+a>0&&+p>0){k.atm=+a;k.pos=+p;save();if(RN.crd)RN.crd();T('Card limits updated: ATM '+M(k.atm)+' · POS '+M(k.pos));}
   else T('Enter valid positive limits');
+}
+/* ========== AJAX coreX 1 · Universal Drill-Down Engine & Snappy Server Sync Buffers ========== */
+let AX_SYNC_T=null;
+function axSyncShow(msg){
+  const p=$('ax_sync_pill'),t=$('ax_sync_txt');
+  if(t)t.textContent=msg||'Syncing core ledger…';
+  if(p)p.classList.add('show');
+}
+function axSyncHide(){
+  const p=$('ax_sync_pill');
+  if(p)p.classList.remove('show');
+}
+function axSyncOpen(msg,ms,fn){
+  clearTimeout(AX_SYNC_T);
+  axSyncShow(msg||'Loading from core server…');
+  prog(32);
+  AX_SYNC_T=setTimeout(()=>{prog(74)},Math.max(70,Math.round((ms||220)*0.45)));
+  setTimeout(()=>{
+    try{if(typeof fn==='function')fn();}catch(e){T('Error: '+e.message);}
+    prog(100);
+    setTimeout(axSyncHide,140);
+  },ms||220);
+}
+function axTriggerStagger(root){
+  if(!root)return;
+  const els=root.querySelectorAll(':scope > .card, :scope > .g > .card, :scope > .rbi-meter-grid > .rbi-stat, :scope > .rbi-hero, #kp > .card');
+  els.forEach((el,i)=>{
+    if(i>14)return;
+    el.classList.remove('ax-stagger');
+    el.style.setProperty('--ax-d',Math.min(i*28,260)+'ms');
+    void el.offsetWidth;
+    el.classList.add('ax-stagger');
+  });
+}
+function TRK(onclick,cells){
+  return `<tr class="ax-row-click" tabindex="0" onclick="${onclick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${onclick}}">${cells.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+}
+function axIdLink(id,lbl,mono){
+  const s=String(id||'').trim();if(!s||s==='-')return E(lbl||s||'-');
+  const q=s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  return `<button type="button" class="ax-link${mono?' mono':''}" onclick="event.stopPropagation();openSmartId('${q}')">${E(lbl||s)}</button>`;
+}
+function axSheetOpen(title,sub,bodyHtml,footHtml){
+  const ov=$('ax_sheet');if(!ov)return;
+  if($('ax_sheet_t'))$('ax_sheet_t').textContent=title||'Details';
+  if($('ax_sheet_sub')){$('ax_sheet_sub').textContent=sub||'';$('ax_sheet_sub').style.display=sub?'block':'none';}
+  if($('ax_sheet_body')){$('ax_sheet_body').innerHTML=bodyHtml||'';$('ax_sheet_body').scrollTop=0;}
+  if($('ax_sheet_foot'))$('ax_sheet_foot').innerHTML=(footHtml||'')+`<button type="button" class="btn soft" onclick="axSheetClose()">Close</button>`;
+  ov.classList.add('open');
+}
+function axSheetClose(){
+  const ov=$('ax_sheet');if(ov)ov.classList.remove('open');
+}
+function axGoFromSheet(m,cb){
+  axSheetClose();
+  if(typeof cb==='function')go(m,cb);else go(m);
+}
+function openSmartId(rawId){
+  const id=String(rawId||'').trim();if(!id||id==='-')return;
+  axSheetClose();
+  if((D.loans||[]).some(l=>l.loan==id))return openLoan360(id);
+  if((D.cust||[]).some(c=>c.acc==id))return openAcc360(id);
+  if((D.cust||[]).some(c=>c.cif==id))return axSyncOpen(`Loading Customer ${id}…`,200,()=>inq(id));
+  if((D.dep||[]).some(d=>d.id==id))return openDepDetail(id);
+  if((D.col||[]).some(x=>x.id==id))return openColDetail(id);
+  if((D.kyc||[]).some(k=>k.app==id))return openKycDetail(id);
+  if((D.apps||[]).some(a=>a.app==id))return openAppDetail(id);
+  if((D.tx||[]).some(t=>t.id==id))return openTxDetail(id);
+  if((D.dd||[]).some(x=>x.id==id))return axSyncOpen(`Opening DD ${id}…`,200,()=>ddDoc(id));
+  if((D.tf||[]).some(x=>x.id==id))return axSyncOpen(`Opening Trade Advice ${id}…`,200,()=>tfDoc(id));
+  if((D.cards||[]).some(k=>k.no==id))return openCardDetail(id);
+  if(BRANCHES.some(b=>b.sol==id))return openBranch360(id);
+  if(GLS.some(g=>g[0]==id))return go('gl',()=>glJump(id));
+  T('Record '+id+' not found in live ledger');
+}
+function glJump(code){
+  if($('glc'))$('glc').value=code;
+  axSyncOpen(`Querying GL ${code} ledger…`,260,()=>{
+    glinq();
+    const o=$('glo');if(o)o.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+function openBranch360(sol){
+  const b=branchOf(sol);if(!b)return;
+  axSyncOpen(`Syncing Branch ${b.sol} · ${b.name}…`,240,()=>{
+    const bc=D.cust.filter(c=>(c.sol||'001')==b.sol);
+    const cifs=new Set(bc.map(c=>c.cif));
+    const bl=D.loans.filter(l=>l.st=='ACTIVE'&&((l.sol&&l.sol==b.sol)||cifs.has(l.cif)));
+    const npa=bl.filter(l=>(l.dpd||0)>90);
+    const casaTot=bc.reduce((s,c)=>s+(+c.bal||0),0);
+    const loanTot=bl.reduce((s,l)=>s+(+l.out||0),0);
+    const kpis=`<div class="ax-sheet-kpis">
+      <div class="ax-sheet-kpi"><small>Accounts / CIFs</small><b>${bc.length} / ${cifs.size}</b></div>
+      <div class="ax-sheet-kpi"><small>CASA Deposits</small><b>${M(casaTot)}</b></div>
+      <div class="ax-sheet-kpi"><small>Active Loan Book</small><b>${M(loanTot)}</b></div>
+      <div class="ax-sheet-kpi"><small>NPA Accounts</small><b style="color:${npa.length?'#dc2626':'#0f5c52'}">${npa.length}</b></div>
+    </div>`;
+    const meta=KV([
+      ['SOL Code / Branch',`<b>${b.sol}</b> · ${E(b.name)}`],
+      ['IFSC / District',`<b>${b.ifsc}</b> · ${E(b.dist)}`],
+      ['Address / PIN',`${E(b.addr)} – ${b.pin}`],
+      ['Telephone',E(b.tel)]
+    ]);
+    const accRows=bc.slice(0,40).map(c=>TRK(`openSmartId('${E(c.acc)}')`,[
+      axIdLink(c.acc,c.acc,1),
+      `${E(c.name)}<br><small>${axIdLink(c.cif,c.cif,1)}</small>`,
+      E(PR[c.type]?PR[c.type][0]:c.type),
+      `<b>${M(c.bal)}</b>`,
+      `<span class="tag ${c.status=='ACTIVE'?'ok':c.status=='CLOSED'?'er':'wn'}">${E(c.status)}</span>`
+    ]));
+    const loanRows=bl.slice(0,40).map(l=>TRK(`openSmartId('${E(l.loan)}')`,[
+      axIdLink(l.loan,l.loan,1),
+      `${E(l.name)}<br><small>${axIdLink(l.cif,l.cif,1)}</small>`,
+      E(LP[l.type]?LP[l.type][0]:l.type),
+      `<b>${M(l.out)}</b>`,
+      (l.dpd||0)>90?`<span class="tag er">NPA · ${l.dpd}d</span>`:`<span class="tag ok">${l.dpd||0}d DPD</span>`
+    ]));
+    const body=kpis+`<div class="ax-sheet-sec"><h5>Branch Information</h5><div class="tw">${meta}</div></div>`+
+      `<div class="ax-sheet-sec"><h5>Accounts in Branch (${bc.length})${bc.length>40?' · showing first 40':''}</h5>${bc.length?TB(['Account','Holder / CIF','Scheme','Balance','Status'],accRows,1):'<p style="color:var(--ax-ink-3);font-size:12.5px">No accounts mapped to this branch yet.</p>'}</div>`+
+      `<div class="ax-sheet-sec"><h5>Active Loans in Branch (${bl.length})${bl.length>40?' · showing first 40':''}</h5>${bl.length?TB(['Loan A/C','Borrower / CIF','Product','Outstanding','DPD'],loanRows,1):'<p style="color:var(--ax-ink-3);font-size:12.5px">No active loans mapped to this branch yet.</p>'}</div>`;
+    const foot=`<button type="button" class="btn gr" onclick="axGoFromSheet('onb',()=>{if($('osol'))$('osol').value='${b.sol}';T('Branch ${b.sol} selected for new account')})">Open Account Here</button>`+
+      `<button type="button" class="btn o" onclick="axGoFromSheet('led')">Master Ledger</button>`+
+      `<button type="button" class="btn o" onclick="axGoFromSheet('usr')">Branch Directory</button>`;
+    axSheetOpen(`Branch ${b.sol} · ${b.name}`,`IFSC ${b.ifsc} · ${b.dist}, Tripura`,body,foot);
+  });
+}
+function openKycDetail(appId){
+  const k=(D.kyc||[]).find(x=>x.app==appId);if(!k)return T('KYC application not found');
+  axSyncOpen(`Loading KYC ${appId}…`,180,()=>{
+    const br=branchOf(k.sol||'001');
+    const body=`<div class="tw">${KV([
+      ['Application ID',`<b>${E(k.app)}</b>`],
+      ['Applicant Name',`<b>${E(k.name)}</b>`],
+      ['Branch / IFSC',`${E(br.name)} (${k.sol||'001'}) · ${br.ifsc}`],
+      ['Product / Funding',`${E(PR[k.type]?PR[k.type][0]:k.type)} · ${E(k.fmod||'CASH')} · ${M(k.dep||0)}`],
+      ['PAN / Aadhaar',`${E(k.pan)} · ${E(k.aad)}`],
+      ['DOB / Mobile / Email',`${E(k.dob)} · ${E(k.mob)} · ${E(k.em||'-')}`],
+      ['Risk / Flags',`<span class="tag ${k.risk=='HIGH'?'er':k.risk=='MEDIUM'?'wn':'ok'}">${E(k.risk||'LOW')}</span> ${k.pep=='Y'?'<span class="tag er">PEP</span>':''} ${k.fatca=='Y'?'<span class="tag wn">FATCA</span>':''}`],
+      ['Address',E(k.addr||'-')],
+      ['Nominee',`${E(k.nom||'-')} ${k.nomr?'('+E(k.nomr)+')':''}`],
+      ['Captured By / Date',`${E(k.by||'-')} · ${E(k.d||'-')}`]
+    ])}</div>`;
+    const foot=`<button type="button" class="btn gr" onclick="axSheetClose();kycOk('${E(k.app)}')">Verify &amp; Open A/C</button>`+
+      `<button type="button" class="btn r" onclick="axSheetClose();kycNo('${E(k.app)}')">Reject</button>`+
+      `<button type="button" class="btn o" onclick="axGoFromSheet('kyc')">Open Pending KYC</button>`;
+    axSheetOpen(`KYC Application · ${k.app}`,`${k.name} · ${br.name}`,body,foot);
+  });
+}
+function openColDetail(colId){
+  const x=(D.col||[]).find(c=>c.id==colId);if(!x)return T('Collateral not found');
+  axSyncOpen(`Loading Collateral ${colId}…`,180,()=>{
+    const links=(D.clinks||[]).filter(k=>k.colId==colId&&k.st!='UNLINKED'&&k.st!='LIQUIDATED');
+    const av=x.st=='LIQUIDATED'?0:colAvailDP(colId);
+    const hasClosed=links.some(k=>D.loans.some(l=>l.loan==k.ent&&(l.st=='CLOSED'||l.st=='WRITTEN_OFF')));
+    const body=`<div class="ax-sheet-kpis">
+      <div class="ax-sheet-kpi"><small>Market Value</small><b>${M(x.mv)}</b></div>
+      <div class="ax-sheet-kpi"><small>Total DP (${x.mg}% margin)</small><b>${M(x.dp)}</b></div>
+      <div class="ax-sheet-kpi"><small>Available DP</small><b>${M(av)}</b></div>
+      <div class="ax-sheet-kpi"><small>Status</small><b>${E(x.st)}</b></div>
+    </div><div class="tw">${KV([
+      ['Collateral ID / CIF',`<b>${E(x.id)}</b> · ${axIdLink(x.cif,x.cif,1)}`],
+      ['Type / Charge',`${E(x.type)} · ${E(x.chg||'Mortgage')}`],
+      ['Description',E(x.desc)]
+    ])}</div><div class="ax-sheet-sec"><h5>Active Linkages (${links.length})</h5>${links.length?TB(['Link ID','Entity','Type','Apportioned','Status'],links.map(k=>TRK(`openSmartId('${E(k.ent)}')`,[E(k.id),axIdLink(k.ent,k.ent,1),k.ltype=='N'?'Limit Node':'Account/Loan',M(k.val),`<span class="tag ok">${E(k.st)}</span>`])),1):'<p style="color:var(--ax-ink-3);font-size:12.5px">No active linkages on this collateral.</p>'}</div>`;
+    const foot=(hasClosed?`<button type="button" class="btn gr" onclick="axSheetClose();releaseColClosed('${E(x.id)}')">Release Closed Link</button>`:'')+
+      `<button type="button" class="btn" onclick="axGoFromSheet('clm')">Manage in Collateral &amp; Limits</button>`;
+    axSheetOpen(`Collateral · ${x.id}`,`${x.type} · CIF ${x.cif}`,body,foot);
+  });
+}
+function openDepDetail(depId){
+  const d=(D.dep||[]).find(x=>x.id==depId);if(!d)return T('Deposit not found');
+  axSyncOpen(`Loading Deposit ${depId}…`,180,()=>{
+    const body=`<div class="ax-sheet-kpis">
+      <div class="ax-sheet-kpi"><small>${d.type=='FD'?'Principal':'Monthly RD'}</small><b>${M(d.amt)}</b></div>
+      <div class="ax-sheet-kpi"><small>Interest Rate</small><b>${d.roi}% p.a.</b></div>
+      <div class="ax-sheet-kpi"><small>Maturity Value</small><b>${M(d.mv)}</b></div>
+      <div class="ax-sheet-kpi"><small>Status</small><b>${E(d.st)}</b></div>
+    </div><div class="tw">${KV([
+      ['Deposit No.',`<b>${E(d.id)}</b> (${E(d.type)})`],
+      ['Holder / CIF',`${E(d.name)} · ${axIdLink(d.cif,d.cif,1)}`],
+      ['Linked CASA',axIdLink(d.acc,d.acc,1)],
+      ['Opened / Matures',`${fd(d.od)} → ${fd(d.md)} (${d.ten} months)`],
+      ['Lien / Nominee',`${d.lien?axIdLink(d.lien,d.lien,1):'None'} · ${E(d.nom||'-')}`]
+    ])}</div>`;
+    const foot=`<button type="button" class="btn o" onclick="axSheetClose();fdoc('${E(d.id)}')">Print Advice</button>`+
+      `<button type="button" class="btn" onclick="openSmartId('${E(d.acc)}')">Linked Account 360°</button>`+
+      `<button type="button" class="btn gr" onclick="axGoFromSheet('dep')">Deposits Desk</button>`;
+    axSheetOpen(`${d.type} Deposit · ${d.id}`,`${d.name} · Matures ${fd(d.md)}`,body,foot);
+  });
+}
+function openTxDetail(txId){
+  const t=(D.tx||[]).find(x=>x.id==txId);if(!t)return T('Transaction not found');
+  axSyncOpen(`Loading Transaction ${txId}…`,160,()=>{
+    const c=D.cust.find(x=>x.acc==t.acc);
+    const body=`<div class="tw">${KV([
+      ['Transaction ID',`<b>${E(t.id)}</b>`],
+      ['Date / Value Date',`${E(t.d)} · ${E(t.vdate||t.bdate||'-')}`],
+      ['Account / Holder',`${axIdLink(t.acc,t.acc,1)}${c?' · '+E(c.name):''}`],
+      ['Type / Amount',`<span class="tag ${t.type=='CR'?'ok':'er'}">${E(t.type)}</span> <b>${M(t.amt)}</b>`],
+      ['Narration',E(t.note||'-')],
+      ['Instrument',E(t.inst?t.inst+' '+(t.chq||''):'Cash / Transfer')],
+      ['Status / User',`<span class="tag ${(t.st||'V')=='V'?'ok':'wn'}">${(t.st||'V')=='V'?'VERIFIED':'PENDING'}</span> · ${E(t.u||'-')}`]
+    ])}</div>`;
+    const foot=`<button type="button" class="btn o" onclick="axSheetClose();hadvc('${E(t.id)}')">Print Advice</button>`+
+      `<button type="button" class="btn" onclick="openSmartId('${E(t.acc)}')">Open Account 360°</button>`;
+    axSheetOpen(`Transaction · ${t.id}`,`${t.type} ${M(t.amt)} · ${t.acc}`,body,foot);
+  });
+}
+function openAppDetail(appId){
+  const a=(D.apps||[]).find(x=>x.app==appId);if(!a)return T('Loan application not found');
+  axSyncOpen(`Loading Application ${appId}…`,180,()=>{
+    const body=`<div class="ax-sheet-kpis">
+      <div class="ax-sheet-kpi"><small>Requested</small><b>${M(a.req)}</b></div>
+      <div class="ax-sheet-kpi"><small>Score / Grade</small><b>${a.sc||'—'} · ${E(a.grade||'-')}</b></div>
+      <div class="ax-sheet-kpi"><small>FOIR</small><b>${(a.foir||0).toFixed(1)}%</b></div>
+      <div class="ax-sheet-kpi"><small>Status</small><b>${E(a.st)}</b></div>
+    </div><div class="tw">${KV([
+      ['Application ID',`<b>${E(a.app)}</b>`],
+      ['Applicant / CIF',`${E(a.name)} · ${axIdLink(a.cif,a.cif,1)}`],
+      ['Product / Channel',`${E(LP[a.pt]?LP[a.pt][0]:a.pt)} · ${E(a.ch||'BRANCH')}`],
+      ['Linked Loan',a.loan?axIdLink(a.loan,a.loan,1):'Not opened yet'],
+      ['Deviation / Remarks',E(a.why||'-')]
+    ])}</div>`;
+    const foot=(a.loan?`<button type="button" class="btn" onclick="openSmartId('${E(a.loan)}')">Open Loan 360°</button>`:'')+
+      `<button type="button" class="btn gr" onclick="axGoFromSheet('pro')">Open Loan Processing</button>`;
+    axSheetOpen(`Loan Application · ${a.app}`,`${a.name} · ${a.st}`,body,foot);
+  });
+}
+function openCardDetail(no){
+  const k=(D.cards||[]).find(x=>x.no==no);if(!k)return T('Card not found');
+  axSyncOpen(`Loading Card ${mask(no)}…`,160,()=>{
+    const body=`<div class="tw">${KV([
+      ['Card Number',`<b>${mask(k.no)}</b>`],
+      ['Holder / CIF',`${E(k.name)} · ${axIdLink(k.cif,k.cif,1)}`],
+      ['Linked Account',axIdLink(k.acc,k.acc,1)],
+      ['Type / Expiry',`${E(CT[k.type]?CT[k.type][0]:k.type)} · ${E(k.exp)}`],
+      ['Daily Limits',`ATM ${M(k.atm)} · POS ${M(k.pos)}`],
+      ['Status',`<span class="tag ${k.st=='ACTIVE'?'ok':k.st=='BLOCKED'?'wn':'er'}">${E(k.st)}</span>`]
+    ])}</div>`;
+    const foot=`<button type="button" class="btn o" onclick="axSheetClose();kLet('${E(k.no)}')">Print Letter</button>`+
+      `<button type="button" class="btn" onclick="openSmartId('${E(k.acc)}')">Linked Account 360°</button>`+
+      `<button type="button" class="btn gr" onclick="axGoFromSheet('crd')">Manage Card Controls</button>`;
+    axSheetOpen(`Card · ${mask(k.no)}`,`${k.name} · ${k.st}`,body,foot);
+  });
+}
+function openKpiDetail(key){
+  const labels={
+    cust:['Customers & Accounts','Unique CIFs & active operative accounts','inq','Open Customer 360°'],
+    casa:['Total CASA / OD Book','Savings, Current, Salaried & OD/CC accounts','led','Open Master Ledger'],
+    loans:['Active Loan Book','Live sanctioned & outstanding loan accounts','led','Open Master Ledger (Loans)'],
+    npa:['NPA Loans (DPD > 90)','Substandard / Doubtful / Loss accounts requiring recovery','clm','Open Collateral & SARFAESI'],
+    dep:['FD / RD Deposit Book','Active term deposits & recurring deposits','dep','Open Deposits Desk'],
+    nb:['Net Banking Users','Registered digital banking customers','usr','Open Admin & Users'],
+    kyc:['Pending KYC Approvals','New account applications awaiting checker verification','kyc','Open Pending KYC'],
+    exc:['Open Exception Tickets','Escalated items awaiting supervisor appraisal','exc','Open Exception Desk'],
+    sanc:['Pending Sanction Queue','Applications awaiting credit appraisal & sanction','pro','Open Loan Processing'],
+    disb:['Pending Disbursal Queue','Sanctioned / part-disbursed loans ready for release','pro','Open Loan Processing'],
+    cards:['Active Debit Cards','Issued cards & channel controls','crd','Open Cards Desk'],
+    col:['Collaterals & Securities','Verified & liquidated security assets','clm','Open Collateral & Limits'],
+    dd:['Demand Drafts Payable','Issued drafts outstanding in GL 22001','clg','Open Clearing & DD'],
+    bg:['Active Trade Finance (BG/LC)','Guarantees & documentary credits (GL 90001)','trd','Open Trade Finance'],
+    tod:['Active TOD & Sweep Pools','Temporary overdrafts & liquidity pooling','odp','Open OD, TOD & Pools']
+  };
+  const meta=labels[key];if(!meta)return;
+  axSyncOpen(`Fetching ${meta[0]}…`,220,()=>{
+    let tbl='',extra='';
+    if(key==='cust'){
+      const rows=D.cust.slice(0,50).map(c=>TRK(`openSmartId('${E(c.cif)}')`,[axIdLink(c.cif,c.cif,1),E(c.name),axIdLink(c.acc,c.acc,1),branchOf(c.sol||'001').sol,`<span class="tag ${c.status=='ACTIVE'?'ok':'wn'}">${E(c.status)}</span>`]));
+      tbl=TB(['CIF','Customer Name','Account','SOL','Status'],rows,1);
+    }else if(key==='casa'){
+      const list=D.cust.slice().sort((a,b)=>Math.abs(b.bal)-Math.abs(a.bal));
+      extra=`<div class="ax-sheet-kpis"><div class="ax-sheet-kpi"><small>Total Balance</small><b>${M(list.reduce((s,c)=>s+(+c.bal||0),0))}</b></div><div class="ax-sheet-kpi"><small>Active / Total</small><b>${list.filter(c=>c.status=='ACTIVE').length} / ${list.length}</b></div></div>`;
+      tbl=TB(['Account','Holder / CIF','Product','Balance','Status'],list.slice(0,50).map(c=>TRK(`openSmartId('${E(c.acc)}')`,[axIdLink(c.acc,c.acc,1),`${E(c.name)}<br><small>${axIdLink(c.cif,c.cif,1)}</small>`,E(PR[c.type]?PR[c.type][0]:c.type),`<b>${M(c.bal)}</b>`,`<span class="tag ${c.status=='ACTIVE'?'ok':'wn'}">${E(c.status)}</span>`])),1);
+    }else if(key==='loans'){
+      const list=D.loans.filter(l=>l.st=='ACTIVE');
+      extra=`<div class="ax-sheet-kpis"><div class="ax-sheet-kpi"><small>Total Outstanding</small><b>${M(list.reduce((s,l)=>s+(+l.out||0),0))}</b></div><div class="ax-sheet-kpi"><small>Active Loans</small><b>${list.length}</b></div></div>`;
+      tbl=TB(['Loan A/C','Borrower / CIF','Product','Outstanding','DPD'],list.slice(0,50).map(l=>TRK(`openSmartId('${E(l.loan)}')`,[axIdLink(l.loan,l.loan,1),`${E(l.name)}<br><small>${axIdLink(l.cif,l.cif,1)}</small>`,E(LP[l.type]?LP[l.type][0]:l.type),`<b>${M(l.out)}</b>`,(l.dpd||0)>90?`<span class="tag er">${l.dpd}d NPA</span>`:`<span class="tag ok">${l.dpd||0}d</span>`])),1);
+    }else if(key==='npa'){
+      const list=D.loans.filter(l=>l.st=='ACTIVE'&&(l.dpd||0)>90);
+      tbl=list.length?TB(['Loan A/C','Borrower','Outstanding','DPD','Asset Class'],list.map(l=>TRK(`openSmartId('${E(l.loan)}')`,[axIdLink(l.loan,l.loan,1),E(l.name),`<b>${M(l.out)}</b>`,`<span class="tag er">${l.dpd}d</span>`,E(l.ac||'NPA')])),1):'<div class="okban">No NPA loan accounts (DPD &gt; 90) right now.</div>';
+    }else if(key==='dep'){
+      const list=(D.dep||[]).filter(d=>d.st=='ACTIVE');
+      tbl=list.length?TB(['Deposit No','Type','Holder','Amount','Matures'],list.slice(0,50).map(d=>TRK(`openSmartId('${E(d.id)}')`,[axIdLink(d.id,d.id,1),E(d.type),`${E(d.name)}<br><small>${axIdLink(d.cif,d.cif,1)}</small>`,M(d.amt),fd(d.md)])),1):'<p style="color:var(--ax-ink-3)">No active FD/RD deposits.</p>';
+    }else if(key==='nb'){
+      const list=Object.values(D.nbUsers||{});
+      tbl=list.length?TB(['User ID','CIF','Name','Account','Status'],list.map(u=>TRK(`openSmartId('${E(u.cif)}')`,[`<b>${E(u.uid)}</b>`,axIdLink(u.cif,u.cif,1),E(u.name),axIdLink(u.acc,u.acc,1),`<span class="tag ${u.st=='ACTIVE'?'ok':'er'}">${E(u.st||'ACTIVE')}</span>`])),1):'<p style="color:var(--ax-ink-3)">No Net Banking users registered yet.</p>';
+    }else if(key==='kyc'){
+      const list=D.kyc||[];
+      tbl=list.length?TB(['App ID','SOL','Applicant','PAN / Risk','Action'],list.map(k=>TRK(`openKycDetail('${E(k.app)}')`,[axIdLink(k.app,k.app,1),E(k.sol||'001'),E(k.name),`${E(k.pan)} · ${E(k.risk||'LOW')}`,`<button type="button" class="btn s gr" onclick="event.stopPropagation();axSheetClose();kycOk('${E(k.app)}')">Verify</button>`])),1):'<div class="okban">All KYC applications are cleared.</div>';
+    }else if(key==='exc'){
+      const list=(D.exc||[]).filter(t=>t.st=='OPEN');
+      tbl=list.length?TB(['Ticket ID','Type','Account / App','Issue'],list.map(t=>TRK(`axGoFromSheet('exc',()=>xopen('${E(t.id)}'))`,[`<b>${E(t.id)}</b>`,E(t.type),t.app?axIdLink(t.app,t.app,1):axIdLink(t.acc,t.acc,1),E(t.remark)])),1):'<div class="okban">No open exception tickets.</div>';
+    }else if(key==='sanc'||key==='disb'){
+      const list=(D.apps||[]).filter(a=>key==='sanc'?a.st=='PENDING_SANCTION':(a.st=='SANCTIONED'||a.st=='PART_DISBURSED'));
+      tbl=list.length?TB(['App ID','Applicant','Product','Amount','Status'],list.map(a=>TRK(`openAppDetail('${E(a.app)}')`,[axIdLink(a.app,a.app,1),E(a.name),E(LP[a.pt]?LP[a.pt][0]:a.pt),M(key==='sanc'?a.req:(a.sanc?.amt||a.req)),`<span class="tag wn">${E(a.st)}</span>`])),1):`<div class="okban">No applications in ${key==='sanc'?'Pending Sanction':'Pending Disbursal'} queue.</div>`;
+    }else if(key==='cards'){
+      const list=(D.cards||[]).filter(k=>k.st=='ACTIVE');
+      tbl=list.length?TB(['Card No','Holder','Linked A/C','ATM / POS','Status'],list.slice(0,50).map(k=>TRK(`openCardDetail('${E(k.no)}')`,[axIdLink(k.no,mask(k.no),1),E(k.name),axIdLink(k.acc,k.acc,1),`${M(k.atm)} / ${M(k.pos)}`,`<span class="tag ok">${E(k.st)}</span>`])),1):'<p style="color:var(--ax-ink-3)">No active debit cards.</p>';
+    }else if(key==='col'){
+      const list=D.col||[];
+      tbl=list.length?TB(['Col ID','CIF','Description','Market Val','Avail DP','Status'],list.slice(0,50).map(x=>TRK(`openColDetail('${E(x.id)}')`,[axIdLink(x.id,x.id,1),axIdLink(x.cif,x.cif,1),E(x.desc),M(x.mv),M(x.st=='LIQUIDATED'?0:colAvailDP(x.id)),`<span class="tag ${x.st=='VERIFIED'?'ok':x.st=='LIQUIDATED'?'er':'wn'}">${E(x.st)}</span>`])),1):'<p style="color:var(--ax-ink-3)">No collaterals registered yet.</p>';
+    }else if(key==='dd'){
+      const list=(D.dd||[]).filter(x=>x.st=='ISSUED');
+      tbl=list.length?TB(['DD No','Payee','Branch','Amount','Status'],list.map(x=>TRK(`openSmartId('${E(x.id)}')`,[axIdLink(x.id,x.id,1),E(x.payee),E(x.br),M(x.amt),`<span class="tag ok">${E(x.st)}</span>`])),1):'<div class="okban">No outstanding Demand Drafts in GL 22001.</div>';
+    }else if(key==='bg'){
+      const list=(D.tf||[]).filter(x=>x.st=='ACTIVE');
+      tbl=list.length?TB(['Ref ID','Type','Applicant','Beneficiary','Amount'],list.map(x=>TRK(`openSmartId('${E(x.id)}')`,[axIdLink(x.id,x.id,1),E(x.type),axIdLink(x.cif,x.cif,1),E(x.ben),M(x.amt)])),1):'<div class="okban">No active BG/LC instruments in GL 90001.</div>';
+    }else if(key==='tod'){
+      const tList=(D.tod||[]).filter(x=>x.st=='ACTIVE');
+      const pList=(D.pools||[]).filter(x=>x.st=='ACTIVE');
+      extra=`<div class="ax-sheet-kpis"><div class="ax-sheet-kpi"><small>Active TODs</small><b>${tList.length}</b></div><div class="ax-sheet-kpi"><small>Active Sweep Pools</small><b>${pList.length}</b></div></div>`;
+      tbl=(tList.length?`<div class="ax-sheet-sec"><h5>Active Temporary Overdrafts</h5>${TB(['TOD ID','Account','Amount','Expiry','Status'],tList.map(x=>TRK(`openSmartId('${E(x.acc)}')`,[`<b>${E(x.id)}</b>`,axIdLink(x.acc,x.acc,1),M(x.amt),fd(x.exp),`<span class="tag ok">${E(x.st)}</span>`])),1)}</div>`:'<div class="okban">No active Temporary Overdrafts (TOD) right now. Click below to grant or manage TODs.</div>')+
+        (pList.length?`<div class="ax-sheet-sec"><h5>Active Sweep Pools</h5>${TB(['Pool ID','CIF','Description','Accounts','Mode'],pList.map(p=>TRK(`openSmartId('${E(p.cif)}')`,[`<b>${E(p.id)}</b>`,axIdLink(p.cif,p.cif,1),E(p.desc),p.accs.join(', '),E(p.mode)])),1)}</div>`:'<p style="color:var(--ax-ink-3);font-size:12.5px;margin-top:10px">No active Sweep Pools configured yet.</p>');
+    }
+    const footClick=key==='cust'?'axSheetClose();inqBrowse()':key==='loans'?"LDV.mode='list';LDV.book='LOANS';axGoFromSheet('led')":key==='casa'?"LDV.mode='list';LDV.book='ACTIVE';axGoFromSheet('led')":`axGoFromSheet('${meta[2]}')`;
+    const foot=`<button type="button" class="btn" onclick="${footClick}">${meta[3]} →</button>`;
+    axSheetOpen(meta[0],meta[1],extra+tbl,foot);
+  });
 }
 axInitTheme();
 
