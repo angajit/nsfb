@@ -53,7 +53,7 @@ input[type=checkbox],input[type=radio]{width:16px!important;height:16px!importan
 #ld{position:fixed;inset:0;background:rgba(15,23,42,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff}
 .sp{width:42px;height:42px;border:4px solid #fff4;border-top-color:var(--g);border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
 #to{position:fixed;bottom:42px;left:50%;transform:translateX(-50%);background:rgba(17,24,39,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;padding:11px 20px;border-radius:99px;z-index:160;display:none;max-width:92%;font-size:13px;font-weight:500;box-shadow:0 12px 32px rgba(0,0,0,.28)}
-#doc{position:fixed;inset:0;background:#1e2430;z-index:90;display:none;flex-direction:column}
+#doc{position:fixed;inset:0;background:#1e2430;z-index:275;display:none;flex-direction:column}
 #dbar{padding:9px 16px;background:rgba(15,23,42,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-align:right}#dw{flex:1;overflow:auto;padding:14px}#dz{margin:0 auto}
 .a4{width:794px;min-height:1123px;background:#fff;padding:48px;transform-origin:top left;font:13.5px/1.55 "Inter",Georgia,serif;color:#111;box-shadow:0 16px 48px rgba(0,0,0,.35);border-radius:4px}
 .a4 th,.a4 td{border:1px solid #cbd5e1;white-space:normal;font-size:12px;padding:5px 8px}.a4 th{background:#f5f6f8}.a4 .tw{overflow:visible;border:0}
@@ -80,7 +80,7 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:pan-y}nav{touch-action:p
 @media(max-width:700px){header{padding:7px 10px;gap:8px;flex-wrap:nowrap}header img{height:38px}nav{top:53px}.corex-pill{padding:3.5px 8px;font-size:10px}.hs{gap:8px;font-size:10px;margin-left:auto}.hs #sy{display:none}
 .wrap{align-items:stretch;padding:8px;gap:10px}main{width:100%}aside{display:block}aside .card{margin:0}aside .card:nth-child(n+2){display:none}
 aside .card:first-child{display:flex;gap:8px;padding:8px;align-items:center}aside .card:first-child b{display:none}aside .card:first-child input{margin:0}aside .card:first-child .btn{width:auto!important;margin:0;flex:none}
-.card{padding:13px}section>h3:first-child{font-size:12.5px;padding:10px 12px}nav button{padding:11px 10px;font-size:11px}.g{grid-template-columns:1fr}.g>[style*="span 2"]{grid-column:auto!important}.tabs .btn{flex:1}#sb{font-size:10px;gap:4px 10px;flex-wrap:wrap;white-space:normal;line-height:1.35;max-width:100%}body{padding-bottom:54px}.kv,.kv2{display:block;overflow-x:auto;max-width:100%}.kv th,.kv td,.kv2 th,.kv2 td{white-space:normal;word-break:break-word}.tranche-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.card{padding:13px}section>h3:first-child{font-size:12.5px;padding:10px 12px}nav button{padding:11px 10px;font-size:11px}.g{grid-template-columns:1fr}.g>[style*="span 2"]{grid-column:auto!important}.tabs .btn{flex:1}#sb{font-size:10px;gap:12px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none;line-height:1.25;max-width:100%;padding:6px 10px}body{padding-bottom:44px}.kv,.kv2{display:block;overflow-x:auto;max-width:100%}.kv th,.kv td,.kv2 th,.kv2 td{white-space:normal;word-break:break-word}.tranche-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .tranche-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--b);border-radius:8px;margin-top:8px;background:#fff}
 .tranche-wrap .tranche-tbl{margin-top:0;border:0;border-radius:0;min-width:440px}
 .exc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -837,13 +837,13 @@ aside#staff-aside{width:236px!important;position:sticky;top:76px;max-height:calc
   .ax-rail,.ax-rail-mini,.aside-extra,#aside_tog{display:none!important}
   header{min-height:52px!important;padding:6px 10px!important;gap:6px!important;flex-wrap:wrap!important}
   header img.lg{height:32px!important}
-  header .hs{gap:5px!important;flex-wrap:nowrap!important;width:100%;justify-content:space-between;overflow-x:auto;padding-bottom:1px}
-  header .ax-hbtn.icon{width:30px!important;height:30px!important;flex:none}
-  header .ax-hbtn{height:30px!important;padding:0 8px!important;flex:none}
-  header .cib-top-btn{height:30px!important;padding:2px 6px!important;flex:none}
-  header .cib-top-btn img{height:14px!important;max-width:74px!important}
-  header #usw{height:30px!important;font-size:10.5px!important;max-width:112px!important;padding:0 6px!important;flex:1 1 auto;min-width:86px}
-  header .logout-btn{height:30px!important;padding:0 9px!important;flex:none}
+  header .hs{gap:3px!important;flex-wrap:nowrap!important;width:100%;justify-content:space-between;overflow-x:auto;padding-bottom:1px;scrollbar-width:none}
+  header .ax-hbtn.icon{width:27px!important;height:27px!important;flex:none}
+  header .ax-hbtn{height:27px!important;padding:0 5px!important;flex:none}
+  header .cib-top-btn{height:27px!important;padding:2px 4px!important;flex:none}
+  header .cib-top-btn img{height:12px!important;max-width:52px!important}
+  header #usw{height:27px!important;font-size:10px!important;max-width:120px!important;padding:0 4px!important;flex:1 1 auto;min-width:74px}
+  header .logout-btn{height:27px!important;width:27px!important;padding:0!important;justify-content:center;flex:none}
   .nav-wrap{top:79px!important}
   .ax-hide-mob{display:none!important}
   .wrap{padding:10px!important;gap:10px!important}
@@ -1014,7 +1014,7 @@ tr.ax-row-click:active td{opacity:.88}
   header .hs{gap:7px!important}
 }
 @media(max-width:900px){
-  header .fc-top-btn{height:30px!important;padding:2px 6px!important;font-size:10px!important;gap:3px}
+  header .fc-top-btn{height:27px!important;width:27px!important;padding:0!important;font-size:10px!important;gap:0}
   header .fc-top-btn .fc-lbl{display:none}
 }
 
@@ -1042,23 +1042,29 @@ tr.ax-row-click:active td{opacity:.88}
   .fc-tabs button{flex:none}
 }
 
-.fc-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.fc-kpi{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:14px;padding:13px 14px;transition:transform .16s var(--ax-spring),border-color .16s ease}
+.fc-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.fc-kpi{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:14px;padding:13px 14px;min-width:0;box-sizing:border-box;transition:transform .16s var(--ax-spring),border-color .16s ease}
 .fc-kpi:hover{transform:translateY(-1.5px);border-color:#ea580c}
 .fc-kpi small{display:block;font-size:11px;font-weight:600;color:var(--ax-ink-3);text-transform:uppercase;letter-spacing:.03em}
 .fc-kpi strong{display:block;font-size:20px;font-weight:800;color:var(--ax-ink);margin:4px 0 2px;letter-spacing:-.02em}
 .fc-kpi em{font-style:normal;font-size:11px;color:var(--ax-ink-2)}
 
 /* Realistic Luxury Card Visual */
-.fc-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;margin-top:10px}
-.fc-prod-tile{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;transition:transform .18s var(--ax-spring),box-shadow .2s ease,border-color .16s ease}
+.fc-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:14px;margin-top:10px}
+@media(max-width:600px){
+  .fc-gallery{grid-template-columns:1fr;gap:12px}
+  .fc-kpi-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .fc-card-face{padding:12px 13px}
+  .fc-card-bank img{height:30px!important;max-width:112px!important;padding:2.5px 6px!important}
+}
+.fc-prod-tile{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;max-width:100%;box-sizing:border-box;transition:transform .18s var(--ax-spring),box-shadow .2s ease,border-color .16s ease}
 .fc-prod-tile:hover{transform:translateY(-2px);border-color:#ea580c;box-shadow:0 12px 28px rgba(15,23,42,.1)}
-.fc-card-face{position:relative;width:100%;aspect-ratio:1.586/1;border-radius:14px;overflow:hidden;color:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 28px rgba(15,23,42,.26);font-family:'Inter',Arial,sans-serif;user-select:none;background-color:#0b1930;background-size:cover;background-position:center}
+.fc-card-face{position:relative;width:100%;aspect-ratio:1.586/1;border-radius:14px;overflow:hidden;color:#fff;padding:13px 15px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 28px rgba(15,23,42,.26);font-family:'Inter',Arial,sans-serif;user-select:none;background-color:#0b1930;background-size:cover;background-position:center}
 .fc-card-face svg.fc-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .fc-card-face>*:not(svg.fc-art){position:relative;z-index:1}
-.fc-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.fc-card-bank{display:flex;align-items:center;gap:7px}
-.fc-card-bank img{width:24px;height:24px;border-radius:50%;background:#fff;padding:1.5px;object-fit:contain;flex:none}
+.fc-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fc-card-bank{display:flex;align-items:center;gap:7px;min-width:0}
+.fc-card-bank img{height:34px;width:auto;max-width:128px;border-radius:7px;background:rgba(255,255,255,.97);padding:3px 8px;object-fit:contain;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.22);display:block}
 .fc-card-bank b{font-size:11.5px;letter-spacing:.06em;font-weight:800;display:block;line-height:1.05}
 .fc-card-bank small{font-size:6.8px;letter-spacing:.08em;opacity:.85;display:block;text-transform:uppercase}
 .fc-card-badge{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;flex:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:2.5px 7px;border-radius:99px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -1667,7 +1673,6 @@ const L=(t,b,noq,opt)=>{
   const signer=o.signer||'Authorised Signatory';
   const desig=o.desig||'Branch Manager · NEST Small Finance Bank';
   const dtStr=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
-  const sealSvg=o.noSeal?'':`<svg viewBox="0 0 110 110" width="88" height="88" style="opacity:.86;flex:none" aria-hidden="true"><circle cx="55" cy="55" r="50" fill="none" stroke="#1e293b" stroke-width="2.5"/><circle cx="55" cy="55" r="44" fill="none" stroke="#8a1545" stroke-width="1" stroke-dasharray="3 2"/><circle cx="55" cy="55" r="28" fill="none" stroke="#1e293b" stroke-width="1.2"/><text x="55" y="21" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1e293b" font-family="Inter,Arial,sans-serif" letter-spacing=".5">NEST SMALL FINANCE BANK</text><text x="55" y="51" text-anchor="middle" font-size="7" font-weight="800" fill="#8a1545" font-family="Inter,Arial,sans-serif">AGARTALA</text><text x="55" y="61" text-anchor="middle" font-size="6" font-weight="700" fill="#1e293b" font-family="Inter,Arial,sans-serif">Branch 001 · AGT</text><text x="55" y="92" text-anchor="middle" font-size="6" font-weight="700" fill="#1e293b" font-family="Inter,Arial,sans-serif" letter-spacing=".5">OFFICIAL SEAL</text></svg>`;
   const html=`<div style="border-top:5px solid #8a1545;padding-top:14px">
     <div style="display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:2px solid #1e293b">
       <img src="${LOGO}" style="height:74px;width:auto;display:block;flex:none" alt="NEST Small Finance Bank">
@@ -1694,13 +1699,10 @@ const L=(t,b,noq,opt)=>{
         <div><b>Verification Ref:</b> ${E(refNo)}</div>
         <div>Please quote the above Ref. No. in future correspondence.</div>
       </div>
-      <div style="display:flex;align-items:center;gap:14px">
-        ${sealSvg}
-        <div style="text-align:left;min-width:190px;font:500 12px/1.45 'Inter',Arial,sans-serif;color:#0f172a">
-          <div style="font-size:10.5px;color:#64748b;margin-bottom:26px">For <b>NEST Small Finance Bank Ltd.</b></div>
-          <div style="border-top:1.5px solid #0f172a;padding-top:5px;font-weight:800">${E(signer)}</div>
-          <div style="font-size:11px;color:#475569">${E(desig)}</div>
-        </div>
+      <div style="text-align:left;min-width:190px;font:500 12px/1.45 'Inter',Arial,sans-serif;color:#0f172a">
+        <div style="font-size:10.5px;color:#64748b;margin-bottom:26px">For <b>NEST Small Finance Bank Ltd.</b></div>
+        <div style="border-top:1.5px solid #0f172a;padding-top:5px;font-weight:800">${E(signer)}</div>
+        <div style="font-size:11px;color:#475569">${E(desig)}</div>
       </div>
     </div>
     <div style="margin-top:24px;padding-top:8px;border-top:2px solid #1e293b;font:400 9.5px/1.45 'Inter',Arial,sans-serif;color:#64748b;text-align:center">
@@ -9291,7 +9293,7 @@ function fcRenderCardVisual(p,holder,num,exp,opts){
   return `<div class="fc-card-face">
     ${fcGenCardArt(p)}
     <div class="fc-card-top">
-      <div class="fc-card-bank"><img src="${LOGO}" alt="NEST"><div><b>NEST</b><small>Small Finance Bank</small></div></div>
+      <div class="fc-card-bank"><img src="${LOGO}" alt="NEST Small Finance Bank"></div>
       <span class="fc-card-badge">${E(topBadge)}</span>
     </div>
     <div class="fc-card-mid">
