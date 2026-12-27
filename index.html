@@ -1118,6 +1118,408 @@ tr.ax-row-click:active td{opacity:.88}
 .fc-offer-card{background:var(--ax-surface);border:1px solid var(--ax-line);border-left:4px solid #ea580c;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .fc-mono-out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--ax-surface-2);border:1px solid var(--ax-line);border-radius:10px;padding:10px;max-height:260px;overflow:auto;white-space:pre-wrap;color:var(--ax-ink)}
 
+
+/* ========== NEST Aura · Next-Gen Animated Vector Customer Portal ========== */
+#nbapp{
+  --na-bg:#f2f4f8;--na-surface:rgba(255,255,255,.84);--na-surface-solid:#ffffff;--na-surface-2:rgba(248,250,252,.92);
+  --na-ink:#0b1020;--na-ink-2:#475569;--na-ink-3:#64748b;
+  --na-line:rgba(15,23,42,.08);--na-line-2:rgba(15,23,42,.13);
+  --na-rose:#9f1239;--na-emerald:#0d9488;--na-gold:#c89438;--na-obsidian:#0b0f19;
+  --na-shadow:0 12px 34px rgba(15,23,42,.07);--na-shadow-lg:0 22px 54px rgba(15,23,42,.14);
+  --na-spring:cubic-bezier(.22,1,.36,1);
+  position:relative;min-height:100vh;background:var(--na-bg);color:var(--na-ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  overflow-x:hidden;padding-bottom:32px;
+}
+[data-theme="dark"] #nbapp{
+  --na-bg:#070a10;--na-surface:rgba(17,22,34,.78);--na-surface-solid:#121826;--na-surface-2:rgba(24,31,47,.85);
+  --na-ink:#f8fafc;--na-ink-2:#cbd5e1;--na-ink-3:#94a3b8;
+  --na-line:rgba(255,255,255,.08);--na-line-2:rgba(255,255,255,.15);
+  --na-shadow:0 14px 40px rgba(0,0,0,.42);--na-shadow-lg:0 26px 64px rgba(0,0,0,.58);
+}
+
+/* Kinetic Ambient Vector Background */
+.na-bg-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.na-bg-layer svg{position:absolute;width:100%;height:100%;inset:0}
+.na-orb{transform-origin:center;animation:naOrbDrift 18s ease-in-out infinite alternate}
+.na-orb.b2{animation-duration:23s;animation-direction:alternate-reverse}
+.na-orb.b3{animation-duration:27s}
+.na-spin-slow{transform-box:fill-box;transform-origin:center;animation:naSlowSpin 48s linear infinite}
+.na-spin-rev{transform-box:fill-box;transform-origin:center;animation:naSlowSpin 64s linear infinite reverse}
+.na-pulse-node{transform-box:fill-box;transform-origin:center;animation:naPulseNode 3.8s ease-in-out infinite}
+
+@keyframes naOrbDrift{0%{transform:translate3d(-18px,-12px,0) scale(1)}50%{transform:translate3d(22px,14px,0) scale(1.06)}100%{transform:translate3d(-8px,24px,0) scale(.97)}}
+@keyframes naSlowSpin{to{transform:rotate(360deg)}}
+@keyframes naPulseNode{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.85;transform:scale(1.18)}}
+@keyframes naFadeUp{from{opacity:0;transform:translate3d(0,16px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes naSheen{0%{transform:translateX(-120%) skewX(-22deg)}45%,100%{transform:translateX(260%) skewX(-22deg)}}
+@keyframes naBarGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes naBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes naRingDraw{from{stroke-dashoffset:var(--na-circ,314)}to{stroke-dashoffset:var(--na-off,60)}}
+@keyframes naDotBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+@keyframes naSlideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+#nbapp>*:not(.na-bg-layer):not(.na-mob-dock){position:relative;z-index:1}
+.na-stagger>*{opacity:0;animation:naFadeUp .5s var(--na-spring) forwards}
+.na-stagger>*:nth-child(1){animation-delay:.02s}
+.na-stagger>*:nth-child(2){animation-delay:.07s}
+.na-stagger>*:nth-child(3){animation-delay:.12s}
+.na-stagger>*:nth-child(4){animation-delay:.17s}
+.na-stagger>*:nth-child(5){animation-delay:.22s}
+.na-stagger>*:nth-child(6){animation-delay:.27s}
+.na-stagger>*:nth-child(n+7){animation-delay:.31s}
+
+/* Frosted Glass Top Bar */
+.na-top{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;
+  padding:10px 22px;background:var(--na-surface);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);
+  border-bottom:1px solid var(--na-line);box-shadow:0 4px 20px rgba(15,23,42,.04);
+}
+.na-top-logo{background:#fff;border-radius:10px;padding:3px 9px;display:inline-flex;align-items:center;box-shadow:0 1px 4px rgba(15,23,42,.08);flex:none}
+.na-top-logo img{height:38px;width:auto;display:block}
+.na-live-pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(13,148,136,.1);color:#0f766e;border:1px solid rgba(13,148,136,.22);white-space:nowrap}
+[data-theme="dark"] .na-live-pill{background:rgba(20,184,166,.15);color:#5eead4;border-color:rgba(94,234,212,.25)}
+.na-live-pill i{width:6px;height:6px;border-radius:50%;background:#10b981;animation:naDotBlink 2s ease-in-out infinite}
+.na-tr{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.na-ibtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--na-line-2);background:var(--na-surface-solid);color:var(--na-ink-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .16s var(--na-spring),background .16s,color .16s}
+.na-ibtn:hover{transform:translateY(-1px);background:var(--na-ink);color:var(--na-surface-solid);border-color:var(--na-ink)}
+.na-ibtn.on{background:var(--na-rose);color:#fff;border-color:var(--na-rose)}
+.na-user-chip{display:flex;align-items:center;gap:9px;padding:3px 10px 3px 4px;border-radius:99px;background:var(--na-surface-2);border:1px solid var(--na-line);cursor:pointer;transition:transform .15s var(--na-spring),border-color .15s}
+.na-user-chip:hover{transform:translateY(-1px);border-color:var(--na-line-2)}
+.na-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#0b0f19 0%,#9f1239 100%);color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;letter-spacing:.03em}
+.na-umeta{text-align:left;line-height:1.15}
+.na-umeta b{display:block;font-size:12px;color:var(--na-ink);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.na-umeta small{font-size:10px;color:var(--na-ink-3)}
+.na-out-btn{height:36px;padding:0 13px;border-radius:11px;border:0;background:var(--na-rose);color:#fff;font:700 11.5px/1 inherit;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:transform .16s var(--na-spring),filter .16s;white-space:nowrap}
+.na-out-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+
+/* Main Shell & Glass Sidebar */
+.na-shell{display:grid;grid-template-columns:238px minmax(0,1fr);gap:20px;max-width:1380px;margin:0 auto;padding:20px 22px 48px}
+.na-rail{
+  position:sticky;top:76px;height:fit-content;padding:12px;border-radius:20px;
+  background:var(--na-surface);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid var(--na-line);box-shadow:var(--na-shadow);display:flex;flex-direction:column;gap:4px;
+}
+.na-rail-lbl{font-size:9.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--na-ink-3);padding:8px 12px 4px}
+.na-rail button{
+  display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;
+  color:var(--na-ink-2);font:600 13px/1.2 inherit;padding:10px 12px;border-radius:12px;
+  cursor:pointer;text-align:left;transition:all .18s var(--na-spring);position:relative;
+}
+.na-rail button:hover{background:rgba(15,23,42,.05);color:var(--na-ink);transform:translateX(2px)}
+[data-theme="dark"] .na-rail button:hover{background:rgba(255,255,255,.06)}
+.na-rail button.on{background:var(--na-ink);color:var(--na-surface-solid);box-shadow:0 8px 20px rgba(11,15,25,.2)}
+[data-theme="dark"] .na-rail button.on{background:linear-gradient(135deg,#e11d48,#9f1239);color:#fff;box-shadow:0 8px 22px rgba(225,29,72,.32)}
+.na-rail button svg{width:17px;height:17px;flex:none}
+.na-rail-foot{margin-top:10px;padding:11px 12px;border-radius:13px;background:var(--na-surface-2);border:1px solid var(--na-line);font-size:11px;color:var(--na-ink-2);line-height:1.45}
+.na-rail-foot b{color:var(--na-ink);display:block;font-size:11.5px;margin-bottom:2px}
+.na-rail button.na-rail-out{margin-top:6px;color:var(--na-rose);font-weight:700}
+
+/* Privacy Blur */
+#nbapp.na-priv .na-mask-v{filter:blur(7px);user-select:none;transition:filter .25s ease}
+#nbapp .na-mask-v{transition:filter .25s ease}
+
+/* Hero Wealth Vault Card */
+.na-hero{
+  position:relative;border-radius:26px;padding:26px 28px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 130% at 88% 8%,#231325 0%,#0f172a 48%,#090d16 100%);
+  border:1px solid rgba(255,255,255,.12);box-shadow:var(--na-shadow-lg);margin-bottom:18px;
+}
+.na-hero-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.na-hero-sheen{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.na-hero-sheen::after{content:'';position:absolute;top:-20%;left:0;width:32%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);animation:naSheen 7.5s ease-in-out infinite}
+.na-hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+.na-greet{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#fde68a;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:4px 11px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.na-hero h2{margin:11px 0 4px;font-size:26px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.na-bal-lbl{font-size:12px;color:rgba(226,232,240,.78);display:flex;align-items:center;gap:7px;margin-top:8px}
+.na-hero-bal{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums;margin:4px 0 12px;color:#fff}
+.na-hero-acts{display:flex;gap:8px;flex-wrap:wrap}
+.na-hbtn{height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;font:650 12px/1 inherit;display:inline-flex;align-items:center;gap:6px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:all .18s var(--na-spring)}
+.na-hbtn:hover{background:#fff;color:#0b0f19;transform:translateY(-2px)}
+.na-hbtn.pri{background:#fff;color:#0b0f19;border-color:#fff}
+.na-hbtn.pri:hover{background:#fde68a;border-color:#fde68a}
+.na-kpi-quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.na-hkpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;transition:transform .18s var(--na-spring),background .18s,border-color .18s;min-width:0}
+.na-hkpi:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}
+.na-hkpi small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(226,232,240,.72);font-weight:650}
+.na-hkpi b{display:block;font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:4px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.na-hkpi em{font-style:normal;font-size:10.5px;color:#5eead4;display:block;margin-top:2px}
+
+/* Spring Quick Action Tiles */
+.na-qa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.na-qbtn{
+  background:var(--na-surface);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid var(--na-line);border-radius:18px;padding:14px 8px;cursor:pointer;
+  font:650 11.5px/1.2 inherit;color:var(--na-ink);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  box-shadow:var(--na-shadow);transition:transform .22s var(--na-spring),box-shadow .22s,border-color .2s;
+}
+.na-qbtn:hover{transform:translateY(-4px) scale(1.015);border-color:var(--na-line-2);box-shadow:var(--na-shadow-lg)}
+.na-qbtn:active{transform:scale(.96)}
+.na-qico{width:42px;height:42px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .25s var(--na-spring)}
+.na-qbtn:hover .na-qico{transform:rotate(-4deg) scale(1.08)}
+.na-qico svg{width:20px;height:20px;position:relative;z-index:1}
+
+/* Bento Analytics Trio */
+.na-bento3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.na-glass{
+  background:var(--na-surface);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid var(--na-line);border-radius:22px;padding:18px;box-shadow:var(--na-shadow);
+  margin-bottom:16px;min-width:0;box-sizing:border-box;position:relative;overflow:hidden;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.na-bento3 .na-glass{margin-bottom:0}
+.na-glass:hover{border-color:var(--na-line-2)}
+.na-gh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.na-gh h4,.na-gh b{margin:0;font-size:15px;font-weight:750;color:var(--na-ink);letter-spacing:-.015em;display:inline-flex;align-items:center;gap:8px}
+.na-gh small{color:var(--na-ink-3);font-size:11.5px;font-weight:500}
+.na-link{background:none;border:0;color:var(--na-rose);font:700 12px/1 inherit;cursor:pointer;padding:4px 0;transition:opacity .15s}
+[data-theme="dark"] .na-link{color:#fda4af}
+.na-link:hover{opacity:.75}
+.na-ring-anim{animation:naRingDraw 1.15s var(--na-spring) forwards}
+.na-bar-anim{transform-origin:bottom;animation:naBarGrow .85s var(--na-spring) forwards}
+.na-barx-anim{transform-origin:left;animation:naBarX .9s var(--na-spring) forwards}
+.na-legend{display:flex;flex-direction:column;gap:7px;font-size:11.5px;color:var(--na-ink-2);flex:1;min-width:110px}
+.na-leg-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.na-leg-row span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.na-leg-dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+/* Account Glass Cards */
+.na-acgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:13px}
+.na-acc{
+  position:relative;border-radius:20px;padding:18px;border:1px solid var(--na-line);
+  background:var(--na-surface-solid);box-shadow:var(--na-shadow);overflow:hidden;
+  transition:transform .22s var(--na-spring),box-shadow .22s,border-color .2s;
+}
+.na-acc:hover{transform:translateY(-3px);box-shadow:var(--na-shadow-lg);border-color:rgba(159,18,57,.28)}
+.na-acc-art{position:absolute;right:-26px;top:-26px;width:130px;height:130px;pointer-events:none;opacity:.55}
+.na-acc>*:not(.na-acc-art){position:relative;z-index:1}
+.na-acc-bal{font-size:26px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--na-ink);margin:10px 0 3px}
+.na-acc-no{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;color:var(--na-ink-3);letter-spacing:.04em}
+.na-acc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--na-line-2);font-size:11px;color:var(--na-ink-3)}
+
+/* 3D Flip Wallet Cards */
+.na-wallet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr));gap:16px}
+.na-card-3d{perspective:1100px;cursor:pointer}
+.na-card-inner{position:relative;width:100%;aspect-ratio:1.586/1;transform-style:preserve-3d;transition:transform .68s var(--na-spring)}
+.na-card-3d.flipped .na-card-inner{transform:rotateY(180deg)}
+.na-card-side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden}
+.na-card-side.back{transform:rotateY(180deg)}
+.na-card-3d:hover .na-card-side.front::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);animation:naSheen 1.4s ease forwards;pointer-events:none;z-index:3}
+.na-wallet-box{background:var(--na-surface-2);border:1px solid var(--na-line);border-radius:20px;padding:13px;display:flex;flex-direction:column;gap:10px;min-width:0;box-sizing:border-box}
+.na-ch-row{display:flex;gap:5px;flex-wrap:wrap}
+.na-ch-btn{height:26px;padding:0 9px;border-radius:99px;border:1px solid var(--na-line-2);background:var(--na-surface-solid);color:var(--na-ink-3);font:700 10px/1 inherit;cursor:pointer;transition:all .16s ease}
+.na-ch-btn.on{background:rgba(13,148,136,.12);border-color:rgba(13,148,136,.35);color:#0f766e}
+[data-theme="dark"] .na-ch-btn.on{background:rgba(20,184,166,.2);color:#5eead4;border-color:rgba(94,234,212,.38)}
+
+/* Animated Loan Summary Cards */
+.na-loan-card{
+  position:relative;border-radius:20px;padding:18px;border:1px solid var(--na-line);
+  background:var(--na-surface-solid);box-shadow:var(--na-shadow);overflow:hidden;
+  transition:transform .22s var(--na-spring),box-shadow .22s,border-color .2s;
+}
+.na-loan-card:hover{transform:translateY(-2px);box-shadow:var(--na-shadow-lg)}
+.na-loan-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.na-loan-detail{margin-top:12px;padding-top:12px;border-top:1px dashed var(--na-line-2);animation:naSlideDown .28s var(--na-spring)}
+.na-loan-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--na-surface-2);border:1px solid var(--na-line);border-radius:12px;padding:10px 12px;margin:12px 0}
+.na-loan-meta small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--na-ink-3);font-weight:650}
+.na-loan-meta b{font-size:13.5px;color:var(--na-ink);font-variant-numeric:tabular-nums}
+
+/* Activity Feed */
+.na-txrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 8px;border-bottom:1px solid var(--na-line);border-radius:12px;transition:background .15s,transform .15s}
+.na-txrow:last-child{border-bottom:0}
+.na-txrow:hover{background:var(--na-surface-2);transform:translateX(2px)}
+.na-txico{width:38px;height:38px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.na-txico.cr{background:rgba(16,185,129,.14);color:#059669}
+.na-txico.dr{background:rgba(225,29,72,.12);color:#e11d48}
+[data-theme="dark"] .na-txico.cr{color:#6ee7b7}
+[data-theme="dark"] .na-txico.dr{color:#fda4af}
+.na-flow-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
+.na-flow-box{background:var(--na-surface-2);border:1px solid var(--na-line);border-radius:14px;padding:11px 13px}
+.na-flow-box small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--na-ink-3)}
+.na-flow-box b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:3px}
+
+/* Buttons & Inputs inside NEST Aura */
+#nbapp .nb-btn{
+  border:0;border-radius:11px;padding:10px 15px;font:650 12.5px/1 inherit;cursor:pointer;
+  background:var(--na-ink);color:var(--na-surface-solid);margin:4px 4px 0 0;
+  transition:transform .16s var(--na-spring),filter .16s,background .16s;
+}
+#nbapp .nb-btn:hover{transform:translateY(-1.5px);filter:brightness(1.06)}
+#nbapp .nb-btn:active{transform:scale(.97)}
+#nbapp .nb-btn.m{background:var(--na-rose);color:#fff}
+#nbapp .nb-btn.g{background:var(--na-emerald);color:#fff}
+#nbapp .nb-btn.r{background:#dc2626;color:#fff}
+#nbapp .nb-btn.o{background:#d97706;color:#fff}
+#nbapp .nb-btn.soft{background:var(--na-surface-2);color:var(--na-ink);border:1px solid var(--na-line-2)}
+#nbapp input,#nbapp select,#nbapp textarea{background:var(--na-surface-solid);color:var(--na-ink);border:1px solid var(--na-line-2);border-radius:11px}
+#nbapp table th{background:var(--na-surface-2);color:var(--na-ink-2);border-color:var(--na-line)}
+#nbapp table td{color:var(--na-ink);border-color:var(--na-line)}
+#nbapp .tw{background:var(--na-surface-solid);border-color:var(--na-line);border-radius:14px}
+#nbapp .kv2 th,#nbapp .kv2 td{border-color:var(--na-line);color:var(--na-ink)}
+#nbapp .subcard{background:var(--na-surface-2);border-color:var(--na-line);color:var(--na-ink);border-radius:13px}
+#nbapp .split2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Digital Profile Pass */
+.na-id-pass{position:relative;border-radius:22px;padding:22px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0b0f19 0%,#1f1629 55%,#4c0519 100%);border:1px solid rgba(255,255,255,.14);box-shadow:var(--na-shadow-lg);margin-bottom:16px}
+.na-id-pass svg.na-pass-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.na-id-pass>*:not(svg.na-pass-art){position:relative;z-index:1}
+
+/* Footer */
+.na-foot{text-align:center;font-size:11px;color:var(--na-ink-3);padding:18px 16px 26px;border-top:1px solid var(--na-line);background:transparent}
+
+/* Mobile Floating Bottom Dock */
+.na-mob-dock{display:none}
+.na-ibtn svg{width:17px;height:17px;flex:none}
+.na-out-btn svg{width:16px;height:16px;flex:none}
+.na-hbtn svg{width:14px;height:14px;flex:none}
+.na-txico svg{width:17px;height:17px;flex:none}
+.na-hbtn{white-space:nowrap}
+@media(max-width:920px){
+  #nbapp{padding-bottom:84px}
+  .na-top{padding:8px 11px;gap:7px}
+  .na-top-logo img{height:30px}
+  .na-live-pill,.na-umeta,.na-out-btn span{display:none}
+  .na-out-btn{width:34px;height:34px;padding:0;justify-content:center}
+  .na-ibtn{width:34px;height:34px}
+  .na-user-chip{padding:2px}
+  .na-shell{grid-template-columns:1fr;padding:11px 10px 28px;gap:12px}
+  .na-rail{display:none}
+  .na-hero{padding:18px 15px;border-radius:22px}
+  .na-hero-in{grid-template-columns:1fr;gap:14px}
+  .na-hero h2{font-size:21px}
+  .na-hbtn{height:34px;padding:0 12px;font-size:11.5px}
+  .na-hkpi{padding:11px 12px}
+  .na-hkpi b{font-size:14px}
+  .na-qa{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .na-bento3,#nbapp .split2{grid-template-columns:1fr}
+  nav.na-mob-dock{
+    position:fixed!important;left:12px!important;right:12px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;top:auto!important;height:66px!important;z-index:85!important;
+    display:flex!important;align-items:center!important;gap:3px!important;
+    padding:6px 8px!important;border-radius:999px!important;
+    background:linear-gradient(135deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.46) 50%,rgba(255,255,255,.62) 100%)!important;
+    -webkit-backdrop-filter:blur(34px) saturate(220%)!important;backdrop-filter:blur(34px) saturate(220%)!important;
+    border:1px solid rgba(255,255,255,.68)!important;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(15,23,42,.06),0 18px 42px rgba(15,23,42,.2),0 2px 10px rgba(15,23,42,.08)!important;
+    overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap!important;
+  }
+  nav.na-mob-dock::-webkit-scrollbar{display:none}
+  [data-theme="dark"] nav.na-mob-dock{
+    background:linear-gradient(135deg,rgba(30,41,59,.66) 0%,rgba(15,23,42,.52) 50%,rgba(30,41,59,.64) 100%)!important;
+    border-color:rgba(255,255,255,.2)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.35),0 20px 48px rgba(0,0,0,.55)!important;
+  }
+  .na-dock-lens{
+    position:absolute;top:5px;left:0;height:54px;border-radius:999px;pointer-events:none;z-index:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(241,245,249,.72));
+    box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,.06);
+    transition:transform .36s cubic-bezier(.22,1.2,.36,1),width .32s cubic-bezier(.22,1,.36,1);
+    opacity:0;
+  }
+  [data-theme="dark"] .na-dock-lens{
+    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 20px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.14);
+  }
+  nav.na-mob-dock button{
+    position:relative;z-index:1;flex:0 0 64px!important;width:64px!important;height:54px!important;
+    border:0!important;border-bottom:0!important;background:transparent!important;color:#334155!important;
+    font:650 9.5px/1.1 inherit!important;text-transform:none!important;letter-spacing:0!important;
+    padding:6px 4px!important;border-radius:999px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+    cursor:pointer;scroll-snap-align:center;transition:color .2s ease,transform .22s cubic-bezier(.22,1.2,.36,1)!important;margin:0!important;white-space:nowrap!important;
+  }
+  [data-theme="dark"] nav.na-mob-dock button{color:rgba(226,232,240,.72)!important}
+  nav.na-mob-dock button svg{width:19px!important;height:19px!important;flex:none;transition:transform .24s cubic-bezier(.22,1.2,.36,1)}
+  nav.na-mob-dock button.on{color:#0b0f19!important;font-weight:800!important;background:rgba(255,255,255,.78)!important;box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(15,23,42,.1)!important}
+  nav.na-mob-dock button.on svg{transform:scale(1.1) translateY(-1px)}
+  [data-theme="dark"] nav.na-mob-dock button.on{color:#fff!important;background:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 16px rgba(0,0,0,.32)!important}
+  nav.na-mob-dock button:active{transform:scale(.92)!important}
+  .na-dock-dot{position:absolute;top:7px;right:15px;width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+  #nbapp{padding-bottom:96px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .na-orb,.na-spin-slow,.na-spin-rev,.na-pulse-node,.na-hero-sheen::after,.na-stagger>*,.na-ring-anim,.na-bar-anim,.na-barx-anim,.na-live-pill i{animation:none!important;opacity:1!important;transform:none!important}
+}
+
+
+/* Customer Portal Credit Card Hub, Offers & Direct Backend Celebration Modal */
+.na-cc-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--na-surface-2);border:1px solid var(--na-line);margin-bottom:14px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.na-cc-tabs::-webkit-scrollbar{display:none}
+.na-cc-tabs button{border:0;background:transparent;color:var(--na-ink-2);font:650 12px/1 inherit;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none;transition:all .2s var(--na-spring)}
+.na-cc-tabs button.on{background:var(--na-ink);color:var(--na-surface-solid);box-shadow:0 4px 12px rgba(15,23,42,.18)}
+[data-theme="dark"] .na-cc-tabs button.on{background:#10b981;color:#fff}
+.na-pa-banner{
+  position:relative;border-radius:22px;padding:18px 20px;margin-bottom:16px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(135deg,#052e2b 0%,#065f46 52%,#047857 100%);
+  color:#fff;border:1px solid rgba(110,231,183,.35);box-shadow:0 14px 36px rgba(5,150,105,.24);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  transition:transform .22s var(--na-spring),box-shadow .22s ease;
+}
+.na-pa-banner:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(5,150,105,.32)}
+.na-pa-banner::after{content:'';position:absolute;top:-20%;left:0;width:30%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:naSheen 5.5s ease-in-out infinite;pointer-events:none}
+.na-pa-pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(110,231,183,.22);border:1px solid rgba(167,243,208,.45);color:#d1fae5;padding:3px 9px;border-radius:999px}
+.na-pa-lim{font-size:24px;font-weight:900;color:#6ee7b7;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.na-green-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,.14);color:#047857;border:1px solid rgba(16,185,129,.35);padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800}
+[data-theme="dark"] .na-green-badge{background:rgba(16,185,129,.22);color:#6ee7b7;border-color:rgba(110,231,183,.4)}
+.na-offer-card{background:var(--na-surface-solid);border:1px solid var(--na-line);border-radius:20px;padding:13px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--na-shadow);transition:transform .22s var(--na-spring),border-color .2s,box-shadow .22s}
+.na-offer-card:hover{transform:translateY(-3px);border-color:#10b981;box-shadow:var(--na-shadow-lg)}
+.na-lim-strip{background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(5,150,105,.06));border:1px solid rgba(16,185,129,.3);border-radius:12px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.na-lim-strip small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#065f46}
+[data-theme="dark"] .na-lim-strip small{color:#a7f3d0}
+.na-lim-strip b{font-size:17px;font-weight:900;color:#059669;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .na-lim-strip b{color:#34d399}
+.na-notice{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.38);color:#92400e;border-radius:13px;padding:10px 12px;font-size:12px;line-height:1.45;display:flex;gap:9px;align-items:flex-start;margin-bottom:12px}
+[data-theme="dark"] .na-notice{background:rgba(245,158,11,.14);color:#fde68a;border-color:rgba(251,191,36,.35)}
+.na-modal-ov{
+  --na-surface-solid:#ffffff;--na-surface-2:#f4f6f9;--na-ink:#0b1020;--na-ink-2:#334155;--na-ink-3:#64748b;--na-line:rgba(15,23,42,.1);--na-line-2:rgba(15,23,42,.15);--na-spring:cubic-bezier(.22,1,.36,1);
+  position:fixed;inset:0;z-index:265;background:rgba(11,15,25,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:14px;overflow-y:auto
+}
+[data-theme="dark"] .na-modal-ov{
+  --na-surface-solid:#121826;--na-surface-2:#1b2436;--na-ink:#f8fafc;--na-ink-2:#cbd5e1;--na-ink-3:#94a3b8;--na-line:rgba(255,255,255,.1);--na-line-2:rgba(255,255,255,.18);
+}
+.na-modal-ov.open{display:flex;animation:naModalFade .22s ease}
+@keyframes naModalFade{from{opacity:0}to{opacity:1}}
+.na-modal-box{width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border-radius:26px;background:var(--na-surface-solid,#fff);color:var(--na-ink,#0b1020);border:1px solid var(--na-line-2);box-shadow:0 30px 80px rgba(0,0,0,.42);padding:20px;position:relative;animation:naModalPop .34s cubic-bezier(.22,1.25,.36,1)}
+.na-modal-box .nb-btn{border:0;border-radius:12px;padding:10px 15px;font:700 12.5px/1 inherit;cursor:pointer;background:var(--na-ink);color:var(--na-surface-solid);transition:transform .16s var(--na-spring),filter .16s}
+.na-modal-box .nb-btn.g{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.na-modal-box .nb-btn.soft{background:var(--na-surface-2);color:var(--na-ink);border:1px solid var(--na-line-2)}
+.na-modal-box input,.na-modal-box select{background:var(--na-surface-solid);color:var(--na-ink);border:1px solid var(--na-line-2);border-radius:11px}
+@keyframes naModalPop{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.na-modal-x{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--na-line-2);background:var(--na-surface-2);color:var(--na-ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.na-proc-step{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--na-surface-2);border:1px solid var(--na-line);font-size:12.5px;margin-bottom:7px;transition:all .2s ease}
+.na-proc-step.act{border-color:#0d9488;background:rgba(13,148,136,.08)}
+.na-proc-step.ok{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1);color:#065f46}
+[data-theme="dark"] .na-proc-step.ok{color:#6ee7b7}
+.na-proc-dot{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none;background:var(--na-line-2);color:var(--na-ink-3)}
+.na-proc-step.act .na-proc-dot{background:#0d9488;color:#fff;animation:naDotBlink 1s ease-in-out infinite}
+.na-proc-step.ok .na-proc-dot{background:#10b981;color:#fff}
+
+/* Congratulations Popup + Green Limit Reveal + Confetti */
+.na-cel-box{text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--na-surface-solid) 0%,var(--na-surface-2) 100%)}
+.na-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.na-confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:3px;opacity:.92;animation:naConfettiFall 2.8s cubic-bezier(.25,.6,.35,1) forwards}
+@keyframes naConfettiFall{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:1}
+  80%{opacity:1}
+  100%{transform:translate3d(var(--dx,30px),520px,0) rotate(var(--rot,540deg));opacity:0}
+}
+.na-cel-in{position:relative;z-index:1}
+.na-cel-tick{width:68px;height:68px;border-radius:50%;margin:4px auto 12px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(16,185,129,.42);animation:naTickPop .52s cubic-bezier(.22,1.5,.36,1)}
+@keyframes naTickPop{0%{transform:scale(0) rotate(-35deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.na-cel-lim-box{
+  margin:14px auto;padding:14px 16px;border-radius:18px;max-width:340px;
+  background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(5,150,105,.08));
+  border:1.5px solid #10b981;box-shadow:0 0 0 4px rgba(16,185,129,.12),0 10px 26px rgba(16,185,129,.18);
+  animation:naLimGlow 2s ease-in-out infinite alternate;
+}
+@keyframes naLimGlow{from{box-shadow:0 0 0 3px rgba(16,185,129,.1),0 8px 22px rgba(16,185,129,.16)}to{box-shadow:0 0 0 7px rgba(16,185,129,.22),0 14px 32px rgba(16,185,129,.3)}}
+.na-cel-lim-box small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#047857}
+[data-theme="dark"] .na-cel-lim-box small{color:#a7f3d0}
+.na-cel-lim-val{font-size:clamp(30px,7vw,40px);font-weight:900;color:#059669;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.1}
+[data-theme="dark"] .na-cel-lim-val{color:#34d399}
+.na-cel-card-pop{max-width:310px;margin:12px auto 0;animation:naCardPop .55s .16s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes naCardPop{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 /* Standalone Separate FINCARROT BY AJAX Portal Shell */
 #fc_portal{position:fixed;inset:0;z-index:140;background:var(--ax-canvas,#f5f6f8)!important;color:var(--ax-ink);display:none;flex-direction:column;overflow:hidden}
 #fc_portal.open{display:flex;animation:axViewIn .24s var(--ax-spring)}
@@ -6789,15 +7191,416 @@ function nbMaskAcc(a){const s=String(a||'');return NB_MASK&&s.length>4?'XXXXXX'+
 function nbGreet(){const h=new Date().getHours();return h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening'}
 function nbGo(tab){NB_TAB=tab;nbRender();scrollTo(0,0)}
 
+let NB_PRIV=false,NB_FLIP={},NB_PAN_SHOW={};
+function nbAmbientSvg(){
+  return `<div class="na-bg-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="naG1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e11d48" stop-opacity=".11"/><stop offset="100%" stop-color="#e11d48" stop-opacity="0"/></radialGradient>
+        <radialGradient id="naG2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0d9488" stop-opacity=".11"/><stop offset="100%" stop-color="#0d9488" stop-opacity="0"/></radialGradient>
+        <radialGradient id="naG3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c89438" stop-opacity=".09"/><stop offset="100%" stop-color="#c89438" stop-opacity="0"/></radialGradient>
+        <pattern id="naDots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".065"/></pattern>
+      </defs>
+      <rect width="1440" height="900" fill="url(#naDots)"/>
+      <circle class="na-orb" cx="1220" cy="140" r="360" fill="url(#naG1)"/>
+      <circle class="na-orb b2" cx="180" cy="680" r="390" fill="url(#naG2)"/>
+      <circle class="na-orb b3" cx="760" cy="460" r="320" fill="url(#naG3)"/>
+      <g opacity=".085" fill="none" stroke="currentColor">
+        <circle class="na-spin-slow" cx="1240" cy="220" r="240" stroke-width="1" stroke-dasharray="10 14"/>
+        <circle class="na-spin-rev" cx="1240" cy="220" r="170" stroke-width="1" stroke-dasharray="4 10"/>
+        <polygon class="na-spin-slow" points="160,120 260,180 260,300 160,360 60,300 60,180" stroke-width="1"/>
+        <path d="M-40 620 C260 510 520 740 860 590 C1140 470 1300 640 1500 540" stroke-width="1.2"/>
+        <path d="M-40 660 C290 550 560 780 890 630 C1170 510 1330 680 1500 580" stroke-width=".9"/>
+      </g>
+      <g fill="#0d9488">
+        <circle class="na-pulse-node" cx="1120" cy="175" r="4"/>
+        <circle class="na-pulse-node" cx="260" cy="610" r="3.5" style="animation-delay:1.2s;fill:#e11d48"/>
+        <circle class="na-pulse-node" cx="890" cy="630" r="3" style="animation-delay:2.1s;fill:#c89438"/>
+      </g>
+    </svg>
+  </div>`;
+}
+function nbHeroArtSvg(){
+  return `<svg class="na-hero-art" viewBox="0 0 920 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="naRib1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f43f5e" stop-opacity=".38"/><stop offset="50%" stop-color="#c89438" stop-opacity=".22"/><stop offset="100%" stop-color="#14b8a6" stop-opacity=".36"/></linearGradient>
+      <linearGradient id="naGridFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#fff" stop-opacity=".07"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#naRib1)">
+      <path d="M-20 260 C180 130 390 320 620 150 C760 50 850 110 950 40" stroke-width="2"/>
+      <path d="M-20 285 C210 160 410 340 650 180 C780 95 860 140 950 75" stroke-width="1.2" opacity=".7"/>
+      <path d="M-20 310 C240 190 430 360 680 210 C800 135 870 175 950 110" stroke-width=".9" opacity=".45"/>
+    </g>
+    <g fill="none" stroke="rgba(255,255,255,.08)" class="na-spin-slow">
+      <circle cx="800" cy="80" r="140" stroke-width="1" stroke-dasharray="8 12"/>
+      <circle cx="800" cy="80" r="96" stroke-width="1"/>
+      <circle cx="800" cy="80" r="56" stroke-width="1" stroke-dasharray="3 8"/>
+    </g>
+    <g stroke="url(#naGridFade)" stroke-width=".8">
+      <line x1="0" y1="290" x2="920" y2="290"/><line x1="0" y1="315" x2="920" y2="315"/>
+      <line x1="160" y1="260" x2="80" y2="340"/><line x1="360" y1="260" x2="330" y2="340"/><line x1="560" y1="260" x2="590" y2="340"/><line x1="760" y1="260" x2="840" y2="340"/>
+    </g>
+    <circle class="na-pulse-node" cx="620" cy="150" r="4" fill="#5eead4"/>
+    <circle class="na-pulse-node" cx="800" cy="80" r="5" fill="#fde68a" style="animation-delay:1s"/>
+  </svg>`;
+}
+function nbAnimateNums(){
+  const root=$('nbapp');if(!root)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  root.querySelectorAll('[data-nb-count]').forEach(el=>{
+    const target=+el.dataset.nbCount||0;
+    const prefix=el.dataset.nbPre||'₹';
+    const dur=650,t0=performance.now();
+    const step=now=>{
+      const p=Math.min(1,(now-t0)/dur);
+      const ease=1-Math.pow(1-p,3);
+      const curVal=target*ease;
+      el.textContent=prefix==='RAW'?String(Math.round(curVal)):M(curVal);
+      if(p<1)requestAnimationFrame(step);
+      else el.textContent=prefix==='RAW'?String(Math.round(target)):M(target);
+    };
+    requestAnimationFrame(step);
+  });
+}
+function nbTogglePriv(){NB_PRIV=!NB_PRIV;const el=$('nbapp');if(el)el.classList.toggle('na-priv',NB_PRIV);nbRender();}
+function nbCardChan(no,ch){
+  const rec=nbUserObj();if(!rec)return;
+  const k=(D.cards||[]).find(x=>(x.no==no||x.num==no)&&x.cif==rec.cif)||(D.ccCards||[]).find(x=>x.no==no&&x.cif==rec.cif);
+  if(!k)return;
+  k.ch=k.ch||{dom:1,intl:0,ecom:1,tap:1};
+  k.ch[ch]=k.ch[ch]?0:1;
+  save();nbRender();T(`${ch.toUpperCase()} switched ${k.ch[ch]?'ON':'OFF'}`);
+}
+function nbWalletCardHtml(k,cat,compact){
+  const isCC=cat==='CREDIT';
+  const no=String(k.no||k.num||'');
+  const flip=!!NB_FLIP[no];
+  const rev=!!NB_PAN_SHOW[no];
+  const prod=(typeof fcProdOf==='function')?fcProdOf(k.type):{id:k.type,name:CT[k.type]?CT[k.type][0]:k.type,network:k.network||'RuPay',bin:no.slice(0,6)||'652101',cat,c1:'#081f44',c2:'#154ea3',accent:'#60a5fa',art:'sapphire-bird'};
+  const cardFront=(typeof fcRenderCardVisual==='function')?fcRenderCardVisual(prod,k.name,no,k.exp,{reveal:rev&&!NB_PRIV}):`<div class="nb-dcard rupay"><div class="nb-chip"></div><div class="nb-cnum">${rev&&!NB_PRIV?E(no):mask(no)}</div></div>`;
+  const cardBack=(typeof fcRenderCardVisual==='function')?fcRenderCardVisual(prod,k.name,no,k.exp,{back:true,reveal:rev&&!NB_PRIV,cvv:k.cvv||'742'}):`<div class="nb-dcard">CVV •••</div>`;
+  const ch=k.ch||{dom:1,intl:0,ecom:1,tap:1};
+  const pct=isCC&&k.limit?Math.min(100,Math.round(((+k.used||0)/(+k.limit||1))*100)):0;
+  return `<div class="na-wallet-box">
+    <div class="na-card-3d ${flip?'flipped':''}" onclick="NB_FLIP['${E(no)}']=!NB_FLIP['${E(no)}'];this.classList.toggle('flipped')">
+      <div class="na-card-inner">
+        <div class="na-card-side front">${cardFront}</div>
+        <div class="na-card-side back">${cardBack}</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div style="min-width:0"><b style="font-size:13px;color:var(--na-ink);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${E(prod.name)}</b><small style="color:var(--na-ink-3)">${isCC?'Credit Card':'Debit Card'} · Tap card to flip 3D</small></div>
+      <span class="tag ${k.st=='ACTIVE'?'ok':k.st=='BLOCKED'?'wn':'er'}">${E(k.st||'ACTIVE')}</span>
+    </div>
+    ${isCC?`<div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--na-ink-2);margin-bottom:4px"><span>Limit <b class="na-mask-v">${M(k.limit)}</b></span><span>Used <b>${pct}%</b></span></div><div class="fc-util-bar"><i class="na-barx-anim" style="width:${pct}%;background:${pct>80?'#e11d48':pct>50?'#d97706':'#0d9488'}"></i></div></div>`:''}
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <button type="button" class="nb-btn soft" style="margin:0;padding:6px 10px;font-size:11px" onclick="NB_FLIP['${E(no)}']=!NB_FLIP['${E(no)}'];nbRender()">${flip?'Front':'Flip 3D'}</button>
+      <button type="button" class="nb-btn soft" style="margin:0;padding:6px 10px;font-size:11px" onclick="NB_PAN_SHOW['${E(no)}']=!NB_PAN_SHOW['${E(no)}'];nbRender()">${rev?'Hide PAN':'Show PAN'}</button>
+      ${compact?`<button type="button" class="nb-btn m" style="margin:0 0 0 auto;padding:6px 11px;font-size:11px" onclick="nbGo('crd')">Manage</button>`:''}
+    </div>
+    ${compact?'':`<div class="na-ch-row">
+      ${[['dom','Domestic'],['ecom','E-Com'],['tap','Tap NFC'],['intl','Intl']].map(([ck,lb])=>`<button type="button" class="na-ch-btn ${ch[ck]?'on':''}" onclick="nbCardChan('${E(no)}','${ck}')">${lb}: ${ch[ck]?'ON':'OFF'}</button>`).join('')}
+    </div>
+    ${!isCC?`<div style="padding-top:8px;border-top:1px dashed var(--na-line-2)">
+      <div class="g" style="margin-bottom:6px">
+        <div><label>ATM Limit (₹)</label><input id="nc_atm_${E(no)}" type="number" value="${k.atm??k.lim??25000}"></div>
+        <div><label>POS / Online Limit (₹)</label><input id="nc_pos_${E(no)}" type="number" value="${k.pos??k.lim??60000}"></div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" class="nb-btn soft" style="margin:0;flex:1" onclick="nbCardLim('${E(no)}')">Save Limits</button>
+        ${k.st=='ACTIVE'?`<button type="button" class="nb-btn o" style="margin:0" onclick="nbCardSt('${E(no)}','BLOCKED')">Freeze</button>`:k.st=='BLOCKED'?`<button type="button" class="nb-btn g" style="margin:0" onclick="nbCardSt('${E(no)}','ACTIVE')">Unfreeze</button>`:''}
+        ${k.st!='HOTLISTED'?`<button type="button" class="nb-btn r" style="margin:0" onclick="nbCardSt('${E(no)}','HOTLISTED')">Hotlist</button>`:''}
+      </div>
+    </div>`:`<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--na-ink-2);padding-top:6px;border-top:1px dashed var(--na-line-2)"><span>Billed: <b class="na-mask-v">${M(k.billed||0)}</b></span><span>Unbilled: <b class="na-mask-v">${M(k.unbilled||0)}</b></span><span>Pts: <b>${k.rewards||0}</b></span></div>`}`}
+  </div>`;
+}
+function nbPortfolioRingSvg(casa,fd,ln){
+  const tot=Math.max(1,casa+fd+ln),circ=2*Math.PI*42;
+  const p1=casa/tot*circ,p2=fd/tot*circ,p3=ln/tot*circ;
+  return `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <svg viewBox="0 0 110 110" width="108" height="108" style="flex:none">
+      <circle cx="55" cy="55" r="42" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="11"/>
+      <circle cx="55" cy="55" r="42" fill="none" stroke="#0d9488" stroke-width="11" stroke-dasharray="${p1.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 55 55)" stroke-linecap="round"/>
+      ${fd>0?`<circle cx="55" cy="55" r="42" fill="none" stroke="#c89438" stroke-width="11" stroke-dasharray="${p2.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-p1).toFixed(1)}" transform="rotate(-90 55 55)" stroke-linecap="round"/>`:''}
+      ${ln>0?`<circle cx="55" cy="55" r="42" fill="none" stroke="#e11d48" stroke-width="11" stroke-dasharray="${p3.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-(p1+p2)).toFixed(1)}" transform="rotate(-90 55 55)" stroke-linecap="round"/>`:''}
+      <text x="55" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="var(--na-ink-3)">NET</text>
+      <text x="55" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--na-ink)">${Math.round(((casa+fd)/tot)*100)}%+</text>
+    </svg>
+    <div class="na-legend">
+      <div class="na-leg-row"><span><i class="na-leg-dot" style="background:#0d9488"></i>Savings</span><b class="na-mask-v">${M(casa)}</b></div>
+      <div class="na-leg-row"><span><i class="na-leg-dot" style="background:#c89438"></i>FD / RD</span><b class="na-mask-v">${M(fd)}</b></div>
+      <div class="na-leg-row"><span><i class="na-leg-dot" style="background:#e11d48"></i>Loans</span><b class="na-mask-v">${M(ln)}</b></div>
+    </div>
+  </div>`;
+}
+function nbCreditGaugeSvg(score){
+  const sc=+score||0;
+  const pct=sc?Math.max(0,Math.min(1,(sc-300)/600)):0;
+  const arcLen=157,off=arcLen*(1-pct);
+  const col=sc>=750?'#10b981':sc>=680?'#f59e0b':sc>0?'#f43f5e':'#94a3b8';
+  const lbl=sc>=780?'Excellent':sc>=740?'Very Good':sc>=680?'Good':sc>0?'Needs Care':'No Hit Yet';
+  return `<div style="display:flex;flex-direction:column;align-items:center">
+    <svg viewBox="0 0 140 82" width="160" height="90">
+      <defs><linearGradient id="naCg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f43f5e"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+      <path d="M 20 72 A 50 50 0 0 1 120 72" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="11" stroke-linecap="round"/>
+      <path class="na-ring-anim" style="--na-circ:${arcLen};--na-off:${off.toFixed(1)}" d="M 20 72 A 50 50 0 0 1 120 72" fill="none" stroke="url(#naCg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${arcLen}" stroke-dashoffset="${off.toFixed(1)}"/>
+      <text x="70" y="59" text-anchor="middle" font-size="24" font-weight="800" fill="var(--na-ink)">${sc||'—'}</text>
+      <text x="70" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${lbl}</text>
+    </svg>
+    <small style="color:var(--na-ink-3);font-size:10.5px">TransUnion CIBIL® Bureau · 300–900</small>
+  </div>`;
+}
+function nbCashflowSvg(txs){
+  const inTot=txs.filter(t=>t.type=='CR').reduce((s,t)=>s+(+t.amt||0),0);
+  const outTot=txs.filter(t=>t.type=='DR').reduce((s,t)=>s+(+t.amt||0),0);
+  const maxV=Math.max(1,inTot,outTot);
+  const hIn=Math.max(10,Math.round(inTot/maxV*56));
+  const hOut=Math.max(10,Math.round(outTot/maxV*56));
+  const net=inTot-outTot;
+  return `<div style="display:flex;align-items:flex-end;gap:14px">
+    <svg viewBox="0 0 92 70" width="92" height="70" style="flex:none">
+      <line x1="6" y1="64" x2="86" y2="64" stroke="var(--na-line-2)" stroke-width="1.5"/>
+      <rect class="na-bar-anim" x="16" y="${64-hIn}" width="22" height="${hIn}" rx="6" fill="#0d9488"/>
+      <rect class="na-bar-anim" x="52" y="${64-hOut}" width="22" height="${hOut}" rx="6" fill="#e11d48" style="animation-delay:.12s"/>
+    </svg>
+    <div class="na-legend">
+      <div class="na-leg-row"><span><i class="na-leg-dot" style="background:#0d9488"></i>In</span><b class="na-mask-v" style="color:#0d9488">${M(inTot)}</b></div>
+      <div class="na-leg-row"><span><i class="na-leg-dot" style="background:#e11d48"></i>Out</span><b class="na-mask-v" style="color:#e11d48">${M(outTot)}</b></div>
+      <div class="na-leg-row" style="border-top:1px dashed var(--na-line-2);padding-top:4px"><span>Net</span><b class="na-mask-v">${net>=0?'+':'−'}${M(Math.abs(net))}</b></div>
+    </div>
+  </div>`;
+}
+
+let NB_CC_SUB='wallet',NB_CC_FLIP={};
+function nbEnsureCcModal(){
+  let ov=$('na_cc_modal');
+  if(!ov){
+    ov=document.createElement('div');
+    ov.id='na_cc_modal';ov.className='na-modal-ov';
+    ov.onclick=e=>{if(e.target===ov)nbCloseCcModal();};
+    document.body.appendChild(ov);
+  }
+  return ov;
+}
+function nbCloseCcModal(){
+  const ov=$('na_cc_modal');if(ov){ov.classList.remove('open');ov.innerHTML='';}
+}
+function nbGetCustomerPreApproved(cif){
+  if(typeof cmsEnsureInit==='function')cmsEnsureInit();
+  const c=(D.cust||[]).find(x=>x.cif===cif);if(!c)return [];
+  if(typeof fcFetchCustomerSignals!=='function'||typeof fcMatchAllCards!=='function')return [];
+  const sig=fcFetchCustomerSignals(c);
+  // Silently compute using existing backend bureau data only (no hard-pull created just for browsing)
+  if(!sig.cibilScore||sig.cibilScore<=0)return [];
+  const inp={cif:sig.cif,name:sig.name,age:sig.age,cibil:sig.cibilScore,cibilEcn:sig.cibilEcn,income:Math.max(sig.income,sig.aaIncome),emi:sig.emi,casa:sig.casa,fd:sig.fd,vintage:sig.vintage,dpd:sig.maxDpd,accStatus:sig.status,hasNpa:sig.hasNpa,dupPan:sig.dupPan};
+  const matches=fcMatchAllCards(inp);
+  // Return strictly customer-safe fields ONLY (NO CIBIL score, NO IRS, NO FOIR, NO internal trace!)
+  return matches.filter(m=>m.eval.decision==='AUTO_APPROVE').map(m=>({
+    prod:m.prod,limit:m.eval.recLim,feeOffer:m.eval.feeOffer,zeroFee:m.eval.zeroFeeEligible,secured:m.eval.securedOnly
+  }));
+}
+function nbOpenCcApply(prodId,preLim){
+  const rec=nbUserObj();if(!rec)return;
+  if(typeof cmsEnsureInit==='function')cmsEnsureInit();
+  const accs=(D.cust||[]).filter(x=>x.cif===rec.cif&&x.status!=='CLOSED');
+  const c=accs[0];if(!c)return T('No active account found');
+  const p=(D.cmsCatalog||[]).find(x=>x.id===prodId&&x.cat==='CREDIT')||(D.cmsCatalog||[]).find(x=>x.cat==='CREDIT');
+  if(!p)return T('Card product unavailable');
+  const ov=nbEnsureCcModal();
+  const cardArt=(typeof fcRenderCardVisual==='function')?fcRenderCardVisual(p,rec.name,'','09/31'):'';
+  const aadDef=c.aad?String(c.aad).replace(/\D/g,''):'';
+  const mobDef=c.mob?String(c.mob).replace(/\D/g,'').slice(-10):'';
+  ov.innerHTML=`<div class="na-modal-box">
+    <button type="button" class="na-modal-x" onclick="nbCloseCcModal()" aria-label="Close">×</button>
+    <div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#059669;margin-bottom:4px">Instant Digital Card Application</div>
+    <h3 style="margin:0 0 10px;font-size:20px;font-weight:800;color:var(--na-ink)">${E(p.name)}</h3>
+    <div style="max-width:295px;margin:0 auto 12px">${cardArt}</div>
+    ${preLim?`<div class="na-lim-strip" style="margin-bottom:12px"><div><small>Pre-Approved Limit Up To</small><div><b>${M(preLim)}</b></div></div><span class="na-green-badge">${E(FC_OFFER_LBL[p.feeOffer]||p.feeOffer||'Instant')}</span></div>`:''}
+    <div class="na-notice">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div><b>Important:</b> Enter your <b>Aadhaar-linked mobile number</b>, Aadhaar number, and NEST account number below. Your request connects directly to our bank system for instant digital approval.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div><label style="font-size:11.5px;font-weight:650">Aadhaar-Linked Mobile Number <span class="req">*</span></label><input id="nacc_mob" type="tel" maxlength="10" value="${E(mobDef)}" placeholder="10-digit Aadhaar-linked mobile"></div>
+      <div><label style="font-size:11.5px;font-weight:650">Aadhaar Number (12 Digits) <span class="req">*</span></label><input id="nacc_aad" type="text" maxlength="12" value="${E(aadDef)}" placeholder="Enter 12-digit Aadhaar number"></div>
+      <div><label style="font-size:11.5px;font-weight:650">Linked Account Number <span class="req">*</span></label><select id="nacc_acc">${accs.map(a=>`<option value="${E(a.acc)}">${E(a.acc)} · ${E(PR[a.type]?PR[a.type][0]:a.type)}</option>`).join('')}</select></div>
+      <div class="g" style="gap:8px">
+        <div><label style="font-size:11.5px;font-weight:650">Monthly Income (₹) <span class="req">*</span></label><input id="nacc_inc" type="number" value="${+c.inc||50000}"></div>
+        <div><label style="font-size:11.5px;font-weight:650">Employment</label><select id="nacc_emp"><option>Salaried</option><option>Self-Employed</option><option>Business Owner</option><option>Government Employee</option></select></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--na-ink-2);line-height:1.4;margin-top:4px;cursor:pointer">
+        <input id="nacc_con" type="checkbox" style="margin-top:2px;width:16px!important;height:16px!important;flex:none">
+        <span>I authorize NEST Small Finance Bank to verify my Aadhaar-linked mobile number and complete a direct digital credit eligibility check.</span>
+      </label>
+      <div style="font-size:10.5px;color:var(--na-ink-3);text-align:center;margin-top:2px">For privacy, credit bureau reports and internal assessment details are kept confidential and are not shown here.</div>
+      <p id="nacc_err" style="color:#dc2626;font-size:12px;font-weight:650;margin:2px 0 0;min-height:16px"></p>
+      <button type="button" class="nb-btn g" style="width:100%;padding:13px;font-size:13.5px;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff" onclick="nbSubmitCcDirect('${E(p.id)}')">Submit &amp; Check Instant Approval</button>
+    </div>
+  </div>`;
+  ov.classList.add('open');
+}
+async function nbSubmitCcDirect(prodId){
+  const rec=nbUserObj();if(!rec)return;
+  const err=$('nacc_err');if(err)err.textContent='';
+  const mob=String(v('nacc_mob')).replace(/\D/g,'');
+  const aad=String(v('nacc_aad')).replace(/\D/g,'');
+  const accNo=v('nacc_acc');
+  const inc=+v('nacc_inc')||0;
+  const con=!!($('nacc_con')&&$('nacc_con').checked);
+  if(mob.length!==10)return err&&(err.textContent='Please enter a valid 10-digit Aadhaar-linked mobile number.');
+  if(aad.length!==12)return err&&(err.textContent='Please enter a valid 12-digit Aadhaar number.');
+  if(!accNo)return err&&(err.textContent='Please select your NEST account number.');
+  if(!(inc>=5000))return err&&(err.textContent='Please enter a valid monthly income.');
+  if(!con)return err&&(err.textContent='Please tick the verification consent box to continue.');
+
+  const c=(D.cust||[]).find(x=>x.acc===accNo&&x.cif===rec.cif)||(D.cust||[]).find(x=>x.cif===rec.cif);
+  if(!c)return err&&(err.textContent='Account record could not be verified.');
+  if(typeof cmsEnsureInit==='function')cmsEnsureInit();
+  const p=(D.cmsCatalog||[]).find(x=>x.id===prodId&&x.cat==='CREDIT');
+  if(!p)return err&&(err.textContent='Card product not found.');
+
+  // Show clean customer-facing animated progress (ZERO CIBIL/IRS/internal terms!)
+  const ov=nbEnsureCcModal();
+  const steps=[
+    'Verifying Aadhaar-linked mobile number',
+    'Confirming account & KYC record',
+    'Processing instant digital eligibility check',
+    'Preparing your credit card decision'
+  ];
+  const drawProg=idx=>{
+    ov.innerHTML=`<div class="na-modal-box" style="text-align:center;padding:28px 22px">
+      <div style="width:52px;height:52px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--na-line-2);border-top-color:#10b981;animation:r .9s linear infinite"></div>
+      <h3 style="margin:0 0 6px;font-size:19px;font-weight:800;color:var(--na-ink)">Processing Your Application</h3>
+      <p style="margin:0 0 16px;font-size:12.5px;color:var(--na-ink-3)">Connected directly to NEST Small Finance Bank. Please wait a moment…</p>
+      <div style="text-align:left">${steps.map((s,i)=>`<div class="na-proc-step ${i<idx?'ok':i===idx?'act':''}"><span class="na-proc-dot">${i<idx?'✓':i===idx?'⋯':i+1}</span><span>${E(s)}</span></div>`).join('')}</div>
+      <small style="display:block;margin-top:12px;color:var(--na-ink-3);font-size:10.5px">Encrypted Direct Channel · Internal assessment details stay private</small>
+    </div>`;
+  };
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  drawProg(0);await wait(550);
+  drawProg(1);await wait(520);
+  drawProg(2);await wait(700);
+
+  // DIRECT BACKEND EXECUTION (Real FINCARROT Smart BRE v2 + Bureau Hard Pull stored silently in backend!)
+  const sig=fcFetchCustomerSignals(c);
+  sig.income=Math.max(sig.income,inc);
+  sig.mob=mob;
+  const cib=fcAutoPullCibil(sig); // Hard pull stored privately in D.bur & D.cibilReports — NEVER shown to customer!
+  if(typeof cmsLogApi==='function'){
+    cmsLogApi('PAN_KYC',c.cif,200,112,`Direct customer app · Aadhaar ****${aad.slice(-4)} · Mob ****${mob.slice(-4)}`);
+    cmsLogApi('CIBIL_S2S',c.cif,200,318,`Direct hard pull saved (ECN ${cib.ecn})`);
+  }
+  const inp={cif:sig.cif,name:sig.name,age:sig.age,cibil:cib.score,cibilEcn:cib.ecn,income:Math.max(sig.income,sig.aaIncome),emi:sig.emi,casa:sig.casa,fd:sig.fd,vintage:sig.vintage,dpd:sig.maxDpd,accStatus:sig.status,hasNpa:sig.hasNpa,dupPan:sig.dupPan};
+  const ev=fcEvalUnderwriting(inp,p);
+  if(typeof cmsLogApi==='function')cmsLogApi('BRE_V2',c.cif,200,34,`Direct Customer CC App → ${ev.decision}`);
+
+  drawProg(3);await wait(450);
+
+  const appId=gen('FCA',6);
+  const aadMask='XXXX-XXXX-'+aad.slice(-4);
+  if(ev.decision==='AUTO_APPROVE'){
+    const nObj=fcGenLuhnNum(p.bin||'607311',16);
+    const cc={id:'CC'+gen('',5),no:nObj.num,cvv:fcRandCvv(),cif:c.cif,acc:c.acc,name:c.name.toUpperCase(),type:p.id,network:p.network||'RuPay',limit:ev.recLim,used:0,billed:0,unbilled:0,rewards:ev.zeroFeeEligible?500:0,apr:ev.apr,billDay:(D.cmsRules||FC_DEF_RULES).billingDay||15,feeOffer:ev.feeOffer,autoPay:'OFF',secured:!!ev.securedOnly,exp:fcRandExp(5),st:'ACTIVE',pinSet:false,dispatch:'EMBOSSING',ch:{dom:1,intl:p.id==='CC_TRAVEL'||p.id==='CC_ELITE'?1:0,ecom:1,tap:1,cash:1},mcc:{fuel:1,dining:1,travel:1,ecom:1,jewel:1,gaming:0},d:now(),source:'DIRECT_PORTAL',aadRef:aadMask};
+    D.ccCards.push(cc);
+    D.cmsBatches.unshift({id:gen('EMB',6),cardNo:cc.no,cat:'CREDIT',prod:p.name,holder:cc.name,mode:'KYC Address Courier',st:'EMBOSSING',awb:gen('NSFB',8),at:now()});
+    D.cmsApps.unshift({id:appId,cif:c.cif,name:cc.name,cibil:ev.cibil,prodId:p.id,prodName:p.name,score:ev.score,band:ev.band,recLim:ev.recLim,apr:ev.apr,feeOffer:ev.feeOffer,secured:ev.securedOnly,st:'ISSUED',source:'DIRECT_PORTAL',aadRef:aadMask,mobRef:'XXXXXX'+mob.slice(-4),at:now()});
+    if(typeof cmsLogAudit==='function')cmsLogAudit('DIRECT_CC_ISSUED',mask(cc.no),`${p.name} · ${c.cif} · Limit ${M(cc.limit)}`);
+    save();
+    NB_CC_SUB='wallet';
+    nbShowCongratsPopup(cc,p,ev.recLim,ev.feeOffer,appId);
+  }else if(ev.decision==='REFER_CREDIT'){
+    D.cmsApps.unshift({id:appId,cif:c.cif,name:c.name.toUpperCase(),cibil:ev.cibil,prodId:p.id,prodName:p.name,score:ev.score,band:ev.band,recLim:ev.recLim,apr:ev.apr,feeOffer:ev.feeOffer,secured:ev.securedOnly,st:'REFER_CREDIT',source:'DIRECT_PORTAL',aadRef:aadMask,mobRef:'XXXXXX'+mob.slice(-4),at:now()});
+    if(typeof cmsLogAudit==='function')cmsLogAudit('DIRECT_CC_SUBMITTED',appId,`${p.name} · ${c.cif} (Queued for review)`);
+    save();
+    // STRICTLY NO CIBIL score, IRS, or internal reason shown!
+    ov.innerHTML=`<div class="na-modal-box" style="text-align:center;padding:28px 22px">
+      <button type="button" class="na-modal-x" onclick="nbCloseCcModal();nbRender()" aria-label="Close">×</button>
+      <div class="na-cel-tick" style="background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 12px 28px rgba(245,158,11,.35)"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+      <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;color:var(--na-ink)">Application Received</h3>
+      <p style="font-size:13px;color:var(--na-ink-2);margin:0 0 14px">Thank you! Your application for <b>${E(p.name)}</b> has been submitted directly and is under final verification.</p>
+      <div style="background:var(--na-surface-2);border:1px solid var(--na-line);border-radius:14px;padding:12px;font-size:12.5px;margin-bottom:14px">Reference ID: <b class="mono">${E(appId)}</b></div>
+      <button type="button" class="nb-btn" style="width:100%;padding:12px;border-radius:14px" onclick="nbCloseCcModal();NB_CC_SUB='apps';nbGo('crd')">Track My Applications</button>
+    </div>`;
+  }else{
+    D.cmsApps.unshift({id:appId,cif:c.cif,name:c.name.toUpperCase(),cibil:ev.cibil,prodId:p.id,prodName:p.name,score:ev.score,band:ev.band,recLim:0,apr:ev.apr,feeOffer:ev.feeOffer,secured:false,st:'DECLINED',source:'DIRECT_PORTAL',aadRef:aadMask,mobRef:'XXXXXX'+mob.slice(-4),at:now()});
+    if(typeof cmsLogAudit==='function')cmsLogAudit('DIRECT_CC_DECLINED',appId,`${p.name} · ${c.cif}`);
+    save();
+    // STRICTLY NO CIBIL score, IRS, FOIR, or rejection internals shown!
+    ov.innerHTML=`<div class="na-modal-box" style="text-align:center;padding:28px 22px">
+      <button type="button" class="na-modal-x" onclick="nbCloseCcModal();nbRender()" aria-label="Close">×</button>
+      <div class="na-cel-tick" style="background:linear-gradient(135deg,#64748b,#475569);box-shadow:0 10px 24px rgba(100,116,139,.3)"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <h3 style="margin:0 0 6px;font-size:20px;font-weight:800;color:var(--na-ink)">Not Eligible Right Now</h3>
+      <p style="font-size:13px;color:var(--na-ink-2);margin:0 0 14px">Thank you for applying for <b>${E(p.name)}</b>. We're unable to offer this card at the moment. Reference ID: <b class="mono">${E(appId)}</b>.</p>
+      <p style="font-size:11.5px;color:var(--na-ink-3);margin:0 0 14px">You can continue enjoying your active NEST account or explore an FD-backed deposit anytime.</p>
+      <button type="button" class="nb-btn soft" style="width:100%;padding:12px;border-radius:14px" onclick="nbCloseCcModal();NB_CC_SUB='apps';nbGo('crd')">Done</button>
+    </div>`;
+  }
+}
+function nbShowCongratsPopup(cc,prod,limitAmt,feeOffer,appId){
+  const ov=nbEnsureCcModal();
+  const cols=['#10b981','#34d399','#6ee7b7','#fbbf24','#f43f5e','#38bdf8','#a855f7'];
+  let conf='';
+  for(let i=0;i<36;i++){
+    const left=Math.round((i*2.9)%100);
+    const dx=(i%2===0?1:-1)*(15+((i*13)%55));
+    const rot=320+((i*67)%480);
+    const dl=((i%9)*0.09).toFixed(2);
+    conf+=`<i style="left:${left}%;background:${cols[i%cols.length]};--dx:${dx}px;--rot:${rot}deg;animation-delay:${dl}s"></i>`;
+  }
+  const cardVisual=(typeof fcRenderCardVisual==='function')?fcRenderCardVisual(prod,cc.name,cc.no,cc.exp,{reveal:false}):'';
+  ov.innerHTML=`<div class="na-modal-box na-cel-box">
+    <button type="button" class="na-modal-x" onclick="nbCloseCcModal();nbGo('crd')" aria-label="Close">×</button>
+    <div class="na-confetti" aria-hidden="true">${conf}</div>
+    <div class="na-cel-in">
+      <div class="na-cel-tick"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#059669">Instant Approval Confirmed</div>
+      <h2 style="margin:5px 0 4px;font-size:25px;font-weight:900;color:var(--na-ink);letter-spacing:-.02em">Congratulations!</h2>
+      <p style="font-size:12.5px;color:var(--na-ink-2);margin:0">Your <b>${E(prod.name)}</b> is approved and activated in your digital wallet.</p>
+      <div class="na-cel-lim-box">
+        <small>Approved Credit Limit</small>
+        <div class="na-cel-lim-val" id="na_cel_lim_num">₹0</div>
+        <span class="na-green-badge" style="margin-top:6px">${E(FC_OFFER_LBL[feeOffer]||feeOffer||'Active')}</span>
+      </div>
+      <div class="na-cel-card-pop">${cardVisual}</div>
+      <div style="font-size:11.5px;color:var(--na-ink-3);margin:12px 0 14px">Card Ref <b class="mono">${E(mask(cc.no))}</b> · Application <b class="mono">${E(appId)}</b> · Physical card queued for dispatch</div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="nb-btn g" style="flex:1;padding:12px;border-radius:14px;margin:0;background:linear-gradient(135deg,#10b981,#059669)" onclick="nbCloseCcModal();NB_CC_SUB='wallet';nbGo('crd')">View in Wallet</button>
+        <button type="button" class="nb-btn soft" style="padding:12px 16px;border-radius:14px;margin:0" onclick="nbCloseCcModal();nbRender()">Done</button>
+      </div>
+    </div>
+  </div>`;
+  ov.classList.add('open');
+  // Animated emerald-green credit limit roll-up!
+  const el=$('na_cel_lim_num');
+  if(el){
+    const t0=performance.now(),dur=1150;
+    const step=nw=>{
+      const p=Math.min(1,(nw-t0)/dur);
+      const ease=1-Math.pow(1-p,4);
+      el.textContent=M(Math.round(limitAmt*ease));
+      if(p<1)requestAnimationFrame(step);
+      else el.textContent=M(limitAmt);
+    };
+    requestAnimationFrame(step);
+  }
+}
+function nbDockSync(){
+  const dock=document.querySelector('nav.na-mob-dock');if(!dock)return;
+  const act=dock.querySelector('button.on');
+  if(act&&typeof act.scrollIntoView==='function'){
+    try{act.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}
+  }
+}
+
 function nbRender(){
   const rec=nbUserObj();if(!rec)return nbLogout();
   const accs=D.cust.filter(x=>x.cif==rec.cif);if(!accs.length)return nbLogout();
   const c=accs[0],actAccs=accs.filter(a=>a.status!='CLOSED');
   const lns=D.loans.filter(l=>l.cif==rec.cif),actLns=lns.filter(l=>l.st=='ACTIVE');
   const deps=D.dep.filter(d=>d.cif==rec.cif),actDeps=deps.filter(d=>d.st=='ACTIVE');
-  const crds=D.cards.filter(k=>k.cif==rec.cif);
+  const crds=(D.cards||[]).filter(k=>k.cif==rec.cif);
+  const ccCrds=(D.ccCards||[]).filter(k=>k.cif==rec.cif);
   const chqs=(D.chq||[]).filter(b=>b.cif==rec.cif);
-  const apps=D.apps.filter(a=>a.cif==rec.cif);
   const excs=(D.exc||[]).filter(e=>e.cif==rec.cif);
   const accIds=new Set(accs.map(a=>a.acc)),lnIds=new Set(lns.map(l=>l.loan));
   const myTx=D.tx.filter(t=>accIds.has(t.acc)||lnIds.has(t.acc)).filter(t=>t.st!='D'&&t.st!='E');
@@ -6805,83 +7608,141 @@ function nbRender(){
   const casaAvail=actAccs.reduce((s,a)=>s+availBal(a),0);
   const fdTot=actDeps.reduce((s,d)=>s+(d.type=='FD'?d.amt:d.amt*d.paid),0);
   const lnTot=actLns.reduce((s,l)=>s+(+l.out||0),0);
+  const totWealth=casaBal+fdTot;
   const init=String(rec.name||'N').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const navItems=[['home','<svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Home'],['acc','<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> Accounts &amp; Statement'],['txf','<svg class="ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Send Money'],['dep','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg> FD / RD'],['ln','<svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg> My Loans'],['prof','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg> Profile &amp; Cards']];
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const navItems=[
+    ['home','Home','<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+    ['acc','Accounts','<rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/>'],
+    ['txf','Send Money','<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'],
+    ['crd','My Cards','<rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/>'],
+    ['ln','My Loans','<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>'],
+    ['dep','FD / RD','<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>'],
+    ['help','Support','<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><line x1="12" y1="17.5" x2="12.01" y2="17.5"/>'],
+    ['prof','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>']
+  ];
+  const dockItems=navItems.filter(([k])=>['home','acc','txf','crd','ln','prof'].includes(k));
+  const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 
   let main='';
   if(NB_TAB=='home'){
-    main=`<div class="nb-hero">
-      <div>
-        <small>${nbGreet()} · Last Login: ${E(rec.prevLogin||'Just now')}</small>
-        <h2>${E(rec.name)}</h2>
-        <div style="font-size:12px;color:#e2e8f0">Total Savings &amp; Deposits</div>
-        <div class="nb-tot">${M(casaBal+fdTot)}</div>
+    const qa=[
+      ['txf','Send Money','rgba(225,29,72,.12)','#e11d48','<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'],
+      ['acc','Statement','rgba(15,23,42,.08)','var(--na-ink)','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'],
+      ['crd','My Cards','rgba(13,148,136,.12)','#0d9488','<rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/>'],
+      ['dep','FD / RD','rgba(200,148,56,.16)','#b45309','<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>'],
+      ['ln','My Loans','rgba(99,102,241,.12)','#4f46e5','<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>'],
+      ['help','Support','rgba(14,165,233,.12)','#0284c7','<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><line x1="12" y1="17.5" x2="12.01" y2="17.5"/>']
+    ];
+    const walletCards=[...ccCrds.map(k=>({k,cat:'CREDIT'})),...crds.map(k=>({k,cat:'DEBIT'}))].slice(0,2);
+    main=`<div class="na-stagger">
+      <div class="na-hero">
+        ${nbHeroArtSvg()}
+        <div class="na-hero-sheen"></div>
+        <div class="na-hero-in">
+          <div>
+            <span class="na-greet">${nbGreet()} · ${E(rec.prevLogin||'Secure Session')}</span>
+            <h2>${E(rec.name)}</h2>
+            <div class="na-bal-lbl">Total Savings &amp; Deposits <button type="button" style="background:none;border:0;color:#cbd5e1;cursor:pointer;padding:0;font-size:11px;text-decoration:underline" onclick="nbTogglePriv()">${NB_PRIV?'Show':'Hide'}</button></div>
+            <div class="na-hero-bal na-mask-v" data-nb-count="${totWealth}">${M(totWealth)}</div>
+            <div class="na-hero-acts">
+              <button type="button" class="na-hbtn pri" onclick="nbGo('txf')">${ic('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>')} Send Money</button>
+              <button type="button" class="na-hbtn" onclick="nbGo('acc')">Statement</button>
+              <button type="button" class="na-hbtn" onclick="nbGo('crd')">Wallet</button>
+            </div>
+          </div>
+          <div class="na-kpi-quad">
+            <div class="na-hkpi" onclick="nbGo('acc')"><small>Available CASA</small><b class="na-mask-v" data-nb-count="${casaAvail}">${M(casaAvail)}</b><em>${actAccs.length} active account${actAccs.length===1?'':'s'}</em></div>
+            <div class="na-hkpi" onclick="nbGo('dep')"><small>FD / RD Wealth</small><b class="na-mask-v" data-nb-count="${fdTot}">${M(fdTot)}</b><em>${actDeps.length} active deposit${actDeps.length===1?'':'s'}</em></div>
+            <div class="na-hkpi" onclick="nbGo('ln')"><small>Loan Balance</small><b class="na-mask-v" data-nb-count="${lnTot}">${M(lnTot)}</b><em>${actLns.length} active loan${actLns.length===1?'':'s'}</em></div>
+            <div class="na-hkpi" onclick="nbGo('prof')"><small>CIBIL Score</small><b data-nb-count="${+(D.bur||{})[rec.cif]||0}" data-nb-pre="RAW">${D.bur[rec.cif]||'—'}</b><em>Bureau Verified</em></div>
+          </div>
+        </div>
       </div>
-      <div class="nb-hero-stats">
-        <div class="nb-hs"><small>Available Balance</small><b>${M(casaAvail)}</b></div>
-        <div class="nb-hs"><small>FD / RD</small><b>${M(fdTot)}</b></div>
-        <div class="nb-hs"><small>Loan Balance</small><b>${M(lnTot)}</b></div>
-        <div class="nb-hs"><small>Credit Score</small><b>${D.bur[rec.cif]||'—'}</b></div>
+      <div class="na-qa">${qa.map(([k,lb,bg,fg,d])=>`<button type="button" class="na-qbtn" onclick="nbGo('${k}')"><span class="na-qico" style="background:${bg};color:${fg}">${ic(d)}</span>${lb}</button>`).join('')}</div>
+      ${(()=>{const pa=nbGetCustomerPreApproved(rec.cif);if(!pa.length)return '';const best=pa[0];return `<div class="na-pa-banner" onclick="NB_CC_SUB='offers';nbGo('crd')">
+        <div style="min-width:0;position:relative;z-index:1">
+          <span class="na-pa-pill">★ Pre-Approved Offer · ${pa.length} Card${pa.length>1?'s':''}</span>
+          <h3 style="margin:7px 0 3px;font-size:18px;font-weight:800;color:#fff">${E(best.prod.name)}</h3>
+          <div style="font-size:12px;color:#d1fae5">Instant digital approval · Direct from NEST Bank · Zero branch visit</div>
+        </div>
+        <div style="text-align:right;position:relative;z-index:1">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#a7f3d0;font-weight:700">Limit Up To</div>
+          <div class="na-pa-lim na-mask-v">${M(best.limit)}</div>
+          <span style="display:inline-block;margin-top:4px;background:#fff;color:#065f46;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px">Claim Offer →</span>
+        </div>
+      </div>`;})()}
+      <div class="na-bento3">
+        <div class="na-glass"><div class="na-gh"><b>Portfolio Mix</b><small>Live balance</small></div>${nbPortfolioRingSvg(casaBal,fdTot,lnTot)}</div>
+        <div class="na-glass"><div class="na-gh"><b>Cashflow Pulse</b><small>${myTx.length} entries</small></div>${nbCashflowSvg(myTx)}</div>
+        <div class="na-glass"><div class="na-gh"><b>Credit Health</b><button type="button" class="na-link" onclick="nbGo('prof')">Profile →</button></div>${nbCreditGaugeSvg(D.bur[rec.cif])}</div>
       </div>
-    </div>
-    <div class="nb-qa">
-      <button type="button" class="nb-qbtn" onclick="nbGo('txf')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>Send Money</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('acc')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>Statement</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('dep')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>FD / RD</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('ln')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>My Loans</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('crd')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>My Cards</button>
-      <button type="button" class="nb-qbtn" onclick="nbGo('prof')"><span><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>Profile</button>
-    </div>
-    <div class="nb-card">
-      <div class="nb-card-h"><b>My Accounts (${accs.length})</b><button type="button" class="nb-btn soft" style="margin:0;padding:5px 10px" onclick="NB_MASK=!NB_MASK;nbRender()">${NB_MASK?'Show Account Nos':'Mask Account Nos'}</button></div>
-      <div class="nb-acgrid">${accs.map(a=>`<div class="nb-acc ${/^(OD|CC)/.test(a.type)?'od':a.status=='FREEZED'?'frz':''}">
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:700;color:#1e293b;text-transform:uppercase">${E(PR[a.type]?PR[a.type][0]:a.type)}</span><span class="tag ${a.status=='ACTIVE'?'ok':a.status=='FREEZED'?'er':'gy'}">${a.status}</span></div>
-        <div style="font-size:13px;color:#475569;margin-top:4px;font-family:Consolas,monospace">${E(nbMaskAcc(a.acc))}</div>
-        <div class="nb-abal">${M(availBal(a))}</div>
-        <small style="color:#64748b">Available Balance · Ledger ${M(a.bal)}${a.lien?' · Hold '+M(a.lien):''}</small>
-        <div class="nb-acc-meta"><span>SOL ${E(a.sol||'001')} · ${E(a.ifsc||'NEST0000925')}</span><button type="button" class="lnk" onclick="nbGo('acc')">View Details →</button></div>
-      </div>`).join('')}</div>
-    </div>
-    <div class="split2">
-      <div class="nb-card">
-        <div class="nb-card-h"><b>Recent Activity</b><button type="button" class="lnk" onclick="nbGo('acc')">All Transactions</button></div>
-        ${myTx.slice(0,6).map(t=>`<div class="nb-txrow"><div style="display:flex;gap:10px;align-items:center;min-width:0"><span class="nb-txico ${t.type=='CR'?'cr':'dr'}">${t.type=='CR'?'↓':'↑'}</span><div style="min-width:0"><b style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(t.note)}</b><small style="color:#64748b">${E(t.d)} · ${E(nbMaskAcc(t.acc))}</small></div></div><b class="num" style="color:${t.type=='CR'?'#166534':'#991b1b'};flex:none">${t.type=='CR'?'+':'−'}${M(t.amt)}</b></div>`).join('')||'<small style="color:#64748b">No transactions yet.</small>'}
+      <div class="na-glass">
+        <div class="na-gh"><b>My Accounts (${accs.length})</b><button type="button" class="nb-btn soft" style="margin:0;padding:6px 11px;font-size:11px" onclick="NB_MASK=!NB_MASK;nbRender()">${NB_MASK?'Reveal Numbers':'Mask Numbers'}</button></div>
+        <div class="na-acgrid">${accs.map(a=>`<div class="na-acc">
+          <svg class="na-acc-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="50" r="46" fill="none" stroke="${/^(OD|CC)/.test(a.type)?'#e11d48':'#0d9488'}" stroke-width="1.2" opacity=".32"/><circle cx="70" cy="50" r="28" fill="none" stroke="${/^(OD|CC)/.test(a.type)?'#e11d48':'#0d9488'}" stroke-width="1" stroke-dasharray="4 6" opacity=".32"/></svg>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:750;color:var(--na-ink-2);text-transform:uppercase;letter-spacing:.05em">${E(PR[a.type]?PR[a.type][0]:a.type)}</span><span class="tag ${a.status=='ACTIVE'?'ok':a.status=='FREEZED'?'er':'gy'}">${a.status}</span></div>
+          <div class="na-acc-no" style="margin-top:4px">${E(nbMaskAcc(a.acc))}</div>
+          <div class="na-acc-bal na-mask-v">${M(availBal(a))}</div>
+          <small style="color:var(--na-ink-3)">Available · Ledger <span class="na-mask-v">${M(a.bal)}</span>${a.lien?' · Lien '+M(a.lien):''}</small>
+          <div class="na-acc-foot"><span>SOL ${E(a.sol||'001')} · ${E(a.ifsc||'NEST0000925')}</span><button type="button" class="na-link" onclick="nbGo('acc')">Statement →</button></div>
+        </div>`).join('')}</div>
       </div>
-      <div class="nb-card">
-        <div class="nb-card-h"><b>Upcoming Dues &amp; Maturities</b></div>
-        ${actLns.map(l=>`<div class="nb-txrow"><div><b style="font-size:13px">${E(l.type)} (${E(l.loan)})</b><br><small style="color:#64748b">Next EMI Due: <b>${fd(l.due)}</b>${l.od?' · <span style="color:#991b1b">Overdue '+M(l.od)+'</span>':''}</small></div><div style="text-align:right"><b>${M(l.emi)}</b><br><button type="button" class="lnk" onclick="nbGo('ln')">Pay Now</button></div></div>`).join('')}
-        ${actDeps.map(d=>`<div class="nb-txrow"><div><b style="font-size:13px">${E(d.type)} (${E(d.id)})</b><br><small style="color:#64748b">Matures: <b>${fd(d.md)}</b> · ${d.roi}% p.a.</small></div><div style="text-align:right"><b>${M(d.mv)}</b><br><small style="color:#166534">Mat. Value</small></div></div>`).join('')}
-        ${(!actLns.length&&!actDeps.length)?'<small style="color:#64748b">No upcoming loan EMIs or deposit maturities. You can open an FD/RD or apply for a loan anytime.</small>':''}
+      ${walletCards.length?`<div class="na-glass">
+        <div class="na-gh"><b>My Card Wallet (${crds.length+ccCrds.length})</b><button type="button" class="na-link" onclick="nbGo('crd')">Open Full Wallet →</button></div>
+        <div class="na-wallet-grid">${walletCards.map(x=>nbWalletCardHtml(x.k,x.cat,true)).join('')}</div>
+      </div>`:''}
+      <div class="split2">
+        <div class="na-glass" style="margin-bottom:0">
+          <div class="na-gh"><b>Recent Activity</b><button type="button" class="na-link" onclick="nbGo('acc')">All →</button></div>
+          ${myTx.slice(0,6).map(t=>`<div class="na-txrow"><div style="display:flex;gap:11px;align-items:center;min-width:0"><span class="na-txico ${t.type=='CR'?'cr':'dr'}">${ic(t.type=='CR'?'<polyline points="7 13 12 18 17 13"/><line x1="12" y1="6" x2="12" y2="18"/>':'<polyline points="17 11 12 6 7 11"/><line x1="12" y1="18" x2="12" y2="6"/>')}</span><div style="min-width:0"><b style="display:block;font-size:13px;color:var(--na-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(t.note)}</b><small style="color:var(--na-ink-3)">${E(t.d)} · ${E(nbMaskAcc(t.acc))}</small></div></div><b class="na-mask-v" style="color:${t.type=='CR'?'#059669':'#e11d48'};flex:none;font-variant-numeric:tabular-nums">${t.type=='CR'?'+':'−'}${M(t.amt)}</b></div>`).join('')||'<small style="color:var(--na-ink-3)">No transactions yet.</small>'}
+        </div>
+        <div class="na-glass" style="margin-bottom:0">
+          <div class="na-gh"><b>Upcoming Dues &amp; Maturities</b></div>
+          ${actLns.map(l=>`<div class="na-txrow"><div><b style="font-size:13px;color:var(--na-ink)">${E(l.type)} · ••••${E(String(l.loan).slice(-4))}</b><br><small style="color:var(--na-ink-3)">EMI Due: <b>${fd(l.due)}</b>${l.od?' · <span style="color:#e11d48">Overdue '+M(l.od)+'</span>':''}</small></div><div style="text-align:right"><b class="na-mask-v" style="color:var(--na-ink)">${M(l.emi)}</b><br><button type="button" class="na-link" onclick="nbGo('ln')">Pay Now →</button></div></div>`).join('')}
+          ${actDeps.map(d=>`<div class="na-txrow"><div><b style="font-size:13px;color:var(--na-ink)">${E(d.type)} · ${E(d.id)}</b><br><small style="color:var(--na-ink-3)">Matures: <b>${fd(d.md)}</b> · ${d.roi}% p.a.</small></div><div style="text-align:right"><b class="na-mask-v" style="color:#0d9488">${M(d.mv)}</b><br><small style="color:var(--na-ink-3)">Maturity</small></div></div>`).join('')}
+          ${(!actLns.length&&!actDeps.length)?'<small style="color:var(--na-ink-3)">No upcoming loan EMIs or deposit maturities. You can open an FD or RD anytime.</small>':''}
+        </div>
       </div>
     </div>`;
   }else if(NB_TAB=='acc'){
-    main=`<div class="nb-card"><div class="nb-card-h"><b>My Accounts &amp; Balances</b><button type="button" class="nb-btn soft" style="margin:0;padding:5px 10px" onclick="NB_MASK=!NB_MASK;nbRender()">${NB_MASK?'Reveal Nos':'Mask Nos'}</button></div>
-      <div class="nb-acgrid">${accs.map(a=>`<div class="nb-acc ${/^(OD|CC)/.test(a.type)?'od':a.status=='FREEZED'?'frz':''}">
-        <b>${E(PR[a.type]?PR[a.type][0]:a.type)}</b> <span class="tag ${a.status=='ACTIVE'?'ok':'er'}">${a.status}${a.frz?' ('+a.frz+' Freeze)':''}</span>
-        <div style="font:700 13px Consolas,monospace;color:#475569;margin-top:4px">${E(nbMaskAcc(a.acc))} · IFSC ${E(a.ifsc||'NEST0000925')}</div>
-        <div class="nb-abal">${M(availBal(a))}</div>
-        <table class="kv2" style="font-size:12px">
-          <tr><th>Ledger Balance</th><td class="num">${M(a.bal)}</td></tr>
-          <tr><th>Lien / Hold</th><td class="num">${M(a.lien||0)}</td></tr>
-          <tr><th>Clearing (Shadow)</th><td class="num">${M(a.shBal||0)}</td></tr>
-          <tr><th>Mode / Nominee</th><td>${E(a.mop||'SELF')} · ${E(a.nom||'Not Set')}</td></tr>
-        </table>
-        <div style="margin-top:8px"><button type="button" class="nb-btn soft" onclick="stmt('${E(a.acc)}')">A4 Statement</button><button type="button" class="nb-btn soft" onclick="csvDown('NEST_${E(a.acc)}.csv',['Date','Txn ID','Type','Amount','Balance','Narration'],D.tx.filter(t=>t.acc=='${E(a.acc)}').map(t=>[t.d,t.id,t.type,t.amt,t.bal,t.note]))">Export CSV</button></div>
-      </div>`).join('')}</div></div>
-    <div class="nb-card"><div class="nb-card-h"><b>Account Statement &amp; Transaction History</b><button type="button" class="nb-btn soft" style="margin:0;padding:5px 12px" onclick="nbTxPrint()">Print Statement (A4)</button></div>
-      <div class="fbar">
-        <div><label>Account</label><select id="nbt_a" onchange="nbTxRender()"><option value="">All My Accounts</option>${accs.map(a=>`<option value="${E(a.acc)}">${E(a.acc)} (${E(a.type)})</option>`).join('')}</select></div>
-        <div><label>Period</label><select id="nbt_per" onchange="syncPeriodDates('nbt_per','nbt_d1','nbt_d2');nbTxRender()">${stmtPeriodOptions('ALL')}</select></div>
-        <div><label>From Date</label><input id="nbt_d1" type="date" onchange="if($('nbt_per'))$('nbt_per').value='CUSTOM';nbTxRender()"></div>
-        <div><label>To Date</label><input id="nbt_d2" type="date" onchange="if($('nbt_per'))$('nbt_per').value='CUSTOM';nbTxRender()"></div>
-        <div class="wide"><label>Search</label><input id="nbt_q" oninput="nbTxRender()" placeholder="Description or Ref…"></div>
-        <div><label>Type</label><select id="nbt_t" onchange="nbTxRender()"><option value="">All</option><option value="CR">Money In</option><option value="DR">Money Out</option></select></div>
+    const inTot=myTx.filter(t=>t.type=='CR').reduce((s,t)=>s+(+t.amt||0),0);
+    const outTot=myTx.filter(t=>t.type=='DR').reduce((s,t)=>s+(+t.amt||0),0);
+    main=`<div class="na-stagger">
+      <div class="na-glass"><div class="na-gh"><b>My Accounts &amp; Balances</b><button type="button" class="nb-btn soft" style="margin:0;padding:6px 11px;font-size:11px" onclick="NB_MASK=!NB_MASK;nbRender()">${NB_MASK?'Reveal Numbers':'Mask Numbers'}</button></div>
+        <div class="na-acgrid">${accs.map(a=>`<div class="na-acc">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--na-ink)">${E(PR[a.type]?PR[a.type][0]:a.type)}</b> <span class="tag ${a.status=='ACTIVE'?'ok':'er'}">${a.status}${a.frz?' ('+a.frz+')':''}</span></div>
+          <div class="na-acc-no" style="margin-top:4px">${E(nbMaskAcc(a.acc))} · IFSC ${E(a.ifsc||'NEST0000925')}</div>
+          <div class="na-acc-bal na-mask-v">${M(availBal(a))}</div>
+          <table class="kv2" style="font-size:12px">
+            <tr><th>Ledger Balance</th><td class="num na-mask-v">${M(a.bal)}</td></tr>
+            <tr><th>Lien / Hold</th><td class="num na-mask-v">${M(a.lien||0)}</td></tr>
+            <tr><th>Clearing (Shadow)</th><td class="num na-mask-v">${M(a.shBal||0)}</td></tr>
+            <tr><th>Mode / Nominee</th><td>${E(a.mop||'SELF')} · ${E(a.nom||'Not Set')}</td></tr>
+          </table>
+          <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="nb-btn m" style="margin:0" onclick="stmt('${E(a.acc)}')">A4 Statement</button><button type="button" class="nb-btn soft" style="margin:0" onclick="csvDown('NEST_${E(a.acc)}.csv',['Date','Txn ID','Type','Amount','Balance','Narration'],D.tx.filter(t=>t.acc=='${E(a.acc)}').map(t=>[t.d,t.id,t.type,t.amt,t.bal,t.note]))">Export CSV</button></div>
+        </div>`).join('')}</div>
       </div>
-      <div id="nbt_out"></div></div>`;
+      <div class="na-glass"><div class="na-gh"><b>Account Statement &amp; Transaction History</b><button type="button" class="nb-btn soft" style="margin:0;padding:6px 12px" onclick="nbTxPrint()">Print Statement (A4)</button></div>
+        <div class="na-flow-strip">
+          <div class="na-flow-box"><small>Total Money In</small><b class="na-mask-v" style="color:#0d9488">+${M(inTot)}</b></div>
+          <div class="na-flow-box"><small>Total Money Out</small><b class="na-mask-v" style="color:#e11d48">−${M(outTot)}</b></div>
+        </div>
+        <div class="fbar">
+          <div><label>Account</label><select id="nbt_a" onchange="nbTxRender()"><option value="">All My Accounts</option>${accs.map(a=>`<option value="${E(a.acc)}">${E(a.acc)} (${E(a.type)})</option>`).join('')}</select></div>
+          <div><label>Period</label><select id="nbt_per" onchange="syncPeriodDates('nbt_per','nbt_d1','nbt_d2');nbTxRender()">${stmtPeriodOptions('ALL')}</select></div>
+          <div><label>From Date</label><input id="nbt_d1" type="date" onchange="if($('nbt_per'))$('nbt_per').value='CUSTOM';nbTxRender()"></div>
+          <div><label>To Date</label><input id="nbt_d2" type="date" onchange="if($('nbt_per'))$('nbt_per').value='CUSTOM';nbTxRender()"></div>
+          <div class="wide"><label>Search</label><input id="nbt_q" oninput="nbTxRender()" placeholder="Description or Ref…"></div>
+          <div><label>Type</label><select id="nbt_t" onchange="nbTxRender()"><option value="">All</option><option value="CR">Money In</option><option value="DR">Money Out</option></select></div>
+        </div>
+        <div id="nbt_out"></div>
+      </div>
+    </div>`;
   }else if(NB_TAB=='txf'){
     const bens=rec.ben||[];
-    main=`<div class="split2">
-      <div class="nb-card"><div class="nb-card-h"><b>Send Money (Internal / IMPS / NEFT)</b></div>
+    main=`<div class="na-stagger"><div class="split2">
+      <div class="na-glass" style="margin-bottom:0"><div class="na-gh"><b>Send Money (IMPS / NEFT / Internal)</b></div>
         <div class="g">
           ${S('nt_from','From Account *',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,`${nbMaskAcc(a.acc)} · Avail ${M(availBal(a))}`]))}
           ${S('nt_mode','Transfer Mode',[['IMPS','IMPS (Instant 24×7)'],['NEFT','NEFT (Zero Fee)'],['INTERNAL','NEST Self / Internal']])}
@@ -6894,68 +7755,73 @@ function nbRender(){
         <button type="button" class="nb-btn m" style="width:100%;margin-top:12px;padding:12px" onclick="nbTransfer()">Authorise &amp; Transfer Money</button>
         <p id="nt_err" class="gw-err"></p>
       </div>
-      <div class="nb-card"><div class="nb-card-h"><b>Manage Beneficiaries (${bens.length})</b></div>
+      <div class="na-glass" style="margin-bottom:0"><div class="na-gh"><b>Manage Beneficiaries (${bens.length})</b></div>
         <div class="g">${I('nb_bnm','Nickname','text','placeholder="e.g. Rohan Sharma"')}${I('nb_bac','NEST Account Number','text','placeholder="9250…"')}</div>
         <button type="button" class="nb-btn" onclick="nbAddBen()">+ Add Beneficiary</button>
         <div style="margin-top:12px">${TB(['Nickname','Account No','Holder','Action'],bens.map((b,i)=>TR([`<b>${E(b.nick)}</b>`,E(b.acc),E(b.name||'-'),`<button type="button" class="btn s r" onclick="nbDelBen(${i})">Remove</button>`])),1)}</div>
       </div>
-    </div>`;
+    </div></div>`;
   }else if(NB_TAB=='dep'){
-    main=`<div class="nb-card"><div class="nb-card-h"><b>My Fixed &amp; Recurring Deposits (${deps.length})</b></div>
-      <div class="nb-acgrid">${deps.map(d=>{
-        const progPct=d.ten?Math.min(100,Math.max(5,Math.round(((bd()-new Date(d.od))/2629800000)/d.ten*100))):0;
-        return `<div class="nb-acc">
-          <div style="display:flex;justify-content:space-between"><b>${E(d.type)} · ${E(d.id)}</b><span class="tag ${d.st=='ACTIVE'?'ok':'gy'}">${d.st}</span></div>
-          <div class="nb-abal">${M(d.type=='FD'?d.amt:d.amt*d.paid)} <small style="font-size:12px;color:#0f5c52">@ ${d.roi}%</small></div>
-          <div class="meter"><i class="ok" style="width:${d.st=='ACTIVE'?progPct:100}%"></i></div>
-          <small style="color:#64748b">Matures: <b>${fd(d.md)}</b> · Mat. Value: <b>${M(d.mv)}</b>${d.lien?' · Lien '+E(d.lien):''}</small>
-          <div style="margin-top:8px"><button type="button" class="nb-btn soft" onclick="fdoc('${E(d.id)}')">View Receipt / Advice</button></div>
-        </div>`;
-      }).join('')||'<small style="color:#64748b">No FD / RD deposits yet. Open one instantly below!</small>'}</div></div>
-    <div class="nb-card"><div class="nb-card-h"><b>Open New FD / RD Instantly</b></div>
-      <div class="g">
-        ${S('nd_ty','Deposit Type',[['FD','Fixed Deposit (FD)'],['RD','Recurring Deposit (RD)']],'onchange="nbDepPrev()"')}
-        ${S('nd_ac','Funding Account *',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,`${nbMaskAcc(a.acc)} · Avail ${M(availBal(a))}`]),'onchange="nbDepPrev()"')}
-        ${I('nd_am','Amount / Monthly Inst. (₹) *','number','value=10000 oninput="nbDepPrev()"')}
-        ${I('nd_tn','Tenure (Months) *','number','value=12 oninput="nbDepPrev()"')}
-        ${S('nd_po','FD Payout',[['C','Cumulative (At Maturity)'],['Q','Quarterly Payout']],'onchange="nbDepPrev()"')}
-        ${I('nd_nm','Nominee Name','text','value="'+E(c.nom||'')+'"')}
+    main=`<div class="na-stagger">
+      <div class="na-glass"><div class="na-gh"><b>My Fixed &amp; Recurring Deposits (${deps.length})</b></div>
+        <div class="na-acgrid">${deps.map(d=>{
+          const progPct=d.ten?Math.min(100,Math.max(5,Math.round(((bd()-new Date(d.od))/2629800000)/d.ten*100))):0;
+          const circ=2*Math.PI*22,off=circ*(1-(d.st=='ACTIVE'?progPct:100)/100);
+          return `<div class="na-acc">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <div><b style="color:var(--na-ink)">${E(d.type)} · ${E(d.id)}</b><div style="font-size:11px;color:var(--na-ink-3);margin-top:2px">${d.roi}% p.a. · ${d.st}</div></div>
+              <svg viewBox="0 0 54 54" width="52" height="52"><circle cx="27" cy="27" r="22" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="5"/><circle class="na-ring-anim" style="--na-circ:${circ.toFixed(1)};--na-off:${off.toFixed(1)}" cx="27" cy="27" r="22" fill="none" stroke="#c89438" stroke-width="5" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 27 27)"/><text x="27" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="var(--na-ink)">${progPct}%</text></svg>
+            </div>
+            <div class="na-acc-bal na-mask-v">${M(d.type=='FD'?d.amt:d.amt*d.paid)}</div>
+            <small style="color:var(--na-ink-3)">Matures: <b>${fd(d.md)}</b> · Mat. Value: <b class="na-mask-v" style="color:#0d9488">${M(d.mv)}</b>${d.lien?' · Lien '+E(d.lien):''}</small>
+            <div style="margin-top:10px"><button type="button" class="nb-btn soft" style="margin:0" onclick="fdoc('${E(d.id)}')">View Receipt / Advice</button></div>
+          </div>`;
+        }).join('')||'<small style="color:var(--na-ink-3)">No FD / RD deposits yet. Open one instantly below!</small>'}</div>
       </div>
-      <div id="nd_pv" class="subcard" style="margin:8px 0"></div>
-      <div class="g">${S('nd_ar','Auto-Renew FD',['NO','YES'])}${I('nd_tp','Transaction PIN (TPIN) *','password','maxlength=6 placeholder="Confirm with TPIN"')}</div>
-      <button type="button" class="nb-btn g" onclick="nbBookDep()">Book Deposit Now</button>
+      <div class="na-glass"><div class="na-gh"><b>Open New FD / RD Instantly</b></div>
+        <div class="g">
+          ${S('nd_ty','Deposit Type',[['FD','Fixed Deposit (FD)'],['RD','Recurring Deposit (RD)']],'onchange="nbDepPrev()"')}
+          ${S('nd_ac','Funding Account *',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,`${nbMaskAcc(a.acc)} · Avail ${M(availBal(a))}`]),'onchange="nbDepPrev()"')}
+          ${I('nd_am','Amount / Monthly Inst. (₹) *','number','value=10000 oninput="nbDepPrev()"')}
+          ${I('nd_tn','Tenure (Months) *','number','value=12 oninput="nbDepPrev()"')}
+          ${S('nd_po','FD Payout',[['C','Cumulative (At Maturity)'],['Q','Quarterly Payout']],'onchange="nbDepPrev()"')}
+          ${I('nd_nm','Nominee Name','text','value="'+E(c.nom||'')+'"')}
+        </div>
+        <div id="nd_pv" class="subcard" style="margin:10px 0;padding:12px 14px"></div>
+        <div class="g">${S('nd_ar','Auto-Renew FD',['NO','YES'])}${I('nd_tp','Transaction PIN (TPIN) *','password','maxlength=6 placeholder="Confirm with TPIN"')}</div>
+        <button type="button" class="nb-btn g" onclick="nbBookDep()">Book Deposit Now</button>
+      </div>
     </div>`;
   }else if(NB_TAB=='ln'){
     const openLn=window.NB_LOAN_OPEN||'';
-    main=`<div class="nb-card"><div class="nb-card-h"><b>My Loans (${lns.length})</b><small style="color:#64748b;font-weight:500">Tap “View Details” for full schedule &amp; EMI payment</small></div>
-      <div class="nb-acgrid">${lns.map(l=>{
+    main=`<div class="na-stagger"><div class="na-glass"><div class="na-gh"><b>My Loans (${lns.length})</b><small>Tap “View Details” for schedule &amp; EMI payment</small></div>
+      <div class="na-acgrid">${lns.map(l=>{
         const pct=l.amt?Math.min(100,Math.max(0,Math.round((l.amt-l.out)/l.amt*100))):0;
+        const circ=2*Math.PI*24,off=circ*(1-pct/100);
         const shortNo='••••'+String(l.loan||'').slice(-4);
         const isOpen=openLn==l.loan;
-        return `<div class="nb-lcard ${l.st=='ACTIVE'?'':'cl'}">
-          <div class="nb-lcard-top">
-            <div><b style="font-size:14.5px;color:#0f172a;display:block">${E(l.type)}</b><small style="color:#64748b">${E(shortNo)}</small></div>
-            <span class="tag ${l.st=='ACTIVE'?'ok':l.st=='RESTRUCTURED'?'wn':'gy'}">${E(l.st)}</span>
+        return `<div class="na-loan-card">
+          <div class="na-loan-head">
+            <div style="min-width:0"><b style="font-size:15px;color:var(--na-ink);display:block">${E(l.type)}</b><small style="color:var(--na-ink-3)">${E(shortNo)} · <span class="tag ${l.st=='ACTIVE'?'ok':l.st=='RESTRUCTURED'?'wn':'gy'}" style="padding:2px 7px;font-size:9.5px">${E(l.st)}</span></small></div>
+            <svg viewBox="0 0 60 60" width="58" height="58" style="flex:none"><circle cx="30" cy="30" r="24" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="5.5"/><circle class="na-ring-anim" style="--na-circ:${circ.toFixed(1)};--na-off:${off.toFixed(1)}" cx="30" cy="30" r="24" fill="none" stroke="${l.st=='ACTIVE'?'#0d9488':'#94a3b8'}" stroke-width="5.5" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 30 30)"/><text x="30" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="var(--na-ink)">${pct}%</text></svg>
           </div>
-          <small style="font-size:10.5px;color:#64748b;text-transform:uppercase;letter-spacing:.35px;font-weight:600">Balance Remaining</small>
-          <div class="nb-lcard-bal">${M(l.out)}</div>
-          <div class="pbar" style="margin:6px 0 3px"><i class="paid" style="width:${pct}%"></i><i class="rem" style="width:${100-pct}%"></i></div>
-          <div style="font-size:11px;color:#64748b;margin-bottom:8px">${pct}% repaid</div>
-          <div class="nb-lcard-meta">
-            <div><small>Monthly EMI</small><b>${M(l.emi)}</b></div>
+          <small style="display:block;margin-top:8px;font-size:10px;color:var(--na-ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:700">Balance Remaining</small>
+          <div class="na-acc-bal na-mask-v" style="margin-top:2px">${M(l.out)}</div>
+          <div class="na-loan-meta">
+            <div><small>Monthly EMI</small><b class="na-mask-v">${M(l.emi)}</b></div>
             <div><small>Next Due</small><b>${l.st=='ACTIVE'?fd(l.due):'Closed'}</b></div>
           </div>
           <button type="button" class="nb-btn ${isOpen?'':'soft'}" style="width:100%;margin:0;text-align:center" onclick="window.NB_LOAN_OPEN=window.NB_LOAN_OPEN=='${E(l.loan)}'?'':'${E(l.loan)}';nbRender()">${isOpen?'Hide Details ▲':'View Details ▼'}</button>
-          ${isOpen?`<div style="margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1">
+          ${isOpen?`<div class="na-loan-detail">
             <table class="kv2" style="margin-bottom:10px">
               <tr><th>Loan Account No.</th><td><b>${E(l.loan)}</b></td></tr>
-              <tr><th>Sanctioned Amount</th><td>${M(l.amt)}</td></tr>
+              <tr><th>Sanctioned Amount</th><td class="na-mask-v">${M(l.amt)}</td></tr>
               <tr><th>Interest Rate / Tenure</th><td>${l.roi}% p.a. · ${l.ten} months</td></tr>
-              <tr><th>Total Repaid</th><td>${M(l.paid||0)}</td></tr>
-              ${l.od?`<tr><th>Overdue Amount</th><td style="color:#991b1b;font-weight:700">${M(l.od)}</td></tr>`:''}
+              <tr><th>Total Repaid</th><td class="na-mask-v">${M(l.paid||0)}</td></tr>
+              ${l.od?`<tr><th>Overdue Amount</th><td style="color:#e11d48;font-weight:700">${M(l.od)}</td></tr>`:''}
             </table>
             <button type="button" class="nb-btn soft" style="width:100%;margin:0 0 8px;text-align:center" onclick="lstmt('${E(l.loan)}')">Download Schedule / Statement</button>
-            ${l.st=='ACTIVE'?`<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px">
+            ${l.st=='ACTIVE'?`<div style="background:var(--na-surface-2);border:1px solid var(--na-line);border-radius:12px;padding:10px">
               <div class="g" style="margin-bottom:8px">
                 <div><label>Pay From</label><select id="nbe_ac_${E(l.loan)}">${actAccs.filter(a=>a.status=='ACTIVE').map(a=>`<option value="${E(a.acc)}">${E(nbMaskAcc(a.acc))} (${M(availBal(a))})</option>`).join('')}</select></div>
                 <div><label>Amount (₹)</label><input id="nbe_am_${E(l.loan)}" type="number" value="${l.od||l.emi}"></div>
@@ -6965,102 +7831,174 @@ function nbRender(){
             </div>`:''}
           </div>`:''}
         </div>`;
-      }).join('')||'<p style="color:#64748b;font-size:13px">You have no active loans with NEST Small Finance Bank.</p>'}</div>
-      <div style="margin-top:14px;padding:11px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12.5px;color:#475569">
+      }).join('')||'<p style="color:var(--na-ink-3);font-size:13px">You have no active loans with NEST Small Finance Bank.</p>'}</div>
+      <div style="margin-top:14px;padding:12px 14px;background:var(--na-surface-2);border:1px solid var(--na-line);border-radius:12px;font-size:12.5px;color:var(--na-ink-2)">
         Need a new Personal, Home, or Vehicle Loan? Please visit your nearest <b>NEST Small Finance Bank</b> branch or call <b>1800-103-6378</b>.
       </div>
-    </div>`;
+    </div></div>`;
   }else if(NB_TAB=='crd'){
-    main=`<div class="nb-card"><div class="nb-card-h"><b>My Debit Cards (${crds.length})</b></div>
-      <div class="nb-acgrid">${crds.map(k=>{const cno=String(k.no||k.num||''),fmtNo=cno?cno.replace(/(\d{4})/g,'$1 ').trim():'—',atm=k.atm??k.lim??0,pos=k.pos??k.lim??0;return `<div>
-        <div class="nb-dcard ${k.type=='PLATINUM'?'':'rupay'} ${k.st!='ACTIVE'?'blk':''}">
-          <div style="display:flex;justify-content:space-between;align-items:center"><div class="nb-chip"></div><b style="font-size:12px;letter-spacing:1px">${E(CT[k.type]?CT[k.type][0]:k.type)}</b></div>
-          <div class="nb-cnum">${NB_MASK?mask(cno):E(fmtNo)}</div>
-          <div style="display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase"><span>${E(k.name)}</span><span>VALID ${E(k.exp||'-')} · ${E(k.st||'ACTIVE')}</span></div>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-top:8px">
-          <div class="g" style="margin-bottom:6px">
-            <div><label>ATM Limit (₹)</label><input id="nc_atm_${E(cno)}" type="number" value="${atm}"></div>
-            <div><label>POS/Online Limit (₹)</label><input id="nc_pos_${E(cno)}" type="number" value="${pos}"></div>
-          </div>
-          <button type="button" class="nb-btn soft" onclick="nbCardLim('${E(cno)}')">Update Limits</button>
-          ${k.st=='ACTIVE'?`<button type="button" class="nb-btn o" onclick="nbCardSt('${E(cno)}','BLOCKED')">Block Card</button>`:k.st=='BLOCKED'?`<button type="button" class="nb-btn g" onclick="nbCardSt('${E(cno)}','ACTIVE')">Unblock</button>`:''}
-          ${k.st!='HOTLISTED'?`<button type="button" class="nb-btn r" onclick="nbCardSt('${E(cno)}','HOTLISTED')">Hotlist</button>`:''}
-        </div>
-      </div>`}).join('')||'<small style="color:#64748b">No debit cards linked to your CIF yet.</small>'}</div></div>
-    <div class="nb-card"><div class="nb-card-h"><b>Cheque Books &amp; Stop Payment</b></div>
-      ${TB(['Book ID','Account','Range','Used','Stopped','Status'],chqs.map(b=>TR([b.id,b.acc,b.start+'–'+b.end,Array.isArray(b.used)?b.used.length:(+b.used||0),Array.isArray(b.stopped)?b.stopped.length:(+b.stopped||0),b.st])),1)}
-      <div class="g" style="margin-top:12px">
-        ${S('nch_ac','Account',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,nbMaskAcc(a.acc)]))}
-        ${I('nch_no','Cheque Leaf No. (to Stop)','number','placeholder="e.g. 100008"')}
-        ${I('nch_rs','Reason','text','value="Lost / Misplaced"')}
-        ${I('nch_tp','TPIN','password','maxlength=6 placeholder="TPIN"')}
-      </div>
-      <button type="button" class="nb-btn r" onclick="nbStopChq()">Stop Payment</button>
-      <button type="button" class="nb-btn soft" onclick="nbReqChq()">Request New Cheque Book</button>
+    if(typeof cmsEnsureInit==='function')cmsEnsureInit();
+    const paOffers=nbGetCustomerPreApproved(rec.cif);
+    const allCcProds=(D.cmsCatalog||[]).filter(p=>p.cat==='CREDIT'&&p.active!==false);
+    const myApps=(D.cmsApps||[]).filter(a=>a.cif===rec.cif);
+    const subNav=`<div class="na-cc-tabs">
+      <button type="button" class="${NB_CC_SUB==='wallet'?'on':''}" onclick="NB_CC_SUB='wallet';nbRender()">My Wallet (${crds.length+ccCrds.length})</button>
+      <button type="button" class="${NB_CC_SUB==='offers'?'on':''}" onclick="NB_CC_SUB='offers';nbRender()">Pre-Approved Offers${paOffers.length?` (${paOffers.length})`:''}</button>
+      <button type="button" class="${NB_CC_SUB==='browse'?'on':''}" onclick="NB_CC_SUB='browse';nbRender()">Browse All Cards (${allCcProds.length})</button>
+      <button type="button" class="${NB_CC_SUB==='apps'?'on':''}" onclick="NB_CC_SUB='apps';nbRender()">My Applications (${myApps.length})</button>
     </div>`;
+    let ccBody='';
+    if(NB_CC_SUB==='offers'){
+      ccBody=`<div class="na-glass"><div class="na-gh"><b>Pre-Approved Credit Card Offers</b><span class="na-green-badge">Direct Instant Approval</span></div>
+        ${paOffers.length?`<div class="na-wallet-grid">${paOffers.map(o=>{
+          const p=o.prod,fl=!!NB_CC_FLIP['pa_'+p.id];
+          return `<div class="na-offer-card">
+            <div class="na-card-3d ${fl?'flipped':''}" onclick="NB_CC_FLIP['pa_${E(p.id)}']=!NB_CC_FLIP['pa_${E(p.id)}'];this.classList.toggle('flipped')">
+              <div class="na-card-inner">
+                <div class="na-card-side front">${fcRenderCardVisual(p,rec.name,'','09/31')}</div>
+                <div class="na-card-side back">${fcRenderCardVisual(p,rec.name,'','09/31',{back:true,cvv:'•••'})}</div>
+              </div>
+            </div>
+            <div class="na-lim-strip"><div><small>Pre-Approved Limit</small><div><b class="na-mask-v">${M(o.limit)}</b></div></div><span class="na-green-badge">${E(FC_OFFER_LBL[o.feeOffer]||o.feeOffer||'Instant')}</span></div>
+            <div><b style="font-size:14px;color:var(--na-ink)">${E(p.name)}</b><div style="font-size:11.5px;color:var(--na-ink-3)">${E(p.tagline||'')} · ${E(p.rewardRate||'Rewards')}</div></div>
+            <div class="fc-feat-list">${(p.features||[]).slice(0,4).map(f=>`<span>${E(f)}</span>`).join('')}</div>
+            <button type="button" class="nb-btn g" style="width:100%;margin:0;padding:11px;border-radius:13px;background:linear-gradient(135deg,#10b981,#059669)" onclick="nbOpenCcApply('${E(p.id)}',${o.limit})">Claim Offer &amp; Apply Now</button>
+          </div>`;
+        }).join('')}</div>`:`<div style="padding:18px;text-align:center;color:var(--na-ink-2);font-size:13px">No pre-approved offers unlocked yet. You can still browse all cards and apply directly anytime.<div style="margin-top:10px"><button type="button" class="nb-btn m" onclick="NB_CC_SUB='browse';nbRender()">Browse All Credit Cards</button></div></div>`}
+      </div>`;
+    }else if(NB_CC_SUB==='browse'){
+      ccBody=`<div class="na-glass"><div class="na-gh"><b>Browse All NEST Credit Cards (${allCcProds.length})</b><small>Tap card to flip · Apply directly online</small></div>
+        <div class="na-wallet-grid">${allCcProds.map(p=>{
+          const fl=!!NB_CC_FLIP['br_'+p.id];
+          const match=paOffers.find(o=>o.prod.id===p.id);
+          return `<div class="na-offer-card">
+            <div class="na-card-3d ${fl?'flipped':''}" onclick="NB_CC_FLIP['br_${E(p.id)}']=!NB_CC_FLIP['br_${E(p.id)}'];this.classList.toggle('flipped')">
+              <div class="na-card-inner">
+                <div class="na-card-side front">${fcRenderCardVisual(p,rec.name,'','09/31')}</div>
+                <div class="na-card-side back">${fcRenderCardVisual(p,rec.name,'','09/31',{back:true,cvv:'•••'})}</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+              <div style="min-width:0"><b style="font-size:14px;color:var(--na-ink);display:block">${E(p.name)}</b><small style="color:var(--na-ink-3)">${E(p.tagline||'')} · ${E(p.network)}</small></div>
+              ${match?`<span class="na-green-badge">Pre-Approved</span>`:fcFeePill(p)}
+            </div>
+            ${match?`<div class="na-lim-strip"><div><small>Pre-Approved Limit</small><div><b class="na-mask-v">${M(match.limit)}</b></div></div><small>₹0 Branch Visit</small></div>`:`<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--na-ink-2)"><span>${E(p.rewardRate||'Rewards')}</span><span>Forex ${E(p.forex||'3.5%')} · ${+p.lounge||0} Lounge/Qtr</span></div>`}
+            <div class="fc-feat-list">${(p.features||[]).slice(0,4).map(f=>`<span>${E(f)}</span>`).join('')}</div>
+            <button type="button" class="nb-btn ${match?'g':'m'}" style="width:100%;margin:0;padding:11px;border-radius:13px${match?';background:linear-gradient(135deg,#10b981,#059669)':''}" onclick="nbOpenCcApply('${E(p.id)}',${match?match.limit:0})">${match?'Claim Pre-Approved Card':'Apply Instantly'}</button>
+          </div>`;
+        }).join('')}</div>
+      </div>`;
+    }else if(NB_CC_SUB==='apps'){
+      ccBody=`<div class="na-glass"><div class="na-gh"><b>My Credit Card Applications (${myApps.length})</b><small>Credit assessment details stay confidential</small></div>
+        ${myApps.length?TB(['Reference ID','Card Product','Approved Limit','Fee Program','Status','Submitted'],myApps.map(a=>TR([`<b class="mono">${E(a.id)}</b>`,E(a.prodName),a.st==='ISSUED'?`<b style="color:#059669">${M(a.recLim)}</b>`:'—',E(FC_OFFER_LBL[a.feeOffer]||a.feeOffer||'Standard'),`<span class="tag ${a.st==='ISSUED'?'ok':a.st==='DECLINED'?'er':'wn'}">${a.st==='ISSUED'?'APPROVED':a.st==='REFER_CREDIT'?'IN REVIEW':'CLOSED'}</span>`,E(a.at)])),1):'<small style="color:var(--na-ink-3)">You have not applied for a credit card yet.</small>'}
+      </div>`;
+    }else{
+      ccBody=`${paOffers.length?`<div class="na-pa-banner" onclick="NB_CC_SUB='offers';nbRender()">
+        <div style="min-width:0;position:relative;z-index:1"><span class="na-pa-pill">★ Pre-Approved · ${paOffers.length} Card${paOffers.length>1?'s':''} Ready</span><h3 style="margin:6px 0 2px;font-size:17px;color:#fff">${E(paOffers[0].prod.name)}</h3><div style="font-size:12px;color:#d1fae5">Apply with Aadhaar-linked mobile number · Instant approval</div></div>
+        <div style="text-align:right;position:relative;z-index:1"><div style="font-size:10px;text-transform:uppercase;color:#a7f3d0;font-weight:700">Limit Up To</div><div class="na-pa-lim na-mask-v">${M(paOffers[0].limit)}</div></div>
+      </div>`:''}
+      <div class="na-glass"><div class="na-gh"><b>My Card Wallet (${crds.length} Debit · ${ccCrds.length} Credit)</b><small>Tap any card to flip 3D · Live switch controls</small></div>
+        ${(crds.length||ccCrds.length)?`<div class="na-wallet-grid">${ccCrds.map(k=>nbWalletCardHtml(k,'CREDIT',false)).join('')}${crds.map(k=>nbWalletCardHtml(k,'DEBIT',false)).join('')}</div>`:'<small style="color:var(--na-ink-3)">No debit or credit cards linked yet. Check <b>Pre-Approved Offers</b> or <b>Browse All Cards</b> above.</small>'}
+      </div>
+      <div class="na-glass"><div class="na-gh"><b>Cheque Books &amp; Stop Payment</b></div>
+        ${TB(['Book ID','Account','Range','Used','Stopped','Status'],chqs.map(b=>TR([b.id,b.acc,b.start+'–'+b.end,Array.isArray(b.used)?b.used.length:(+b.used||0),Array.isArray(b.stopped)?b.stopped.length:(+b.stopped||0),b.st])),1)}
+        <div class="g" style="margin-top:12px">
+          ${S('nch_ac','Account',actAccs.filter(a=>a.status=='ACTIVE').map(a=>[a.acc,nbMaskAcc(a.acc)]))}
+          ${I('nch_no','Cheque Leaf No. (to Stop)','number','placeholder="e.g. 100008"')}
+          ${I('nch_rs','Reason','text','value="Lost / Misplaced"')}
+          ${I('nch_tp','TPIN','password','maxlength=6 placeholder="TPIN"')}
+        </div>
+        <button type="button" class="nb-btn r" onclick="nbStopChq()">Stop Payment</button>
+        <button type="button" class="nb-btn soft" onclick="nbReqChq()">Request New Cheque Book</button>
+      </div>`;
+    }
+    main=`<div class="na-stagger">${subNav}${ccBody}</div>`;
   }else if(NB_TAB=='prof'){
-    main=`<div class="nb-card" style="padding:12px 16px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b style="font-size:12.5px;color:#334155;margin-right:auto">Quick Access</b><button type="button" class="nb-btn soft" style="margin:0" onclick="nbGo('crd')">Cards &amp; Cheque Book</button><button type="button" class="nb-btn soft" style="margin:0" onclick="nbGo('help')">Help &amp; Service Requests</button></div></div>
-    <div class="split2">
-      <div class="nb-card"><div class="nb-card-h"><b>My Profile &amp; KYC Details</b></div><table class="kv2">
-        <tr><th>Full Name</th><td><b>${E(c.name)}</b></td></tr>
-        <tr><th>Net Banking User ID</th><td><b>${E(rec.uid)}</b></td></tr>
-        <tr><th>CIF ID / CKYC</th><td>${E(c.cif)} / ${E(c.ckyc||'-')}</td></tr>
-        <tr><th>PAN / Aadhaar</th><td>${E(c.pan||'-')} / ${c.aad?'XXXX-XXXX-'+E(String(c.aad).slice(-4)):'-'}</td></tr>
-        <tr><th>Mobile / Email</th><td>${E(c.mob||'-')} / ${E(c.em||'-')}</td></tr>
-        <tr><th>Date of Birth</th><td>${E(c.dob||'-')}</td></tr>
-        <tr><th>KYC Address</th><td>${E(c.addr||'-')}</td></tr>
-        <tr><th>Bureau Score</th><td><b>${D.bur[c.cif]||'No Hit'}</b></td></tr>
-        <tr><th>Registered On</th><td>${E(rec.regAt||'-')}</td></tr>
-      </table></div>
-      <div class="nb-card"><div class="nb-card-h"><b>Security Settings</b></div>
-        <b style="font-size:12px;color:#1e293b;display:block;margin-bottom:6px">Change Login Password</b>
-        <input id="np_old" type="password" placeholder="Current password" style="margin-bottom:6px">
-        <input id="np_new1" type="password" placeholder="New password (7–17 chars)" style="margin-bottom:6px">
-        <input id="np_new2" type="password" placeholder="Confirm new password" style="margin-bottom:6px">
-        <button type="button" class="nb-btn" onclick="nbChgPw()">Update Password</button>
-        <hr style="margin:14px 0">
-        <b style="font-size:12px;color:#1e293b;display:block;margin-bottom:6px">Change Transaction PIN (TPIN)</b>
-        <div class="g"><input id="nt_old" type="password" maxlength="6" placeholder="Current TPIN"><input id="nt_new" type="password" maxlength="6" placeholder="New TPIN (4–6 digits)"></div>
-        <button type="button" class="nb-btn o" onclick="nbChgTpin()">Update TPIN</button>
-        <hr style="margin:14px 0">
-        <button type="button" class="nb-btn m" style="width:100%" onclick="nbLogout()"><svg class="ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Securely Logout of Net Banking</button>
+    main=`<div class="na-stagger">
+      <div class="na-id-pass">
+        <svg class="na-pass-art" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="710" cy="40" r="130" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><circle cx="710" cy="40" r="85" fill="none" stroke="rgba(253,230,138,.22)" stroke-width="1" stroke-dasharray="6 8"/><path d="M-10 155 Q240 60 520 135 T820 90" fill="none" stroke="rgba(94,234,212,.25)" stroke-width="1.6"/></svg>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <div style="width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800">${E(init)}</div>
+          <div style="flex:1;min-width:180px"><div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fde68a;font-weight:700">NEST Small Finance Bank · Digital Pass</div><h3 style="margin:3px 0;font-size:22px;font-weight:800;color:#fff">${E(c.name)}</h3><div style="font-size:12px;color:rgba(226,232,240,.8)">CIF <b>${E(c.cif)}</b> · User ID <b>${E(rec.uid)}</b> · IFSC NEST0000925</div></div>
+          <div style="text-align:right"><small style="color:rgba(226,232,240,.7);display:block;font-size:10px;text-transform:uppercase">CIBIL Score</small><b style="font-size:26px;font-weight:800">${D.bur[c.cif]||'—'}</b></div>
+        </div>
       </div>
-    </div>
-    <div class="nb-card"><div class="nb-card-h"><b>Recent Login &amp; Security Activity</b></div>${TB(['Timestamp','Event','Channel'],(rec.logins||[]).map(x=>TR([x.d,x.ev,x.ch])),1)}</div>`;
+      <div class="split2">
+        <div class="na-glass" style="margin-bottom:0"><div class="na-gh"><b>My Profile &amp; KYC Details</b></div><table class="kv2">
+          <tr><th>Full Name</th><td><b>${E(c.name)}</b></td></tr>
+          <tr><th>Net Banking User ID</th><td><b>${E(rec.uid)}</b></td></tr>
+          <tr><th>CIF ID / CKYC</th><td>${E(c.cif)} / ${E(c.ckyc||'-')}</td></tr>
+          <tr><th>PAN / Aadhaar</th><td>${E(c.pan||'-')} / ${c.aad?'XXXX-XXXX-'+E(String(c.aad).slice(-4)):'-'}</td></tr>
+          <tr><th>Mobile / Email</th><td>${E(c.mob||'-')} / ${E(c.em||'-')}</td></tr>
+          <tr><th>Date of Birth</th><td>${E(c.dob||'-')}</td></tr>
+          <tr><th>KYC Address</th><td>${E(c.addr||'-')}</td></tr>
+          <tr><th>Registered On</th><td>${E(rec.regAt||'-')}</td></tr>
+        </table></div>
+        <div class="na-glass" style="margin-bottom:0"><div class="na-gh"><b>Security Settings</b></div>
+          <b style="font-size:12px;color:var(--na-ink);display:block;margin-bottom:6px">Change Login Password</b>
+          <input id="np_old" type="password" placeholder="Current password" style="margin-bottom:6px">
+          <input id="np_new1" type="password" placeholder="New password (7–17 chars)" style="margin-bottom:6px">
+          <input id="np_new2" type="password" placeholder="Confirm new password" style="margin-bottom:6px">
+          <button type="button" class="nb-btn" onclick="nbChgPw()">Update Password</button>
+          <hr style="margin:14px 0;border:0;border-top:1px solid var(--na-line)">
+          <b style="font-size:12px;color:var(--na-ink);display:block;margin-bottom:6px">Change Transaction PIN (TPIN)</b>
+          <div class="g"><input id="nt_old" type="password" maxlength="6" placeholder="Current TPIN"><input id="nt_new" type="password" maxlength="6" placeholder="New TPIN (4–6 digits)"></div>
+          <button type="button" class="nb-btn o" onclick="nbChgTpin()">Update TPIN</button>
+          <hr style="margin:14px 0;border:0;border-top:1px solid var(--na-line)">
+          <button type="button" class="nb-btn m" style="width:100%" onclick="nbLogout()">Securely Logout of Net Banking</button>
+        </div>
+      </div>
+      <div class="na-glass" style="margin-top:16px"><div class="na-gh"><b>Recent Login &amp; Security Activity</b></div>${TB(['Timestamp','Event','Channel'],(rec.logins||[]).map(x=>TR([x.d,x.ev,x.ch])),1)}</div>
+    </div>`;
   }else if(NB_TAB=='help'){
-    main=`<div class="nb-card"><div class="nb-card-h"><b>Raise a Service Request / Dispute</b></div>
-      <div class="g">
-        ${S('nh_ac','Related Account',actAccs.map(a=>[a.acc,nbMaskAcc(a.acc)]))}
-        ${S('nh_cat','Request Type',[['DISPUTE','Transaction Dispute'],['STMT','Statement / Certificate'],['UPDATE','KYC / Contact Update'],['CHQ','Cheque / Card Issue'],['OTHER','General Query']])}
+    main=`<div class="na-stagger">
+      <div class="na-glass"><div class="na-gh"><b>Raise a Service Request / Dispute</b></div>
+        <div class="g">
+          ${S('nh_ac','Related Account',actAccs.map(a=>[a.acc,nbMaskAcc(a.acc)]))}
+          ${S('nh_cat','Request Type',[['DISPUTE','Transaction Dispute'],['STMT','Statement / Certificate'],['UPDATE','KYC / Contact Update'],['CHQ','Cheque / Card Issue'],['OTHER','General Query']])}
+        </div>
+        <label>Message to Branch Officer</label><textarea id="nh_msg" rows="3" placeholder="Explain your request clearly…"></textarea>
+        <button type="button" class="nb-btn m" style="margin-top:8px" onclick="nbRaiseReq()">Submit Request</button>
       </div>
-      <label>Message to Branch Officer</label><textarea id="nh_msg" rows="3" placeholder="Explain your request clearly…"></textarea>
-      <button type="button" class="nb-btn m" style="margin-top:8px" onclick="nbRaiseReq()">Submit Request</button>
-    </div>
-    <div class="nb-card"><div class="nb-card-h"><b>My Service Requests (${excs.length})</b></div>
-      ${TB(['Ticket ID','Account','Type','Description','Status','Bank Remarks','Date'],excs.slice().reverse().map(e=>TR([e.id,nbMaskAcc(e.acc),e.type,E(e.remark),`<span class="tag ${e.st=='APPROVED'?'ok':e.st=='DECLINED'?'er':'wn'}">${e.st}</span>`,E(e.srem||'-'),e.dd||e.d])),1)}</div>`;
+      <div class="na-glass"><div class="na-gh"><b>My Service Requests (${excs.length})</b></div>
+        ${TB(['Ticket ID','Account','Type','Description','Status','Bank Remarks','Date'],excs.slice().reverse().map(e=>TR([e.id,nbMaskAcc(e.acc),e.type,E(e.remark),`<span class="tag ${e.st=='APPROVED'?'ok':e.st=='DECLINED'?'er':'wn'}">${e.st}</span>`,E(e.srem||'-'),e.dd||e.d])),1)}
+      </div>
+    </div>`;
   }
 
+  $('nbapp').classList.toggle('na-priv',NB_PRIV);
   $('nbapp').innerHTML=`
-    <div class="nb-top">
-      <img src="${LOGO}" alt="NEST Small Finance Bank">
-      <span class="nb-pill">PERSONAL INTERNET BANKING</span>
-      <div class="nb-tr">
-        <div class="nb-user"><div class="nb-umeta"><b style="display:block;color:#1e293b">${E(rec.name)}</b><small style="color:#64748b">ID: ${E(rec.uid)} · CIF ${E(rec.cif)}</small></div><span class="nb-avatar">${E(init)}</span></div>
-        <button type="button" class="logout-btn" onclick="nbLogout()"><svg class="ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Logout</button>
+    ${nbAmbientSvg()}
+    <div class="na-top">
+      <div class="na-top-logo"><img src="${LOGO}" alt="NEST Small Finance Bank"></div>
+      <span class="na-live-pill"><i></i>Personal Banking</span>
+      <div class="na-tr">
+        <button type="button" class="na-ibtn ${NB_PRIV?'on':''}" title="Hide / Show Balances" aria-label="Toggle Privacy Mode" onclick="nbTogglePriv()">${ic(NB_PRIV?'<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>')}</button>
+        <button type="button" class="na-ibtn" title="Switch Dark / Light Theme" aria-label="Toggle Theme" onclick="axToggleTheme();nbRender()">${ic(isDark?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>':'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>')}</button>
+        <div class="na-user-chip" onclick="nbGo('prof')"><span class="na-avatar">${E(init)}</span><div class="na-umeta"><b>${E(rec.name)}</b><small>CIF ${E(rec.cif)}</small></div></div>
+        <button type="button" class="na-out-btn" onclick="nbLogout()">${ic('<path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>')}<span>Logout</span></button>
       </div>
     </div>
-    <div class="nb-shell">
-      <div class="nb-nav">
-        ${navItems.map(([k,lbl])=>`<button type="button" class="${NB_TAB==k?'on':''}" onclick="nbGo('${k}')">${lbl}</button>`).join('')}
-        <button type="button" class="nb-out" onclick="nbLogout()"><svg class="ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg> Logout</button>
-      </div>
-      <div style="min-width:0">${main}</div>
+    <div class="na-shell">
+      <nav class="na-rail" aria-label="Customer Banking Menu">
+        <div class="na-rail-lbl">Banking</div>
+        ${navItems.slice(0,6).map(([k,lbl,d])=>`<button type="button" class="${NB_TAB==k?'on':''}" onclick="nbGo('${k}')">${ic(d)}<span>${lbl}</span></button>`).join('')}
+        <div class="na-rail-lbl">Account</div>
+        ${navItems.slice(6).map(([k,lbl,d])=>`<button type="button" class="${NB_TAB==k?'on':''}" onclick="nbGo('${k}')">${ic(d)}<span>${lbl}</span></button>`).join('')}
+        <button type="button" class="na-rail-out" onclick="nbLogout()">${ic('<path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>')}<span>Logout</span></button>
+        <div class="na-rail-foot"><b>NEST Small Finance Bank</b>Agartala Main · Branch 001<br>IFSC NEST0000925<br>24×7 Toll-Free: 1800-103-6378</div>
+      </nav>
+      <main style="min-width:0;max-width:none;width:100%;margin:0;padding:0">${main}</main>
     </div>
-    <div class="nb-foot">NEST Small Finance Bank · Nurturing Your Tomorrow · Branch 001 / IFSC NEST0000925 · Never share your Password, OTP or TPIN with anyone.</div>`;
+    <div class="na-foot">NEST Small Finance Bank Ltd. · Nurturing Your Tomorrow · Never share your Password, OTP or TPIN with anyone.</div>
+    <nav class="na-mob-dock" aria-label="Mobile Navigation">
+      ${navItems.map(([k,lbl,d])=>`<button type="button" class="${NB_TAB==k?'on':''}" onclick="nbGo('${k}')">${ic(d)}<span>${lbl.replace('Send Money','Send').replace('My ','')}</span>${k==='crd'&&nbGetCustomerPreApproved(rec.cif).length?'<i class="na-dock-dot" aria-hidden="true"></i>':''}</button>`).join('')}
+    </nav>`;
   if(NB_TAB=='acc')nbTxRender();
   if(NB_TAB=='dep')nbDepPrev();
   if(NB_TAB=='ln')nbLoanPrev();
+  if(NB_TAB=='home')nbAnimateNums();
+  nbDockSync();
 }
 function nbTxRows(){
   const rec=nbUserObj();if(!rec)return [];
