@@ -1149,6 +1149,96 @@ body.fc-open{overflow:hidden!important}
 .fc-mcc-grid{display:flex;flex-wrap:wrap;gap:6px}
 .fc-p-stat{font-size:11px;color:var(--ax-ink-2);display:inline-flex;align-items:center;gap:5px}
 .fc-p-stat i{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block}
+
+/* FINCARROT v2: Card Galleries, Flip Preview, API Pipeline, BRE Trace & API Hub */
+.fc-view-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fc-filter-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1;min-width:0}
+.fc-filter-bar input.fc-q{max-width:260px;min-width:160px;height:34px!important;margin:0!important;font-size:12.5px!important;border-radius:10px!important}
+.fc-pills{display:flex;gap:5px;flex-wrap:wrap}
+.fc-pill{height:28px;padding:0 10px;border-radius:99px;border:1px solid var(--ax-line-strong);background:var(--ax-surface);color:var(--ax-ink-2);font:600 11px/1 inherit;cursor:pointer;white-space:nowrap;transition:all .14s ease}
+.fc-pill:hover{border-color:#ea580c;color:var(--ax-ink)}
+.fc-pill.on{background:#111827;border-color:#111827;color:#fff}
+[data-theme="dark"] .fc-pill.on{background:#ff6b00;border-color:#ff6b00;color:#fff}
+.fc-seg{display:inline-flex;background:var(--ax-surface-3);border:1px solid var(--ax-line);border-radius:10px;padding:2px;gap:2px;flex:none}
+.fc-seg button{height:28px;padding:0 11px;border:0;border-radius:8px;background:transparent;color:var(--ax-ink-2);font:600 11.5px/1 inherit;cursor:pointer;white-space:nowrap;transition:all .14s ease}
+.fc-seg button.on{background:var(--ax-surface);color:var(--ax-ink);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.fc-prod-tile.clickable{cursor:pointer}
+.fc-card-item{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0;box-sizing:border-box;transition:transform .18s var(--ax-spring),box-shadow .2s ease,border-color .16s ease}
+.fc-card-item:hover{transform:translateY(-2px);border-color:#ea580c;box-shadow:0 12px 28px rgba(15,23,42,.1)}
+.fc-card-wrap{position:relative;cursor:pointer}
+.fc-flip-btn{position:absolute;right:8px;top:8px;z-index:4;height:24px;padding:0 8px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:700 9.5px/1 inherit;letter-spacing:.04em;cursor:pointer}
+.fc-flip-btn:hover{background:#ea580c;border-color:#ea580c}
+.fc-card-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--ax-ink-2)}
+.fc-card-acts{display:flex;gap:5px;flex-wrap:wrap}
+.fc-card-acts .btn{margin:0!important;flex:1;min-width:0;height:30px;padding:0 8px;font-size:11px;justify-content:center}
+.fc-mini-ch{display:flex;gap:4px;flex-wrap:wrap}
+.fc-mini-ch span{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--ax-surface-3);color:var(--ax-ink-3);letter-spacing:.02em}
+.fc-mini-ch span.on{background:#e6f6f2;color:#0f5c52}
+[data-theme="dark"] .fc-mini-ch span.on{background:rgba(16,185,129,.18);color:#6ee7b7}
+.fc-mode-tabs{display:inline-flex;background:var(--ax-surface-3);border:1px solid var(--ax-line);border-radius:11px;padding:3px;gap:3px;margin-bottom:12px;flex-wrap:wrap}
+.fc-mode-tabs button{border:0;background:transparent;color:var(--ax-ink-2);font:650 12px/1 inherit;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.fc-mode-tabs button.on{background:var(--ax-surface);color:var(--ax-ink);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.fc-snap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 4px}
+.fc-snap{background:var(--ax-surface-2);border:1px solid var(--ax-line);border-radius:10px;padding:8px 10px;min-width:0}
+.fc-snap small{display:block;font-size:10px;font-weight:600;color:var(--ax-ink-3);text-transform:uppercase;letter-spacing:.04em}
+.fc-snap b{display:block;font-size:13px;color:var(--ax-ink);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-pipe{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.fc-pipe-step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:11px;border:1px solid var(--ax-line);background:var(--ax-surface-2);font-size:12px;transition:all .18s ease}
+.fc-pipe-step.run{border-color:#ea580c;background:#fff7ed}
+[data-theme="dark"] .fc-pipe-step.run{background:rgba(249,115,22,.12)}
+.fc-pipe-step.ok{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.06)}
+.fc-pipe-step.warn{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08)}
+.fc-pipe-step.fail{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.07)}
+.fc-pipe-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.fc-pipe-dot{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none;background:var(--ax-surface-3);color:var(--ax-ink-3)}
+.fc-pipe-step.run .fc-pipe-dot{background:#ea580c;color:#fff}
+.fc-pipe-step.ok .fc-pipe-dot{background:#10b981;color:#fff}
+.fc-pipe-step.warn .fc-pipe-dot{background:#f59e0b;color:#fff}
+.fc-pipe-step.fail .fc-pipe-dot{background:#ef4444;color:#fff}
+.fc-pipe-r{display:flex;align-items:center;gap:6px;flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:var(--ax-ink-2)}
+.fc-http{padding:2px 6px;border-radius:5px;font-weight:700;background:#e6f6f2;color:#0f5c52}
+.fc-http.warn{background:#fef3e2;color:#92400e}
+.fc-http.fail{background:#fee9e9;color:#991b1b}
+.fc-elig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px;margin-top:10px}
+.fc-elig-card{border:1px solid var(--ax-line);background:var(--ax-surface);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.fc-elig-card.best{border-color:#10b981;box-shadow:0 0 0 1px rgba(16,185,129,.25)}
+.fc-elig-mini{height:68px;border-radius:9px;padding:8px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;font-size:10.5px}
+.fc-elig-mini img{height:14px;width:auto;max-width:52px;object-fit:contain;background:#fff;border-radius:3px;padding:1px 3px}
+.fc-api-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.fc-api-card{background:var(--ax-surface);border:1px solid var(--ax-line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fc-api-card.off{opacity:.62}
+.fc-api-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.fc-api-dot{width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block;margin-right:5px}
+.fc-api-dot.off{background:#94a3b8}
+.fc-api-ep{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;background:var(--ax-surface-2);border:1px solid var(--ax-line);border-radius:7px;padding:5px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ax-ink-2)}
+.fc-360-tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--ax-line);padding-bottom:8px;margin-bottom:12px}
+.fc-360-tabs button{border:1px solid var(--ax-line);background:var(--ax-surface-2);color:var(--ax-ink-2);border-radius:99px;padding:5px 11px;font:650 11.5px/1 inherit;cursor:pointer;white-space:nowrap}
+.fc-360-tabs button.on{background:#111827;border-color:#111827;color:#fff}
+[data-theme="dark"] .fc-360-tabs button.on{background:#ff6b00;border-color:#ff6b00;color:#fff}
+.fc-tl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.fc-tl-step{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--ax-surface-3);color:var(--ax-ink-3)}
+.fc-tl-step.done{background:#e6f6f2;color:#0f5c52}
+.fc-tl-step.cur{background:#fff7ed;color:#c2410c;border:1px solid #fdba74}
+.fc-wt-ok{color:#0f5c52;font-weight:700;font-size:11.5px}
+.fc-wt-bad{color:#b91c1c;font-weight:700;font-size:11.5px}
+.fc-auto-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;background:#e6f6f2;color:#0f5c52;border:1px solid rgba(16,185,129,.3);border-radius:99px;padding:3px 9px;letter-spacing:.02em}
+[data-theme="dark"] .fc-auto-badge{background:rgba(16,185,129,.16);color:#6ee7b7}
+.fc-bre-json{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;background:#0f172a;color:#e2e8f0;border-radius:11px;padding:12px;max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin-top:8px}
+.fc-card-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:nowrap;font-size:11.5px;color:var(--ax-ink-2)}
+.fc-card-meta>div{min-width:0;flex:1}
+.fc-card-meta>div b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-card-meta .tag{flex:none}
+@media(max-width:600px){
+  .fc-view-bar{flex-direction:column;align-items:stretch;gap:8px}
+  .fc-filter-bar{flex-direction:column;align-items:stretch;gap:7px;width:100%}
+  .fc-filter-bar input.fc-q{max-width:none!important;width:100%!important;min-width:0!important;box-sizing:border-box}
+  .fc-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .fc-pills::-webkit-scrollbar{display:none}
+  .fc-seg{align-self:flex-start}
+  .fc-snap-grid{grid-template-columns:1fr 1fr}
+  .fc-pipe-r{font-size:9.5px}
+}
+
 @media(max-width:900px){
   .fc-p-top{height:56px;padding:0 10px;gap:6px}
   .fc-p-sub,.fc-p-stat{display:none}
@@ -1523,7 +1613,7 @@ const MO={
   dash:'Branch summary, vault cash & end-of-day operations'
 };
 const FB='https://nest-b2aa1-default-rtdb.asia-southeast1.firebasedatabase.app/nest.json';
-const AR=['cust','kyc','tx','exc','apps','loans','cards','dep','si','chq','inv','tod','pools','clg','dd','col','clinks','lim','tf','hpr','drafts','bin','cibilReports','grievances','pps','cmsCatalog','cmsOffers','ccCards','cmsApps','cmsTx','cmsBatches','cmsBins','cmsDisputes','cmsTokens','cmsEmis','cmsAudit'];
+const AR=['cust','kyc','tx','exc','apps','loans','cards','dep','si','chq','inv','tod','pools','clg','dd','col','clinks','lim','tf','hpr','drafts','bin','cibilReports','grievances','pps','cmsCatalog','cmsOffers','ccCards','cmsApps','cmsTx','cmsBatches','cmsBins','cmsDisputes','cmsTokens','cmsEmis','cmsAudit','cmsApis','cmsApiLogs','cmsPreApps'];
 let D={vault:10000000},CA,CL,st;AR.forEach(k=>D[k]=[]);D.bur={};D.users={};D.roles=[];D.act={};
 const $=i=>document.getElementById(i),v=i=>$(i)?$(i).value.trim():'',M=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2}),
 rnd=(a,b)=>Math.floor(a+Math.random()*(b-a)),gen=(p,n)=>p+rnd(10**(n-1),10**n),now=()=>new Date().toLocaleString('en-IN'),
@@ -9156,28 +9246,30 @@ function openKpiDetail(key){
   });
 }
 /* ========== FINCARROT BY AJAX · Enterprise Card Management System (CMS) ========== */
-let FC_TAB='overview',FC_STUDIO_ID='',FC_UW_RES=null,FC_GEN_LAST=[],FC_REVEAL={};
+let FC_TAB='overview',FC_STUDIO_ID='',FC_UW_RES=null,FC_UW_PIPE=[],FC_UW_BUSY=false,FC_UW_MODE='ETB',FC_UW_JSON_OPEN=false;
+let FC_GEN_LAST=[],FC_REVEAL={},FC_FLIP={},FC_DC_VIEW='grid',FC_CC_VIEW='grid',FC_DC_FILT='ALL',FC_CC_FILT='ALL',FC_DC_NET='ALL',FC_CC_NET='ALL',FC_DC_Q='',FC_CC_Q='',FC_360_TAB='controls',FC_UW_SUB='auto';
 const FC_DEF_CATALOG=[
-  // 4 Debit Cards (matching NEST Debit Card brand lineup)
-  {id:'DC_EVERYDAY',cat:'DEBIT',name:'NEST Everyday Debit Card',tagline:'For Your Daily Needs',network:'RuPay',bin:'652101',joiningFee:0,annualFee:199,feeOffer:'ZERO_JOIN',waiverSpend:50000,atmLim:25000,posLim:60000,creditLim:0,apr:0,cashPct:0,grace:0,rewardRate:'1 pt / ₹100',forex:'3.5%',lounge:0,art:'sapphire-bird',c1:'#081f44',c2:'#154ea3',accent:'#60a5fa',imgUrl:'',features:['Secure Transactions','Contactless Payments','ATM Across India','24x7 Support'],active:true},
-  {id:'DC_PRIVILEGE',cat:'DEBIT',name:'NEST Privilege Debit Card',tagline:'More Privileges. More You.',network:'RuPay',bin:'652102',joiningFee:299,annualFee:349,feeOffer:'FYF',waiverSpend:100000,atmLim:50000,posLim:150000,creditLim:0,apr:0,cashPct:0,grace:0,rewardRate:'2 pts / ₹100',forex:'2.5%',lounge:1,art:'obsidian-gold',c1:'#0d0d10',c2:'#262018',accent:'#e3b659',imgUrl:'',features:['Exclusive Offers','Higher ATM Limits','Contactless NFC','1 Lounge / Qtr'],active:true},
-  {id:'DC_ELITE',cat:'DEBIT',name:'NEST Elite Debit Card',tagline:'Live Premium. Live Better.',network:'RuPay',bin:'652103',joiningFee:499,annualFee:599,feeOffer:'SPEND_WAIVER',waiverSpend:150000,atmLim:100000,posLim:300000,creditLim:0,apr:0,cashPct:0,grace:0,rewardRate:'4 pts / ₹100',forex:'1.99%',lounge:2,art:'amethyst-wave',c1:'#1c0b33',c2:'#581c87',accent:'#d8b4fe',imgUrl:'',features:['Premium Privileges','2 Lounge / Qtr','Dining & Travel','Priority Care'],active:true},
-  {id:'DC_NRI',cat:'DEBIT',name:'NEST NRI Debit Card',tagline:'Banking Without Borders.',network:'RuPay',bin:'652104',joiningFee:599,annualFee:799,feeOffer:'STD',waiverSpend:200000,atmLim:100000,posLim:400000,creditLim:0,apr:0,cashPct:0,grace:0,rewardRate:'3 pts / ₹100',forex:'0.99%',lounge:4,art:'nri-globe',c1:'#051126',c2:'#0b2d5c',accent:'#fbbf24',imgUrl:'',features:['International Usage','Low Forex 0.99%','Global ATM','4 Lounge / Qtr'],active:true},
-  // 6 Credit Cards (matching NEST Credit Card brand lineup)
-  {id:'CC_EVERYDAY',cat:'CREDIT',name:'Nest Everyday Card',tagline:'Spend Smart. Live Better.',network:'RuPay',bin:'607311',joiningFee:0,annualFee:499,feeOffer:'LTF',waiverSpend:50000,atmLim:0,posLim:0,creditLim:50000,apr:36,cashPct:25,grace:48,rewardRate:'2 pts / ₹100',forex:'3.5%',lounge:0,art:'sapphire-bird',c1:'#061838',c2:'#103d85',accent:'#93c5fd',imgUrl:'',features:['Shopping Discounts','Reward Points','Contactless','UPI on RuPay'],active:true},
-  {id:'CC_ELITE',cat:'CREDIT',name:'Nest Elite Card',tagline:'Premium Perks. Elevated Life.',network:'VISA Platinum',bin:'411142',joiningFee:1999,annualFee:1999,feeOffer:'SPEND_WAIVER',waiverSpend:250000,atmLim:0,posLim:0,creditLim:250000,apr:34,cashPct:30,grace:50,rewardRate:'5 pts / ₹100',forex:'1.99%',lounge:4,art:'obsidian-gold',c1:'#0a0a0d',c2:'#1f1b13',accent:'#eab308',imgUrl:'',features:['Airport Lounge Access','Premium Privileges','Enhanced Security','Concierge'],active:true},
-  {id:'CC_REWARDS',cat:'CREDIT',name:'Nest Rewards Card',tagline:'Earn More. Get More.',network:'RuPay Select',bin:'607322',joiningFee:499,annualFee:499,feeOffer:'FYF',waiverSpend:100000,atmLim:0,posLim:0,creditLim:100000,apr:36,cashPct:25,grace:48,rewardRate:'6X Rewards',forex:'2.99%',lounge:2,art:'amethyst-wave',c1:'#180a2b',c2:'#6b21a8',accent:'#f0abfc',imgUrl:'',features:['Higher Reward Points','Fuel Surcharge Waiver','Exclusive Offers','UPI Enabled'],active:true},
-  {id:'CC_TRAVEL',cat:'CREDIT',name:'Nest Travel Card',tagline:'Explore More. Worry Less.',network:'RuPay',bin:'607333',joiningFee:999,annualFee:999,feeOffer:'ZERO_JOIN',waiverSpend:150000,atmLim:0,posLim:0,creditLim:150000,apr:34,cashPct:25,grace:50,rewardRate:'4X Travel Miles',forex:'0%',lounge:6,art:'alpine-travel',c1:'#071b36',c2:'#1d4e89',accent:'#7dd3fc',imgUrl:'',features:['Travel Insurance Cover','Travel Benefits','No Forex Markup Fee','6 Lounge / Qtr'],active:true},
-  {id:'CC_SMARTCLICK',cat:'CREDIT',name:'Nest SmartClick Card',tagline:'Shop Online. Save More.',network:'VISA Platinum',bin:'411155',joiningFee:499,annualFee:499,feeOffer:'FYF',waiverSpend:75000,atmLim:0,posLim:0,creditLim:100000,apr:36,cashPct:20,grace:48,rewardRate:'5% Online Cashback',forex:'2.5%',lounge:1,art:'emerald-click',c1:'#041f1e',c2:'#0f5c52',accent:'#34d399',imgUrl:'',features:['Online Cashback Up to 5%','Exclusive Deals','Easy EMI Options','1% Fuel Waiver'],active:true},
-  {id:'CC_PULSE',cat:'CREDIT',name:'Nest Pulse Card',tagline:'Live More. Pay Less.',network:'RuPay',bin:'607344',joiningFee:299,annualFee:299,feeOffer:'LTF',waiverSpend:60000,atmLim:0,posLim:0,creditLim:75000,apr:38,cashPct:20,grace:48,rewardRate:'3X Dining & Movies',forex:'3.0%',lounge:1,art:'pulse-neon',c1:'#0b1026',c2:'#311042',accent:'#38bdf8',imgUrl:'',features:['Movie & Dining Offers','Entertainment Benefits','Lifestyle Privileges','UPI Ready'],active:true}
+  // 4 Debit Cards (NEST Debit Card brand lineup)
+  {id:'DC_EVERYDAY',cat:'DEBIT',name:'NEST Everyday Debit Card',tagline:'For Your Daily Needs',network:'RuPay',bin:'652101',joiningFee:0,annualFee:199,feeOffer:'ZERO_JOIN',waiverSpend:50000,atmLim:25000,posLim:60000,creditLim:0,apr:0,cashPct:0,grace:0,minCibil:0,minIncome:0,rewardRate:'1 pt / ₹100',forex:'3.5%',lounge:0,art:'sapphire-bird',c1:'#081f44',c2:'#154ea3',accent:'#60a5fa',imgUrl:'',features:['Secure Transactions','Contactless Payments','ATM Across India','24x7 Support'],active:true},
+  {id:'DC_PRIVILEGE',cat:'DEBIT',name:'NEST Privilege Debit Card',tagline:'More Privileges. More You.',network:'RuPay',bin:'652102',joiningFee:299,annualFee:349,feeOffer:'FYF',waiverSpend:100000,atmLim:50000,posLim:150000,creditLim:0,apr:0,cashPct:0,grace:0,minCibil:0,minIncome:0,rewardRate:'2 pts / ₹100',forex:'2.5%',lounge:1,art:'obsidian-gold',c1:'#0d0d10',c2:'#262018',accent:'#e3b659',imgUrl:'',features:['Exclusive Offers','Higher ATM Limits','Contactless NFC','1 Lounge / Qtr'],active:true},
+  {id:'DC_ELITE',cat:'DEBIT',name:'NEST Elite Debit Card',tagline:'Live Premium. Live Better.',network:'RuPay',bin:'652103',joiningFee:499,annualFee:599,feeOffer:'SPEND_WAIVER',waiverSpend:150000,atmLim:100000,posLim:300000,creditLim:0,apr:0,cashPct:0,grace:0,minCibil:0,minIncome:0,rewardRate:'4 pts / ₹100',forex:'1.99%',lounge:2,art:'amethyst-wave',c1:'#1c0b33',c2:'#581c87',accent:'#d8b4fe',imgUrl:'',features:['Premium Privileges','2 Lounge / Qtr','Dining & Travel','Priority Care'],active:true},
+  {id:'DC_NRI',cat:'DEBIT',name:'NEST NRI Debit Card',tagline:'Banking Without Borders.',network:'RuPay',bin:'652104',joiningFee:599,annualFee:799,feeOffer:'STD',waiverSpend:200000,atmLim:100000,posLim:400000,creditLim:0,apr:0,cashPct:0,grace:0,minCibil:0,minIncome:0,rewardRate:'3 pts / ₹100',forex:'0.99%',lounge:4,art:'nri-globe',c1:'#051126',c2:'#0b2d5c',accent:'#fbbf24',imgUrl:'',features:['International Usage','Low Forex 0.99%','Global ATM','4 Lounge / Qtr'],active:true},
+  // 6 Credit Cards (NEST Credit Card brand lineup)
+  {id:'CC_EVERYDAY',cat:'CREDIT',name:'Nest Everyday Card',tagline:'Spend Smart. Live Better.',network:'RuPay',bin:'607311',joiningFee:0,annualFee:499,feeOffer:'LTF',waiverSpend:50000,atmLim:0,posLim:0,creditLim:50000,apr:36,cashPct:25,grace:48,minCibil:660,minIncome:18000,rewardRate:'2 pts / ₹100',forex:'3.5%',lounge:0,art:'sapphire-bird',c1:'#061838',c2:'#103d85',accent:'#93c5fd',imgUrl:'',features:['Shopping Discounts','Reward Points','Contactless','UPI on RuPay'],active:true},
+  {id:'CC_PULSE',cat:'CREDIT',name:'Nest Pulse Card',tagline:'Live More. Pay Less.',network:'RuPay',bin:'607344',joiningFee:299,annualFee:299,feeOffer:'LTF',waiverSpend:60000,atmLim:0,posLim:0,creditLim:75000,apr:38,cashPct:20,grace:48,minCibil:680,minIncome:22000,rewardRate:'3X Dining & Movies',forex:'3.0%',lounge:1,art:'pulse-neon',c1:'#0b1026',c2:'#311042',accent:'#38bdf8',imgUrl:'',features:['Movie & Dining Offers','Entertainment Benefits','Lifestyle Privileges','UPI Ready'],active:true},
+  {id:'CC_SMARTCLICK',cat:'CREDIT',name:'Nest SmartClick Card',tagline:'Shop Online. Save More.',network:'VISA Platinum',bin:'411155',joiningFee:499,annualFee:499,feeOffer:'FYF',waiverSpend:75000,atmLim:0,posLim:0,creditLim:100000,apr:36,cashPct:20,grace:48,minCibil:700,minIncome:30000,rewardRate:'5% Online Cashback',forex:'2.5%',lounge:1,art:'emerald-click',c1:'#041f1e',c2:'#0f5c52',accent:'#34d399',imgUrl:'',features:['Online Cashback Up to 5%','Exclusive Deals','Easy EMI Options','1% Fuel Waiver'],active:true},
+  {id:'CC_REWARDS',cat:'CREDIT',name:'Nest Rewards Card',tagline:'Earn More. Get More.',network:'RuPay Select',bin:'607322',joiningFee:499,annualFee:499,feeOffer:'FYF',waiverSpend:100000,atmLim:0,posLim:0,creditLim:100000,apr:36,cashPct:25,grace:48,minCibil:700,minIncome:30000,rewardRate:'6X Rewards',forex:'2.99%',lounge:2,art:'amethyst-wave',c1:'#180a2b',c2:'#6b21a8',accent:'#f0abfc',imgUrl:'',features:['Higher Reward Points','Fuel Surcharge Waiver','Exclusive Offers','UPI Enabled'],active:true},
+  {id:'CC_TRAVEL',cat:'CREDIT',name:'Nest Travel Card',tagline:'Explore More. Worry Less.',network:'RuPay',bin:'607333',joiningFee:999,annualFee:999,feeOffer:'ZERO_JOIN',waiverSpend:150000,atmLim:0,posLim:0,creditLim:150000,apr:34,cashPct:25,grace:50,minCibil:730,minIncome:55000,rewardRate:'4X Travel Miles',forex:'0%',lounge:6,art:'alpine-travel',c1:'#071b36',c2:'#1d4e89',accent:'#7dd3fc',imgUrl:'',features:['Travel Insurance Cover','Travel Benefits','No Forex Markup Fee','6 Lounge / Qtr'],active:true},
+  {id:'CC_ELITE',cat:'CREDIT',name:'Nest Elite Card',tagline:'Premium Perks. Elevated Life.',network:'VISA Platinum',bin:'411142',joiningFee:1999,annualFee:1999,feeOffer:'SPEND_WAIVER',waiverSpend:250000,atmLim:0,posLim:0,creditLim:250000,apr:34,cashPct:30,grace:50,minCibil:750,minIncome:75000,rewardRate:'5 pts / ₹100',forex:'1.99%',lounge:4,art:'obsidian-gold',c1:'#0a0a0d',c2:'#1f1b13',accent:'#eab308',imgUrl:'',features:['Airport Lounge Access','Premium Privileges','Enhanced Security','Concierge'],active:true}
 ];
 const FC_DEF_RULES={
   minCibil:680,maxFoir:55,autoApproveScore:720,referScore:540,
-  minIncomeBase:20000,minIncomePremium:75000,incomeMult:3.2,
+  minIncomeBase:18000,minIncomePremium:75000,incomeMult:3.2,
   fdLtvPct:85,zeroFeeScore:780,defaultApr:36,cashPct:25,
   billingDay:15,graceDays:48,minAge:21,maxAge:65,
   wCibil:35,wFoir:20,wIncome:18,wRel:15,wVintage:12,
-  autoZeroFeeOffer:true,requireCleanDpd:true,allowSecuredOverride:true
+  autoZeroFeeOffer:true,requireCleanDpd:true,allowSecuredOverride:true,
+  koFrozen:true,koNpa:true,koDpd90:true,koAge:true
 };
 const FC_DEF_OFFERS=[
   {id:'OFR-LTF0',title:'₹0 Joining & Lifetime Free Welcome',type:'LTF',target:'PRIME',cardId:'ALL',value:'₹0 Joining + ₹0 Annual Fee',desc:'Auto-waived joining and annual fees for new cardholders with CIBIL ≥ 750 or active salary account.',pushed:14,accepted:6,active:true,at:'Launch Campaign'},
@@ -9198,6 +9290,17 @@ const FC_DEF_BINS=[
   {bin:'411155',network:'VISA Platinum',cat:'CREDIT',desc:'Nest SmartClick VISA BIN',len:16,active:true},
   {bin:'528190',network:'Mastercard',cat:'CREDIT',desc:'Future Mastercard World BIN',len:16,active:true}
 ];
+const FC_DEF_APIS=[
+  {id:'PAN_KYC',name:'Protean / NSDL PAN & CKYC API',grp:'IDENTITY',endpoint:'https://api.nestbank.in/v2/kyc/pan-ckyc-verify',auth:'mTLS + OAuth2',mode:'CORE SYNC',enabled:true,latency:118,lastHttp:200,lastAt:'Ready'},
+  {id:'CBS_EXP',name:'AJAX coreX 1 CBS Exposure API',grp:'CORE',endpoint:'https://corex1.nestbank.in/api/v1/customer/exposure',auth:'Internal JWT',mode:'LIVE CBS',enabled:true,latency:64,lastHttp:200,lastAt:'Ready'},
+  {id:'AA_CASH',name:'Sahamati Account Aggregator (AA) API',grp:'CASHFLOW',endpoint:'https://aa.nestbank.in/v2/fi/cashflow-summary',auth:'JWS + Consent Token',mode:'CORE SYNC',enabled:true,latency:185,lastHttp:200,lastAt:'Ready'},
+  {id:'CIBIL_S2S',name:'TransUnion CIBIL® Bureau S2S API',grp:'BUREAU',endpoint:'https://bureau.nestbank.in/tu/cibil/v3/cir-fetch',auth:'mTLS + RSA-2048',mode:'LIVE BUREAU',enabled:true,latency:312,lastHttp:200,lastAt:'Ready'},
+  {id:'HUNTER',name:'Hunter Fraud & Dedupe Engine API',grp:'RISK',endpoint:'https://risk.nestbank.in/v1/dedupe-aml-screen',auth:'API Key + HMAC',mode:'CORE SYNC',enabled:true,latency:82,lastHttp:200,lastAt:'Ready'},
+  {id:'BRE_V2',name:'FINCARROT Smart BRE v2 Decision API',grp:'ENGINE',endpoint:'https://fincarrot.nestbank.in/bre/v2/evaluate',auth:'Internal mTLS',mode:'LIVE ENGINE',enabled:true,latency:29,lastHttp:200,lastAt:'Ready'},
+  {id:'ISO_SW',name:'ISO-8583 Card Switch & Auth Gateway',grp:'SWITCH',endpoint:'tcp://switch.nestbank.in:8583/iso2003',auth:'ZMK / TLS 1.3',mode:'LIVE SWITCH',enabled:true,latency:41,lastHttp:200,lastAt:'Ready'},
+  {id:'HSM_PIN',name:'Thales payShield HSM (PIN & CVV)',grp:'SECURITY',endpoint:'https://hsm.nestbank.in/v1/crypto/pin-block',auth:'PKCS#11 mTLS',mode:'LIVE HSM',enabled:true,latency:19,lastHttp:200,lastAt:'Ready'},
+  {id:'NPCI_TOK',name:'NPCI RuPay / VISA Token Vault API',grp:'TOKEN',endpoint:'https://tok.nestbank.in/v2/cof/provision',auth:'JWE / Mutual TLS',mode:'LIVE VAULT',enabled:true,latency:146,lastHttp:200,lastAt:'Ready'}
+];
 const FC_OFFER_LBL={STD:'Standard Fee',ZERO_JOIN:'₹0 Joining Fee',FYF:'First-Year Free',LTF:'₹0 Joining & Annual (LTF)',SPEND_WAIVER:'Spend-Based Waiver'};
 const FC_OFFER_CLS={STD:'std',ZERO_JOIN:'free',FYF:'fyf',LTF:'free',SPEND_WAIVER:'waive'};
 
@@ -9207,13 +9310,21 @@ function cmsEnsureInit(){
   else D.cmsRules=Object.assign({},FC_DEF_RULES,D.cmsRules);
   if(!Array.isArray(D.cmsOffers)||!D.cmsOffers.length)D.cmsOffers=JSON.parse(JSON.stringify(FC_DEF_OFFERS));
   if(!Array.isArray(D.cmsBins)||!D.cmsBins.length)D.cmsBins=JSON.parse(JSON.stringify(FC_DEF_BINS));
-  ['ccCards','cmsApps','cmsTx','cmsBatches','cmsDisputes','cmsTokens','cmsEmis','cmsAudit'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[];});
+  if(!Array.isArray(D.cmsApis)||!D.cmsApis.length)D.cmsApis=JSON.parse(JSON.stringify(FC_DEF_APIS));
+  ['ccCards','cmsApps','cmsTx','cmsBatches','cmsDisputes','cmsTokens','cmsEmis','cmsAudit','cmsApiLogs','cmsPreApps'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[];});
   cmsSyncCT();
 }
 function cmsLogAudit(action,ref,detail){
   D.cmsAudit=D.cmsAudit||[];
   D.cmsAudit.unshift({id:gen('AUD',6),action,ref:ref||'-',detail:detail||'',user:(typeof cu==='function'?cu():'ADMIN'),at:now()});
   if(D.cmsAudit.length>150)D.cmsAudit=D.cmsAudit.slice(0,150);
+}
+function cmsLogApi(apiId,ref,http,ms,summary){
+  D.cmsApiLogs=D.cmsApiLogs||[];
+  const api=(D.cmsApis||[]).find(a=>a.id===apiId);
+  if(api){api.lastHttp=http;api.latency=ms;api.lastAt=now();}
+  D.cmsApiLogs.unshift({id:gen('API',6),apiId,name:api?api.name:apiId,ref:ref||'-',http,ms,summary:summary||'',at:now()});
+  if(D.cmsApiLogs.length>120)D.cmsApiLogs=D.cmsApiLogs.slice(0,120);
 }
 function fcDownloadCsv(fname,rows){
   const esc=x=>`"${String(x??'').replace(/"/g,'""')}"`;
@@ -9251,7 +9362,7 @@ function fcNetLogo(net){
 }
 function fcGenCardArt(p){
   const c1=p.c1||'#081f44',c2=p.c2||'#154ea3',ac=p.accent||'#60a5fa',art=p.art||'sapphire-bird';
-  const gid='fcg_'+String(p.id||'x').replace(/[^a-zA-Z0-9]/g,'')+'_'+Math.floor(Math.random()*9999);
+  const gid='fcg_'+String(p.id||'x').replace(/[^a-zA-Z0-9]/g,'')+'_'+Math.floor(Math.random()*99999);
   const bg=`<defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${E(c1)}"/><stop offset="100%" stop-color="${E(c2)}"/></linearGradient></defs><rect width="340" height="214" fill="url(#${gid})"/>`;
   if(art==='custom-image'&&p.imgUrl){
     return `<svg class="fc-art" viewBox="0 0 340 214" preserveAspectRatio="xMidYMid slice"><rect width="340" height="214" fill="${E(c1)}"/><image href="${E(p.imgUrl)}" width="340" height="214" preserveAspectRatio="xMidYMid slice" opacity=".92"/><rect width="340" height="214" fill="rgba(0,0,0,.22)"/></svg>`;
@@ -9274,6 +9385,12 @@ function fcGenCardArt(p){
   }
   return `<svg class="fc-art" viewBox="0 0 340 214" preserveAspectRatio="xMidYMid slice">${bg}${motif}</svg>`;
 }
+function fcFmtExp(e){
+  if(!e)return '09/31';
+  const s=String(e).trim();
+  const m=s.match(/^(\d{1,2})\/(\d{4})$/);
+  return m?('0'+m[1]).slice(-2)+'/'+m[2].slice(-2):s;
+}
 function fcRenderCardVisual(p,holder,num,exp,opts){
   opts=opts||{};
   const dnum=opts.reveal&&num?String(num).replace(/(.{4})/g,'$1 ').trim():(num?mask(num):`${p.bin||'652101'}•• •••• 0042`);
@@ -9286,7 +9403,7 @@ function fcRenderCardVisual(p,holder,num,exp,opts){
       <div class="fc-cvv-strip"><span style="font-size:9px;letter-spacing:.08em;color:#475569">AUTHORISED SIGNATURE · CVV</span><b>${opts.reveal?(opts.cvv||'742'):'•••'}</b></div>
       <div style="padding:12px 16px;font-size:9px;color:#94a3b8;line-height:1.45;margin-top:auto">
         Issued by <b>NEST Small Finance Bank Ltd.</b> on <b>FINCARROT BY AJAX</b> CMS.<br>
-        24x7 Card Block / Toll-Free: <b>1800-103-6378</b> · customercare@nestbank.in
+        BIN <b>${E(p.bin||'652101')}</b> · 24x7 Block / Helpline: <b>1800-103-6378</b>
       </div>
     </div>`;
   }
@@ -9299,12 +9416,12 @@ function fcRenderCardVisual(p,holder,num,exp,opts){
     <div class="fc-card-mid">
       <span class="fc-chip"></span>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2"><path d="M5 12.5a7 7 0 0 1 0-1"/><path d="M8.5 15.5a10 10 0 0 0 0-7"/><path d="M12 18a14 14 0 0 0 0-12"/><path d="M15.5 20.5a18 18 0 0 0 0-17"/></svg>
-      <span style="font-size:9px;opacity:.82;margin-left:auto;text-transform:uppercase;letter-spacing:.06em">${E(p.name.replace(/^NEST\s+/i,''))}</span>
+      <span style="font-size:9px;opacity:.85;margin-left:auto;text-transform:uppercase;letter-spacing:.06em">${E(p.name.replace(/^NEST\s+/i,''))}</span>
     </div>
     <div class="fc-card-num">${E(dnum)}</div>
     <div class="fc-card-bot">
       <div class="fc-card-holder"><small>Cardholder</small><b>${E(holder||'ANGAJIT SARKAR')}</b></div>
-      <div style="text-align:right;font-size:8px;opacity:.88;margin-right:auto;margin-left:10px"><span style="opacity:.65">THRU</span><br><b>${E(exp||'09/31')}</b></div>
+      <div style="text-align:right;font-size:8px;opacity:.88;margin-right:auto;margin-left:10px"><span style="opacity:.65">THRU</span><br><b>${E(fcFmtExp(exp))}</b></div>
       <span class="fc-card-net">${fcNetLogo(p.network)}<span>${catLbl}</span></span>
     </div>
   </div>`;
@@ -9326,7 +9443,7 @@ function openFinCarrotPortal(tab){
     document.body.classList.add('fc-open');
     RN.crd();
     prog(100);setTimeout(axSyncHide,140);
-  },180);
+  },160);
 }
 function closeFinCarrotPortal(){
   const ov=$('fc_portal');
@@ -9336,11 +9453,11 @@ function closeFinCarrotPortal(){
     document.body.classList.remove('fc-open');
     if(cur==='crd')go('dash');
     prog(100);setTimeout(axSyncHide,120);
-  },150);
+  },140);
 }
 function fcSwitchTab(tab){
   FC_TAB=tab;
-  axSyncOpen(`Loading ${tab.toUpperCase()} module…`,160,RN.crd);
+  axSyncOpen(`Loading ${tab.toUpperCase()} module…`,140,RN.crd);
 }
 function fcGenLuhnNum(binPrefix,len){
   const p=String(binPrefix||'652101').replace(/\D/g,'').slice(0,10)||'652101';
@@ -9352,8 +9469,64 @@ function fcGenLuhnNum(binPrefix,len){
 }
 function fcRandCvv(){return String(100+Math.floor(Math.random()*900));}
 function fcRandExp(yrs){const d=new Date();return ('0'+(d.getMonth()+1)).slice(-2)+'/'+String(d.getFullYear()+(yrs||5)).slice(-2);}
+function fcMonthsSince(str){
+  if(!str)return 12;
+  const d=new Date(String(str).includes('/')&&String(str).split('/').length===3?String(str).split(',')[0].split('/').reverse().join('-'):str);
+  if(isNaN(d.getTime()))return 18;
+  const nowD=new Date();
+  return Math.max(1,(nowD.getFullYear()-d.getFullYear())*12+(nowD.getMonth()-d.getMonth()));
+}
+function fcCustAge(c){
+  if(c&&c.dob&&typeof age==='function'){const a=age(c.dob);if(a>=18&&a<=100)return Math.round(a);}
+  return 32;
+}
+function fcFetchCustomerSignals(c){
+  const lns=(D.loans||[]).filter(l=>l.cif===c.cif&&l.st!=='REVERSED');
+  const actLns=lns.filter(l=>l.st==='ACTIVE');
+  const emi=Math.round(actLns.reduce((s,l)=>s+(+l.emi||0),0));
+  const maxDpd=lns.reduce((m,l)=>Math.max(m,+l.dpd||0),0);
+  const hasNpa=lns.some(l=>l.st==='WRITTEN_OFF'||/NPA|LOSS|DOUBT/.test(String(l.ac||'')));
+  const fdTot=Math.round((D.dep||[]).filter(d=>d.cif===c.cif&&d.st==='ACTIVE').reduce((s,d)=>s+(d.type==='FD'?+d.amt:(+d.amt*(+d.paid||0))),0));
+  const casa=Math.max(0,Math.round(+c.bal||0));
+  const txList=(D.tx||[]).filter(t=>t.acc===c.acc&&t.st!=='D');
+  const crSum=txList.filter(t=>t.type==='CR'&&!/reversal|contra/i.test(t.note||'')).reduce((s,t)=>s+(+t.amt||0),0);
+  const bounces=txList.filter(t=>/bounce|return|ecs fail|dishon/i.test(t.note||'')).length;
+  const aaIncome=crSum>0?Math.max(+c.inc||0,Math.round(crSum/Math.max(1,Math.min(6,Math.ceil(txList.length/4))))):(+c.inc||45000);
+  const vintage=fcMonthsSince(c.opened||c.d);
+  const dcCnt=(D.cards||[]).filter(k=>k.cif===c.cif&&k.st!=='HOTLISTED').length;
+  const ccCnt=(D.ccCards||[]).filter(k=>k.cif===c.cif&&k.st!=='HOTLISTED').length;
+  const existRep=(D.cibilReports||[]).find(r=>r.cif===c.cif||(c.pan&&String(r.idNo||'').toUpperCase()===String(c.pan||'').toUpperCase()));
+  const dupPan=(D.cust||[]).filter(x=>c.pan&&String(x.pan||'').toUpperCase()===String(c.pan||'').toUpperCase()).length>1;
+  return {
+    cif:c.cif,acc:c.acc,name:c.name,pan:c.pan||'',mob:c.mob||'',ckyc:c.ckyc||'',dob:c.dob||'',
+    age:fcCustAge(c),status:c.status||'ACTIVE',frz:c.frz||'',occ:c.occ||'Salaried',
+    income:Math.max(0,+c.inc||0)||aaIncome,aaIncome,declaredIncome:+c.inc||0,
+    emi,maxDpd,hasNpa,fd:fdTot,casa,avgBal:Math.round((casa+crSum*0.18)),bounces,
+    vintage,dcCnt,ccCnt,loanCnt:actLns.length,dupPan,
+    kycOk:!!(c.pan||c.ckyc||c.aad),cibilHit:!!((D.bur||{})[c.cif]||existRep),
+    cibilScore:+(D.bur||{})[c.cif]||(existRep?+existRep.score:0),
+    cibilEcn:existRep?existRep.ecn:''
+  };
+}
+function fcAutoPullCibil(sig){
+  let rep=(D.cibilReports||[]).find(r=>r.cif===sig.cif||(sig.pan&&String(r.idNo||'').toUpperCase()===String(sig.pan||'').toUpperCase()));
+  if(rep&&sig.cibilScore>0)return {score:+sig.cibilScore,ecn:rep.ecn,source:'CIBIL_CACHE',rep};
+  if(sig.cibilScore>0&&!rep){
+    const built=typeof cibBuildReport==='function'?cibBuildReport({cif:sig.cif==='NTB'?'':sig.cif,name:sig.name,idType:'PAN',idNo:sig.pan||sig.cif||'ABCDE1234F',dob:sig.dob||'1992-05-15',mob:sig.mob||'9800000000',em:'',purpose:'Credit Card Issuance'}):{score:sig.cibilScore,ecn:'ECN'+gen('',8),summary:{utilPct:24,enquiries:1,maxDpd:sig.maxDpd||0}};
+    built.score=sig.cibilScore;
+    D.cibilReports=D.cibilReports||[];
+    D.cibilReports.unshift(built);
+    if(sig.cif&&sig.cif!=='NTB')D.bur[sig.cif]=built.score;
+    return {score:built.score,ecn:built.ecn,source:'CIBIL_S2S_LIVE',rep:built};
+  }
+  const fresh=typeof cibBuildReport==='function'?cibBuildReport({cif:sig.cif==='NTB'?'':sig.cif,name:sig.name,idType:'PAN',idNo:sig.pan||sig.cif||'ABCDE1234F',dob:sig.dob||'1992-05-15',mob:sig.mob||'9800000000',em:'',purpose:'Credit Card Issuance'}):{score:732,ecn:'ECN'+gen('',8),summary:{utilPct:28,enquiries:1,maxDpd:0}};
+  D.cibilReports=D.cibilReports||[];
+  D.cibilReports.unshift(fresh);
+  if(sig.cif&&sig.cif!=='NTB')D.bur[sig.cif]=fresh.score;
+  return {score:fresh.score,ecn:fresh.ecn,source:'CIBIL_S2S_NEW_PULL',rep:fresh};
+}
 
-/* ---------- Credit Policy & BRE Underwriting Engine ---------- */
+/* ---------- Smart BRE Decision Engine v2 (Rule Trace + All-Card Matching) ---------- */
 function fcEvalUnderwriting(inp,prod){
   const r=D.cmsRules||FC_DEF_RULES;
   const cibil=+inp.cibil||0;
@@ -9365,47 +9538,79 @@ function fcEvalUnderwriting(inp,prod){
   const ageY=Math.max(18,+inp.age||30);
   const dpd=Math.max(0,+inp.dpd||0);
   const foir=inc>0?(emi/inc*100):100;
+  const targetMinInc=(prod.creditLim>=150000||/ELITE|TRAVEL/.test(prod.id))?(+prod.minIncome||r.minIncomePremium):(+prod.minIncome||r.minIncomeBase);
+  const prodMinCib=+prod.minCibil||r.minCibil;
 
   const sCibil=Math.min(100,Math.max(0,((cibil-550)/300)*100));
   const sFoir=foir<=20?100:foir<=35?84:foir<=r.maxFoir?62:foir<=70?30:10;
-  const targetMinInc=(prod.creditLim>=150000||/ELITE|TRAVEL/.test(prod.id))?r.minIncomePremium:r.minIncomeBase;
   const sInc=Math.min(100,Math.round((inc/Math.max(1,targetMinInc*1.8))*100));
   const sRel=Math.min(100,Math.round((casa/150000)*55+(fdBal/100000)*45));
   const sVint=Math.min(100,Math.round((vint/36)*100));
 
   const wSum=(+r.wCibil||35)+(+r.wFoir||20)+(+r.wIncome||18)+(+r.wRel||15)+(+r.wVintage||12);
   let score=Math.round(((sCibil*r.wCibil)+(sFoir*r.wFoir)+(sInc*r.wIncome)+(sRel*r.wRel)+(sVint*r.wVintage))/Math.max(1,wSum)*10);
-  const flags=[];
-  if(r.requireCleanDpd&&dpd>30){score-=Math.min(260,dpd*2);flags.push(`Active delinquency (${dpd}d DPD)`)}
-  if(ageY<r.minAge||ageY>r.maxAge){score-=120;flags.push(`Age ${ageY} outside ${r.minAge}–${r.maxAge} policy band`)}
-  if(cibil<r.minCibil&&!(r.allowSecuredOverride&&fdBal>=25000))flags.push(`CIBIL ${cibil} below policy floor ${r.minCibil}`);
-  if(foir>r.maxFoir)flags.push(`FOIR ${foir.toFixed(1)}% exceeds ${r.maxFoir}% cap`);
-  if(inc<targetMinInc&&fdBal<25000)flags.push(`Monthly income ${M(inc)} below tier norm ${M(targetMinInc)}`);
-  score=Math.max(120,Math.min(980,score));
+  const flags=[],trace=[];
+  const addRule=(code,rule,actual,thresh,status,msg)=>trace.push({code,rule,actual,thresh,status,msg});
 
+  // Policy Hard Knockouts
+  let hardKo=false;
+  if(r.koFrozen&&inp.accStatus&&inp.accStatus!=='ACTIVE'){hardKo=true;flags.push(`Account status ${inp.accStatus}`);addRule('KO-01','Account Active Check',inp.accStatus,'ACTIVE','FAIL','Account is frozen/dormant/closed');}
+  else addRule('KO-01','Account Active Check',inp.accStatus||'NTB','ACTIVE / NTB','PASS','No account restriction');
+  if(r.koNpa&&inp.hasNpa){hardKo=true;flags.push('Historical NPA / Write-Off detected');addRule('KO-02','NPA / Write-Off Screen','FLAGGED','CLEAN','FAIL','Negative credit classification');}
+  else addRule('KO-02','NPA / Write-Off Screen','CLEAN','CLEAN','PASS','Zero write-off / NPA tags');
+  if(r.koDpd90&&dpd>=90){hardKo=true;flags.push(`Severe delinquency (${dpd}d DPD)`);addRule('KO-03','Severe DPD Knockout',`${dpd} days`,'< 90 days','FAIL','Policy block on 90+ DPD');}
+  else if(r.requireCleanDpd&&dpd>30){score-=Math.min(240,dpd*2);flags.push(`Active delinquency (${dpd}d DPD)`);addRule('KO-03','Delinquency Conduct',`${dpd} days`,'≤ 30 days','WARN','Score penalized for overdue');}
+  else addRule('KO-03','Delinquency Conduct',`${dpd} days`,'≤ 30 days','PASS','Clean repayment history');
+  if(r.koAge&&(ageY<r.minAge||ageY>r.maxAge)){hardKo=true;score-=120;flags.push(`Age ${ageY} outside ${r.minAge}–${r.maxAge}`);addRule('KO-04','Applicant Age Band',`${ageY} yrs`,`${r.minAge}–${r.maxAge} yrs`,'FAIL','Outside eligible age policy');}
+  else addRule('KO-04','Applicant Age Band',`${ageY} yrs`,`${r.minAge}–${r.maxAge} yrs`,'PASS','Within policy band');
+  if(inp.dupPan){flags.push('Duplicate PAN detected in dedupe');addRule('DD-01','Fraud / PAN Dedupe','DUPLICATE','UNIQUE','WARN','Review duplicate CIF before issue');}
+  else addRule('DD-01','Fraud / PAN Dedupe','UNIQUE','UNIQUE','PASS','Zero duplicate hits');
+  if(cibil>=prodMinCib)addRule('BR-01','TransUnion CIBIL Floor',cibil,`≥ ${prodMinCib}`,'PASS','Meets bureau threshold');
+  else if(r.allowSecuredOverride&&fdBal>=25000){flags.push(`CIBIL ${cibil} below ${prodMinCib}; eligible via FD Secured`);addRule('BR-01','TransUnion CIBIL Floor',cibil,`≥ ${prodMinCib}`,'WARN','FD-Backed Secured override eligible');}
+  else{flags.push(`CIBIL ${cibil} below policy floor ${prodMinCib}`);addRule('BR-01','TransUnion CIBIL Floor',cibil,`≥ ${prodMinCib}`,'FAIL','Below minimum bureau norm');}
+  if(foir<=r.maxFoir)addRule('BR-02','FOIR Cap Check',`${foir.toFixed(1)}%`,`≤ ${r.maxFoir}%`,'PASS','Comfortable debt burden');
+  else{flags.push(`FOIR ${foir.toFixed(1)}% exceeds ${r.maxFoir}% cap`);addRule('BR-02','FOIR Cap Check',`${foir.toFixed(1)}%`,`≤ ${r.maxFoir}%`,'FAIL','High existing EMI burden');}
+  if(inc>=targetMinInc)addRule('BR-03','Minimum Income Norm',M(inc),`≥ ${M(targetMinInc)}`,'PASS','Meets card tier income');
+  else if(fdBal>=25000)addRule('BR-03','Minimum Income Norm',M(inc),`FD ≥ ₹25,000`,'WARN','Covered by FD collateral');
+  else{flags.push(`Monthly income ${M(inc)} below ${M(targetMinInc)}`);addRule('BR-03','Minimum Income Norm',M(inc),`≥ ${M(targetMinInc)}`,'FAIL','Below product income floor');}
+
+  score=Math.max(120,Math.min(980,score));
   const securedLimit=fdBal>=20000?Math.round(fdBal*(r.fdLtvPct/100)/1000)*1000:0;
   const incLimit=Math.round((inc*(+r.incomeMult||3.2)*(cibil>=780?1.3:cibil>=730?1.1:0.85))/1000)*1000;
   let recLim=Math.max(25000,Math.min(Math.max(prod.creditLim*2,300000),Math.max(incLimit,securedLimit)));
-  if(securedLimit>incLimit&&cibil<r.minCibil)recLim=securedLimit;
+  if(securedLimit>incLimit&&cibil<prodMinCib)recLim=securedLimit;
 
-  let band='HIGH RISK',decision='DECLINE',securedOnly=false;
-  if(score>=800&&!flags.some(f=>/delinquency/.test(f))){band='PRIME';decision='AUTO_APPROVE';}
-  else if(score>=r.autoApproveScore&&!flags.some(f=>/delinquency|below policy/.test(f))){band='NEAR-PRIME';decision='AUTO_APPROVE';}
-  else if(r.allowSecuredOverride&&fdBal>=25000&&dpd<=30){band='SECURED FD';decision='AUTO_APPROVE';securedOnly=true;recLim=Math.max(20000,securedLimit);flags.push('Eligible under FD-Backed Secured Card Program');}
-  else if(score>=r.referScore){band='STANDARD';decision='REFER_CREDIT';}
+  let band='SUB-PRIME',decision='DECLINE',securedOnly=false;
+  if(hardKo){band='POLICY BLOCK';decision='DECLINE';}
+  else if(score>=800&&!flags.some(f=>/delinquency|below|exceeds/i.test(f))){band='PRIME';decision='AUTO_APPROVE';}
+  else if(score>=r.autoApproveScore&&!flags.some(f=>/delinquency|below|exceeds/i.test(f))){band='NEAR-PRIME';decision='AUTO_APPROVE';}
+  else if(r.allowSecuredOverride&&fdBal>=25000&&dpd<=30&&!inp.hasNpa){band='SECURED FD';decision='AUTO_APPROVE';securedOnly=true;recLim=Math.max(20000,securedLimit);addRule('BR-04','FD Secured Counter-Offer',M(fdBal),`LTV ${r.fdLtvPct}%`,'PASS',`Secured limit ${M(recLim)}`);}
+  else if(score>=r.referScore&&!hardKo){band='STANDARD';decision='REFER_CREDIT';}
   else{band='SUB-PRIME';decision='DECLINE';}
 
   const apr=band==='PRIME'?Math.max(24,(+prod.apr||r.defaultApr)-6):band==='NEAR-PRIME'?Math.max(28,(+prod.apr||r.defaultApr)-2):(+prod.apr||r.defaultApr);
   const zeroFeeEligible=!!r.autoZeroFeeOffer&&(score>=r.zeroFeeScore||prod.feeOffer==='LTF');
   const feeOffer=zeroFeeEligible?'LTF':(prod.feeOffer||'STD');
+  addRule('PR-01','Dynamic Pricing & Offer',`${apr}% p.a.`,zeroFeeEligible?'₹0 LTF Qualified':FC_OFFER_LBL[feeOffer]||'STD','PASS',`Sanctioned limit ${M(recLim)}`);
+
   const factors=[
     ['TransUnion CIBIL Bureau',Math.round(sCibil),`${cibil||'No Hit'} / 900 · wt ${r.wCibil}%`,sCibil>=70?'#10b981':sCibil>=45?'#f59e0b':'#ef4444'],
     ['FOIR & Repayment Capacity',Math.round(sFoir),`${foir.toFixed(1)}% · wt ${r.wFoir}%`,sFoir>=70?'#10b981':sFoir>=45?'#f59e0b':'#ef4444'],
-    ['Income Strength',Math.round(sInc),`${M(inc)}/m · wt ${r.wIncome}%`,sInc>=70?'#10b981':sInc>=45?'#f59e0b':'#ef4444'],
+    ['Verified Income / AA Cashflow',Math.round(sInc),`${M(inc)}/m · wt ${r.wIncome}%`,sInc>=70?'#10b981':sInc>=45?'#f59e0b':'#ef4444'],
     ['CASA & FD Relationship',Math.round(sRel),`CASA ${M(casa)} · FD ${M(fdBal)} · wt ${r.wRel}%`,sRel>=60?'#10b981':sRel>=35?'#f59e0b':'#64748b'],
     ['Relationship Vintage',Math.round(sVint),`${vint} mo · wt ${r.wVintage}%`,sVint>=60?'#10b981':sVint>=30?'#f59e0b':'#64748b']
   ];
-  return {score,band,decision,recLim,apr,feeOffer,zeroFeeEligible,securedOnly,foir,flags,factors,prodId:prod.id,prodName:prod.name,at:now()};
+  return {score,band,decision,hardKo,recLim,apr,feeOffer,zeroFeeEligible,securedOnly,foir,flags,trace,factors,prodId:prod.id,prodName:prod.name,at:now(),ecn:inp.cibilEcn||'',cibil};
+}
+function fcMatchAllCards(inp){
+  const ccProds=(D.cmsCatalog||[]).filter(p=>p.cat==='CREDIT'&&p.active!==false);
+  return ccProds.map(p=>{
+    const ev=fcEvalUnderwriting(inp,p);
+    return {prod:p,eval:ev};
+  }).sort((a,b)=>{
+    const ord={AUTO_APPROVE:0,REFER_CREDIT:1,DECLINE:2};
+    return (ord[a.eval.decision]-ord[b.eval.decision])||(b.prod.creditLim-a.prod.creditLim);
+  });
 }
 
 function fcNavGroups(){
@@ -9413,13 +9618,14 @@ function fcNavGroups(){
   const openDsp=(D.cmsDisputes||[]).filter(d=>d.st!=='RESOLVED').length;
   return [
     ['Overview',[['overview','Overview & Lineup','']]],
-    ['Card Programs',[
+    ['Card Portfolios',[
       ['debit','Debit Card Desk',(D.cards||[]).length],
       ['credit','Credit Card Desk',(D.ccCards||[]).length],
       ['studio','Design Studio',(D.cmsCatalog||[]).length]
     ]],
-    ['Credit & Campaigns',[
-      ['uw','Underwriting & BRE',pendUw||''],
+    ['API Engine & Credit',[
+      ['uw','API Underwriting & BRE',pendUw||''],
+      ['apis','API & Switch Hub',(D.cmsApis||[]).filter(a=>a.enabled!==false).length],
       ['offers','Offers & Fee Waivers',(D.cmsOffers||[]).filter(o=>o.active).length]
     ]],
     ['Switch & Operations',[
@@ -9434,7 +9640,7 @@ function fcRenderPortalNav(){
   const grps=fcNavGroups();
   if($('fc_p_side')){
     $('fc_p_side').innerHTML=grps.map(([g,items])=>`<div><div class="fc-p-grp-lbl">${E(g)}</div>${items.map(([id,lbl,cnt])=>`<button type="button" class="fc-p-nav ${FC_TAB===id?'on':''}" onclick="fcSwitchTab('${id}')"><span>${E(lbl)}</span>${cnt!==''?`<span class="fc-cnt">${cnt}</span>`:''}</button>`).join('')}</div>`).join('')+
-      `<div style="margin-top:auto;padding:10px;border-top:1px solid var(--ax-line);font-size:10.5px;color:var(--ax-ink-3)"><div><b>FINCARROT BY AJAX</b></div><div>User: <b>${E(typeof cu==='function'?cu():'ADMIN')}</b></div><div>Branch SOL: <b>001</b></div></div>`;
+      `<div style="margin-top:auto;padding:10px;border-top:1px solid var(--ax-line);font-size:10.5px;color:var(--ax-ink-3)"><div><b>FINCARROT BY AJAX</b></div><div>User: <b>${E(typeof cu==='function'?cu():'ADMIN')}</b></div><div>BRE Engine: <b style="color:#10b981">ONLINE</b></div><div>Branch SOL: <b>001</b></div></div>`;
   }
   if($('fc_p_mobtabs')){
     const flat=grps.flatMap(([,items])=>items);
@@ -9450,14 +9656,14 @@ function fcHeroHtml(){
       <div class="fc-mark" style="background:#fff7ed;box-shadow:none;border:1px solid #fed7aa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M16.2 5.8a3.4 3.4 0 0 0-4.8.2L4.9 17.9c-.4.8.3 1.6 1.1 1.2l11.9-6.6a3.4 3.4 0 0 0-1.7-6.7Z" fill="#ff6b00"/><path d="M16.8 5.2c.6-1.5 1.9-2.5 3.6-2.7-.2 1.7-1.2 3-2.7 3.6l-.9-.9Z" fill="#22c55e"/></svg></div>
       <div>
         <h4>FINCARROT <span class="fc-by">BY AJAX</span></h4>
-        <p>Standalone Card Management System (CMS) · Credit Underwriting &amp; BRE, Design Studio, Supplementary Cards, EMI &amp; Tokenisation Vault · ${actDc} Debit · ${actCc} Credit${pendUw?` · ${pendUw} Pending Credit Review`:''}</p>
+        <p>Enterprise Card Management System · API-Driven Underwriting &amp; BRE, Live Card Galleries, ISO-8583 Switch, EMI &amp; Token Vault · ${actDc} Active Debit · ${actCc} Active Credit${pendUw?` · ${pendUw} In Credit Review`:''}</p>
       </div>
     </div>
     <div class="fc-hero-acts">
-      <button type="button" class="btn fc-pri" onclick="fcSwitchTab('uw')">Credit Underwriting</button>
-      <button type="button" class="btn fc-ghost" onclick="fcSwitchTab('studio')">Design Studio</button>
+      <button type="button" class="btn fc-pri" onclick="fcSwitchTab('uw')">API Underwriting</button>
+      <button type="button" class="btn fc-ghost" onclick="fcSwitchTab('debit')">Issued Cards (${(D.cards||[]).length+(D.ccCards||[]).length})</button>
+      <button type="button" class="btn fc-ghost" onclick="fcSwitchTab('apis')">API Hub</button>
       <button type="button" class="btn fc-ghost" onclick="fcExportBrandSheet()">Brand Sheet (A4)</button>
-      <button type="button" class="btn fc-ghost" onclick="fcExportPortfolioCsv()">Export CSV</button>
     </div>
   </div>`;
 }
@@ -9472,6 +9678,7 @@ RN.crd=()=>{
   else if(FC_TAB==='debit')body=fcRenderDebitDesk();
   else if(FC_TAB==='credit')body=fcRenderCreditDesk();
   else if(FC_TAB==='uw')body=fcRenderUw();
+  else if(FC_TAB==='apis')body=fcRenderApiHub();
   else if(FC_TAB==='studio')body=fcRenderStudio();
   else if(FC_TAB==='offers')body=fcRenderOffers();
   else if(FC_TAB==='bin')body=fcRenderBin();
@@ -9490,9 +9697,84 @@ RN.crd=()=>{
     }
     fcStudioLivePreview();
   }
-  if(FC_TAB==='uw'&&$('fc_uw_cif')&&$('fc_uw_cif').value)fcUwAutofill(true);
   if(typeof axTriggerStagger==='function')axTriggerStagger(root);
 };
+
+/* ---------- Product 360° Specification Sheet ---------- */
+function fcOpenProduct360(id){
+  const p=fcProdOf(id);
+  const isCC=p.cat==='CREDIT';
+  const issued=(isCC?D.ccCards:D.cards).filter(k=>fcProdOf(k.type).id===p.id);
+  const activeCnt=issued.filter(k=>k.st==='ACTIVE').length;
+  const totLim=isCC?issued.reduce((s,k)=>s+(+k.limit||0),0):0;
+  const body=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px">
+      ${fcRenderCardVisual(p,'CARDHOLDER NAME','','09/31')}
+      ${fcRenderCardVisual(p,'CARDHOLDER NAME','','09/31',{back:true,cvv:'•••'})}
+    </div>
+    <div class="fc-snap-grid">
+      <div class="fc-snap"><small>Category / Network</small><b>${E(p.cat)} · ${E(p.network)}</b></div>
+      <div class="fc-snap"><small>BIN Range</small><b class="mono">${E(p.bin)}</b></div>
+      <div class="fc-snap"><small>Issued / Active</small><b>${issued.length} / ${activeCnt}</b></div>
+      <div class="fc-snap"><small>${isCC?'Total Book Limit':'Default ATM / POS'}</small><b>${isCC?M(totLim):M(p.atmLim||25000)+' / '+M(p.posLim||60000)}</b></div>
+    </div>
+    <div class="ax-sheet-sec"><h5>Key Features &amp; Benefits</h5><div class="fc-feat-list">${(p.features||[]).map(f=>`<span>${E(f)}</span>`).join('')}</div></div>
+    <div class="ax-sheet-sec"><h5>MITC — Schedule of Fees &amp; Terms</h5><div class="tw">${KV([
+      ['Fee Offer Program',fcFeePill(p)],
+      ['Joining / Annual Fee',`₹${+p.joiningFee||0} / ₹${+p.annualFee||0} (+GST)`],
+      ['Annual Fee Waiver Spend',M(p.waiverSpend||0)],
+      ['Reward Earn Rate',E(p.rewardRate||'Standard Points')],
+      ['Lounge Access',`${+p.lounge||0} Domestic Visit(s) / Qtr`],
+      ['Forex Markup Fee',E(p.forex||'3.5%')],
+      ...(isCC?[
+        ['Default Sanction Limit',M(p.creditLim||50000)],
+        ['Finance Charge (APR)',`${+p.apr||36}% p.a. (${((+p.apr||36)/12).toFixed(2)}% p.m.)`],
+        ['Interest-Free Grace Period',`${+p.grace||48} days`],
+        ['Min Policy CIBIL / Income',`${+p.minCibil||680} / ${M(+p.minIncome||18000)} per month`]
+      ]:[
+        ['Daily ATM Limit',M(p.atmLim||25000)],
+        ['Daily POS / E-Com Limit',M(p.posLim||60000)]
+      ])
+    ])}</div></div>
+    ${issued.length?`<div class="ax-sheet-sec"><h5>Issued Cardholders (${issued.length})</h5>${TB(['Card No','Holder','CIF','Status'],issued.slice(0,12).map(k=>TRK(`axSheetClose();fcOpenCard360('${E(k.no)}','${p.cat}')`,[mask(k.no),E(k.name),E(k.cif),`<span class="tag ${k.st==='ACTIVE'?'ok':k.st==='BLOCKED'?'wn':'er'}">${E(k.st)}</span>`])),1)}</div>`:''}`;
+  const foot=(isCC?`<button type="button" class="btn" style="background:#ea580c;border-color:#ea580c" onclick="axSheetClose();FC_TAB='uw';FC_UW_SUB='auto';RN.crd();setTimeout(()=>{if($('fc_uw_prod'))$('fc_uw_prod').value='${E(p.id)}';},30)">Underwrite with API</button>`:`<button type="button" class="btn" onclick="axSheetClose();FC_TAB='debit';RN.crd();setTimeout(()=>{if($('fc_dc_prod'))$('fc_dc_prod').value='${E(p.id)}';},30)">Issue This Debit Card</button>`)+
+    `<button type="button" class="btn soft" onclick="axSheetClose();fcStudioEdit('${E(p.id)}')">Edit in Design Studio</button>`+
+    `<button type="button" class="btn o" onclick="axSheetClose();fcSwitchTab('${isCC?'credit':'debit'}')">View Issued Cards</button>`;
+  axSheetOpen(p.name,`${p.tagline||'Product Specification'} · BIN ${p.bin} · ${p.network}`,body,foot);
+}
+
+/* ---------- Helper: Visual Card Item Renderer ---------- */
+function fcIssuedCardTile(k,cat){
+  const isCC=cat==='CREDIT';
+  const p=fcProdOf(k.type);
+  const flip=!!FC_FLIP[k.no];
+  const rev=!!FC_REVEAL[k.no];
+  const ch=k.ch||{dom:1,intl:0,ecom:1,tap:1};
+  const pct=isCC&&k.limit?Math.min(100,Math.round(((+k.used||0)/(+k.limit||1))*100)):0;
+  const col=pct>80?'#dc2626':pct>50?'#f59e0b':'#10b981';
+  return `<div class="fc-card-item">
+    <div class="fc-card-wrap" onclick="fcOpenCard360('${E(k.no)}','${cat}')">
+      ${fcRenderCardVisual(p,k.name,k.no,k.exp,{back:flip,reveal:rev,cvv:k.cvv||'742'})}
+    </div>
+    <div class="fc-card-meta">
+      <div style="min-width:0"><b style="color:var(--ax-ink);font-size:13px">${E(k.name)}</b><div style="font-size:11px;color:var(--ax-ink-3)">${E(p.name)} · ${E(k.cif||'-')}</div></div>
+      <span class="tag ${k.st==='ACTIVE'?'ok':k.st==='BLOCKED'?'wn':'er'}">${E(k.st)}</span>
+    </div>
+    ${isCC?`<div style="font-size:11.5px;color:var(--ax-ink-2)"><div style="display:flex;justify-content:space-between"><span>Limit <b>${M(k.limit)}</b></span><span>Used <b>${pct}%</b> (${M(k.used||0)})</span></div><div class="fc-util-bar"><i style="width:${pct}%;background:${col}"></i></div></div>`:`<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ax-ink-2)"><span>ATM <b>${M(k.atm)}</b></span><span>POS <b>${M(k.pos)}</b></span><span>A/C <b>${E(String(k.acc||'').slice(-6))}</b></span></div>`}
+    <div class="fc-mini-ch">
+      <span class="${ch.dom?'on':''}">DOM</span>
+      <span class="${ch.ecom?'on':''}">ECOM</span>
+      <span class="${ch.tap?'on':''}">TAP</span>
+      <span class="${ch.intl?'on':''}">INTL</span>
+      ${k.feeOffer?`<span class="${k.feeOffer==='LTF'||k.feeOffer==='FYF'||k.feeOffer==='ZERO'?'on':''}">${E(k.feeOffer)}</span>`:''}
+    </div>
+    <div class="fc-card-acts">
+      <button type="button" class="btn s" onclick="fcOpenCard360('${E(k.no)}','${cat}')">360°</button>
+      <button type="button" class="btn s soft" onclick="FC_FLIP['${E(k.no)}']=!FC_FLIP['${E(k.no)}'];RN.crd()">${flip?'Front':'Flip'}</button>
+      <button type="button" class="btn s soft" onclick="FC_REVEAL['${E(k.no)}']=!FC_REVEAL['${E(k.no)}'];RN.crd()">${rev?'Mask':'PAN'}</button>
+      ${isCC?`<button type="button" class="btn s o" onclick="fcCcPayBill('${E(k.no)}')">Pay</button>`:(k.st==='ACTIVE'?`<button type="button" class="btn s o" onclick="kSet('${E(k.no)}','BLOCKED')">Freeze</button>`:k.st==='BLOCKED'?`<button type="button" class="btn s gr" onclick="kSet('${E(k.no)}','ACTIVE')">Unfreeze</button>`:`<button type="button" class="btn s o" onclick="kRe('${E(k.no)}')">Reissue</button>`)}
+    </div>
+  </div>`;
+}
 
 /* ---------- TAB 1: Overview & Brand Lineup ---------- */
 function fcRenderOverview(){
@@ -9503,45 +9785,87 @@ function fcRenderOverview(){
   const totUsed=cc.filter(k=>k.st==='ACTIVE').reduce((s,k)=>s+(+k.used||0),0);
   const util=totLim?((totUsed/totLim)*100).toFixed(1):'0.0';
   const freeOffers=(D.cmsOffers||[]).filter(o=>o.active).length;
-  const cifs=[...new Set(cc.map(k=>k.cif))];
-  const avgCib=cifs.length?Math.round(cifs.reduce((s,cf)=>s+(+(D.bur||{})[cf]||730),0)/cifs.length):(Object.values(D.bur||{}).length?Math.round(Object.values(D.bur).reduce((a,b)=>a+(+b||0),0)/Object.values(D.bur).length):742);
   const debits=(D.cmsCatalog||[]).filter(p=>p.cat==='DEBIT');
   const credits=(D.cmsCatalog||[]).filter(p=>p.cat==='CREDIT');
+  const recentCards=[...cc.slice(-2).reverse().map(k=>({k,cat:'CREDIT'})),...dc.slice(-4).reverse().map(k=>({k,cat:'DEBIT'}))].slice(0,4);
   return `<div class="logo-strip">${BLG('RUPAY')}${BLG('VISA')}${BLG('MASTERCARD')}${BLG('NPCI')}${BLG('UPI')}</div>
   <div class="fc-kpi-grid">
-    <div class="fc-kpi ax-click" onclick="fcSwitchTab('debit')"><small>Active Debit Cards</small><strong>${dcAct} / ${dc.length}</strong><em>${debits.length} brand variants</em></div>
-    <div class="fc-kpi ax-click" onclick="fcSwitchTab('credit')"><small>Active Credit Cards</small><strong>${ccAct} / ${cc.length}</strong><em>${credits.length} credit products</em></div>
+    <div class="fc-kpi ax-click" onclick="fcSwitchTab('debit')"><small>Active Debit Cards</small><strong>${dcAct} / ${dc.length}</strong><em>Click to view card gallery</em></div>
+    <div class="fc-kpi ax-click" onclick="fcSwitchTab('credit')"><small>Active Credit Cards</small><strong>${ccAct} / ${cc.length}</strong><em>${credits.length} credit variants</em></div>
     <div class="fc-kpi ax-click" onclick="fcSwitchTab('credit')"><small>Credit Limit Book</small><strong>${M(totLim)}</strong><em>Utilization ${util}% (${M(totUsed)})</em></div>
-    <div class="fc-kpi ax-click" onclick="fcSwitchTab('uw')"><small>Pending Credit Review</small><strong>${(D.cmsApps||[]).filter(a=>a.st==='REFER'||a.st==='REFER_CREDIT').length}</strong><em>Avg CIBIL ${avgCib}</em></div>
-    <div class="fc-kpi ax-click" onclick="fcSwitchTab('offers')"><small>Active Fee &amp; Push Offers</small><strong>${freeOffers}</strong><em>₹0 LTF &amp; FYF enabled</em></div>
+    <div class="fc-kpi ax-click" onclick="fcSwitchTab('uw')"><small>Credit Review Queue</small><strong>${(D.cmsApps||[]).filter(a=>a.st==='REFER'||a.st==='REFER_CREDIT').length}</strong><em>API-driven BRE Engine</em></div>
+    <div class="fc-kpi ax-click" onclick="fcSwitchTab('apis')"><small>Live API Connectors</small><strong>${(D.cmsApis||[]).filter(a=>a.enabled!==false).length} / ${(D.cmsApis||[]).length}</strong><em>CIBIL · AA · PAN · Switch</em></div>
+    <div class="fc-kpi ax-click" onclick="fcSwitchTab('offers')"><small>Active Fee Offers</small><strong>${freeOffers}</strong><em>₹0 LTF &amp; FYF enabled</em></div>
     <div class="fc-kpi ax-click" onclick="fcSwitchTab('tokens')"><small>CoF / Device Tokens</small><strong>${(D.cmsTokens||[]).filter(t=>t.st==='ACTIVE').length}</strong><em>RBI Tokenisation Vault</em></div>
-    <div class="fc-kpi ax-click" onclick="fcSwitchTab('bin')"><small>Embossing Queue</small><strong>${(D.cmsBatches||[]).filter(b=>b.st!=='ACTIVATED').length}</strong><em>${(D.cmsBins||[]).length} active BIN ranges</em></div>
   </div>
-  <div class="card"><b><span>NEST Debit Card Lineup (${debits.length} Designs)</span><button type="button" class="btn s o" style="margin:0" onclick="fcStudioNew('DEBIT')">+ Add Debit Design</button></b>
-    <div class="fc-gallery">${debits.map(p=>`<div class="fc-prod-tile">
+  ${recentCards.length?`<div class="card"><b><span>Issued Customer Cards — Quick View (${dc.length+cc.length} Total)</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s soft" style="margin:0" onclick="fcSwitchTab('debit')">All Debit Cards (${dc.length})</button><button type="button" class="btn s soft" style="margin:0" onclick="fcSwitchTab('credit')">All Credit Cards (${cc.length})</button></div></b>
+    <div class="fc-gallery">${recentCards.map(x=>fcIssuedCardTile(x.k,x.cat)).join('')}</div>
+  </div>`:''}
+  <div class="card"><b><span>NEST Debit Card Products (${debits.length} — Click any card for full details)</span><button type="button" class="btn s o" style="margin:0" onclick="fcStudioNew('DEBIT')">+ Add Debit Design</button></b>
+    <div class="fc-gallery">${debits.map(p=>`<div class="fc-prod-tile clickable" onclick="fcOpenProduct360('${E(p.id)}')">
       ${fcRenderCardVisual(p,'ANGAJIT SARKAR','','09/31')}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div><b style="font-size:13.5px">${E(p.name)}</b><div style="font-size:11.5px;color:var(--ax-ink-2)">${E(p.tagline||'')}</div></div>${fcFeePill(p)}</div>
       <div class="fc-feat-list">${(p.features||[]).slice(0,4).map(f=>`<span>${E(f)}</span>`).join('')}</div>
       <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ax-ink-3)"><span>BIN ${E(p.bin)} · ATM ${M(p.atmLim||25000)}</span><span>POS ${M(p.posLim||60000)}</span></div>
-      <div style="display:flex;gap:6px"><button type="button" class="btn s" style="flex:1;margin:0" onclick="FC_TAB='debit';RN.crd();setTimeout(()=>{if($('fc_dc_prod'))$('fc_dc_prod').value='${E(p.id)}';},30)">Issue Card</button><button type="button" class="btn s soft" style="margin:0" onclick="fcStudioEdit('${E(p.id)}')">Edit Design</button></div>
+      <div style="display:flex;gap:6px"><button type="button" class="btn s" style="flex:1;margin:0" onclick="event.stopPropagation();FC_TAB='debit';RN.crd();setTimeout(()=>{if($('fc_dc_prod'))$('fc_dc_prod').value='${E(p.id)}';},30)">Issue Card</button><button type="button" class="btn s soft" style="margin:0" onclick="event.stopPropagation();fcOpenProduct360('${E(p.id)}')">Details</button><button type="button" class="btn s soft" style="margin:0" onclick="event.stopPropagation();fcStudioEdit('${E(p.id)}')">Edit</button></div>
     </div>`).join('')}</div>
   </div>
-  <div class="card"><b><span>NEST Credit Card Lineup (${credits.length} Designs)</span><button type="button" class="btn s o" style="margin:0" onclick="fcStudioNew('CREDIT')">+ Introduce Credit Card</button></b>
-    <div class="fc-gallery">${credits.map(p=>`<div class="fc-prod-tile">
+  <div class="card"><b><span>NEST Credit Card Products (${credits.length} — Click any card for full details)</span><button type="button" class="btn s o" style="margin:0" onclick="fcStudioNew('CREDIT')">+ Introduce Credit Card</button></b>
+    <div class="fc-gallery">${credits.map(p=>`<div class="fc-prod-tile clickable" onclick="fcOpenProduct360('${E(p.id)}')">
       ${fcRenderCardVisual(p,'ANGAJIT SARKAR','','09/31')}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div><b style="font-size:13.5px">${E(p.name)}</b><div style="font-size:11.5px;color:var(--ax-ink-2)">${E(p.tagline||'')}</div></div>${fcFeePill(p)}</div>
       <div class="fc-feat-list">${(p.features||[]).slice(0,4).map(f=>`<span>${E(f)}</span>`).join('')}</div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ax-ink-3)"><span>Default Limit ${M(p.creditLim||50000)}</span><span>APR ${p.apr||36}% · Forex ${E(p.forex||'3.5%')}</span></div>
-      <div style="display:flex;gap:6px"><button type="button" class="btn s" style="flex:1;margin:0;background:#ea580c;border-color:#ea580c" onclick="FC_TAB='uw';RN.crd();setTimeout(()=>{if($('fc_uw_prod'))$('fc_uw_prod').value='${E(p.id)}';},30)">Underwrite</button><button type="button" class="btn s soft" style="margin:0" onclick="fcStudioEdit('${E(p.id)}')">Edit Design</button></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ax-ink-3)"><span>Limit ${M(p.creditLim||50000)} · Min CIBIL ${+p.minCibil||680}</span><span>APR ${p.apr||36}%</span></div>
+      <div style="display:flex;gap:6px"><button type="button" class="btn s" style="flex:1;margin:0;background:#ea580c;border-color:#ea580c" onclick="event.stopPropagation();FC_TAB='uw';FC_UW_SUB='auto';RN.crd();setTimeout(()=>{if($('fc_uw_prod'))$('fc_uw_prod').value='${E(p.id)}';},30)">Underwrite</button><button type="button" class="btn s soft" style="margin:0" onclick="event.stopPropagation();fcOpenProduct360('${E(p.id)}')">Details</button><button type="button" class="btn s soft" style="margin:0" onclick="event.stopPropagation();fcStudioEdit('${E(p.id)}')">Edit</button></div>
     </div>`).join('')}</div>
   </div>`;
 }
 
-/* ---------- TAB 2: Debit Card Desk ---------- */
+/* ---------- TAB 2: Debit Card Desk (Visual Gallery + Table + Issue Form) ---------- */
 function fcRenderDebitDesk(){
   const prods=(D.cmsCatalog||[]).filter(p=>p.cat==='DEBIT'&&p.active!==false);
   const custOpts=(D.cust||[]).filter(c=>c.status==='ACTIVE').slice(0,120).map(c=>`<option value="${E(c.acc)}">${E(c.acc)} · ${E(c.name)} (${E(c.cif)})</option>`).join('');
-  return `<div class="card"><b><span>Issue New Debit Card (BIN + Luhn + Fee Waiver)</span></b>
+  const all=(D.cards||[]).slice().reverse();
+  const q=FC_DC_Q.trim().toLowerCase();
+  const list=all.filter(k=>{
+    const p=fcProdOf(k.type);
+    if(FC_DC_FILT!=='ALL'&&k.st!==FC_DC_FILT)return false;
+    if(FC_DC_NET!=='ALL'&&!String(p.network||k.network||'RuPay').toUpperCase().includes(FC_DC_NET))return false;
+    if(q&&!(`${k.name} ${k.cif} ${k.acc} ${k.no} ${p.name}`).toLowerCase().includes(q))return false;
+    return true;
+  });
+  return `<div class="card"><b><span>Debit Card Portfolio (${list.length} of ${(D.cards||[]).length})</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="fcExportPortfolioCsv()">Export CSV</button><button type="button" class="btn s" style="margin:0" onclick="const f=$('fc_dc_issue_box');if(f){f.classList.toggle('hid');f.scrollIntoView({behavior:'smooth'});}">+ Issue New Debit Card</button></div></b>
+    <div class="fc-view-bar">
+      <div class="fc-filter-bar">
+        <input class="fc-q" value="${E(FC_DC_Q)}" placeholder="Search name, CIF, A/C, card no…" oninput="FC_DC_Q=this.value;RN.crd()">
+        <div class="fc-pills">
+          ${[['ALL','All'],['ACTIVE','Active'],['BLOCKED','Frozen'],['HOTLISTED','Hotlisted']].map(([id,lb])=>`<button type="button" class="fc-pill ${FC_DC_FILT===id?'on':''}" onclick="FC_DC_FILT='${id}';RN.crd()">${lb}</button>`).join('')}
+        </div>
+        <div class="fc-pills">
+          ${[['ALL','All Networks'],['RUPAY','RuPay'],['VISA','VISA'],['MASTER','Mastercard']].map(([id,lb])=>`<button type="button" class="fc-pill ${FC_DC_NET===id?'on':''}" onclick="FC_DC_NET='${id}';RN.crd()">${lb}</button>`).join('')}
+        </div>
+      </div>
+      <div class="fc-seg">
+        <button type="button" class="${FC_DC_VIEW==='grid'?'on':''}" onclick="FC_DC_VIEW='grid';RN.crd()">Cards</button>
+        <button type="button" class="${FC_DC_VIEW==='table'?'on':''}" onclick="FC_DC_VIEW='table';RN.crd()">Table</button>
+      </div>
+    </div>
+    ${list.length?(FC_DC_VIEW==='grid'?`<div class="fc-gallery">${list.map(k=>fcIssuedCardTile(k,'DEBIT')).join('')}</div>`:TB(['Card No','Holder / Design','Expiry','Fee / Offer','Limits','Channels','Status','Actions'],list.map(k=>{
+      const p=fcProdOf(k.type),ch=k.ch||{dom:1,intl:0,ecom:1,tap:1};
+      const tg=(key,lb)=>`<button type="button" class="btn s ${ch[key]?'gr':'soft'}" style="margin:2px 2px 0 0;height:22px;padding:0 6px;font-size:10px" onclick="event.stopPropagation();kTog('${E(k.no)}','${key}')">${lb}:${ch[key]?'ON':'OFF'}</button>`;
+      return TRK(`fcOpenCard360('${E(k.no)}','DEBIT')`,[
+        axIdLink(k.no,mask(k.no),1),
+        `<div style="display:flex;align-items:center;gap:8px">${fcCardSw(p)}<div><b>${E(k.name)}</b><br><small>${E(p.name)}</small></div></div>`,
+        fcFmtExp(k.exp),
+        `<span class="fc-fee-pill ${k.feeOffer==='LTF'||k.feeOffer==='ZERO'?'free':'std'}">${E(k.feeOffer||p.feeOffer||'STD')}</span>`,
+        `ATM ${M(k.atm)}<br><small>POS ${M(k.pos)}</small>`,
+        k.st!=='HOTLISTED'?tg('dom','Dom')+tg('intl','Intl')+tg('ecom','ECom')+tg('tap','Tap'):'<small>Off</small>',
+        `<span class="tag ${k.st==='ACTIVE'?'ok':k.st==='BLOCKED'?'wn':'er'}">${E(k.st)}</span>`,
+        `<button type="button" class="btn s soft" style="margin:0" onclick="event.stopPropagation();fcOpenCard360('${E(k.no)}','DEBIT')">360°</button>`+(k.st==='ACTIVE'?` <button type="button" class="btn s o" style="margin:0" onclick="event.stopPropagation();kSet('${E(k.no)}','BLOCKED')">Freeze</button>`:k.st==='BLOCKED'?` <button type="button" class="btn s gr" style="margin:0" onclick="event.stopPropagation();kSet('${E(k.no)}','ACTIVE')">Unfreeze</button>`:` <button type="button" class="btn s" style="margin:0" onclick="event.stopPropagation();kRe('${E(k.no)}')">Reissue</button>`)
+      ]);
+    }),1)):'<div class="okban">No debit cards match your current search or filters.</div>'}
+  </div>
+  <div class="card" id="fc_dc_issue_box"><b><span>Issue New Debit Card (BIN + Luhn + Fee Waiver)</span></b>
     <div class="g">
       <div><label>Account Number <span class="req">*</span></label><input id="fc_dc_acc" list="fc_acc_dl" placeholder="9250..."><datalist id="fc_acc_dl">${custOpts}</datalist></div>
       <div><label>Debit Card Product / Design <span class="req">*</span></label><select id="fc_dc_prod">${prods.map(p=>`<option value="${E(p.id)}">${E(p.name)} (${E(p.network)} · ${FC_OFFER_LBL[p.feeOffer||'STD']})</option>`).join('')}</select></div>
@@ -9556,22 +9880,6 @@ function fcRenderDebitDesk(){
       <button type="button" class="btn" onclick="fcIssueDebit()">Generate &amp; Issue Debit Card</button>
       <button type="button" class="btn o" onclick="fcSwitchTab('bin')">Generate Numbers in BIN Lab</button>
     </div>
-  </div>
-  <div class="card"><b><span>Debit Card Portfolio (${(D.cards||[]).length})</span></b>
-    ${TB(['Card No','Holder / Design','Expiry','Fee / Offer','Limits','Channels','Status','Actions'],(D.cards||[]).slice().reverse().map(k=>{
-      const p=fcProdOf(k.type),ch=k.ch||{dom:1,intl:0,ecom:1,tap:1};
-      const tg=(key,lb)=>`<button type="button" class="btn s ${ch[key]?'gr':'soft'}" style="margin:2px 2px 0 0;height:22px;padding:0 6px;font-size:10px" onclick="event.stopPropagation();kTog('${E(k.no)}','${key}')">${lb}:${ch[key]?'ON':'OFF'}</button>`;
-      return TRK(`fcOpenCard360('${E(k.no)}','DEBIT')`,[
-        axIdLink(k.no,mask(k.no),1),
-        `<div style="display:flex;align-items:center;gap:8px">${fcCardSw(p)}<div><b>${E(k.name)}</b><br><small>${E(p.name)}</small></div></div>`,
-        k.exp,
-        `<span class="fc-fee-pill ${k.feeOffer==='LTF'||k.feeOffer==='ZERO'?'free':'std'}">${E(k.feeOffer||p.feeOffer||'STD')}</span>`,
-        `ATM ${M(k.atm)}<br><small>POS ${M(k.pos)}</small>`,
-        k.st!=='HOTLISTED'?tg('dom','Dom')+tg('intl','Intl')+tg('ecom','ECom')+tg('tap','Tap'):'<small>Off</small>',
-        `<span class="tag ${k.st==='ACTIVE'?'ok':k.st==='BLOCKED'?'wn':'er'}">${E(k.st)}</span>`,
-        `<button type="button" class="btn s soft" style="margin:0" onclick="event.stopPropagation();fcOpenCard360('${E(k.no)}','DEBIT')">360°</button>`+(k.st==='ACTIVE'?` <button type="button" class="btn s o" style="margin:0" onclick="event.stopPropagation();kSet('${E(k.no)}','BLOCKED')">Freeze</button>`:k.st==='BLOCKED'?` <button type="button" class="btn s gr" style="margin:0" onclick="event.stopPropagation();kSet('${E(k.no)}','ACTIVE')">Unfreeze</button>`:` <button type="button" class="btn s" style="margin:0" onclick="event.stopPropagation();kRe('${E(k.no)}')">Reissue</button>`)
-      ]);
-    }),1)}
   </div>`;
 }
 function fcIssueDebit(){
@@ -9590,14 +9898,40 @@ function fcIssueDebit(){
   if(jf>0&&availBal(c)>=jf)post(c,jf,'DR',`Debit Card Joining Fee – ${p.name}`);
   D.cards.push(k);
   D.cmsBatches.unshift({id:gen('EMB',6),cardNo:finalNo,cat:'DEBIT',prod:p.name,holder:k.name,mode:dl,st:k.dispatch,awb:gen('NSFB',8),at:now()});
+  cmsLogAudit('DEBIT_ISSUED',mask(finalNo),`${p.name} · ${c.cif} · Fee ${fo}`);
   save();RN.crd();fcOpenCard360(finalNo,'DEBIT');T(`Issued ${p.name} (${mask(finalNo)})`);
 }
 
-/* ---------- TAB 3: Credit Card Desk ---------- */
+/* ---------- TAB 3: Credit Card Desk (Visual Gallery + Table) ---------- */
 function fcRenderCreditDesk(){
-  const cc=D.ccCards||[];
-  return `<div class="card"><b><span>Credit Card Portfolio (${cc.length})</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="fcExportPortfolioCsv()">Export CSV</button><button type="button" class="btn s" style="margin:0;background:#ea580c;border-color:#ea580c" onclick="fcSwitchTab('uw')">+ Underwrite &amp; Issue</button></div></b>
-    ${cc.length?TB(['Card No','Holder / Variant','Limit &amp; Utilization','Billed / Unbilled','APR / Rewards','Fee / Auto-Pay','Status','Actions'],cc.slice().reverse().map(k=>{
+  const cc=(D.ccCards||[]).slice().reverse();
+  const q=FC_CC_Q.trim().toLowerCase();
+  const list=cc.filter(k=>{
+    const p=fcProdOf(k.type);
+    if(FC_CC_FILT==='ADDON'&&!k.addonOf)return false;
+    else if(FC_CC_FILT==='SECURED'&&!k.secured)return false;
+    else if(['ACTIVE','BLOCKED','HOTLISTED'].includes(FC_CC_FILT)&&k.st!==FC_CC_FILT)return false;
+    if(FC_CC_NET!=='ALL'&&!String(p.network||k.network||'RuPay').toUpperCase().includes(FC_CC_NET))return false;
+    if(q&&!(`${k.name} ${k.cif} ${k.acc} ${k.no} ${p.name}`).toLowerCase().includes(q))return false;
+    return true;
+  });
+  return `<div class="card"><b><span>Credit Card Portfolio (${list.length} of ${(D.ccCards||[]).length})</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s o" style="margin:0" onclick="fcExportPortfolioCsv()">Export CSV</button><button type="button" class="btn s" style="margin:0;background:#ea580c;border-color:#ea580c" onclick="fcSwitchTab('uw')">+ Run API Underwriting</button></div></b>
+    <div class="fc-view-bar">
+      <div class="fc-filter-bar">
+        <input id="fc_cc_q_in" class="fc-q" value="${E(FC_CC_Q)}" placeholder="Search name, CIF, card no, variant…" oninput="FC_CC_Q=this.value;const pos=this.selectionStart;RN.crd();const el=$('fc_cc_q_in');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}">
+        <div class="fc-pills">
+          ${[['ALL','All'],['ACTIVE','Active'],['BLOCKED','Frozen'],['ADDON','Add-On'],['SECURED','FD Secured'],['HOTLISTED','Hotlisted']].map(([id,lb])=>`<button type="button" class="fc-pill ${FC_CC_FILT===id?'on':''}" onclick="FC_CC_FILT='${id}';RN.crd()">${lb}</button>`).join('')}
+        </div>
+        <div class="fc-pills">
+          ${[['ALL','All Networks'],['RUPAY','RuPay'],['VISA','VISA'],['MASTER','Mastercard']].map(([id,lb])=>`<button type="button" class="fc-pill ${FC_CC_NET===id?'on':''}" onclick="FC_CC_NET='${id}';RN.crd()">${lb}</button>`).join('')}
+        </div>
+      </div>
+      <div class="fc-seg">
+        <button type="button" class="${FC_CC_VIEW==='grid'?'on':''}" onclick="FC_CC_VIEW='grid';RN.crd()">Cards</button>
+        <button type="button" class="${FC_CC_VIEW==='table'?'on':''}" onclick="FC_CC_VIEW='table';RN.crd()">Table</button>
+      </div>
+    </div>
+    ${list.length?(FC_CC_VIEW==='grid'?`<div class="fc-gallery">${list.map(k=>fcIssuedCardTile(k,'CREDIT')).join('')}</div>`:TB(['Card No','Holder / Variant','Limit &amp; Utilization','Billed / Unbilled','APR / Rewards','Fee / Auto-Pay','Status','Actions'],list.map(k=>{
       const p=fcProdOf(k.type),pct=k.limit?Math.min(100,Math.round((k.used/k.limit)*100)):0;
       const col=pct>80?'#dc2626':pct>50?'#f59e0b':'#10b981';
       return TRK(`fcOpenCard360('${E(k.no)}','CREDIT')`,[
@@ -9610,74 +9944,133 @@ function fcRenderCreditDesk(){
         `<span class="tag ${k.st==='ACTIVE'?'ok':k.st==='BLOCKED'?'wn':'er'}">${E(k.st)}</span>`,
         `<button type="button" class="btn s soft" style="margin:0" onclick="event.stopPropagation();fcOpenCard360('${E(k.no)}','CREDIT')">360°</button> <button type="button" class="btn s o" style="margin:0" onclick="event.stopPropagation();fcCcPayBill('${E(k.no)}')">Pay</button> <button type="button" class="btn s" style="margin:0" onclick="event.stopPropagation();fcCcStatement('${E(k.no)}')">Stmt</button>`
       ]);
-    }),1):'<div class="okban">No credit cards issued yet. Open <b>Underwriting &amp; BRE</b> to evaluate a customer and issue their first NEST Credit Card (or grant ₹0 Lifetime Free offer).</div>'}
+    }),1)):`<div class="okban">${cc.length?'No credit cards match your current filters.':'No credit cards issued yet. Open <b>API Underwriting &amp; BRE</b> to run automated eligibility or scan all 55 customers for instant pre-approved offers.'}</div>`}
   </div>`;
 }
 
-/* ---------- Card 360° Detail Sheet (Debit & Credit) ---------- */
-function fcOpenCard360(no,cat){
+/* ---------- Card 360° Console (Tabbed, Inline Forms — No Clunky Prompts) ---------- */
+function fcOpenCard360(no,cat,subTab){
   const isCC=cat==='CREDIT'||(D.ccCards||[]).some(x=>x.no===no);
   const k=isCC?(D.ccCards||[]).find(x=>x.no===no):(D.cards||[]).find(x=>x.no===no);
   if(!k)return T('Card not found');
+  if(subTab)FC_360_TAB=subTab;
   const p=fcProdOf(k.type);
   const rev=!!FC_REVEAL[no];
   const ch=k.ch||{dom:1,intl:0,ecom:1,tap:1,cash:1};
   const mcc=k.mcc||{fuel:1,dining:1,travel:1,ecom:1,jewel:1,gaming:0};
+  const cTxs=(D.cmsTx||[]).filter(t=>t.cardNo===no);
+  const cEmis=(D.cmsEmis||[]).filter(e=>e.cardNo===no);
+  const cToks=(D.cmsTokens||[]).filter(t=>t.cardNo===no);
+  const batch=(D.cmsBatches||[]).find(b=>b.cardNo===no);
+  const dispStages=['EMBOSSING','DISPATCHED','DELIVERED','ACTIVATED'];
+  const curStageIdx=dispStages.indexOf(k.dispatch||'ACTIVATED');
   const chBtn=(key,lbl)=>`<button type="button" class="btn s ${ch[key]?'gr':'soft'}" style="margin:0" onclick="fcToggleChan('${E(no)}','${isCC?'CREDIT':'DEBIT'}','${key}')">${lbl}: ${ch[key]?'ON':'OFF'}</button>`;
   const mccBtn=(key,lbl)=>`<button type="button" class="btn s ${mcc[key]?'gr':'r'}" style="margin:0;height:26px;font-size:10.5px" onclick="fcToggleMcc('${E(no)}','${isCC?'CREDIT':'DEBIT'}','${key}')">${lbl}: ${mcc[key]?'ALLOW':'BLOCK'}</button>`;
-  const body=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px">
-      ${fcRenderCardVisual(p,k.name,k.no,k.exp,{reveal:rev})}
-      ${fcRenderCardVisual(p,k.name,k.no,k.exp,{back:true,reveal:rev,cvv:k.cvv||'742'})}
-    </div>
-    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
-      <button type="button" class="btn s o" style="margin:0" onclick="FC_REVEAL['${E(no)}']=!FC_REVEAL['${E(no)}'];fcOpenCard360('${E(no)}','${isCC?'CREDIT':'DEBIT'}')">${rev?'Mask PAN & CVV':'Reveal PAN & CVV'}</button>
-      <button type="button" class="btn s soft" style="margin:0" onclick="fcResetPin('${E(no)}','${isCC?'CREDIT':'DEBIT'}')">Green PIN Reset</button>
-      <button type="button" class="btn s soft" style="margin:0" onclick="fcLimitDialog('${E(no)}','${isCC?'CREDIT':'DEBIT'}')">${isCC?'CLI / Limit Mgmt':'Update Limits'}</button>
-      ${isCC?`<button type="button" class="btn s gr" style="margin:0" onclick="fcCcPayBill('${E(no)}')">Pay Card Bill</button><button type="button" class="btn s o" style="margin:0" onclick="fcCcStatement('${E(no)}')">Monthly Statement</button><button type="button" class="btn s soft" style="margin:0" onclick="fcConvertEmi('${E(no)}')">Convert to EMI</button><button type="button" class="btn s soft" style="margin:0" onclick="fcSetAutoPay('${E(no)}')">Auto-Pay (${E(k.autoPay||'OFF')})</button><button type="button" class="btn s soft" style="margin:0" onclick="fcIssueAddonCard('${E(no)}')">+ Add-On Card</button><button type="button" class="btn s soft" style="margin:0" onclick="fcCcRedeem('${E(no)}')">Redeem Points</button><button type="button" class="btn s soft" style="margin:0" onclick="fcCcWaiveFee('${E(no)}')">Waive Fee (LTF)</button>`:`<button type="button" class="btn s soft" style="margin:0" onclick="fcUpgradeDebit('${E(no)}')">Upgrade Variant</button><button type="button" class="btn s o" style="margin:0" onclick="kLet('${E(k.no)}')">Print Advice</button>`}
-      <button type="button" class="btn s soft" style="margin:0" onclick="fcQuickTokenize('${E(no)}','${isCC?'CREDIT':'DEBIT'}')">Issue CoF Token</button>
-    </div>
-    <div class="ax-sheet-sec"><h5>Channel Controls (Real-Time ISO-8583 Switch)</h5><div style="display:flex;gap:6px;flex-wrap:wrap">${chBtn('dom','Domestic POS')}${chBtn('ecom','E-Commerce')}${chBtn('tap','Contactless Tap')}${chBtn('intl','International')}${isCC?chBtn('cash','Cash Advance'):''}</div></div>
+  const upOpts=(D.cmsCatalog||[]).filter(x=>x.cat==='DEBIT'&&x.id!==k.type).map(x=>`<option value="${E(x.id)}">${E(x.name)} (${E(x.network)})</option>`).join('');
+
+  let panel='';
+  if(FC_360_TAB==='controls'){
+    panel=`<div class="ax-sheet-sec"><h5>Channel Controls (Real-Time ISO-8583 Switch)</h5><div style="display:flex;gap:6px;flex-wrap:wrap">${chBtn('dom','Domestic POS')}${chBtn('ecom','E-Commerce')}${chBtn('tap','Contactless Tap')}${chBtn('intl','International')}${isCC?chBtn('cash','Cash Advance'):''}</div></div>
     <div class="ax-sheet-sec"><h5>MCC Merchant Category Controls</h5><div class="fc-mcc-grid">${mccBtn('fuel','Fuel')}${mccBtn('dining','Dining')}${mccBtn('travel','Travel')}${mccBtn('ecom','E-Commerce')}${mccBtn('jewel','Jewellery')}${mccBtn('gaming','Gaming / Betting')}</div></div>
-    <div class="ax-sheet-sec"><h5>Card Profile &amp; Terms</h5><div class="tw">${KV([
+    <div class="ax-sheet-sec"><h5>Inline Limit Management</h5>
+      <div class="g">
+        ${isCC?`<div><label>Sanctioned Credit Limit (₹)</label><input id="c360_lim" type="number" value="${+k.limit||50000}"></div><div><label>Auto-Pay Mandate</label><select id="c360_ap"><option value="OFF" ${(k.autoPay||'OFF')==='OFF'?'selected':''}>OFF — Manual</option><option value="MAD" ${k.autoPay==='MAD'?'selected':''}>MAD — Minimum Due (5%)</option><option value="TAD" ${k.autoPay==='TAD'?'selected':''}>TAD — Total Due (100%)</option></select></div>`:`<div><label>Daily ATM Limit (₹)</label><input id="c360_atm" type="number" value="${+k.atm||25000}"></div><div><label>Daily POS / E-Com Limit (₹)</label><input id="c360_pos" type="number" value="${+k.pos||60000}"></div><div><label>Per-Txn Contactless Limit (₹)</label><input id="c360_tap" type="number" value="${+k.tapLim||5000}"></div><div><label>Intl Daily Limit (₹)</label><input id="c360_intl" type="number" value="${+k.intlLim||50000}"></div>`}
+      </div>
+      <button type="button" class="btn s gr" onclick="fcSaveCard360Limits('${E(no)}','${isCC?'CREDIT':'DEBIT'}')">Save Limits &amp; Mandate</button>
+    </div>`;
+  }else if(FC_360_TAB==='profile'){
+    panel=`<div class="ax-sheet-sec"><h5>Card Profile &amp; MITC Terms</h5><div class="tw">${KV([
       ['Card Product',`<b>${E(p.name)}</b> (${E(p.network||k.network||'RuPay')})${k.addonOf?' · Add-On of '+mask(k.addonOf):''}`],
       ['CIF / Linked A/C',`${axIdLink(k.cif,k.cif,1)} · ${axIdLink(k.acc,k.acc,1)}`],
       ['Status / Dispatch',`<span class="tag ${k.st==='ACTIVE'?'ok':k.st==='BLOCKED'?'wn':'er'}">${E(k.st)}</span> · ${E(k.dispatch||'ACTIVATED')}`],
       ['Fee Offer',`<span class="fc-fee-pill ${k.feeOffer==='LTF'||k.feeOffer==='FYF'||k.feeOffer==='ZERO'?'free':'std'}">${E(FC_OFFER_LBL[k.feeOffer]||k.feeOffer||p.feeOffer||'STD')}</span>`],
       isCC?['Sanctioned / Available Limit',`<b>${M(k.limit)}</b> / ${M(Math.max(0,k.limit-k.used))}`]:['Daily ATM / POS Limit',`<b>${M(k.atm)}</b> / <b>${M(k.pos)}</b>`],
-      isCC?['Billed Due / Unbilled / MAD (5%)',`${M(k.billed||0)} / ${M(k.unbilled||0)} / ${M(Math.round((k.billed||0)*0.05))}`]:['PIN Status',k.pinSet?'Green PIN Set':'Pending Activation'],
-      isCC?['Auto-Pay / APR / Rewards',`${E(k.autoPay||'OFF')} · ${k.apr||36}% p.a. · <b>${k.rewards||0} pts</b>`]:['Delivery Mode',E(k.dl||'Branch Pickup')]
-    ])}</div></div>`;
+      isCC?['Billed Due / Unbilled / MAD (5%)',`${M(k.billed||0)} / ${M(k.unbilled||0)} / ${M(Math.round((k.billed||0)*0.05))}`]:['PIN / Delivery',`${k.pinSet?'Green PIN Active':'Pending PIN'} · ${E(k.dl||'Branch Pickup')}`],
+      isCC?['Auto-Pay / APR / Rewards',`${E(k.autoPay||'OFF')} · ${k.apr||36}% p.a. · <b>${k.rewards||0} pts</b>`]:['BIN / Expiry',`<span class="mono">${E(p.bin)}</span> · ${E(fcFmtExp(k.exp))}`]
+    ])}</div></div>
+    ${!isCC&&upOpts?`<div class="ax-sheet-sec"><h5>Upgrade Debit Card Variant</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="c360_upg" style="flex:1;min-width:190px;margin:0">${upOpts}</select><button type="button" class="btn s" style="margin:0" onclick="fcUpgradeDebitInline('${E(no)}')">Apply Variant Upgrade</button></div></div>`:''}
+    ${isCC?`<div class="ax-sheet-sec"><h5>Issue Supplementary / Add-On Card</h5><div class="g"><input id="c360_ao_nm" placeholder="Family member full name"><input id="c360_ao_lim" type="number" placeholder="Shared sub-limit (₹)" value="${Math.round((+k.limit||50000)*0.4)}"></div><button type="button" class="btn s" onclick="fcIssueAddonInline('${E(no)}')">+ Issue Add-On Card</button></div>`:''}`;
+  }else if(FC_360_TAB==='tx'){
+    panel=`<div class="ax-sheet-sec"><h5>Card Authorization &amp; Billing History (${cTxs.length})</h5>
+      ${cTxs.length?TB(['Ref','Type','Merchant','Amount','ISO','Status','Date'],cTxs.slice(0,25).map(t=>TR([t.id,E(t.type),E(t.merchant),M(t.amt),`<b>${E(t.iso)}</b>`,`<span class="tag ${t.st==='APPROVED'?'ok':'er'}">${E(t.st)}</span>`,E(t.at)])),1):'<small style="color:var(--ax-ink-3)">No authorizations posted on this card yet.</small>'}
+    </div>
+    ${isCC?`<div class="ax-sheet-sec"><h5>Active EMI Plans (${cEmis.length})</h5>${cEmis.length?TB(['EMI ID','Principal','Tenure','EMI','Status'],cEmis.map(e=>TR([e.id,M(e.amt),`${e.ten}m @ ${e.roi}%`,M(e.emi),`<span class="tag ok">${E(e.st)}</span>`])),1):'<small style="color:var(--ax-ink-3)">Use Convert to EMI below for eligible spends ≥ ₹2,000.</small>'}</div>`:''}`;
+  }else{
+    panel=`<div class="ax-sheet-sec"><h5>Embossing &amp; Dispatch Timeline</h5>
+      <div class="fc-tl">${dispStages.map((s,i)=>`<span class="fc-tl-step ${i<curStageIdx?'done':i===curStageIdx?'cur':''}">${i<curStageIdx?'✓ ':''}${s}</span>`).join('<span>→</span>')}</div>
+      ${batch?`<div style="font-size:11.5px;color:var(--ax-ink-2);margin-top:6px">Batch <b>${E(batch.id)}</b> · AWB <b class="mono">${E(batch.awb)}</b> · ${E(batch.mode)} ${batch.st!=='ACTIVATED'?`<button type="button" class="btn s" style="margin:0 0 0 8px;height:24px" onclick="fcAdvBatch('${E(batch.id)}');fcOpenCard360('${E(no)}','${isCC?'CREDIT':'DEBIT'}','dispatch')">Advance Stage</button>`:''}</div>`:'<small style="color:var(--ax-ink-3)">Card is already active in core switch.</small>'}
+    </div>
+    <div class="ax-sheet-sec"><h5>Green PIN Reset (HSM PIN Block)</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="c360_pin" type="password" maxlength="4" placeholder="4-digit PIN" style="max-width:140px;margin:0"><button type="button" class="btn s gr" style="margin:0" onclick="fcSetPinInline('${E(no)}','${isCC?'CREDIT':'DEBIT'}')">Encrypt &amp; Set PIN</button></div></div>
+    <div class="ax-sheet-sec"><h5>RBI CoF &amp; Device Tokens (${cToks.length})</h5>
+      ${cToks.length?TB(['Token Ref','Merchant / Wallet','Status','Action'],cToks.map(t=>TR([`<span class="mono">${E(t.tokenRef)}</span>`,E(t.merchant),`<span class="tag ${t.st==='ACTIVE'?'ok':'wn'}">${E(t.st)}</span>`,t.st!=='REVOKED'?`<button type="button" class="btn s r" style="margin:0;height:24px" onclick="fcTokState('${E(t.id)}','REVOKED');fcOpenCard360('${E(no)}','${isCC?'CREDIT':'DEBIT'}','dispatch')">Revoke</button>`:'—'])),1):'<small style="color:var(--ax-ink-3)">No tokens provisioned yet.</small>'}
+      <button type="button" class="btn s soft" style="margin-top:8px" onclick="fcQuickTokenize('${E(no)}','${isCC?'CREDIT':'DEBIT'}');fcOpenCard360('${E(no)}','${isCC?'CREDIT':'DEBIT'}','dispatch')">+ Issue CoF Token</button>
+    </div>`;
+  }
+
+  const body=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:12px">
+      ${fcRenderCardVisual(p,k.name,k.no,k.exp,{reveal:rev})}
+      ${fcRenderCardVisual(p,k.name,k.no,k.exp,{back:true,reveal:rev,cvv:k.cvv||'742'})}
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+      <button type="button" class="btn s o" style="margin:0" onclick="FC_REVEAL['${E(no)}']=!FC_REVEAL['${E(no)}'];fcOpenCard360('${E(no)}','${isCC?'CREDIT':'DEBIT'}')">${rev?'Mask PAN & CVV':'Reveal PAN & CVV'}</button>
+      <button type="button" class="btn s soft" style="margin:0" onclick="try{navigator.clipboard.writeText('${E(k.no)}');T('Copied card number');}catch(e){T('Copy unavailable');}">Copy PAN</button>
+      ${isCC?`<button type="button" class="btn s gr" style="margin:0" onclick="fcCcPayBill('${E(no)}')">Pay Bill</button><button type="button" class="btn s o" style="margin:0" onclick="fcCcStatement('${E(no)}')">Statement (A4)</button><button type="button" class="btn s soft" style="margin:0" onclick="fcConvertEmi('${E(no)}')">Convert EMI</button><button type="button" class="btn s soft" style="margin:0" onclick="fcCcRedeem('${E(no)}')">Redeem Pts</button><button type="button" class="btn s soft" style="margin:0" onclick="fcCcWaiveFee('${E(no)}')">Waive LTF</button>`:`<button type="button" class="btn s o" style="margin:0" onclick="kLet('${E(k.no)}')">Print Advice (A4)</button>`}
+    </div>
+    <div class="fc-360-tabs">
+      ${[['controls','Switch & Limits'],['profile','Details & Upgrade'],['tx','Transactions & EMI'],['dispatch','PIN, Dispatch & Tokens']].map(([id,lb])=>`<button type="button" class="${FC_360_TAB===id?'on':''}" onclick="fcOpenCard360('${E(no)}','${isCC?'CREDIT':'DEBIT'}','${id}')">${lb}</button>`).join('')}
+    </div>
+    ${panel}`;
   const foot=(k.st==='ACTIVE'?`<button type="button" class="btn o" onclick="fcSetCardState('${E(no)}','${isCC?'CREDIT':'DEBIT'}','BLOCKED')">Freeze Card</button>`:k.st==='BLOCKED'?`<button type="button" class="btn gr" onclick="fcSetCardState('${E(no)}','${isCC?'CREDIT':'DEBIT'}','ACTIVE')">Unfreeze Card</button>`:'')+
-    (k.st!=='HOTLISTED'?`<button type="button" class="btn r" onclick="fcSetCardState('${E(no)}','${isCC?'CREDIT':'DEBIT'}','HOTLISTED')">Hotlist Card</button>`:'')+
+    (k.st!=='HOTLISTED'?`<button type="button" class="btn r" onclick="fcSetCardState('${E(no)}','${isCC?'CREDIT':'DEBIT'}','HOTLISTED')">Hotlist Card</button>`:`<button type="button" class="btn" onclick="kRe('${E(no)}')">Reissue Card</button>`)+
     `<button type="button" class="btn" onclick="axSheetClose();openFinCarrotPortal('${isCC?'credit':'debit'}')">Open in FinCarrot</button>`;
   axSheetOpen(`${isCC?'Credit':'Debit'} Card 360° · ${mask(k.no)}`,`${k.name} · ${p.name}`,body,foot);
+}
+function fcSaveCard360Limits(no,cat){
+  const isCC=cat==='CREDIT';
+  const k=(isCC?D.ccCards:D.cards).find(x=>x.no===no);if(!k)return;
+  if(isCC){
+    const nl=+v('c360_lim');if(!(nl>=10000))return T('Enter a valid credit limit (≥ ₹10,000)');
+    k.limit=nl;k.autoPay=v('c360_ap')||'OFF';
+    cmsLogAudit('CLI_AUTOPAY_UPDATE',mask(no),`Limit ${M(nl)} · Auto-Pay ${k.autoPay}`);
+    T(`Updated limit to ${M(nl)} & Auto-Pay ${k.autoPay}`);
+  }else{
+    const a=+v('c360_atm'),p=+v('c360_pos');if(!(a>0&&p>0))return T('Enter valid ATM & POS limits');
+    k.atm=a;k.pos=p;k.tapLim=+v('c360_tap')||5000;k.intlLim=+v('c360_intl')||50000;
+    cmsLogAudit('LIMIT_UPDATE',mask(no),`ATM ${M(a)} · POS ${M(p)}`);
+    T(`Updated limits: ATM ${M(a)} · POS ${M(p)}`);
+  }
+  save();RN.crd();fcOpenCard360(no,cat,'controls');
+}
+function fcSetPinInline(no,cat){
+  const pin=v('c360_pin');if(!/^\d{4}$/.test(pin))return T('Enter exactly 4 numeric digits');
+  const k=(cat==='CREDIT'?D.ccCards:D.cards).find(x=>x.no===no);if(!k)return;
+  k.pinSet=true;k.pinSetAt=now();cmsLogAudit('GREEN_PIN_SET',mask(no),'Encrypted via HSM PIN Block');
+  save();fcOpenCard360(no,cat,'dispatch');T('Green PIN encrypted & updated via HSM');
+}
+function fcUpgradeDebitInline(no){
+  const k=(D.cards||[]).find(x=>x.no===no);if(!k)return;
+  const np=(D.cmsCatalog||[]).find(p=>p.id===v('c360_upg')&&p.cat==='DEBIT');if(!np)return;
+  k.type=np.id;k.network=np.network;k.atm=np.atmLim;k.pos=np.posLim;
+  cmsLogAudit('DEBIT_UPGRADE',mask(no),`Upgraded to ${np.name}`);
+  save();RN.crd();fcOpenCard360(no,'DEBIT','profile');T(`Upgraded card to ${np.name}`);
+}
+function fcIssueAddonInline(primaryNo){
+  const pri=(D.ccCards||[]).find(x=>x.no===primaryNo);if(!pri)return;
+  const nm=v('c360_ao_nm');if(!nm)return T('Enter family member name');
+  const subLim=Math.min(pri.limit,+v('c360_ao_lim')||Math.round(pri.limit*0.4));
+  const p=fcProdOf(pri.type),n=fcGenLuhnNum(p.bin||'607311',16);
+  const ao={id:'CCA'+gen('',4),no:n.num,cvv:fcRandCvv(),cif:pri.cif,acc:pri.acc,addonOf:pri.no,name:nm.toUpperCase(),type:pri.type,network:pri.network,limit:subLim,used:0,billed:0,unbilled:0,rewards:0,apr:pri.apr,billDay:pri.billDay||15,feeOffer:'LTF',autoPay:'OFF',exp:pri.exp,st:'ACTIVE',pinSet:false,dispatch:'EMBOSSING',ch:{dom:1,intl:0,ecom:1,tap:1,cash:0},d:now()};
+  D.ccCards.push(ao);
+  D.cmsBatches.unshift({id:gen('EMB',6),cardNo:ao.no,cat:'CREDIT',prod:p.name+' (Add-On)',holder:ao.name,mode:'KYC Address Courier',st:'EMBOSSING',awb:gen('NSFB',8),at:now()});
+  cmsLogAudit('ADDON_ISSUED',mask(ao.no),`Supplementary under ${mask(pri.no)} for ${ao.name}`);
+  save();RN.crd();fcOpenCard360(ao.no,'CREDIT','profile');T(`Add-On card issued for ${ao.name}`);
 }
 function fcToggleMcc(no,cat,key){
   const k=(cat==='CREDIT'?D.ccCards:D.cards).find(x=>x.no===no);if(!k)return;
   k.mcc=k.mcc||{fuel:1,dining:1,travel:1,ecom:1,jewel:1,gaming:0};
   k.mcc[key]=k.mcc[key]?0:1;
   cmsLogAudit('MCC_CONTROL',mask(no),`${key.toUpperCase()} → ${k.mcc[key]?'ALLOW':'BLOCK'}`);
-  save();fcOpenCard360(no,cat);T(`MCC ${key.toUpperCase()} ${k.mcc[key]?'ALLOWED':'BLOCKED'}`);
-}
-async function fcSetAutoPay(no){
-  const k=(D.ccCards||[]).find(x=>x.no===no);if(!k)return;
-  const pick=await axPrompt('Choose Auto-Pay Mandate (linked CASA auto-debit):\nOFF — Manual payment\nMAD — Minimum Amount Due (5%)\nTAD — Total Amount Due (100%)',k.autoPay||'TAD','Credit Card Auto-Pay Mandate');
-  if(!pick)return;
-  const v2=pick.trim().toUpperCase();if(!['OFF','MAD','TAD'].includes(v2))return T('Enter OFF, MAD, or TAD');
-  k.autoPay=v2;cmsLogAudit('AUTOPAY_SET',mask(no),`Mandate set to ${v2}`);
-  save();if(cur==='crd'||$('fc_portal').classList.contains('open'))RN.crd();fcOpenCard360(no,'CREDIT');T(`Auto-Pay mandate updated to ${v2}`);
-}
-async function fcIssueAddonCard(primaryNo){
-  const pri=(D.ccCards||[]).find(x=>x.no===primaryNo);if(!pri)return;
-  const nm=await axPrompt('Full Name of Add-On / Supplementary Cardholder (family member):','','Issue Add-On Credit Card');
-  if(!nm)return;
-  const subLim=+(await axPrompt(`Shared Sub-Limit (Primary Limit ${M(pri.limit)}):`,Math.round(pri.limit*0.4),'Add-On Sub-Limit','number'))||pri.limit;
-  const p=fcProdOf(pri.type),n=fcGenLuhnNum(p.bin||'607311',16);
-  const ao={id:'CCA'+gen('',4),no:n.num,cvv:fcRandCvv(),cif:pri.cif,acc:pri.acc,addonOf:pri.no,name:nm.toUpperCase(),type:pri.type,network:pri.network,limit:Math.min(pri.limit,subLim),used:0,billed:0,unbilled:0,rewards:0,apr:pri.apr,billDay:pri.billDay||15,feeOffer:'LTF',autoPay:'OFF',exp:pri.exp,st:'ACTIVE',pinSet:false,dispatch:'EMBOSSING',ch:{dom:1,intl:0,ecom:1,tap:1,cash:0},d:now()};
-  D.ccCards.push(ao);
-  D.cmsBatches.unshift({id:gen('EMB',6),cardNo:ao.no,cat:'CREDIT',prod:p.name+' (Add-On)',holder:ao.name,mode:'KYC Address Courier',st:'EMBOSSING',awb:gen('NSFB',8),at:now()});
-  cmsLogAudit('ADDON_ISSUED',mask(ao.no),`Supplementary card under ${mask(pri.no)} for ${ao.name}`);
-  save();RN.crd();fcOpenCard360(ao.no,'CREDIT');T(`Add-On card issued for ${ao.name}`);
+  save();fcOpenCard360(no,cat,'controls');T(`MCC ${key.toUpperCase()} ${k.mcc[key]?'ALLOWED':'BLOCKED'}`);
 }
 async function fcConvertEmi(no){
   const k=(D.ccCards||[]).find(x=>x.no===no);if(!k)return;
@@ -9693,12 +10086,12 @@ async function fcConvertEmi(no){
   const fromU=Math.min(+k.unbilled||0,amt);k.unbilled=Math.max(0,(+k.unbilled||0)-fromU);
   k.billed=Math.max(0,(+k.billed||0)-(amt-fromU))+emi+fee;
   cmsLogAudit('EMI_CONVERT',mask(no),`${M(amt)} → ${ten}m @ ${roi}% (EMI ${M(emi)})`);
-  save();RN.crd();fcOpenCard360(no,'CREDIT');T(`Converted ${M(amt)} to ${ten}× ${M(emi)} EMI`);
+  save();RN.crd();fcOpenCard360(no,'CREDIT','tx');T(`Converted ${M(amt)} to ${ten}× ${M(emi)} EMI`);
 }
 function fcQuickTokenize(no,cat){
   const k=(cat==='CREDIT'?D.ccCards:D.cards).find(x=>x.no===no);if(!k)return;
   const tok={id:'TOK'+gen('',7),cardNo:no,holder:k.name,cat,network:k.network||'RuPay',merchant:'Google Pay (Device Token)',tokenRef:'TKN'+gen('',10),st:'ACTIVE',at:now()};
-  D.cmsTokens.unshift(tok);cmsLogAudit('TOKEN_CREATED',mask(no),tok.merchant);
+  D.cmsTokens.unshift(tok);cmsLogAudit('TOKEN_CREATED',mask(no),tok.merchant);cmsLogApi('NPCI_TOK',mask(no),200,138,'Provisioned device token');
   save();T(`RBI CoF/Device Token issued for ${mask(no)}`);
   if(FC_TAB==='tokens')RN.crd();
 }
@@ -9713,42 +10106,15 @@ function fcToggleChan(no,cat,ch){
   const k=(list||[]).find(x=>x.no===no);if(!k)return;
   k.ch=k.ch||{dom:1,intl:0,ecom:1,tap:1,cash:1};
   k.ch[ch]=k.ch[ch]?0:1;
-  save();if(cur==='crd')RN.crd();fcOpenCard360(no,cat);T(`${ch.toUpperCase()} switched ${k.ch[ch]?'ON':'OFF'}`);
+  cmsLogAudit('CHANNEL_TOGGLE',mask(no),`${ch.toUpperCase()} → ${k.ch[ch]?'ON':'OFF'}`);
+  save();if(cur==='crd'||$('fc_portal').classList.contains('open'))RN.crd();fcOpenCard360(no,cat,'controls');T(`${ch.toUpperCase()} switched ${k.ch[ch]?'ON':'OFF'}`);
 }
 async function fcSetCardState(no,cat,ns){
   if(ns==='HOTLISTED'&&!(await axConfirm('Hotlisting permanently disables this card. Continue?','Hotlist Card',true)))return;
   const list=cat==='CREDIT'?D.ccCards:D.cards;
   const k=(list||[]).find(x=>x.no===no);if(!k)return;
-  k.st=ns;save();if(cur==='crd')RN.crd();fcOpenCard360(no,cat);T(`Card ${mask(no)} → ${ns}`);
-}
-async function fcResetPin(no,cat){
-  const pin=await axPrompt('Enter 4-digit Green PIN to assign (simulated HSM PIN block):','','Set / Reset Card PIN','password');
-  if(pin===null)return;
-  if(!/^\d{4}$/.test(pin))return T('PIN must be exactly 4 digits');
-  const k=(cat==='CREDIT'?D.ccCards:D.cards).find(x=>x.no===no);if(!k)return;
-  k.pinSet=true;k.pinSetAt=now();save();fcOpenCard360(no,cat);T('Green PIN updated securely');
-}
-async function fcLimitDialog(no,cat){
-  const k=(cat==='CREDIT'?D.ccCards:D.cards).find(x=>x.no===no);if(!k)return;
-  if(cat==='CREDIT'){
-    const nl=await axPrompt(`New Sanctioned Credit Limit (Current: ${M(k.limit)}):`,k.limit,'CLI / CLD Limit Management','number');
-    if(nl===null||!(+nl>=10000))return T('Enter a valid credit limit (≥ ₹10,000)');
-    k.limit=+nl;save();if(cur==='crd')RN.crd();fcOpenCard360(no,cat);T(`Credit limit updated to ${M(k.limit)}`);
-  }else{
-    const a=await axPrompt('New Daily ATM Limit (₹):',k.atm||25000,'Update Debit Limits','number');if(a===null)return;
-    const p=await axPrompt('New Daily POS / E-Com Limit (₹):',k.pos||60000,'Update Debit Limits','number');if(p===null)return;
-    if(+a>0&&+p>0){k.atm=+a;k.pos=+p;save();if(cur==='crd')RN.crd();fcOpenCard360(no,cat);T(`Limits updated: ATM ${M(k.atm)} · POS ${M(k.pos)}`);}
-  }
-}
-async function fcUpgradeDebit(no){
-  const k=(D.cards||[]).find(x=>x.no===no);if(!k)return;
-  const prods=(D.cmsCatalog||[]).filter(p=>p.cat==='DEBIT'&&p.id!==k.type);
-  const pick=await axPrompt('Enter Target Debit Variant ID:\n'+prods.map(p=>`${p.id} — ${p.name}`).join('\n'),prods[0]?.id||'DC_ELITE','Upgrade Debit Card Variant');
-  if(!pick)return;
-  const np=(D.cmsCatalog||[]).find(p=>p.id===pick.trim().toUpperCase()&&p.cat==='DEBIT');
-  if(!np)return T('Variant ID not found');
-  k.type=np.id;k.network=np.network;k.atm=np.atmLim;k.pos=np.posLim;
-  save();RN.crd();fcOpenCard360(no,'DEBIT');T(`Upgraded to ${np.name}`);
+  k.st=ns;cmsLogAudit('CARD_STATE',mask(no),`Status → ${ns}`);
+  save();if(cur==='crd'||$('fc_portal').classList.contains('open'))RN.crd();fcOpenCard360(no,cat);T(`Card ${mask(no)} → ${ns}`);
 }
 async function fcCcPayBill(no){
   const k=(D.ccCards||[]).find(x=>x.no===no);if(!k)return;
@@ -9763,11 +10129,12 @@ async function fcCcPayBill(no){
   k.unbilled=Math.max(0,(+k.unbilled||0)-(pay-fromB));
   k.used=Math.max(0,(+k.used||0)-pay);
   D.cmsTx.unshift({id:gen('CTX',7),cardNo:k.no,cat:'CREDIT',type:'BILL_PAY',merchant:'Bill Payment / NEFT',amt:pay,iso:'00',st:'APPROVED',at:now()});
-  save();if(cur==='crd')RN.crd();T(`Bill payment ${M(pay)} posted to ${mask(k.no)}`);
+  save();if(cur==='crd'||$('fc_portal').classList.contains('open'))RN.crd();T(`Bill payment ${M(pay)} posted to ${mask(k.no)}`);
 }
 function fcCcWaiveFee(no){
   const k=(D.ccCards||[]).find(x=>x.no===no);if(!k)return;
-  k.feeOffer='LTF';save();if(cur==='crd')RN.crd();fcOpenCard360(no,'CREDIT');T(`Converted ${mask(k.no)} to ₹0 Lifetime Free (LTF)`);
+  k.feeOffer='LTF';cmsLogAudit('FEE_WAIVED_LTF',mask(no),'Converted to ₹0 Lifetime Free');
+  save();if(cur==='crd'||$('fc_portal').classList.contains('open'))RN.crd();fcOpenCard360(no,'CREDIT');T(`Converted ${mask(k.no)} to ₹0 Lifetime Free (LTF)`);
 }
 async function fcCcRedeem(no){
   const k=(D.ccCards||[]).find(x=>x.no===no);if(!k)return;
@@ -9777,7 +10144,7 @@ async function fcCcRedeem(no){
   const credit=Math.round(use*0.25);
   k.rewards=pts-use;k.used=Math.max(0,(+k.used||0)-credit);k.billed=Math.max(0,(+k.billed||0)-credit);
   D.cmsTx.unshift({id:gen('CTX',7),cardNo:k.no,cat:'CREDIT',type:'REWARD_CREDIT',merchant:`Reward Redemption (${use} pts)`,amt:credit,iso:'00',st:'APPROVED',at:now()});
-  save();fcOpenCard360(no,'CREDIT');T(`Redeemed ${use} pts → ${M(credit)} credit`);
+  save();fcOpenCard360(no,'CREDIT','tx');T(`Redeemed ${use} pts → ${M(credit)} credit`);
 }
 function fcCcStatement(no){
   const k=(D.ccCards||[]).find(x=>x.no===no);if(!k)return;
@@ -9793,137 +10160,323 @@ function fcCcStatement(no){
   ])+'<br><h4>Recent Transactions</h4>'+TB(['Ref','Date','Type','Merchant','Amount','Status'],txs.map(t=>TR([t.id,t.at,t.type,E(t.merchant),M(t.amt),t.st])),1));
 }
 
-/* ---------- TAB 4: Credit Underwriting & Business Rules Engine (BRE) ---------- */
+/* ---------- TAB 4: Automated API-Driven Underwriting & Smart BRE Engine ---------- */
+function fcUwLiveSnapshotHtml(cif){
+  if(!cif)return '';
+  const c=(D.cust||[]).find(x=>x.cif===cif||x.acc===cif);if(!c)return '';
+  const s=fcFetchCustomerSignals(c);
+  return `<div class="fc-snap-grid">
+    <div class="fc-snap"><small>Customer Status</small><b>${E(s.status)}${s.frz?' ('+E(s.frz)+')':''}</b></div>
+    <div class="fc-snap"><small>KYC / PAN</small><b>${s.pan?E(s.pan):'Missing PAN'}</b></div>
+    <div class="fc-snap"><small>CBS CASA / FD</small><b>${M(s.casa)} / ${M(s.fd)}</b></div>
+    <div class="fc-snap"><small>Active Loans / EMI</small><b>${s.loanCnt} · ${M(s.emi)}/m</b></div>
+    <div class="fc-snap"><small>Vintage / Max DPD</small><b>${s.vintage} mo · ${s.maxDpd}d</b></div>
+    <div class="fc-snap"><small>Bureau Feed</small><b>${s.cibilHit?'Ready (API Auto-Pull)':'Auto-Fetch on Run'}</b></div>
+  </div><small style="color:var(--ax-ink-3)">All bureau scores, cashflows, exposure, DPD, and dedupe checks are pulled automatically via API when you run underwriting. Zero manual score entry.</small>`;
+}
+function fcRenderUwPipe(){
+  if(!FC_UW_PIPE.length)return '';
+  return `<div class="fc-pipe">${FC_UW_PIPE.map(s=>`<div class="fc-pipe-step ${s.st}">
+    <div class="fc-pipe-l"><span class="fc-pipe-dot">${s.st==='ok'?'✓':s.st==='warn'?'!':s.st==='fail'?'×':s.st==='run'?'⋯':'•'}</span><div style="min-width:0"><b style="display:block;font-size:12px">${E(s.label)}</b><small style="color:var(--ax-ink-2);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${E(s.msg)}</small></div></div>
+    <div class="fc-pipe-r">${s.http?`<span class="fc-http ${s.st==='warn'?'warn':s.st==='fail'?'fail':''}">HTTP ${s.http}</span>`:''}<span>${s.ms?s.ms+'ms':'—'}</span></div>
+  </div>`).join('')}</div>`;
+}
 function fcRenderUw(){
   const r=D.cmsRules||FC_DEF_RULES;
   const prods=(D.cmsCatalog||[]).filter(p=>p.cat==='CREDIT'&&p.active!==false);
   const custOpts=(D.cust||[]).slice(0,120).map(c=>`<option value="${E(c.cif)}">${E(c.cif)} · ${E(c.name)} (${M(c.bal)})</option>`).join('');
   const apps=D.cmsApps||[];
+  const wSum=(+r.wCibil||0)+(+r.wFoir||0)+(+r.wIncome||0)+(+r.wRel||0)+(+r.wVintage||0);
+  const preApps=D.cmsPreApps||[];
+
+  const subTabs=`<div class="fc-mode-tabs">
+    <button type="button" class="${FC_UW_SUB==='auto'?'on':''}" onclick="FC_UW_SUB='auto';RN.crd()">Single Applicant API Engine</button>
+    <button type="button" class="${FC_UW_SUB==='batch'?'on':''}" onclick="FC_UW_SUB='batch';RN.crd()">Batch Pre-Approval Scanner (${preApps.length})</button>
+    <button type="button" class="${FC_UW_SUB==='rules'?'on':''}" onclick="FC_UW_SUB='rules';RN.crd()">Editable BRE Policy Rules</button>
+    <button type="button" class="${FC_UW_SUB==='queue'?'on':''}" onclick="FC_UW_SUB='queue';RN.crd()">Credit Committee Queue (${apps.length})</button>
+  </div>`;
+
+  if(FC_UW_SUB==='batch'){
+    return subTabs+`<div class="card"><b><span>Automated Portfolio Pre-Approval Scanner (${(D.cust||[]).length} Core Customers)</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn s" style="margin:0;background:#ea580c;border-color:#ea580c" onclick="fcRunBatchPreApprove()">Scan All Customers via API Engine</button>${preApps.length?`<button type="button" class="btn s gr" style="margin:0" onclick="fcBulkPushPreApproved()">Bulk Push Offers</button><button type="button" class="btn s o" style="margin:0" onclick="fcExportPreAppsCsv()">Export CSV</button>`:''}</div></b>
+      <p style="font-size:12px;color:var(--ax-ink-2);margin:0 0 10px">Executes live CBS Exposure + AA Cashflow + CIBIL Bureau + Smart BRE rules across every customer in <b>AJAX coreX 1</b> and auto-matches the best Credit Card, Limit, APR, and ₹0 LTF offer.</p>
+      ${preApps.length?TB(['CIF','Customer','CIBIL / IRS','Decision','Best Card Match','Pre-Approved Limit','Fee Offer','Action'],preApps.map(x=>TR([
+        axIdLink(x.cif,x.cif,1),
+        `<b>${E(x.name)}</b><br><small>CASA ${M(x.casa)} · FD ${M(x.fd)}</small>`,
+        `<b>${x.cibil}</b> · IRS <b>${x.score}</b>`,
+        `<span class="tag ${x.decision==='AUTO_APPROVE'?'ok':x.decision==='REFER_CREDIT'?'wn':'er'}">${E(x.decision)}</span>`,
+        E(x.prodName),
+        `<b>${M(x.recLim)}</b>`,
+        `<span class="fc-fee-pill ${x.feeOffer==='LTF'||x.feeOffer==='FYF'?'free':'std'}">${E(FC_OFFER_LBL[x.feeOffer]||x.feeOffer)}</span>`,
+        x.decision==='AUTO_APPROVE'?`<button type="button" class="btn s gr" style="margin:0" onclick="fcIssueFromPreApp('${E(x.cif)}')">Issue Now</button>`:`<button type="button" class="btn s soft" style="margin:0" onclick="fcLoadIntoUw('${E(x.cif)}')">Review</button>`
+      ])),1):'<div class="okban">Click <b>Scan All Customers via API Engine</b> to automatically evaluate every core banking customer and generate instant pre-approved Credit Card offers.</div>'}
+    </div>`;
+  }
+
+  if(FC_UW_SUB==='rules'){
+    return subTabs+`<div class="card"><b><span>Editable Smart BRE Policy &amp; Rules Engine</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="${wSum===100?'fc-wt-ok':'fc-wt-bad'}">Weights Sum: ${wSum}% ${wSum===100?'✓':'(must be 100%)'}</span><button type="button" class="btn s soft" style="margin:0" onclick="fcNormalizeWeights()">Normalize 100%</button><button type="button" class="btn s soft" style="margin:0" onclick="fcResetRules()">Reset Defaults</button></div></b>
+      <div class="g">
+        ${I('fcr_minCibil','Min CIBIL Score','number',`value="${r.minCibil}"`)}
+        ${I('fcr_maxFoir','Max FOIR (%)','number',`value="${r.maxFoir}"`)}
+        ${I('fcr_auto','STP Auto-Approve IRS Cutoff','number',`value="${r.autoApproveScore}"`)}
+        ${I('fcr_refer','Credit Refer Queue Min IRS','number',`value="${r.referScore}"`)}
+        ${I('fcr_minInc','Min Income Base Tier (₹)','number',`value="${r.minIncomeBase}"`)}
+        ${I('fcr_minPrem','Min Income Premium Tier (₹)','number',`value="${r.minIncomePremium}"`)}
+        ${I('fcr_mult','Income Limit Multiplier (x)','number',`step="0.1" value="${r.incomeMult}"`)}
+        ${I('fcr_ltv','Secured FD LTV (%)','number',`value="${r.fdLtvPct}"`)}
+        ${I('fcr_zf','Auto ₹0 LTF Score Cutoff','number',`value="${r.zeroFeeScore}"`)}
+        ${I('fcr_apr','Default Credit APR (%)','number',`value="${r.defaultApr}"`)}
+        ${I('fcr_wCib','Weight: CIBIL (%)','number',`value="${r.wCibil}"`)}
+        ${I('fcr_wFoir','Weight: FOIR (%)','number',`value="${r.wFoir}"`)}
+        ${I('fcr_wInc','Weight: Income (%)','number',`value="${r.wIncome}"`)}
+        ${I('fcr_wRel','Weight: Relationship (%)','number',`value="${r.wRel}"`)}
+        ${I('fcr_wVint','Weight: Vintage (%)','number',`value="${r.wVintage}"`)}
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin:10px 0">
+        <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_zf_on" ${r.autoZeroFeeOffer?'checked':''}> Auto-grant ₹0 LTF Offer above cutoff</label>
+        <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_dpd_on" ${r.requireCleanDpd?'checked':''}> Penalize DPD &gt; 30 days</label>
+        <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_sec_on" ${r.allowSecuredOverride?'checked':''}> Allow FD-Secured Card override</label>
+        <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_ko_frz" ${r.koFrozen!==false?'checked':''}> Knockout: Frozen/Closed Account</label>
+        <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_ko_npa" ${r.koNpa!==false?'checked':''}> Knockout: NPA / Write-Off</label>
+        <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_ko_dpd" ${r.koDpd90!==false?'checked':''}> Knockout: DPD ≥ 90 days</label>
+      </div>
+      <button type="button" class="btn gr" onclick="fcSaveRules()">Save Policy &amp; BRE Rules</button>
+    </div>`;
+  }
+
+  if(FC_UW_SUB==='queue'){
+    return subTabs+`<div class="card"><b><span>Credit Committee &amp; Refer Queue (${apps.length})</span></b>
+      ${apps.length?TB(['App ID','Applicant','Product','CIBIL / IRS','Approved Limit','Fee Offer','Status','Action'],apps.map(a=>TR([`<b>${E(a.id)}</b>`,`${E(a.name)}<br><small>${axIdLink(a.cif,a.cif,1)}</small>`,E(a.prodName),`${a.cibil||'-'} · <b>${a.score}</b> (${E(a.band)})`,M(a.recLim),E(FC_OFFER_LBL[a.feeOffer]||a.feeOffer),`<span class="tag ${a.st==='ISSUED'?'ok':a.st==='REFER'||a.st==='REFER_CREDIT'?'wn':'er'}">${E(a.st)}</span>`,a.st==='REFER'||a.st==='REFER_CREDIT'?`<button type="button" class="btn s gr" onclick="fcApproveQueue('${E(a.id)}')">Approve &amp; Issue</button> <button type="button" class="btn s r" onclick="fcDeclineQueue('${E(a.id)}')">Decline</button>`:'-'])),1):'<small style="color:var(--ax-ink-3)">No applications saved to refer queue yet.</small>'}
+    </div>`;
+  }
+
+  // Primary View: Fully Automated API-Driven Single Applicant Engine
   const resHtml=FC_UW_RES?`<div class="fc-score-card">
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px">
       <div class="fc-score-ring">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.12)"/><circle cx="60" cy="60" r="50" stroke="${FC_UW_RES.decision==='AUTO_APPROVE'?'#10b981':FC_UW_RES.decision==='REFER_CREDIT'||FC_UW_RES.decision==='REFER'?'#f59e0b':'#ef4444'}" stroke-dasharray="${Math.round(314*(FC_UW_RES.score/1000))} 314" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.12)"/><circle cx="60" cy="60" r="50" stroke="${FC_UW_RES.decision==='AUTO_APPROVE'?'#10b981':FC_UW_RES.decision==='REFER_CREDIT'?'#f59e0b':'#ef4444'}" stroke-dasharray="${Math.round(314*(FC_UW_RES.score/1000))} 314" stroke-linecap="round"/></svg>
         <div class="fc-score-val"><b>${FC_UW_RES.score}</b><small>IRS · ${E(FC_UW_RES.band)}</small></div>
       </div>
       <div style="flex:1;min-width:190px">
-        <span class="tag ${FC_UW_RES.decision==='AUTO_APPROVE'?'ok':FC_UW_RES.decision==='REFER_CREDIT'||FC_UW_RES.decision==='REFER'?'wn':'er'}">BRE: ${E(FC_UW_RES.decision)}</span>
-        <div style="font-size:10.5px;color:#94a3b8;margin-top:4px;letter-spacing:.04em;text-transform:uppercase">Internal Risk Score (IRS) Appraisal</div>
-        <h4 style="margin:6px 0 4px;font-size:17px;color:#fff">${E(FC_UW_RES.prodName)}</h4>
-        <div style="font-size:12px;color:#cbd5e1">Eligible Limit: <b style="color:#fff">${M(FC_UW_RES.recLim)}</b> · APR <b>${FC_UW_RES.apr}%</b> · Fee: <b>${E(FC_OFFER_LBL[FC_UW_RES.feeOffer]||FC_UW_RES.feeOffer)}</b></div>
-        ${FC_UW_RES.zeroFeeEligible?'<div style="margin-top:6px;font-size:11.5px;color:#86efac">✓ Auto-qualified for <b>₹0 Joining &amp; Lifetime Free (LTF)</b> offer!</div>':''}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag ${FC_UW_RES.decision==='AUTO_APPROVE'?'ok':FC_UW_RES.decision==='REFER_CREDIT'?'wn':'er'}">BRE: ${FC_UW_RES.decision==='AUTO_APPROVE'?'STP AUTO-APPROVE':FC_UW_RES.decision==='REFER_CREDIT'?'REFER CREDIT':'DECLINE'}</span>
+          <span class="tag" style="background:rgba(255,255,255,.14);color:#e2e8f0">CIBIL ${FC_UW_RES.cibil} (API)</span>
+        </div>
+        <h4 style="margin:6px 0 3px;font-size:16.5px;color:#fff">${E(FC_UW_RES.applicant?.name||'Applicant')} · ${E(FC_UW_RES.prodName)}</h4>
+        <div style="font-size:12px;color:#cbd5e1">Sanctioned Limit: <b style="color:#fff">${M(FC_UW_RES.recLim)}</b> · APR <b>${FC_UW_RES.apr}%</b> · Fee: <b>${E(FC_OFFER_LBL[FC_UW_RES.feeOffer]||FC_UW_RES.feeOffer)}</b>${FC_UW_RES.ecn?` · ECN <span class="mono">${E(FC_UW_RES.ecn)}</span>`:''}</div>
+        ${FC_UW_RES.zeroFeeEligible?'<div style="margin-top:5px;font-size:11.5px;color:#86efac">✓ Auto-qualified for <b>₹0 Joining &amp; Lifetime Free (LTF)</b> offer</div>':''}
       </div>
     </div>
-    <div style="background:rgba(255,255,255,.05);border-radius:12px;padding:12px">
+    <div style="background:rgba(255,255,255,.05);border-radius:12px;padding:11px">
       ${FC_UW_RES.factors.map(f=>`<div class="fc-factor"><div class="fc-factor-hd" style="color:#e2e8f0"><span>${E(f[0])}</span><b>${f[1]}/100 · <small style="color:#94a3b8">${E(f[2])}</small></b></div><div class="fc-factor-bar" style="background:rgba(255,255,255,.12)"><i style="width:${f[1]}%;background:${f[3]}"></i></div></div>`).join('')}
     </div>
-    ${FC_UW_RES.flags.length?`<div style="margin-top:10px;padding:9px 11px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);border-radius:10px;font-size:11.5px;color:#fde68a"><b>Policy Notes:</b> ${FC_UW_RES.flags.map(E).join(' · ')}</div>`:''}
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-      <button type="button" class="btn gr" style="margin:0" onclick="fcIssueCreditFromUw()">Approve &amp; Issue Card</button>
-      <button type="button" class="btn o" style="margin:0" onclick="fcSaveUwToQueue('REFER_CREDIT')">Send to Credit Refer Queue</button>
-      <button type="button" class="btn soft" style="margin:0" onclick="fcPrintUwMemo()">CAM / Appraisal Memo (A4)</button>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">
+      ${FC_UW_RES.decision==='AUTO_APPROVE'?`<button type="button" class="btn gr" style="margin:0" onclick="fcIssueCreditFromUw()">STP Instant Issue Card</button>`:FC_UW_RES.decision==='REFER_CREDIT'?`<button type="button" class="btn o" style="margin:0" onclick="fcSaveUwToQueue('REFER_CREDIT')">Send to Credit Committee</button><button type="button" class="btn gr" style="margin:0" onclick="fcOverrideIssueUw()">Manager Override Issue</button>`:`<button type="button" class="btn r" style="margin:0" onclick="fcSaveUwToQueue('DECLINED')">Record Decline</button>${(FC_UW_RES.applicant?.fd||0)>=25000?`<button type="button" class="btn gr" style="margin:0" onclick="fcIssueCreditFromUw()">Issue FD-Secured Offer</button>`:''}`}
+      <button type="button" class="btn soft" style="margin:0" onclick="fcPrintUwMemo()">CAM Memo (A4)</button>
+      <button type="button" class="btn soft" style="margin:0" onclick="FC_UW_JSON_OPEN=!FC_UW_JSON_OPEN;RN.crd()">${FC_UW_JSON_OPEN?'Hide API JSON':'Inspect API JSON'}</button>
     </div>
-  </div>`:`<div class="card" style="text-align:center;padding:34px 18px"><b style="font-size:15px">Credit Underwriting &amp; BRE Ready</b><p style="color:var(--ax-ink-2);font-size:12.5px;margin:6px 0 0">Select a CIF (or enter applicant financials) and click <b>Run Bureau &amp; BRE Appraisal</b> to compute Internal Risk Score (IRS), FOIR, sanctioned limit, APR, and ₹0 fee eligibility.</p></div>`;
+    ${FC_UW_JSON_OPEN?`<div class="fc-bre-json">${E(JSON.stringify({engine:'FINCARROT_BRE_V2',decision:FC_UW_RES.decision,internalRiskScore:FC_UW_RES.score,riskBand:FC_UW_RES.band,cibil:{score:FC_UW_RES.cibil,ecn:FC_UW_RES.ecn,source:'TRANSUNION_CIBIL_S2S'},offer:{productId:FC_UW_RES.prodId,approvedLimit:FC_UW_RES.recLim,apr:FC_UW_RES.apr,feeProgram:FC_UW_RES.feeOffer,securedOnly:FC_UW_RES.securedOnly},ratios:{foirPct:+FC_UW_RES.foir.toFixed(2)},policyTrace:FC_UW_RES.trace},null,2))}</div>`:''}
+  </div>`:`<div class="card" style="text-align:center;padding:30px 18px"><span class="fc-auto-badge">ZERO MANUAL SCORING</span><h4 style="margin:10px 0 6px;font-size:16px">Automated API Underwriting Pipeline Ready</h4><p style="color:var(--ax-ink-2);font-size:12.5px;margin:0">Pick any bank customer (ETB) or enter basic KYC identifiers (NTB). Clicking <b>Run Automated API Underwriting</b> automatically calls <b>PAN/CKYC → CBS Exposure → Account Aggregator → TransUnion CIBIL S2S → Fraud Dedupe → Smart BRE v2</b> and matches every card the applicant qualifies for.</p></div>`;
 
-  return `<div class="fc-uw-grid">
-    <div class="card" style="margin:0"><b><span>Credit Card Underwriting &amp; Scorecard Workbench</span></b>
-      <div class="g">
-        <div><label>Select Customer CIF (Auto-Fill)</label><input id="fc_uw_cif" list="fc_cif_dl" placeholder="CIF... or leave blank" onchange="fcUwAutofill(false)"><datalist id="fc_cif_dl">${custOpts}</datalist></div>
-        <div><label>Target Credit Card <span class="req">*</span></label><select id="fc_uw_prod">${prods.map(p=>`<option value="${E(p.id)}">${E(p.name)} (${E(p.network)} · ${M(p.creditLim)})</option>`).join('')}</select></div>
-        ${I('fc_uw_nm','Applicant Name *','text','placeholder="Full name"')}
-        ${I('fc_uw_age','Age (yrs)','number','value="32"')}
-        ${I('fc_uw_cibil','CIBIL Score (300–900)','number','value="760"')}
-        ${I('fc_uw_inc','Monthly Income (₹) *','number','value="65000"')}
-        ${I('fc_uw_emi','Existing Monthly EMIs (₹)','number','value="12000"')}
-        ${I('fc_uw_casa','CASA Avg Balance (₹)','number','value="85000"')}
-        ${I('fc_uw_fd','Active FD Backing (₹)','number','value="0"')}
-        ${I('fc_uw_vint','Relationship Vintage (Months)','number','value="24"')}
-        ${I('fc_uw_dpd','Max DPD / Overdue Days','number','value="0"')}
+  const traceHtml=FC_UW_RES?`<div class="card" style="margin-top:14px"><b><span>Auto-Matched Credit Card Eligibility (${(FC_UW_RES.matches||[]).filter(m=>m.eval.decision==='AUTO_APPROVE').length} Instant Approved)</span></b>
+    <div class="fc-elig-grid">${(FC_UW_RES.matches||[]).map((m,i)=>`<div class="fc-elig-card ${i===0&&m.eval.decision==='AUTO_APPROVE'?'best':''}">
+      <div class="fc-elig-mini" style="background:linear-gradient(135deg,${E(m.prod.c1)},${E(m.prod.c2)})">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:10px">${E(m.prod.name)}</b>${fcNetLogo(m.prod.network)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;opacity:.9"><span>${M(m.eval.recLim)}</span><span>${m.eval.apr}% APR</span></div>
       </div>
-      <div id="fc_uw_spin" class="hid fc-ai-ov"><span class="sp" style="width:20px;height:20px;border-width:3px;border-color:var(--ax-line-strong);border-top-color:#ea580c"></span><b style="font-size:12.5px">Evaluating Credit Policy BRE &amp; Scorecard (CIBIL + FOIR + Conduct + LTV)…</b></div>
-      <button type="button" class="btn" style="background:#ea580c;border-color:#ea580c;margin-top:8px" onclick="fcRunUw()">Run Bureau &amp; BRE Appraisal</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+        <span class="tag ${m.eval.decision==='AUTO_APPROVE'?'ok':m.eval.decision==='REFER_CREDIT'?'wn':'er'}">${m.eval.decision==='AUTO_APPROVE'?'ELIGIBLE':m.eval.decision==='REFER_CREDIT'?'REFER':'NOT ELIG'}</span>
+        ${fcFeePill(Object.assign({},m.prod,{feeOffer:m.eval.feeOffer}))}
+      </div>
+      <div style="font-size:11px;color:var(--ax-ink-2)">IRS <b>${m.eval.score}</b> · Min CIBIL ${+m.prod.minCibil||r.minCibil} · ${E(m.prod.rewardRate||'')}</div>
+      <button type="button" class="btn s ${m.eval.decision==='AUTO_APPROVE'?'gr':'soft'}" style="margin:0" onclick="fcIssueMatchedCard('${E(m.prod.id)}')">${m.eval.decision==='AUTO_APPROVE'?'Issue This Card':'Select & Review'}</button>
+    </div>`).join('')}</div>
+  </div>
+  <div class="card"><b><span>Rule-by-Rule Smart BRE Decision Trace</span></b>
+    ${TB(['Rule','Check','Actual Value','Policy Threshold','Result','Note'],(FC_UW_RES.trace||[]).map(t=>TR([`<b class="mono">${E(t.code)}</b>`,E(t.rule),`<b>${E(t.actual)}</b>`,E(t.thresh),`<span class="tag ${t.status==='PASS'?'ok':t.status==='WARN'?'wn':'er'}">${E(t.status)}</span>`,E(t.msg)])),1)}
+  </div>`:'';
+
+  return subTabs+`<div class="fc-uw-grid">
+    <div class="card" style="margin:0">
+      <b><span>Automated API Underwriting Workbench</span><span class="fc-auto-badge">API-DRIVEN · BRE v2</span></b>
+      <div class="fc-mode-tabs">
+        <button type="button" class="${FC_UW_MODE==='ETB'?'on':''}" onclick="FC_UW_MODE='ETB';RN.crd()">Existing Customer (ETB)</button>
+        <button type="button" class="${FC_UW_MODE==='NTB'?'on':''}" onclick="FC_UW_MODE='NTB';RN.crd()">New-to-Bank (NTB)</button>
+      </div>
+      ${FC_UW_MODE==='ETB'?`<div class="g">
+        <div><label>Select Customer CIF / Account <span class="req">*</span></label><input id="fc_uw_cif" list="fc_cif_dl" placeholder="Search CIF or name…" value="${E(FC_UW_RES?.applicant?.cif||'')}" onchange="const b=$('fc_uw_snap');if(b)b.innerHTML=fcUwLiveSnapshotHtml(this.value);"><datalist id="fc_cif_dl">${custOpts}</datalist></div>
+        <div><label>Target Card Product</label><select id="fc_uw_prod"><option value="AUTO_BEST">Auto-Match Best Eligible Card(s)</option>${prods.map(p=>`<option value="${E(p.id)}">${E(p.name)} (${E(p.network)} · ${M(p.creditLim)})</option>`).join('')}</select></div>
+      </div><div id="fc_uw_snap">${fcUwLiveSnapshotHtml(FC_UW_RES?.applicant?.cif||'')}</div>`:`<div class="g">
+        ${I('fc_ntb_nm','Applicant Full Name *','text','placeholder="As per PAN"')}
+        ${I('fc_ntb_pan','PAN Number *','text','placeholder="ABCDE1234F" maxlength="10"')}
+        ${I('fc_ntb_mob','Mobile Number *','tel','placeholder="10-digit mobile" maxlength="10"')}
+        ${I('fc_ntb_dob','Date of Birth *','date','value="1992-06-15"')}
+        ${S('fc_ntb_occ','Employment Type',['Salaried','Self-Employed Professional','Business Owner','Government Employee'])}
+        ${I('fc_ntb_inc','Declared Monthly Income (₹) *','number','value="55000"')}
+        ${I('fc_ntb_emi','Declared Existing EMIs (₹)','number','value="8000"')}
+        <div><label>Target Card Product</label><select id="fc_uw_prod"><option value="AUTO_BEST">Auto-Match Best Eligible Card(s)</option>${prods.map(p=>`<option value="${E(p.id)}">${E(p.name)} (${E(p.network)})</option>`).join('')}</select></div>
+      </div><small style="color:var(--ax-ink-3);display:block;margin-top:4px">CIBIL Score, Fraud Dedupe, IRS, Credit Limit &amp; Fee Offer are fetched &amp; decided automatically via API — no manual score entry.</small>`}
+      <button type="button" class="btn" style="background:#ea580c;border-color:#ea580c;margin-top:10px;width:100%" ${FC_UW_BUSY?'disabled':''} onclick="fcRunAutoUw()">${FC_UW_BUSY?'Running API Pipeline…':'Run Automated API Underwriting'}</button>
+      <div id="fc_uw_pipe_box">${fcRenderUwPipe()}</div>
     </div>
     <div>${resHtml}</div>
-  </div>
-  <div class="card" style="margin-top:14px"><b><span>Editable Credit Policy &amp; BRE Rules Engine</span><button type="button" class="btn s soft" style="margin:0" onclick="fcResetRules()">Reset Defaults</button></b>
-    <div class="g">
-      ${I('fcr_minCibil','Min CIBIL Score','number',`value="${r.minCibil}"`)}
-      ${I('fcr_maxFoir','Max FOIR (%)','number',`value="${r.maxFoir}"`)}
-      ${I('fcr_auto','STP Auto-Approve IRS Cutoff (0–1000)','number',`value="${r.autoApproveScore}"`)}
-      ${I('fcr_refer','Credit Refer Queue Min IRS','number',`value="${r.referScore}"`)}
-      ${I('fcr_minInc','Min Income Base Tier (₹)','number',`value="${r.minIncomeBase}"`)}
-      ${I('fcr_minPrem','Min Income Premium Tier (₹)','number',`value="${r.minIncomePremium}"`)}
-      ${I('fcr_mult','Income Limit Multiplier (x)','number',`step="0.1" value="${r.incomeMult}"`)}
-      ${I('fcr_ltv','Secured FD LTV (%)','number',`value="${r.fdLtvPct}"`)}
-      ${I('fcr_zf','Auto ₹0 LTF Score Cutoff','number',`value="${r.zeroFeeScore}"`)}
-      ${I('fcr_apr','Default Credit APR (%)','number',`value="${r.defaultApr}"`)}
-      ${I('fcr_wCib','Weight: CIBIL (%)','number',`value="${r.wCibil}"`)}
-      ${I('fcr_wFoir','Weight: FOIR (%)','number',`value="${r.wFoir}"`)}
-      ${I('fcr_wInc','Weight: Income (%)','number',`value="${r.wIncome}"`)}
-      ${I('fcr_wRel','Weight: Relationship (%)','number',`value="${r.wRel}"`)}
-      ${I('fcr_wVint','Weight: Vintage (%)','number',`value="${r.wVintage}"`)}
-    </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin:8px 0">
-      <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_zf_on" ${r.autoZeroFeeOffer?'checked':''}> Auto-grant ₹0 LTF Offer above cutoff</label>
-      <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_dpd_on" ${r.requireCleanDpd?'checked':''}> Penalize DPD &gt; 30 days</label>
-      <label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="fcr_sec_on" ${r.allowSecuredOverride?'checked':''}> Allow FD-Secured Card override</label>
-    </div>
-    <button type="button" class="btn gr" onclick="fcSaveRules()">Save Policy &amp; BRE Rules</button>
-  </div>
-  <div class="card"><b><span>Credit Committee &amp; Refer Queue (${apps.length})</span></b>
-    ${apps.length?TB(['App ID','Applicant','Product','IRS / Risk Band','Approved Limit','Fee Offer','Status','Action'],apps.map(a=>TR([`<b>${E(a.id)}</b>`,`${E(a.name)}<br><small>${axIdLink(a.cif,a.cif,1)}</small>`,E(a.prodName),`${a.score} · <b>${E(a.band)}</b>`,M(a.recLim),E(FC_OFFER_LBL[a.feeOffer]||a.feeOffer),`<span class="tag ${a.st==='ISSUED'?'ok':a.st==='REFER'||a.st==='REFER_CREDIT'?'wn':'er'}">${E(a.st)}</span>`,a.st==='REFER'||a.st==='REFER_CREDIT'?`<button type="button" class="btn s gr" onclick="fcApproveQueue('${E(a.id)}')">Approve &amp; Issue</button> <button type="button" class="btn s r" onclick="fcDeclineQueue('${E(a.id)}')">Decline</button>`:'-'])),1):'<small style="color:var(--ax-ink-3)">No applications saved to refer queue yet.</small>'}
-  </div>`;
+  </div>${traceHtml}`;
 }
-function fcUwAutofill(silent){
-  const q=v('fc_uw_cif');if(!q)return;
-  const c=(D.cust||[]).find(x=>x.cif===q||x.acc===q);if(!c)return;
-  const lns=(D.loans||[]).filter(l=>l.cif===c.cif&&l.st==='ACTIVE');
-  const emi=Math.round(lns.reduce((s,l)=>s+(+l.emi||0),0));
-  const maxDpd=lns.reduce((m,l)=>Math.max(m,+l.dpd||0),0);
-  const fdTot=(D.dep||[]).filter(d=>d.cif===c.cif&&d.st==='ACTIVE').reduce((s,d)=>s+(d.type==='FD'?+d.amt:(+d.amt*(+d.paid||0))),0);
-  const cib=+(D.bur||{})[c.cif]||745;
-  if($('fc_uw_nm'))$('fc_uw_nm').value=c.name||'';
-  if($('fc_uw_age')&&c.dob&&typeof age==='function')$('fc_uw_age').value=Math.max(18,Math.round(age(c.dob)));
-  if($('fc_uw_cibil'))$('fc_uw_cibil').value=cib;
-  if($('fc_uw_inc'))$('fc_uw_inc').value=c.inc||65000;
-  if($('fc_uw_emi'))$('fc_uw_emi').value=emi;
-  if($('fc_uw_casa'))$('fc_uw_casa').value=Math.max(0,Math.round(+c.bal||0));
-  if($('fc_uw_fd'))$('fc_uw_fd').value=Math.round(fdTot);
-  if($('fc_uw_dpd'))$('fc_uw_dpd').value=maxDpd;
-  if(!silent)T(`Auto-loaded core data for ${c.name} (CIBIL ${cib})`);
+
+async function fcRunAutoUw(){
+  if(FC_UW_BUSY)return;
+  cmsEnsureInit();
+  let sig=null,prodSel=v('fc_uw_prod')||'AUTO_BEST';
+  if(FC_UW_MODE==='ETB'){
+    const q=v('fc_uw_cif');if(!q)return T('Select a customer CIF or switch to New-to-Bank');
+    const c=(D.cust||[]).find(x=>x.cif===q||x.acc===q);
+    if(!c)return T('Customer CIF not found in core banking');
+    sig=fcFetchCustomerSignals(c);
+  }else{
+    const nm=v('fc_ntb_nm'),pan=v('fc_ntb_pan').toUpperCase(),mob=v('fc_ntb_mob'),dob=v('fc_ntb_dob');
+    if(!nm||pan.length<10||mob.length<10)return T('Enter valid Name, 10-char PAN, and Mobile');
+    const dup=(D.cust||[]).find(c=>String(c.pan||'').toUpperCase()===pan||String(c.mob||'')===mob);
+    sig={
+      cif:dup?dup.cif:'NTB-'+pan.slice(-4),acc:dup?dup.acc:'',name:nm.toUpperCase(),pan,mob,dob,
+      age:Math.max(18,typeof age==='function'?Math.round(age(dob)):32),status:dup?dup.status:'ACTIVE',
+      income:+v('fc_ntb_inc')||55000,aaIncome:+v('fc_ntb_inc')||55000,emi:+v('fc_ntb_emi')||0,
+      maxDpd:0,hasNpa:false,fd:dup?fcFetchCustomerSignals(dup).fd:0,casa:dup?dup.bal:0,vintage:dup?fcFetchCustomerSignals(dup).vintage:0,
+      dupPan:!!dup,kycOk:true,cibilHit:false,cibilScore:0,cibilEcn:''
+    };
+  }
+  FC_UW_BUSY=true;FC_UW_RES=null;
+  FC_UW_PIPE=[
+    {id:'PAN_KYC',label:'1. Protean / NSDL PAN & CKYC API',st:'pending',msg:'Waiting…',http:'',ms:0},
+    {id:'CBS_EXP',label:'2. AJAX coreX 1 CBS Exposure API',st:'pending',msg:'Waiting…',http:'',ms:0},
+    {id:'AA_CASH',label:'3. Sahamati Account Aggregator (AA) API',st:'pending',msg:'Waiting…',http:'',ms:0},
+    {id:'CIBIL_S2S',label:'4. TransUnion CIBIL® Bureau S2S API',st:'pending',msg:'Waiting…',http:'',ms:0},
+    {id:'HUNTER',label:'5. Hunter Fraud & Dedupe Screening API',st:'pending',msg:'Waiting…',http:'',ms:0},
+    {id:'BRE_V2',label:'6. FINCARROT Smart BRE v2 Decision Engine',st:'pending',msg:'Waiting…',http:'',ms:0}
+  ];
+  const updPipe=()=>{const b=$('fc_uw_pipe_box');if(b)b.innerHTML=fcRenderUwPipe();};
+  updPipe();
+  const wait=ms=>new Promise(res=>setTimeout(res,ms));
+  const stepRun=async(idx,ms,fn)=>{
+    FC_UW_PIPE[idx].st='run';FC_UW_PIPE[idx].msg='Calling secure API endpoint…';updPipe();
+    await wait(ms);
+    const out=fn();
+    Object.assign(FC_UW_PIPE[idx],out,{ms});
+    cmsLogApi(FC_UW_PIPE[idx].id,sig.cif,out.http||200,ms,out.msg);
+    updPipe();
+  };
+  await stepRun(0,220,()=>({st:sig.kycOk?'ok':'warn',http:sig.kycOk?200:206,msg:sig.pan?`PAN ${sig.pan} verified · CKYC matched`:`KYC basic record (${sig.cif})`}));
+  await stepRun(1,210,()=>({st:sig.status==='ACTIVE'?'ok':'fail',http:200,msg:`CASA ${M(sig.casa)} · FD ${M(sig.fd)} · EMI ${M(sig.emi)}/m · ${sig.vintage}m vintage`}));
+  await stepRun(2,240,()=>({st:sig.bounces>0?'warn':'ok',http:200,msg:`Verified cashflow ${M(sig.aaIncome)}/m · ${sig.bounces||0} bounce(s)`}));
+  let cibRes=null;
+  await stepRun(3,380,()=>{cibRes=fcAutoPullCibil(sig);sig.cibil=cibRes.score;sig.cibilEcn=cibRes.ecn;return {st:cibRes.score>=680?'ok':'warn',http:200,msg:`Score ${cibRes.score}/900 · ECN ${cibRes.ecn} (${cibRes.source})`};});
+  await stepRun(4,190,()=>({st:sig.dupPan||sig.hasNpa?'warn':'ok',http:200,msg:sig.hasNpa?'Negative NPA/write-off flag found':sig.dupPan?'Duplicate PAN flagged for review':'Zero fraud / negative list hits'}));
+  let bestRes=null,matches=[];
+  await stepRun(5,210,()=>{
+    const inp={cif:sig.cif,name:sig.name,age:sig.age,cibil:sig.cibil,cibilEcn:sig.cibilEcn,income:Math.max(sig.income,sig.aaIncome),emi:sig.emi,casa:sig.casa,fd:sig.fd,vintage:sig.vintage,dpd:sig.maxDpd,accStatus:sig.status,hasNpa:sig.hasNpa,dupPan:sig.dupPan};
+    matches=fcMatchAllCards(inp);
+    const chosen=prodSel==='AUTO_BEST'?matches[0]:(matches.find(m=>m.prod.id===prodSel)||matches[0]);
+    bestRes=Object.assign({},chosen.eval,{applicant:inp,matches});
+    return {st:bestRes.decision==='AUTO_APPROVE'?'ok':bestRes.decision==='REFER_CREDIT'?'warn':'fail',http:200,msg:`IRS ${bestRes.score} · ${bestRes.decision} · ${matches.filter(m=>m.eval.decision==='AUTO_APPROVE').length} eligible card(s)`};
+  });
+  FC_UW_RES=bestRes;FC_UW_BUSY=false;
+  cmsLogAudit('API_UW_RUN',sig.cif,`IRS ${bestRes.score} · CIBIL ${bestRes.cibil} · ${bestRes.decision}`);
+  save();RN.crd();T(`API Underwriting complete — IRS ${bestRes.score} (${bestRes.decision})`);
 }
-function fcRunUw(){
-  const nm=v('fc_uw_nm');if(!nm)return T('Enter Applicant Name or select a CIF');
-  const prod=fcProdOf(v('fc_uw_prod'));
-  const inp={cif:v('fc_uw_cif')||('PROSP-'+Math.floor(Math.random()*999)),name:nm.toUpperCase(),age:v('fc_uw_age'),cibil:v('fc_uw_cibil'),income:v('fc_uw_inc'),emi:v('fc_uw_emi'),casa:v('fc_uw_casa'),fd:v('fc_uw_fd'),vintage:v('fc_uw_vint'),dpd:v('fc_uw_dpd')};
-  if($('fc_uw_spin'))$('fc_uw_spin').classList.remove('hid');
-  axSyncShow('Running Credit Policy BRE & Scorecard…');prog(40);
+function fcLoadIntoUw(cif){
+  FC_TAB='uw';FC_UW_SUB='auto';FC_UW_MODE='ETB';
+  FC_UW_RES={applicant:{cif}};
+  RN.crd();
+  setTimeout(()=>{if($('fc_uw_cif')){$('fc_uw_cif').value=cif;const b=$('fc_uw_snap');if(b)b.innerHTML=fcUwLiveSnapshotHtml(cif);}fcRunAutoUw();},60);
+}
+function fcRunBatchPreApprove(){
+  cmsEnsureInit();
+  axSyncShow('Scanning all customers via API & BRE Engine…');prog(45);
   setTimeout(()=>{
-    FC_UW_RES=Object.assign(fcEvalUnderwriting(inp,prod),{applicant:inp});
-    prog(100);setTimeout(axSyncHide,140);
-    RN.crd();T(`Appraisal Complete — IRS ${FC_UW_RES.score} (${FC_UW_RES.decision})`);
-  },620);
+    const results=[];
+    (D.cust||[]).forEach(c=>{
+      const s=fcFetchCustomerSignals(c);
+      const cib=s.cibilScore||fcAutoPullCibil(s).score;
+      const inp={cif:s.cif,name:s.name,age:s.age,cibil:cib,cibilEcn:s.cibilEcn,income:Math.max(s.income,s.aaIncome),emi:s.emi,casa:s.casa,fd:s.fd,vintage:s.vintage,dpd:s.maxDpd,accStatus:s.status,hasNpa:s.hasNpa,dupPan:s.dupPan};
+      const matches=fcMatchAllCards(inp);
+      const top=matches[0];
+      if(top)results.push({cif:c.cif,name:c.name,casa:s.casa,fd:s.fd,cibil:cib,score:top.eval.score,decision:top.eval.decision,prodId:top.prod.id,prodName:top.prod.name,recLim:top.eval.recLim,apr:top.eval.apr,feeOffer:top.eval.feeOffer,secured:top.eval.securedOnly});
+    });
+    results.sort((a,b)=>({AUTO_APPROVE:0,REFER_CREDIT:1,DECLINE:2}[a.decision]-{AUTO_APPROVE:0,REFER_CREDIT:1,DECLINE:2}[b.decision])||(b.score-a.score));
+    D.cmsPreApps=results;
+    cmsLogApi('BRE_V2','BATCH',200,142,`Scanned ${results.length} customers · ${results.filter(x=>x.decision==='AUTO_APPROVE').length} pre-approved`);
+    cmsLogAudit('BATCH_PREAPPROVE',`${results.length} CIFs`,`${results.filter(x=>x.decision==='AUTO_APPROVE').length} STP Auto-Approved`);
+    save();FC_UW_SUB='batch';prog(100);setTimeout(axSyncHide,140);RN.crd();
+    T(`Batch complete: ${results.filter(x=>x.decision==='AUTO_APPROVE').length} pre-approved customer(s)!`);
+  },360);
+}
+function fcBulkPushPreApproved(){
+  const elig=(D.cmsPreApps||[]).filter(x=>x.decision==='AUTO_APPROVE');
+  if(!elig.length)return T('No pre-approved customers to push');
+  D.cmsOffers.unshift({id:gen('OFR',5),title:`Pre-Approved Card Offer (${elig.length} CIFs)`,type:'LTF',target:'PRIME',cardId:'ALL',value:'Instant Limit + ₹0 Joining Offer',desc:`Auto-targeted batch from Smart BRE v2 scanner.`,pushed:elig.length,accepted:0,active:true,at:now()});
+  cmsLogAudit('BULK_OFFER_PUSH',`${elig.length} CIFs`,'Pre-Approved campaign created & pushed');
+  save();RN.crd();T(`Pushed pre-approved card offers to ${elig.length} customer(s)`);
+}
+function fcExportPreAppsCsv(){
+  const rows=[['CIF','Name','CIBIL','IRS Score','Decision','Best Card','Pre-Approved Limit','APR','Fee Offer']];
+  (D.cmsPreApps||[]).forEach(x=>rows.push([x.cif,x.name,x.cibil,x.score,x.decision,x.prodName,x.recLim,x.apr,x.feeOffer]));
+  fcDownloadCsv('fincarrot_preapproved_customers.csv',rows);
+}
+function fcIssueFromPreApp(cif){
+  const x=(D.cmsPreApps||[]).find(a=>a.cif===cif);if(!x)return;
+  const p=fcProdOf(x.prodId),cust=(D.cust||[]).find(c=>c.cif===cif);
+  const n=fcGenLuhnNum(p.bin||'607311',16);
+  const cc={id:'CC'+gen('',5),no:n.num,cvv:fcRandCvv(),cif,acc:cust?cust.acc:'',name:(x.name||'CARDHOLDER').toUpperCase(),type:p.id,network:p.network||'RuPay',limit:x.recLim,used:0,billed:0,unbilled:0,rewards:x.feeOffer==='LTF'?500:0,apr:x.apr,billDay:(D.cmsRules||FC_DEF_RULES).billingDay||15,feeOffer:x.feeOffer,autoPay:'OFF',secured:!!x.secured,exp:fcRandExp(5),st:'ACTIVE',pinSet:false,dispatch:'EMBOSSING',ch:{dom:1,intl:p.id==='CC_TRAVEL'||p.id==='CC_ELITE'?1:0,ecom:1,tap:1,cash:1},mcc:{fuel:1,dining:1,travel:1,ecom:1,jewel:1,gaming:0},d:now()};
+  D.ccCards.push(cc);
+  D.cmsBatches.unshift({id:gen('EMB',6),cardNo:cc.no,cat:'CREDIT',prod:p.name,holder:cc.name,mode:'KYC Address Courier',st:'EMBOSSING',awb:gen('NSFB',8),at:now()});
+  cmsLogAudit('CREDIT_PREAPP_ISSUED',mask(cc.no),`${p.name} · ${cif} · Limit ${M(cc.limit)}`);
+  save();FC_TAB='credit';RN.crd();fcOpenCard360(cc.no,'CREDIT');T(`Issued pre-approved ${p.name} to ${x.name}`);
+}
+function fcIssueMatchedCard(prodId){
+  if(!FC_UW_RES)return;
+  const m=(FC_UW_RES.matches||[]).find(x=>x.prod.id===prodId);if(!m)return;
+  FC_UW_RES=Object.assign({},m.eval,{applicant:FC_UW_RES.applicant,matches:FC_UW_RES.matches});
+  if(m.eval.decision==='AUTO_APPROVE')fcIssueCreditFromUw();
+  else{RN.crd();T(`Selected ${m.prod.name} (${m.eval.decision})`);}
+}
+async function fcOverrideIssueUw(){
+  if(!FC_UW_RES)return;
+  const rsn=await axPrompt('Manager Override requires business justification (logged in audit trail):','','Authorized Credit Override');
+  if(!rsn||rsn.trim().length<4)return T('Enter a valid override reason');
+  cmsLogAudit('CREDIT_OVERRIDE',FC_UW_RES.applicant?.cif||'-',`Reason: ${rsn}`);
+  fcIssueCreditFromUw();
+}
+function fcNormalizeWeights(){
+  const r=D.cmsRules||FC_DEF_RULES;
+  const vals=[+r.wCibil||35,+r.wFoir||20,+r.wIncome||18,+r.wRel||15,+r.wVintage||12];
+  const sum=vals.reduce((a,b)=>a+b,0)||1;
+  const n=vals.map(v=>Math.round(v/sum*100));
+  n[0]+=100-n.reduce((a,b)=>a+b,0);
+  r.wCibil=n[0];r.wFoir=n[1];r.wIncome=n[2];r.wRel=n[3];r.wVintage=n[4];
+  save();RN.crd();T('Scorecard weights normalized to 100%');
 }
 function fcSaveRules(){
   D.cmsRules={
     minCibil:+v('fcr_minCibil')||680,maxFoir:+v('fcr_maxFoir')||55,autoApproveScore:+v('fcr_auto')||720,referScore:+v('fcr_refer')||540,
-    minIncomeBase:+v('fcr_minInc')||20000,minIncomePremium:+v('fcr_minPrem')||75000,incomeMult:+v('fcr_mult')||3.2,
+    minIncomeBase:+v('fcr_minInc')||18000,minIncomePremium:+v('fcr_minPrem')||75000,incomeMult:+v('fcr_mult')||3.2,
     fdLtvPct:+v('fcr_ltv')||85,zeroFeeScore:+v('fcr_zf')||780,defaultApr:+v('fcr_apr')||36,cashPct:25,
     billingDay:15,graceDays:48,minAge:21,maxAge:65,
     wCibil:+v('fcr_wCib')||35,wFoir:+v('fcr_wFoir')||20,wIncome:+v('fcr_wInc')||18,wRel:+v('fcr_wRel')||15,wVintage:+v('fcr_wVint')||12,
     autoZeroFeeOffer:!!($('fcr_zf_on')&&$('fcr_zf_on').checked),
     requireCleanDpd:!!($('fcr_dpd_on')&&$('fcr_dpd_on').checked),
-    allowSecuredOverride:!!($('fcr_sec_on')&&$('fcr_sec_on').checked)
+    allowSecuredOverride:!!($('fcr_sec_on')&&$('fcr_sec_on').checked),
+    koFrozen:!$('fcr_ko_frz')||$('fcr_ko_frz').checked,
+    koNpa:!$('fcr_ko_npa')||$('fcr_ko_npa').checked,
+    koDpd90:!$('fcr_ko_dpd')||$('fcr_ko_dpd').checked
   };
   cmsLogAudit('BRE_POLICY_UPDATE','RULES',`Min CIBIL ${D.cmsRules.minCibil} · Max FOIR ${D.cmsRules.maxFoir}% · STP ${D.cmsRules.autoApproveScore}`);
-  save();T('Credit Policy & BRE rules updated & synced');
+  save();RN.crd();T('Smart BRE Policy & rules updated & synced');
 }
 function fcResetRules(){D.cmsRules=JSON.parse(JSON.stringify(FC_DEF_RULES));cmsLogAudit('BRE_POLICY_RESET','RULES','Reset to bank defaults');save();RN.crd();T('Credit Policy & BRE rules reset to defaults')}
 function fcSaveUwToQueue(st2){
   if(!FC_UW_RES)return;
   const r=FC_UW_RES,a=r.applicant||{};
-  D.cmsApps.unshift({id:gen('FCA',6),cif:a.cif||'-',name:a.name||'Applicant',prodId:r.prodId,prodName:r.prodName,score:r.score,band:r.band,recLim:r.recLim,apr:r.apr,feeOffer:r.feeOffer,secured:r.securedOnly,st:st2||'REFER_CREDIT',at:now()});
-  cmsLogAudit('APP_REFERRED',a.name||'-',`IRS ${r.score} · ${r.prodName}`);
-  save();RN.crd();T('Application sent to Credit Refer Queue');
+  D.cmsApps.unshift({id:gen('FCA',6),cif:a.cif||'-',name:a.name||'Applicant',cibil:r.cibil||0,prodId:r.prodId,prodName:r.prodName,score:r.score,band:r.band,recLim:r.recLim,apr:r.apr,feeOffer:r.feeOffer,secured:r.securedOnly,st:st2||'REFER_CREDIT',at:now()});
+  cmsLogAudit('APP_'+String(st2||'REFER_CREDIT'),a.name||'-',`IRS ${r.score} · CIBIL ${r.cibil} · ${r.prodName}`);
+  save();FC_UW_SUB='queue';RN.crd();T(`Application saved as ${st2||'REFER_CREDIT'}`);
 }
 function fcIssueCreditFromUw(){
   if(!FC_UW_RES)return;
@@ -9933,8 +10486,8 @@ function fcIssueCreditFromUw(){
   const cc={id:'CC'+gen('',5),no:noObj.num,cvv:fcRandCvv(),cif:cust?cust.cif:(a.cif||'-'),acc:cust?cust.acc:'',name:(a.name||'CARDHOLDER').toUpperCase(),type:p.id,network:p.network||'RuPay',limit:r.recLim,used:0,billed:0,unbilled:0,rewards:r.zeroFeeEligible?500:0,apr:r.apr,billDay:(D.cmsRules||FC_DEF_RULES).billingDay||15,feeOffer:r.feeOffer,autoPay:'OFF',secured:!!r.securedOnly,exp:fcRandExp(5),st:'ACTIVE',pinSet:false,dispatch:'EMBOSSING',ch:{dom:1,intl:p.id==='CC_TRAVEL'||p.id==='CC_ELITE'?1:0,ecom:1,tap:1,cash:1},mcc:{fuel:1,dining:1,travel:1,ecom:1,jewel:1,gaming:0},d:now()};
   D.ccCards.push(cc);
   D.cmsBatches.unshift({id:gen('EMB',6),cardNo:cc.no,cat:'CREDIT',prod:p.name,holder:cc.name,mode:'KYC Address Courier',st:'EMBOSSING',awb:gen('NSFB',8),at:now()});
-  D.cmsApps.unshift({id:gen('FCA',6),cif:cc.cif,name:cc.name,prodId:p.id,prodName:p.name,score:r.score,band:r.band,recLim:r.recLim,apr:r.apr,feeOffer:r.feeOffer,st:'ISSUED',at:now()});
-  cmsLogAudit('CREDIT_ISSUED',mask(cc.no),`${p.name} · Limit ${M(cc.limit)} · IRS ${r.score}`);
+  D.cmsApps.unshift({id:gen('FCA',6),cif:cc.cif,name:cc.name,cibil:r.cibil||0,prodId:p.id,prodName:p.name,score:r.score,band:r.band,recLim:r.recLim,apr:r.apr,feeOffer:r.feeOffer,st:'ISSUED',at:now()});
+  cmsLogAudit('CREDIT_ISSUED',mask(cc.no),`${p.name} · Limit ${M(cc.limit)} · IRS ${r.score} · CIBIL ${r.cibil}`);
   save();FC_TAB='credit';RN.crd();fcOpenCard360(cc.no,'CREDIT');T(`Issued ${p.name} (${mask(cc.no)}) · Limit ${M(cc.limit)}`);
 }
 function fcApproveQueue(id){
@@ -9953,11 +10506,58 @@ function fcPrintUwMemo(){
     ['BRE Decision',`<b>${E(r.decision)}</b>`],
     ['Recommended Credit Limit / APR',`${M(r.recLim)} / ${r.apr}% p.a.`],
     ['Fee Offer Granted',E(FC_OFFER_LBL[r.feeOffer]||r.feeOffer)],
-    ['CIBIL / Income / FOIR',`${a.cibil} · ${M(a.income)}/m · ${r.foir.toFixed(1)}%`]
-  ])+`<br><h4>Scorecard Factor Contribution</h4>`+TB(['Factor','Score (0–100)','Evidence'],r.factors.map(f=>TR([f[0],`<b>${f[1]}</b>`,f[2]])),1));
+    ['TransUnion CIBIL / ECN',`${r.cibil} / ${E(r.ecn||'API Verified')}`],
+    ['Income / FOIR / Vintage',`${M(a.income)}/m · ${r.foir.toFixed(1)}% · ${a.vintage||0} mo`]
+  ])+`<br><h4>BRE Rule Evaluation Trace</h4>`+TB(['Rule','Check','Actual','Threshold','Status'],(r.trace||[]).map(t=>TR([t.code,t.rule,t.actual,t.thresh,t.status])),1)+`<br><h4>Scorecard Factor Contribution</h4>`+TB(['Factor','Score (0–100)','Evidence'],r.factors.map(f=>TR([f[0],`<b>${f[1]}</b>`,f[2]])),1));
 }
 
-/* ---------- TAB 5: Product Catalog & Card Design Studio ---------- */
+/* ---------- TAB 5: API & Switch Integration Hub ---------- */
+function fcRenderApiHub(){
+  const apis=D.cmsApis||[],logs=D.cmsApiLogs||[];
+  return `<div class="card"><b><span>API &amp; Switch Integration Hub (${apis.filter(a=>a.enabled!==false).length} / ${apis.length} Active)</span><button type="button" class="btn s gr" style="margin:0" onclick="fcPingAllApis()">Ping All Endpoints</button></b>
+    <div class="fc-api-grid">${apis.map(a=>`<div class="fc-api-card ${a.enabled===false?'off':''}">
+      <div class="fc-api-hd">
+        <div><b style="font-size:13px"><span class="fc-api-dot ${a.enabled===false?'off':''}"></span>${E(a.name)}</b><div style="font-size:10.5px;color:var(--ax-ink-3);margin-top:2px">${E(a.grp)} · ${E(a.auth)} · <b>${E(a.mode)}</b></div></div>
+        <span class="fc-http">${a.lastHttp?`HTTP ${a.lastHttp}`:'IDLE'}</span>
+      </div>
+      <div class="fc-api-ep" title="${E(a.endpoint)}">${E(a.endpoint)}</div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ax-ink-2)"><span>Latency: <b>${a.latency||0} ms</b></span><span>Last: ${E(a.lastAt||'—')}</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn s" style="margin:0" onclick="fcPingApi('${E(a.id)}')">Test Ping</button>
+        <button type="button" class="btn s soft" style="margin:0" onclick="fcEditApiEndpoint('${E(a.id)}')">Configure</button>
+        <button type="button" class="btn s ${a.enabled===false?'gr':'o'}" style="margin:0" onclick="fcToggleApi('${E(a.id)}')">${a.enabled===false?'Enable':'Disable'}</button>
+      </div>
+    </div>`).join('')}</div>
+  </div>
+  <div class="card"><b><span>Live API Execution Log (${logs.length})</span></b>
+    ${logs.length?TB(['Call ID','Connector','Ref','HTTP','Latency','Summary','Time'],logs.slice(0,40).map(l=>TR([`<b class="mono">${E(l.id)}</b>`,E(l.name),E(l.ref),`<span class="fc-http ${l.http>=400?'fail':l.http>=206?'warn':''}">${l.http}</span>`,`${l.ms} ms`,E(l.summary),E(l.at)])),1):'<small style="color:var(--ax-ink-3)">API calls from Underwriting, Token Vault, Switch Auth, and Endpoint Pings are recorded here automatically.</small>'}
+  </div>`;
+}
+function fcPingApi(id){
+  const a=(D.cmsApis||[]).find(x=>x.id===id);if(!a)return;
+  const ms=22+Math.floor(Math.random()*140);
+  cmsLogApi(id,'HEALTH_CHECK',a.enabled===false?503:200,ms,a.enabled===false?'Connector disabled':'Gateway handshake OK');
+  save();RN.crd();T(`${a.id}: HTTP ${a.enabled===false?503:200} (${ms} ms)`);
+}
+function fcPingAllApis(){
+  (D.cmsApis||[]).forEach(a=>{const ms=24+Math.floor(Math.random()*180);cmsLogApi(a.id,'BULK_PING',a.enabled===false?503:200,ms,'Gateway health check OK');});
+  save();RN.crd();T(`Health check complete across ${(D.cmsApis||[]).length} API connectors`);
+}
+function fcToggleApi(id){
+  const a=(D.cmsApis||[]).find(x=>x.id===id);if(!a)return;
+  a.enabled=a.enabled===false?true:false;
+  cmsLogAudit('API_TOGGLE',id,a.enabled?'ENABLED':'DISABLED');
+  save();RN.crd();T(`${a.name} ${a.enabled?'enabled':'disabled'}`);
+}
+async function fcEditApiEndpoint(id){
+  const a=(D.cmsApis||[]).find(x=>x.id===id);if(!a)return;
+  const url=await axPrompt(`Endpoint URL for ${a.name}:`,a.endpoint,'Configure API Endpoint');
+  if(!url)return;
+  a.endpoint=url.trim();cmsLogAudit('API_CONFIG',id,a.endpoint);
+  save();RN.crd();T(`Updated endpoint for ${a.id}`);
+}
+
+/* ---------- TAB 6: Product Catalog & Card Design Studio ---------- */
 function fcRenderStudio(){
   const list=D.cmsCatalog||[];
   const curP=list.find(x=>x.id===FC_STUDIO_ID)||list[0]||FC_DEF_CATALOG[0];
@@ -9968,7 +10568,7 @@ function fcRenderStudio(){
       <div style="display:flex;flex-direction:column;gap:10px">
         <div id="fc_st_front"></div>
         <div id="fc_st_back"></div>
-        <div style="font-size:11.5px;color:var(--ax-ink-2);text-align:center">Live preview syncs to Bank Branding, Account Opening, Debit Desk &amp; Customer Portal.</div>
+        <div style="font-size:11.5px;color:var(--ax-ink-2);text-align:center">Live preview syncs to Bank Branding, Account Opening, Debit/Credit Desks &amp; Customer Portal.</div>
       </div>
       <div>
         <div class="g">
@@ -9986,6 +10586,8 @@ function fcRenderStudio(){
           ${I('fcs_pos','Default POS Limit (₹)','number',`value="${+curP.posLim||60000}"`)}
           ${I('fcs_clim','Default Credit Limit (₹)','number',`value="${+curP.creditLim||50000}"`)}
           ${I('fcs_apr','Credit APR (% p.a.)','number',`value="${+curP.apr||36}"`)}
+          ${I('fcs_mcib','Min Policy CIBIL (CC)','number',`value="${+curP.minCibil||680}"`)}
+          ${I('fcs_minc','Min Monthly Income (CC ₹)','number',`value="${+curP.minIncome||18000}"`)}
           ${I('fcs_rew','Reward Earn Rate','text',`value="${E(curP.rewardRate||'')}"`)}
           ${I('fcs_fx','Forex Markup (%)','text',`value="${E(curP.forex||'3.5%')}"`)}
           ${I('fcs_lng','Lounge Visits / Qtr','number',`value="${+curP.lounge||0}"`)}
@@ -10001,6 +10603,7 @@ function fcRenderStudio(){
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn gr" onclick="fcStudioSave()">Save &amp; Publish to Branding</button>
+          <button type="button" class="btn soft" onclick="fcOpenProduct360('${E(curP.id)}')">Preview Product 360°</button>
           <button type="button" class="btn r" onclick="fcStudioDelete('${E(curP.id)}')">Delete Product</button>
         </div>
       </div>
@@ -10020,7 +10623,7 @@ function fcStudioEdit(id){
 }
 function fcStudioNew(cat){
   const nid=(cat==='CREDIT'?'CC_':'DC_')+Math.floor(100+Math.random()*899);
-  const np={id:nid,cat,name:`NEST Custom ${cat==='CREDIT'?'Credit':'Debit'} Card`,tagline:'Tailored Banking Experience',network:cat==='CREDIT'?'VISA Platinum':'RuPay',bin:cat==='CREDIT'?'411188':'652188',joiningFee:0,annualFee:0,feeOffer:'LTF',waiverSpend:50000,atmLim:50000,posLim:150000,creditLim:100000,apr:34,cashPct:25,grace:48,rewardRate:'3X Points',forex:'1.99%',lounge:2,art:'obsidian-gold',c1:'#0f172a',c2:'#334155',accent:'#f97316',imgUrl:'',features:['Zero Fee Launch Offer','Contactless NFC','Exclusive Deals','24x7 Support'],active:true};
+  const np={id:nid,cat,name:`NEST Custom ${cat==='CREDIT'?'Credit':'Debit'} Card`,tagline:'Tailored Banking Experience',network:cat==='CREDIT'?'VISA Platinum':'RuPay',bin:cat==='CREDIT'?'411188':'652188',joiningFee:0,annualFee:0,feeOffer:'LTF',waiverSpend:50000,atmLim:50000,posLim:150000,creditLim:100000,apr:34,minCibil:680,minIncome:25000,cashPct:25,grace:48,rewardRate:'3X Points',forex:'1.99%',lounge:2,art:'obsidian-gold',c1:'#0f172a',c2:'#334155',accent:'#f97316',imgUrl:'',features:['Zero Fee Launch Offer','Contactless NFC','Exclusive Deals','24x7 Support'],active:true};
   D.cmsCatalog.push(np);FC_STUDIO_ID=nid;FC_TAB='studio';save();cmsSyncCT();RN.crd();
   setTimeout(()=>fcStudioEdit(nid),20);
   T('Created draft card — customize & Save to publish');
@@ -10032,7 +10635,8 @@ function fcStudioRead(){
     network:v('fcs_net')||'RuPay',bin:v('fcs_bin')||'652101',feeOffer:v('fcs_offer')||'STD',
     joiningFee:+v('fcs_jf')||0,annualFee:+v('fcs_af')||0,waiverSpend:+v('fcs_ws')||0,
     atmLim:+v('fcs_atm')||25000,posLim:+v('fcs_pos')||60000,creditLim:+v('fcs_clim')||50000,
-    apr:+v('fcs_apr')||36,cashPct:25,grace:48,rewardRate:v('fcs_rew'),forex:v('fcs_fx')||'3.5%',lounge:+v('fcs_lng')||0,
+    apr:+v('fcs_apr')||36,minCibil:+v('fcs_mcib')||680,minIncome:+v('fcs_minc')||18000,
+    cashPct:25,grace:48,rewardRate:v('fcs_rew'),forex:v('fcs_fx')||'3.5%',lounge:+v('fcs_lng')||0,
     art:v('fcs_art')||'sapphire-bird',c1:v('fcs_c1')||'#081f44',c2:v('fcs_c2')||'#154ea3',accent:v('fcs_ac')||'#60a5fa',imgUrl:v('fcs_img'),
     features:v('fcs_feats').split(',').map(s=>s.trim()).filter(Boolean),
     active:!!($('fcs_act')&&$('fcs_act').checked)
@@ -10047,7 +10651,8 @@ function fcStudioSave(){
   const np=fcStudioRead();if(!np.id||!np.name)return T('Product ID and Name required');
   const idx=(D.cmsCatalog||[]).findIndex(x=>x.id===FC_STUDIO_ID||x.id===np.id);
   if(idx>=0)D.cmsCatalog[idx]=np;else D.cmsCatalog.push(np);
-  FC_STUDIO_ID=np.id;save();cmsSyncCT();RN.crd();T(`Published "${np.name}" to Bank Branding & Portal`);
+  FC_STUDIO_ID=np.id;cmsLogAudit('PRODUCT_SAVED',np.id,`${np.name} · ${np.network}`);
+  save();cmsSyncCT();RN.crd();T(`Published "${np.name}" to Bank Branding & Portal`);
 }
 async function fcStudioDelete(id){
   if((D.cmsCatalog||[]).length<=2)return T('Keep at least 2 card products in catalog');
@@ -10068,7 +10673,7 @@ function fcExportBrandSheet(){
     ])),1));
 }
 
-/* ---------- TAB 6: Offers & Push Campaigns ---------- */
+/* ---------- TAB 7: Offers & Push Campaigns ---------- */
 function fcRenderOffers(){
   const offers=D.cmsOffers||[];
   return `<div class="card"><b><span>Create &amp; Launch Fee-Waiver / Push Offer</span></b>
@@ -10083,7 +10688,7 @@ function fcRenderOffers(){
     <button type="button" class="btn" style="background:#ea580c;border-color:#ea580c;margin-top:8px" onclick="fcAddOffer()">Create Campaign</button>
   </div>
   <div class="card"><b><span>Active &amp; Historical Campaigns (${offers.length})</span></b>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px">${offers.map(o=>`<div class="fc-offer-card">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:10px">${offers.map(o=>`<div class="fc-offer-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13.5px">${E(o.title)}</b><span class="tag ${o.active?'ok':'wn'}">${o.active?'ACTIVE':'PAUSED'}</span></div>
       <div style="font-size:12px;font-weight:700;color:#ea580c">${E(o.value)}</div>
       <div style="font-size:11.5px;color:var(--ax-ink-2)">${E(o.desc||'')}</div>
@@ -10114,7 +10719,7 @@ async function fcPushOffer(id){
 function fcToggleOffer(id){const o=(D.cmsOffers||[]).find(x=>x.id===id);if(!o)return;o.active=!o.active;save();RN.crd()}
 async function fcDelOffer(id){if(!(await axConfirm('Delete this offer campaign?','Delete Offer',true)))return;D.cmsOffers=(D.cmsOffers||[]).filter(x=>x.id!==id);save();RN.crd()}
 
-/* ---------- TAB 7: BIN, Luhn Card Number Generator & Embossing Queue ---------- */
+/* ---------- TAB 8: BIN, Luhn Card Number Generator & Embossing Queue ---------- */
 function fcRenderBin(){
   const bins=D.cmsBins||[],batches=D.cmsBatches||[];
   return `<div class="card"><b><span>Luhn-Valid Card Number Generator (Modulus-10 Engine)</span></b>
@@ -10173,7 +10778,7 @@ function fcAdvBatch(id){
   save();RN.crd();T(`${b.id} → ${nx}`);
 }
 
-/* ---------- TAB 8: ISO-8583 Authorizations, Monthly Billing Cycle & EMIs ---------- */
+/* ---------- TAB 9: ISO-8583 Authorizations, Monthly Billing Cycle & EMIs ---------- */
 function fcRenderTx(){
   const all=[...(D.ccCards||[]).map(k=>({...k,_cat:'CREDIT'})),...(D.cards||[]).map(k=>({...k,_cat:'DEBIT'}))];
   const emis=D.cmsEmis||[];
@@ -10248,11 +10853,12 @@ function fcSimAuth(){
     else post(c,amt,'DR',`Card ${ty} · ${mer}`);
   }
   D.cmsTx.unshift({id:gen('CTX',7),cardNo:no,cat,type:ty,merchant:mer,amt,iso,st:ok?'APPROVED':'DECLINED',at:now()});
+  cmsLogApi('ISO_SW',mask(no),ok?200:402,38+Math.floor(Math.random()*30),`ISO ${iso} · ${msg}`);
   save();if($('fctx_res'))$('fctx_res').innerHTML=`<div class="okban" style="border-color:${ok?'#10b981':'#dc2626'};background:${ok?'#ecfdf5':'#fef2f2'};color:${ok?'#065f46':'#991b1b'}"><b>ISO-8583 [${iso}] ${ok?'APPROVED':'DECLINED'}:</b> ${E(msg)} · ${M(amt)} @ ${E(mer)}</div>`;
   T(`ISO ${iso}: ${msg}`);
 }
 
-/* ---------- TAB 9: RBI Card-on-File & Device Tokenisation Vault ---------- */
+/* ---------- TAB 10: RBI Card-on-File & Device Tokenisation Vault ---------- */
 function fcRenderTokens(){
   const all=[...(D.ccCards||[]).map(k=>({...k,_cat:'CREDIT'})),...(D.cards||[]).map(k=>({...k,_cat:'DEBIT'}))];
   const toks=D.cmsTokens||[];
@@ -10271,7 +10877,7 @@ function fcAddToken(){
   const raw=v('fct_card').split('|'),no=raw[0],cat=raw[1]||'DEBIT';
   const k=(cat==='CREDIT'?D.ccCards:D.cards).find(x=>x.no===no);if(!k)return T('Select a card');
   const t={id:'TOK'+gen('',7),cardNo:no,holder:k.name,cat,network:k.network||'RuPay',merchant:v('fct_mer')||'Google Pay (Device Token)',tokenRef:'TKN'+gen('',10),st:'ACTIVE',at:now()};
-  D.cmsTokens.unshift(t);cmsLogAudit('TOKEN_PROVISIONED',mask(no),t.merchant);
+  D.cmsTokens.unshift(t);cmsLogAudit('TOKEN_PROVISIONED',mask(no),t.merchant);cmsLogApi('NPCI_TOK',mask(no),200,141,'Provisioned CoF token');
   save();RN.crd();T('Provisioned token '+t.tokenRef);
 }
 function fcTokState(id,st2){
@@ -10280,7 +10886,7 @@ function fcTokState(id,st2){
   save();RN.crd();T(`Token ${t.id} → ${st2}`);
 }
 
-/* ---------- TAB 10: Risk, Disputes, RBI Directions & CMS Audit Log ---------- */
+/* ---------- TAB 11: Risk, Disputes, RBI Directions & CMS Audit Log ---------- */
 function fcRenderRisk(){
   const dsp=D.cmsDisputes||[],aud=D.cmsAudit||[];
   const blocked=[...(D.cards||[]).filter(k=>k.st!=='ACTIVE').map(k=>({...k,_cat:'DEBIT'})),...(D.ccCards||[]).filter(k=>k.st!=='ACTIVE').map(k=>({...k,_cat:'CREDIT'}))];
@@ -10297,7 +10903,7 @@ function fcRenderRisk(){
     ${dsp.length?TB(['Dispute ID','Card','Reason','Amount','Status','Action'],dsp.map(d=>TR([`<b>${E(d.id)}</b>`,mask(d.cardNo),E(d.reason),M(d.amt),`<span class="tag ${d.st==='RESOLVED'?'ok':'wn'}">${E(d.st)}</span>`,d.st!=='RESOLVED'?`<button type="button" class="btn s gr" onclick="fcResolveDispute('${E(d.id)}')">Mark Resolved</button>`:'-'])),1):'<small style="color:var(--ax-ink-3)">No active card disputes or chargebacks.</small>'}
   </div>
   <div class="card"><b><span>RBI Master Direction — Card Controls Checklist</span></b>
-    <div class="okban"><b>Active Controls:</b> Card-on-File Tokenisation Vault · Domestic-Only Default on New Issuance · Explicit Consent Captured in Credit Underwriting · MCC Category Blocks · Billing Statement APR &amp; MAD Disclosures · 24x7 Instant Freeze/Hotlist · Green PIN Reset.</div>
+    <div class="okban"><b>Active Controls:</b> Card-on-File Tokenisation Vault · Domestic-Only Default on New Issuance · Automated Bureau &amp; API Consent Pipeline · MCC Category Blocks · Billing Statement APR &amp; MAD Disclosures · 24x7 Instant Freeze/Hotlist · Green PIN Reset.</div>
     <h5 style="margin:12px 0 6px;font-size:12px;text-transform:uppercase;color:var(--ax-ink-2)">Frozen / Hotlisted Cards Audit (${blocked.length})</h5>
     ${blocked.length?TB(['Type','Card No','Holder','Status'],blocked.map(k=>TR([k._cat,axIdLink(k.no,mask(k.no),1),E(k.name),`<span class="tag ${k.st==='HOTLISTED'?'er':'wn'}">${E(k.st)}</span>`])),1):'<small style="color:var(--ax-ink-3)">No frozen or hotlisted cards right now.</small>'}
   </div>
